@@ -1,5 +1,51 @@
 window.TELEDIARIO_DATA = [
   {
+    "id": "17335694",
+    "title": "Telediario 2 en 4' - 28/11/26",
+    "date": "2026-11-28",
+    "date_label": "28.11.2026",
+    "duration": "01.02 min",
+    "url": "https://www.rtve.es/play/videos/telediario-fin-de-semana/2-cuatro-minutos-28-11-26/17335694/",
+    "image": "https://img.rtve.es/v/17335694?w=800&amp;preview=01795896136218.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17335694.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17335694",
+    "transcript": "Todo listo en los colegios electorales para la cita de mañana con las urnas. 100 000 agentes velarán por la seguridad de la jornada. El gobierno de Murcia pide a la justicia que paralice el traslado al puerto de Cartagena por la consecuencias medioambientales que pueda tener. Día sin llegada de cayucos a la isla de El Hierro. la UME ha montado una puesto médico junto al Centro Temporal de Acogida",
+    "summary": [
+      "L'Espagne se prépare à une échéance électorale majeure, avec plus de 38 millions d'électeurs appelés aux urnes pour renouveler les Cortes Generales. Un dispositif sécuritaire exceptionnel, mobilisant 100 000 agents, est déployé pour garantir le bon déroulement du scrutin.",
+      "Le gouvernement régional de Murcie a saisi la justice afin de suspendre le transfert d'un navire naufragé vers le port de Carthagène. Les autorités locales invoquent des risques environnementaux critiques liés à cette opération de remorquage.",
+      "Sur l'île d'El Hierro, la situation migratoire connaît une accalmie temporaire avec l'absence de nouvelles arrivées de cayucos. L'Unité Militaire d'Urgence (UME) a néanmoins renforcé le dispositif sanitaire en installant un poste médical à proximité du centre d'accueil temporaire."
+    ],
+    "vocabulary": [
+      {
+        "term": "Cita con las urnas",
+        "translation": "Rendez-vous électoral / scrutin",
+        "context": "Todo listo en los colegios electorales para la cita de mañana con las urnas."
+      },
+      {
+        "term": "Velar por",
+        "translation": "Veiller à / assurer la protection de",
+        "context": "100 000 agentes velarán por la seguridad de la jornada."
+      },
+      {
+        "term": "Paralizar",
+        "translation": "Suspendre / bloquer / paralyser",
+        "context": "El gobierno de Murcia pide a la justicia que paralice el traslado al puerto de Cartagena."
+      },
+      {
+        "term": "Cayucos",
+        "translation": "Embarcations de fortune (utilisées par les migrants)",
+        "context": "Día sin llegada de cayucos a la isla de El Hierro."
+      },
+      {
+        "term": "Derivados",
+        "translation": "Transférés / orientés (vers d'autres centres)",
+        "context": "atender a los inmigrantes que esperan ser derivados tras una jornada sin cayucos."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17335453",
     "title": "Telediario 1 en 4' - 28/11/26",
     "date": "2026-11-28",
