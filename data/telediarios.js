@@ -1,5 +1,56 @@
 window.TELEDIARIO_DATA = [
   {
+    "id": "17336400",
+    "title": "Telediario 2 en 4' - 29/11/26",
+    "date": "2026-11-29",
+    "date_label": "29.11.2026",
+    "duration": "04.41 min",
+    "url": "https://www.rtve.es/play/videos/telediario-fin-de-semana/2-cuatro-minutos-29-11-26/17336400/",
+    "image": "https://img.rtve.es/v/17336400?w=800&amp;preview=01795983329370.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17336400.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17336400",
+    "transcript": "y lo vamos a ver. Tenemos el sondeo designado para radiotelevisión española, que vamos a recordar en este momento. El Partido Socialista entre 119 y 124. Vox conseguiría entre 44 y 48. Algo menos de lo que pronosticaba las empresas, pero muy buen resultado. frente amplio 10 11 escaños como es el 5%. Esquerra republicana con muy buen resultado, que consigue entre nueve y 10 diputados. EH Bildu, que mejora también su resultado de seis pasando a ocho escaños. Luego el buen resultado de adelante Andalucía, que entraría por primera vez en el congreso, incluso con grupo propio. el siguiente partido, en la escala de más a menos, Jones se puede quedar sin grupo propio, bajando a cuatro o cinco escaños, teniendo ante siete. Compromís conseguiría cuatro diputados. Y nos quedaría el PNV, que se escala habrá desde seis escaños hasta dos o tres escaños, sin grupo propio. UPN que tendría dos diputados. Unidad del pueblo canario que tendría uno, que sería un buen resultado para esta formación. Y ese diputado que confirmaría coalición Canaria. Con los datos que tenemos, el bebé podría conseguir la mayoría absoluta con Vox. la suma de BP y Vox, se quedaría en su horquilla más alta con 184. Y 175 como al borde de la mayoría absoluta, si nos fijamos en la horquilla más baja, que se voto ubicuo de esa democracia, que es el de coalición Canaria, podía investir Alberto Núñez Feijóo. -incluso Jones, a dicho que si votaría en principio, incluso con Jones no llegaría ni siquiera a la horquilla más alta de esos ciento ni siquiera a la horquilla más alta de esos 186. Ahora si voto escrutado, hay poco escrutinio, pero ya lo hay. Es escrutinio que estamos en torno al 45%. Lo vemos ahora mismo. 4-5 por ciento. -con el 4,21%, obviamente es imposible. Posición el PP, pero también muy cerca el peso de comandancias",
+    "summary": [
+      "La jornada electoral del 29 de noviembre de 2026 arroja un escenario de alta fragmentación parlamentaria, donde el Partido Popular (PP) se perfila como la fuerza predominante, rozando la mayoría absoluta mediante una posible coalición con Vox.",
+      "El sondeo electoral destaca el retroceso de formaciones nacionalistas como Junts, que corre el riesgo de perder su grupo parlamentario propio, mientras que fuerzas como EH Bildu y Esquerra Republicana consolidan sus posiciones con un incremento en su representación.",
+      "El escrutinio inicial, que apenas alcanza el 4,21%, refleja una pugna ajustada entre el PP y el PSOE, subrayando la incertidumbre sobre la gobernabilidad y la necesidad de alianzas postelectorales para la investidura de Alberto Núñez Feijóo."
+    ],
+    "vocabulary": [
+      {
+        "term": "sondeo",
+        "translation": "sondage / enquête d'opinion",
+        "context": "Tenemos el sondeo designado para radiotelevisión española."
+      },
+      {
+        "term": "escaño",
+        "translation": "siège (parlementaire)",
+        "context": "El Partido Socialista entre 119 y 124 escaños."
+      },
+      {
+        "term": "horquilla",
+        "translation": "fourchette (de résultats ou de prévisions)",
+        "context": "Se quedaría en su horquilla más alta con 184."
+      },
+      {
+        "term": "investir",
+        "translation": "investir (un candidat à la présidence)",
+        "context": "Podía investir Alberto Núñez Feijóo."
+      },
+      {
+        "term": "escrutinio",
+        "translation": "dépouillement (des votes)",
+        "context": "Ese escrutinio que estamos en torno al 45%."
+      },
+      {
+        "term": "formación",
+        "translation": "formation (politique)",
+        "context": "Sería un buen resultado para esta formación."
+      }
+    ],
+    "importance": "major",
+    "importance_label": "Resultados de las elecciones generales"
+  },
+  {
     "id": "17336133",
     "title": "Telediario 1 en 4' - 29/11/26",
     "date": "2026-11-29",
