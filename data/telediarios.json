@@ -1,5 +1,57 @@
 [
   {
+    "id": "17338246",
+    "title": "Telediario 2 en 4' - 30/11/26",
+    "date": "2026-11-30",
+    "date_label": "30.11.2026",
+    "duration": "03.25 min",
+    "url": "https://www.rtve.es/play/videos/telediario-2/2-4-minutos-30-11-26/17338246/",
+    "image": "https://img.rtve.es/v/17338246?w=800&amp;preview=1796069529810.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17338246.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17338246",
+    "transcript": "Y a la izquierda del PSOE hay un terremoto. donde fue unida. Y el Frente Amplio ha sacado 10 escaños muy lejos de los 31 que consiguió Sumar. La Audiencia Nacional condena a 16 años de cárcel De la fortuna oculta por la familia en Andorra, pero no considera acreditado su origen ilícito. La justicia respalda que el carguero semihundido en aguas de Ibiza llegue al puerto de Cartagena. rechaza el recurso del gobierno murciano, que se opone al traslado. También se niega el ayuntamiento de Cartagena que ha vuelto a recurrir. Está previsto que el barco llegue el jueves. 8 de cada 10 jóvenes prefieren aprender sobre sexualidad en la escuela \"La educación sexual debería llegar antes Y Carlos Hipólito y Mapi Sagasta protagonizan una de las obras cumbre hizo de su propia familia.",
+    "summary": [
+      "El panorama político a la izquierda del PSOE atraviesa una profunda crisis tras los resultados electorales del Frente Amplio, que ha obtenido 10 escaños, una cifra significativamente inferior a los 31 logrados anteriormente por Sumar.",
+      "La Audiencia Nacional ha dictado una sentencia de 16 años de prisión contra el hijo mayor de Jordi Pujol por delitos de fraude fiscal relacionados con la fortuna familiar en Andorra, aunque el tribunal no ha logrado acreditar el origen ilícito de dichos fondos.",
+      "La justicia ha autorizado el traslado del carguero semihundido en aguas de Ibiza hacia el puerto de Cartagena, desestimando los recursos presentados tanto por el gobierno regional murciano como por el ayuntamiento de la ciudad, que se oponen a la operación.",
+      "El debate sobre la educación sexual en España cobra relevancia, con una mayoría de jóvenes abogando por su integración temprana en el currículo escolar, mientras que la agenda cultural destaca el estreno de una nueva obra teatral protagonizada por Carlos Hipólito y Mapi Sagasta."
+    ],
+    "vocabulary": [
+      {
+        "term": "terremoto",
+        "translation": "bouleversement, séisme politique",
+        "context": "Y a la izquierda del PSOE hay un terremoto."
+      },
+      {
+        "term": "escaños",
+        "translation": "sièges (parlementaires)",
+        "context": "El Frente Amplio ha sacado 10 escaños."
+      },
+      {
+        "term": "fortuna oculta",
+        "translation": "fortune dissimulée",
+        "context": "De la fortuna oculta por la familia en Andorra."
+      },
+      {
+        "term": "no considera acreditado",
+        "translation": "ne considère pas comme prouvé/établi",
+        "context": "pero no considera acreditado su origen ilícito."
+      },
+      {
+        "term": "respaldar",
+        "translation": "soutenir, valider, entériner",
+        "context": "La justicia respalda que el carguero semihundido llegue al puerto."
+      },
+      {
+        "term": "recurso",
+        "translation": "recours (juridique)",
+        "context": "rechaza el recurso del gobierno murciano."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17337599",
     "title": "Telediario 1 en 4' -  30/11/26",
     "date": "2026-11-30",
