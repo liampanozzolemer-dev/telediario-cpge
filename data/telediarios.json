@@ -1,5 +1,107 @@
 [
   {
+    "id": "17337599",
+    "title": "Telediario 1 en 4' -  30/11/26",
+    "date": "2026-11-30",
+    "date_label": "30.11.2026",
+    "duration": "03.55 min",
+    "url": "https://www.rtve.es/play/videos/telediario-1/1-4-minutos-30-11-26/17337599/",
+    "image": "https://img.rtve.es/v/17337599?w=800&amp;preview=1796047354990.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17337599.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17337599",
+    "transcript": "Pedro Sánchez se va. Les adelanto que tampoco recogeré mi acta por el diputado electo. No será ni líder de la oposición, ni diputado. El todavía presidente en funciones lo ha anunciado tras la derrota electoral de anoche. Voces del partido cuestionaban su continuidad. Buenas tardes. La salida de Pedro Sánchez es la primera consecuencia política de unas elecciones en las que PP y Vox Ahora una gestora dirigirá el PSOE. Esa gestora se va a aprobar este sábado, en un Comité Federal extraordinario. Hasta que se elija la nueva cúpula. Ya tenía tomada la decisión de dimitir anoche. Los populares han ganado las elecciones y esta vez Feijóo sí suma con Vox para poder gobernar. La intención de Génova es para saborear con calma su triunfo electoral y aplazan a mañana, Jara Laliena, su Junta Directiva. Hoy quieren asimilar unos resultados espectaculares, y mañana diseñar la hoja de ruta. Las negociaciones con vox, van a ser rápidas. Vox es el partido que más sube España gira a la derecha y se abre un escenario nuevo, Las izquierdas de ámbito nacional se hunden. y Podemos desaparece como marca del Congreso. Colau pide a las izquierdas que se coordinen. Buenos resultados también para EH Bildu, para analizar el descalabro que les deja con solo 3 escaños y, 16 años de cárcel para el hijo mayor y rechaza que la fortuna que la familia tenía en Andorra procediera de una herencia familiar. Declaran como imputadas las hijas del expresidente Zapatero. Los investigadores creen que se usó para canalizar comisiones La pequeña se ha negado a declarar.",
+    "summary": [
+      "Tras una derrota electoral contundente, Pedro Sánchez ha anunciado su dimisión irrevocable, renunciando tanto a su acta de diputado como a liderar la oposición, lo que precipita una reconfiguración profunda del PSOE bajo una gestora.",
+      "El Partido Popular, liderado por Alberto Núñez Feijóo, ha logrado una mayoría absoluta tras pactar con Vox, marcando un giro ideológico significativo hacia la derecha en el panorama político español.",
+      "El mapa parlamentario sufre una transformación drástica con el hundimiento de las izquierdas nacionales y la desaparición de Podemos, mientras que el ámbito judicial se intensifica con la condena del hijo de Jordi Pujol y la imputación de las hijas de Zapatero."
+    ],
+    "vocabulary": [
+      {
+        "term": "acta de diputado",
+        "translation": "mandat parlementaire / siège de député",
+        "context": "Les adelanto que tampoco recogeré mi acta por el diputado electo."
+      },
+      {
+        "term": "gestora",
+        "translation": "commission provisoire de direction (d'un parti)",
+        "context": "Ahora una gestora dirigirá el PSOE."
+      },
+      {
+        "term": "hoja de ruta",
+        "translation": "feuille de route / stratégie politique",
+        "context": "mañana diseñar la hoja de ruta."
+      },
+      {
+        "term": "descalabro",
+        "translation": "débâcle / effondrement électoral",
+        "context": "para analizar el descalabro que les deja con solo 3 escaños."
+      },
+      {
+        "term": "imputadas",
+        "translation": "mises en examen",
+        "context": "Declaran como imputadas las hijas del expresidente Zapatero."
+      },
+      {
+        "term": "canalizar comisiones",
+        "translation": "blanchir ou faire transiter des pots-de-vin",
+        "context": "Los investigadores creen que se usó para canalizar comisiones."
+      }
+    ],
+    "importance": "major",
+    "importance_label": "Basculement politique et démission de Sanchez"
+  },
+  {
+    "id": "17336536",
+    "title": "Telediario matinal en 4' - 30/11/2026",
+    "date": "2026-11-30",
+    "date_label": "30.11.2026",
+    "duration": "02.37 min",
+    "url": "https://www.rtve.es/play/videos/telediario-matinal/telediario-matinal-4-minutos-30-11-2026/17336536/",
+    "image": "https://img.rtve.es/v/17336536?w=800&amp;preview=01795999829000.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17336536.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17336536",
+    "transcript": "El Partido Popular gana las elecciones generales que les permitirá gobernar juntos. Comienzan ahora las negociaciones para otra coalición en la Moncloa, la primera de la derecha. Núñez Feijóo asegura que las urnas han votado el PP pierde 5 escaños. La razón: La participación récord: Casi un 80%, Sánchez pierde la presidencia, Eufórico salía Abascal al balcón de la sede de Vox, y celebrando la salida de Sánchez de Moncloa. 19 asientos más, el único partido de ámbito nacional que crece. Más a la izquierda, y afirma que ha llegado el momento de la reconstrucción. Frente Amplio se queda en 10 diputados. y para Adelante Andalucía, que entra en el Congreso con 4 asientos.",
+    "summary": [
+      "El Partido Popular, liderado por Alberto Núñez Feijóo, se impone en las elecciones generales y se encamina hacia una coalición de gobierno con Vox, marcando un hito histórico al ser la primera alianza de la derecha en la Moncloa.",
+      "La jornada electoral estuvo caracterizada por una participación récord cercana al 80%, factor determinante que, pese al incremento de votos del PP, provocó una pérdida de escaños para la formación conservadora.",
+      "Pedro Sánchez reconoce la derrota del PSOE y anuncia una oposición institucional, mientras que el mapa parlamentario se fragmenta con el crecimiento de Vox, el retroceso de la izquierda representada por Frente Amplio y la irrupción de nuevas fuerzas regionales."
+    ],
+    "vocabulary": [
+      {
+        "term": "holgada mayoría absoluta",
+        "translation": "majorité absolue confortable",
+        "context": "logra con Vox una holgada mayoría absoluta que les permitirá gobernar juntos."
+      },
+      {
+        "term": "derribar muros",
+        "translation": "abattre des murs (métaphore politique)",
+        "context": "promete derribar muros, abrir puertas..."
+      },
+      {
+        "term": "lealtad institucional",
+        "translation": "loyauté institutionnelle",
+        "context": "promete una oposición con altura y lealtad institucional."
+      },
+      {
+        "term": "ámbito nacional",
+        "translation": "échelle nationale",
+        "context": "el único partido de ámbito nacional que crece."
+      },
+      {
+        "term": "malestar social",
+        "translation": "malaise social",
+        "context": "las izquierdas no han sido capaces de responder al malestar social."
+      },
+      {
+        "term": "urnas",
+        "translation": "urnes (par métonymie : le vote)",
+        "context": "Núñez Feijóo asegura que las urnas han votado."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17336400",
     "title": "Telediario 2 en 4' - 29/11/26",
     "date": "2026-11-29",
