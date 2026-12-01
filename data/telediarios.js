@@ -1,5 +1,57 @@
 window.TELEDIARIO_DATA = [
   {
+    "id": "17338395",
+    "title": "Telediario matinal en 4' - 01/12/2026",
+    "date": "2026-12-01",
+    "date_label": "01.12.2026",
+    "duration": "03.30 min",
+    "url": "https://www.rtve.es/play/videos/telediario-matinal/telediario-matinal-4-minutos-01-12-2026/17338395/",
+    "image": "https://img.rtve.es/v/17338395?w=800&amp;preview=01796045979148.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17338395.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17338395",
+    "transcript": "La dimisión de Pedro Sánchez sacude la resaca electoral. Deja la secretaría general, no recogerá su acta de diputado, pero sigue siendo presidente en funciones, de hecho, Se va -explica- tras la primera dimisión del propio Sánchez. para facilitar la investidura de Rajoy. Empieza el movimiento. el PP celebra su salida. que pide que Sánchez tenga, dice, un \"juicio justo\" Partido Popular y Vox toman posiciones, para definir los pasos a dar. Abascal no rechaza fórmulas, dice que hará valer sus votos Y un día más precaución en carretera Van a seguir muchas horas esas nieblas. Puede caer alguna gota de lluvia en Mallorca. 15° en el Cantábrico. Acabar con el Sida empieza por el acceso. no tienen garantizados los recursos que necesitan. Y en Deportes, las jugadoras de Sonia Bermúdez Así es Álex, la Selección Española prepara el amistoso contra Venezuela Grada completa en la ciudad de Las Rozas que juegan en A Coruña este viernes Y en Liga, reparto de puntos en Cornellá,",
+    "summary": [
+      "La dimisión de Pedro Sánchez como secretario general del PSOE marca un punto de inflexión tras la resaca electoral, dejando al partido bajo la dirección de una gestora mientras él mantiene sus funciones como presidente en funciones.",
+      "El panorama político se reconfigura con el Partido Popular y Vox posicionándose estratégicamente, mientras figuras como Santiago Abascal reclaman un proceso judicial justo para el mandatario saliente.",
+      "En el ámbito meteorológico y social, se mantiene la alerta por condiciones adversas en carretera debido a la niebla, mientras se conmemora la lucha contra el Sida subrayando la brecha en el acceso a recursos sanitarios.",
+      "En el plano deportivo, la Selección Española femenina de fútbol intensifica sus preparativos para el amistoso contra Venezuela, con una alta expectación en Las Rozas y A Coruña."
+    ],
+    "vocabulary": [
+      {
+        "term": "resaca electoral",
+        "translation": "contrecoup électoral / lendemain d'élections",
+        "context": "La dimisión de Pedro Sánchez sacude la resaca electoral."
+      },
+      {
+        "term": "presidente en funciones",
+        "translation": "président par intérim / président en exercice (chargé des affaires courantes)",
+        "context": "pero sigue siendo presidente en funciones"
+      },
+      {
+        "term": "gestora",
+        "translation": "commission provisoire / direction intérimaire d'un parti",
+        "context": "El PSOE estará dirigido ahora por una gestora"
+      },
+      {
+        "term": "tomar posiciones",
+        "translation": "prendre position / se positionner stratégiquement",
+        "context": "Partido Popular y Vox toman posiciones, para definir los pasos a dar."
+      },
+      {
+        "term": "hacer valer sus votos",
+        "translation": "faire valoir ses voix / peser de tout son poids électoral",
+        "context": "Abascal no rechaza fórmulas, dice que hará valer sus votos"
+      },
+      {
+        "term": "reparto de puntos",
+        "translation": "partage des points (match nul)",
+        "context": "Y en Liga, reparto de puntos en Cornellá"
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17338246",
     "title": "Telediario 2 en 4' - 30/11/26",
     "date": "2026-11-30",
