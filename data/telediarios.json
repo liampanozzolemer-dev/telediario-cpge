@@ -1,5 +1,56 @@
 [
   {
+    "id": "17340303",
+    "title": "Telediario matinal en 4' - 02/12/2026",
+    "date": "2026-12-02",
+    "date_label": "02.12.2026",
+    "duration": "03.18 min",
+    "url": "https://www.rtve.es/play/videos/telediario-matinal/telediario-matinal-4-minutos-02-12-2026/17340303/",
+    "image": "https://img.rtve.es/v/17340303?w=800&amp;preview=01796145947434.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17340303.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17340303",
+    "transcript": "224 muertos en el naufragio de un cayuco frente a las costas de Mauritania. Una nueva tragedia en alta mar pone en evidencia por qué la ruta atlántica está considerada la más peligrosa del mundo. Su objetivo era llegar a Canarias. Feijóo, rodeado de sus barones y los expresidentes Aznar y Rajoy, promete trabajar por un ejecutivo estable y sólido. Ferraz ofrece a Francina Armengol ponerse al frente de la gestora donde se decidirá quién ocupa la secretaría general del partido, de las municipales y autonómicas de mayo. Y un día más, precaución en carretera Las pinturas profanas regresan a Sijena. los ocho paneles medievales se devuelven al monasterio original, han salido en camión del Museo Nacional de Arte de Cataluña. Allí siguen los murales de la Sala Capitular. Y en Deportes, anoche la Copa vivió una noche de sorpresas. Así es Álex, porque han caído ya cuatro equipos de Primera en Copa, El Europa ha eliminado a los vallecanos en los penaltis, Cayeron también, el Racing con el Reus Y en jornada adelantada de Liga,",
+    "summary": [
+      "La ruta atlántica se cobra la vida de al menos 224 personas en un nuevo naufragio frente a las costas de Mauritania, subrayando la extrema peligrosidad de la travesía hacia las Islas Canarias.",
+      "En el ámbito político, Alberto Núñez Feijóo inicia su estrategia para formar un Ejecutivo estable, mientras el PSOE se sumerge en un proceso de reestructuración interna tras la dimisión de Pedro Sánchez, con Francina Armengol como figura clave para liderar la gestora.",
+      "En el plano cultural, se ha completado el traslado de ocho paneles medievales desde el Museo Nacional de Arte de Cataluña hacia el monasterio de Sijena, marcando un nuevo capítulo en la restitución de este patrimonio artístico."
+    ],
+    "vocabulary": [
+      {
+        "term": "naufragio",
+        "translation": "naufrage",
+        "context": "224 muertos en el naufragio de un cayuco frente a las costas de Mauritania."
+      },
+      {
+        "term": "poner en evidencia",
+        "translation": "mettre en évidence / souligner",
+        "context": "Una nueva tragedia en alta mar pone en evidencia por qué la ruta atlántica está considerada la más peligrosa."
+      },
+      {
+        "term": "a la deriva",
+        "translation": "à la dérive",
+        "context": "La embarcación a la deriva fue localizada el lunes."
+      },
+      {
+        "term": "Gobierno en funciones",
+        "translation": "gouvernement par intérim / gouvernement expédiant les affaires courantes",
+        "context": "Al actual Gobierno en funciones le pide lealtad institucional."
+      },
+      {
+        "term": "gestora",
+        "translation": "commission provisoire / direction collégiale intérimaire",
+        "context": "Ferraz ofrece a Francina Armengol ponerse al frente de la gestora."
+      },
+      {
+        "term": "dimisión",
+        "translation": "démission",
+        "context": "secretaría general del partido, vacante tras la dimisión de Sánchez."
+      }
+    ],
+    "importance": "important",
+    "importance_label": "Démission de Pedro Sanchez"
+  },
+  {
     "id": "17340167",
     "title": "Telediario 2 en 4' - 01/12/26",
     "date": "2026-12-01",
