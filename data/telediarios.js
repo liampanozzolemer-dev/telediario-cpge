@@ -1,5 +1,56 @@
 window.TELEDIARIO_DATA = [
   {
+    "id": "17343447",
+    "title": "Telediario 1 en 4' -  03/12/26",
+    "date": "2026-12-03",
+    "date_label": "03.12.2026",
+    "duration": "03.51 min",
+    "url": "https://www.rtve.es/play/videos/telediario-1/1-4-minutos-03-12-26/17343447/",
+    "image": "https://img.rtve.es/v/17343447?w=800&amp;preview=1796311453412.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17343447.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17343447",
+    "transcript": "::cue(.clr0) { color: #FCC786; } ::cue(.clr1) { color: #FF797D; } ::cue(.clr2) { color: #B5FEA8; } ::cue(.clr3) { color: #F7F76D; } ::cue(.clr4) { color: #9999FF; } ::cue(.clr5) { color: #FFABFB; } ::cue(.clr6) { color: #A2FEFE; } ::cue(.clr7) { color: #FFFFFF; } ::cue(.vtt_aqua) { color: #99FCFF; } ::cue(.vtt_green) { color: #55DB3D; } ::cue(.vtt_yellow) { color: #F4E008; } de España. Tarde es la fiscalía anticorrupción cree que es prematura investigar a Pedro Sánchez por el caso Leire Pide al juez que avance en la declaración, en los principales implicados en la presunta trama, que intentaba entorpecer las causas que afectaban a Sánchez y al PSOE, Anticorrosión dice que no bastan las meras conjeturas o sospechas. Antes de actuar contra un aflorado, hay que agotar la investigación. Le pide al juez Pedraz, que llame a declarar a la llamada Fontaneda, al empresario Javier Pérez dulces, el solitaria general del PSOE. Feijóo y Abascal ya han tenido una primera reunión para formar gobierno \"lo más pronto posible\", en un hotel de Madrid, los nombres dicen, para no poder el foco sobre ellos y la otra la de los acuerdos solo ni medias verdades\" Los socialistas siguen debatiendo qué fecha es la adecuada el Rey ha reivindicado en Bruselas que Ceuta es la frontera del sur de la Unión Europea, y debe protegerse y ha hablado en esos términos, Felipe Sexto ha elogiado el temple, el civismo y la altura de miras de los ceuties este verano cuando un gravísimo atentado contra nuestras fronteras, de julio. Desde el lunes han muerto 33 civiles y hay decenas de heridos. Ha bombardeado zonas céntricas de Kiev, como el palacio de la ópera. bloques de viviendas o infraestructuras energéticas. Las ocho grandes tecnológicas del mundo urgen a cambiar el sistema de encriptado ante los avances de la TA. la banca online 0 los correos electrónicos. Tres remolcadores y unos 150 profesionales van a participar en la operación de entrada en el puerto de Cartagena del buque que naufragó en las costas de Ibiza con 7000 toneladas de gasóleo en su interior. El operativo comenzará a las 6h en el puerto de la Cartagena con la inspección de un robot subacuático para garantizar el buen estado del buque despues lo introducirán en la dársena La reina Letizia ha entregado los Premios Nacionales de Discapacidad, entre otros, a la película Sorda. y lo ha hecho así, en este Telediario pondremos voz y cara a esas personas que luchan cada día por ser más autónomas. Pondremos voz y cara todas esas personas,",
+    "summary": [
+      "El Partido Popular y Vox han iniciado una primera ronda de negociaciones con el objetivo de conformar un gobierno de coalición lo antes posible, mientras el PSOE afronta una etapa de transición liderada por Francina Armengol al frente de una gestora.",
+      "El rey Felipe VI ha reivindicado desde Bruselas el papel estratégico de Ceuta como frontera meridional de la Unión Europea, elogiando la respuesta institucional y ciudadana ante las recientes crisis migratorias y de seguridad.",
+      "En el ámbito internacional y tecnológico, las principales potencias y empresas del sector urgen una renovación de los sistemas de encriptación frente a los rápidos avances de la inteligencia artificial, en paralelo a los continuos ataques sufridos por infraestructuras críticas en Ucrania."
+    ],
+    "vocabulary": [
+      {
+        "term": "fiscalía anticorrupción",
+        "translation": "parquet national anticorruption",
+        "context": "la fiscalía anticorrupción cree que es prematura investigar a Pedro Sánchez"
+      },
+      {
+        "term": "conjeturas o sospechas",
+        "translation": "conjectures ou soupçons",
+        "context": "Anticorrupción dice que no bastan las meras conjeturas o sospechas"
+      },
+      {
+        "term": "altura de miras",
+        "translation": "hauteur de vue / sens des responsabilités",
+        "context": "elogiado el temple, el civismo y la altura de miras de los ceuties"
+      },
+      {
+        "term": "ataques masivos",
+        "translation": "attaques massives",
+        "context": "Rusia ha vuelto a lanzar ataques masivos contra Ucrania"
+      },
+      {
+        "term": "remolcadores",
+        "translation": "remorqueurs",
+        "context": "Tres remolcadores y unos 150 profesionales van a participar en la operación"
+      },
+      {
+        "term": "dársena",
+        "translation": "bassin portuaire",
+        "context": "despues lo introducirán en la dársena"
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17342134",
     "title": "Telediario matinal en 4' - 03/12/2026",
     "date": "2026-12-03",
