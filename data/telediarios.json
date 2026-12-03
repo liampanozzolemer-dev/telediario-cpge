@@ -1,5 +1,57 @@
 [
   {
+    "id": "17343845",
+    "title": "Telediario 2 en 4' - 03/12/26",
+    "date": "2026-12-03",
+    "date_label": "03.12.2026",
+    "duration": "04.01 min",
+    "url": "https://www.rtve.es/play/videos/telediario-2/2-4-minutos-03-12-26/17343845/",
+    "image": "https://img.rtve.es/v/17343845?w=800&amp;preview=1796328625957.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17343845.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17343845",
+    "transcript": "La UCO tendrá que esperar. que antes de investigar a Pedro Sánchez En su respuesta, el ministerio público una descripción concreta y precisa de los hechos y delitos que se le imputan, no meras sospechas, conjeturas o generalidades. Hoy, el ministro del Interior en funciones se preguntaba de la UCO sobre Sánchez. \"Lo que sí espero es que esa investigación bien por la autoridad judicial, Sintonía total entre PP y Vox tras el primer encuentro entre Núñez Feijoo y Abascal tras las elecciones. Ambos partidos comunicaban hoy en dos mensajes idénticos que se reunieron ayer y que habrá un equipo negociador reducido y anónimo para hacerlo con discreción. Desde el PP ya barajan fechas para el debate de investidura. Sé que es un timing muy ambicioso, Todas las Federaciones socialistas han elegido a Francina Armengol Presidenta de la gestora que gobernará el partido hasta que elijan nuevo secretario general. \"Escucha\". \"Creo que reúne las condiciones de actitud y de talante para escucharnos unos a otros y es lo que se necesita ahora\". La imposibilidad de un acuerdo aplaza una semana la elección Hay dos finalistas, el periodista Juan Luis Cebrián y la filóloga Inés Fernández Ordoñez Nunca ha habido una directora en al Academia. El CEO de Nvidia asegura a su examante y posible espía china. Pero en una tensa comparecencia en el Senado estadounidense, Jensen Huang ha admitido hayan terminado en manos del gigante asiático. Así, en lengua de signos, película premiada hoy Para ellas, especialmente durante la infancia, Y hoy traemos al TD a Jorge Blass, estrella mundial del ilusionismo. Empezó de adolescente dando pistas muy directas a su familia. Fue discípulo de Tamariz, consiguió el Oscar del Ilusionismo y ahora que se despide de Madrid con su espectáculo FLIPAR, hablamos con él.",
+    "summary": [
+      "La Fiscalía ha instado al juez Pedraz a desestimar la investigación contra Pedro Sánchez al considerar que las acusaciones carecen de indicios sólidos, exigiendo una mayor precisión en los hechos imputados antes de proceder.",
+      "El Partido Popular y Vox han escenificado un acercamiento tras las elecciones, acordando la creación de un equipo negociador discreto para avanzar en las conversaciones de investidura.",
+      "El PSOE ha nombrado por unanimidad a Francina Armengol como presidenta de la gestora encargada de liderar el partido durante el periodo de transición hasta la elección de un nuevo secretario general.",
+      "El CEO de Nvidia, Jensen Huang, ha comparecido ante el Senado estadounidense para aclarar las acusaciones sobre la supuesta filtración de información confidencial a una presunta espía china."
+    ],
+    "vocabulary": [
+      {
+        "term": "imputado",
+        "translation": "inculpé / mis en examen",
+        "context": "tomar declaración a los que sí están imputados en el caso Leire."
+      },
+      {
+        "term": "sintonía",
+        "translation": "entente / harmonie",
+        "context": "Sintonía total entre PP y Vox tras el primer encuentro."
+      },
+      {
+        "term": "gestora",
+        "translation": "comité de direction provisoire",
+        "context": "Presidenta de la gestora que gobernará el partido."
+      },
+      {
+        "term": "barajar fechas",
+        "translation": "envisager des dates",
+        "context": "Desde el PP ya barajan fechas para el debate de investidura."
+      },
+      {
+        "term": "talante",
+        "translation": "disposition d'esprit / tempérament",
+        "context": "Creo que reúne las condiciones de actitud y de talante."
+      },
+      {
+        "term": "comparecencia",
+        "translation": "audition / comparution",
+        "context": "Pero en una tensa comparecencia en el Senado estadounidense."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17343447",
     "title": "Telediario 1 en 4' -  03/12/26",
     "date": "2026-12-03",
