@@ -1,5 +1,57 @@
 [
   {
+    "id": "17344043",
+    "title": "Telediario matinal en 4' - 04/12/2026",
+    "date": "2026-12-04",
+    "date_label": "04.12.2026",
+    "duration": "04.10 min",
+    "url": "https://www.rtve.es/play/videos/telediario-matinal/telediario-matinal-4-minutos-04-12-2026/17344043/",
+    "image": "https://img.rtve.es/v/17344043?w=800&amp;preview=01795963267960.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17344043.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17344043",
+    "transcript": "15 embarcaciones y 150 profesionales trabajan desde esta hora La Fiscalía Anticorrupción NO comparte el criterio de la UCO. El presidente en funciones está aforado y para solicitar al Supremo que le investigue es necesario concretar los hechos y delitos que se le imputan, que haya indicios fundados, no meras sospechas, Ferraz ultima detalles para el Comité Federal. PP y Vox dan los primeros pasos para formar Gobierno. Feijóo y Abascal se reunieron ayer en un hotel de Madrid. Empezamos el viernes con nieblas en el centro Ha llovido débilmente en las costas de Alicante. Temperaturas realmente bajas en la meseta norte. Allí la niebla no se va a levantar. Tarde con algo de sol en la meseta sur. Algunas gotas de lluvia en el Mediterráneo. Y en las islas más orientales de Canarias. También en cumbres de Tenerife. Por lo que respecta a las temperaturas, gran disparidad. En las zonas donde salga el sol máximas de hasta 20°. Edmundo González Urrutia ha vuelto a Caracas. Después de dos años exiliado en España, regresa a Venezuela. En el aeropuerto, le han recibido Maria Corina Machado y decenas de seguidores. Así juraba decir la verdad Jennsen Huang de contrabando chips de su compañía en China, de la supuesta espía con la que tuvo una relación. Y en Deportes, Así es, Álex, Euforia entre los abulenses, que juegan en la cuarta categoría del fútbol español y que con este gol de Ndiaye pasan a la tercera ronda de la Copa del Rey. Cumplieron los otros cuatro conjuntos de Primera que jugaban ayer.",
+    "summary": [
+      "La Fiscalía Anticorrupción cuestiona la viabilidad de investigar al presidente en funciones, Pedro Sánchez, al considerar prematura la solicitud de la UCO ante la falta de declaraciones de los imputados y la necesidad de concretar los hechos delictivos.",
+      "En el ámbito político, el PP y Vox han iniciado formalmente las conversaciones para la investidura tras una reunión entre Alberto Núñez Feijóo y Santiago Abascal, mientras el PSOE prepara su Comité Federal para designar a Francina Armengol al frente de la gestora.",
+      "El opositor venezolano Edmundo González Urrutia ha regresado a Caracas tras dos años de exilio en España, siendo recibido por María Corina Machado en un contexto de alta tensión política.",
+      "El buque Med Emre, que volcó frente a Ibiza, es objeto de una compleja operación de rescate en el puerto de Escombreras para evitar un vertido de los 7 millones de litros de combustible que transporta."
+    ],
+    "vocabulary": [
+      {
+        "term": "estar aforado",
+        "translation": "bénéficier de l'immunité parlementaire (ou d'un privilège de juridiction)",
+        "context": "El presidente en funciones está aforado y para solicitar al Supremo que le investigue es necesario concretar los hechos."
+      },
+      {
+        "term": "indicios fundados",
+        "translation": "indices sérieux / preuves probantes",
+        "context": "es necesario concretar los hechos y delitos que se le imputan, que haya indicios fundados, no meras sospechas."
+      },
+      {
+        "term": "gestora",
+        "translation": "direction provisoire (d'un parti politique)",
+        "context": "Pondrá en marcha la gestora que dirigirá el PSOE hasta el congreso."
+      },
+      {
+        "term": "de contrabando",
+        "translation": "en contrebande / clandestinement",
+        "context": "Jennsen Huang de contrabando chips de su compañía en China."
+      },
+      {
+        "term": "gran disparidad",
+        "translation": "forte disparité / contraste marqué",
+        "context": "Por lo que respecta a las temperaturas, gran disparidad."
+      },
+      {
+        "term": "cumbres",
+        "translation": "sommets (géographiques)",
+        "context": "También en cumbres de Tenerife."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17343845",
     "title": "Telediario 2 en 4' - 03/12/26",
     "date": "2026-12-03",
