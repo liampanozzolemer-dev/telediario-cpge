@@ -1,5 +1,56 @@
 [
   {
+    "id": "17345094",
+    "title": "Telediario 1 en 4' -  04/12/26",
+    "date": "2026-12-04",
+    "date_label": "04.12.2026",
+    "duration": "03.39 min",
+    "url": "https://www.rtve.es/play/videos/telediario-1/1-4-minutos-04-12-26/17345094/",
+    "image": "https://img.rtve.es/v/17345094?w=800&amp;preview=1796393391873.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17345094.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17345094",
+    "transcript": "Muchos españoles se ponen en marcha a esta hora rumbo a su destino La DGT espera más de siete millones y medio de viajes por carretera. con algo de caos en El Prat \"Mercados de navidad, ver las luces, tomar chocolate caliente...\" \"Pasar el puente y disfrutar del buen tiempo Canarias\". Buenas tardes, Donde no hay descanso Es el comienzo del último gran puente del año, Así retiraban los carteles de la campaña del 29N. y así los han sustituido por el nuevo lema, que dirigirá temporalmente el partido, -El PSOE retoma el pulso con un lema, y con una gestora. Ahora el debate está marcado por una fecha clave, mayo de 2027, la gestora tendrá que decidir, si será mejor decidir al nueve líder, antes o después de la campaña de las municipales y las autonómicas. Y nueva consecuencia de las elecciones Ione Belarra dejará la dirección de Podemos y convoca una asamblea extraordinaria en marzo. La secretaria general de los morados cree que la formación necesita reflexionar y reorganizarse pero que ella dará un paso al lado. PP y Vox también tienen trabajo por delante este puente, \"Casi 14 millones de españoles y probablemente junto con VOX, y lo vamos a hacer lo más rápido posible\". El buque que naufragó frente a Ibiza, Va a quedar amarrado dentro del puerto, y allí será inspeccionado antes de empezar a extraer las siete mil toneladas de gasoil y darle la vuelta. 5 trabajadores de una planta nuclear de Rusia han muerto en un incendio. En un principio se habló de \"graves consecuencias\" pero las autoridades descartan daños ambientales y aseguran que los niveles de radiación son normales. Jensen Huang reconoce que han podido llegar chips de Nvidia a China de contrabando. Lo ha dicho ante el comité del senado que le ha interrogado Las nieblas y el frío se librarán de la lluvia en casi todo el país Vigo es uno de los destinos favoritos se han convertido en todo un aliciente",
+    "summary": [
+      "El panorama político español se encuentra en una fase de reconfiguración tras el 29N, con el PSOE estableciendo una gestora para definir su estrategia de liderazgo ante el ciclo electoral de 2027 y Podemos iniciando un proceso de renovación interna tras el anuncio de Ione Belarra de apartarse de la dirección.",
+      "El inicio del puente de diciembre moviliza a millones de ciudadanos, mientras la DGT gestiona un dispositivo especial de tráfico ante las previsiones de alta densidad circulatoria y la persistencia de condiciones meteorológicas adversas en diversas regiones.",
+      "En el ámbito internacional, la seguridad nuclear en Rusia se ve cuestionada tras un incendio en una planta que ha causado cinco víctimas mortales, mientras que el sector tecnológico global observa con atención las declaraciones de Jensen Huang sobre el tráfico ilícito de semiconductores de Nvidia hacia China."
+    ],
+    "vocabulary": [
+      {
+        "term": "ponerse en marcha",
+        "translation": "se mettre en route / entamer un déplacement",
+        "context": "Muchos españoles se ponen en marcha a esta hora rumbo a su destino."
+      },
+      {
+        "term": "retomar el pulso",
+        "translation": "reprendre le rythme / reprendre la main",
+        "context": "El PSOE retoma el pulso con un lema, y con una gestora."
+      },
+      {
+        "term": "dar un paso al lado",
+        "translation": "se mettre en retrait / laisser la place",
+        "context": "La secretaria general de los morados cree que la formación necesita reflexionar y reorganizarse pero que ella dará un paso al lado."
+      },
+      {
+        "term": "fuera de los focos",
+        "translation": "à l'abri des regards / en coulisses",
+        "context": "PP y Vox también tienen trabajo por delante este puente, con su negociación fuera de los focos."
+      },
+      {
+        "term": "aliciente",
+        "translation": "attrait / incitation / stimulant",
+        "context": "Vigo es uno de los destinos favoritos se han convertido en todo un aliciente."
+      },
+      {
+        "term": "gestora",
+        "translation": "direction provisoire / comité de gestion",
+        "context": "El PSOE retoma el pulso con un lema, y con una gestora."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17344043",
     "title": "Telediario matinal en 4' - 04/12/2026",
     "date": "2026-12-04",
