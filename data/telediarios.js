@@ -1,5 +1,56 @@
 window.TELEDIARIO_DATA = [
   {
+    "id": "17345774",
+    "title": "Telediario 2 en 4' - 04/12/26",
+    "date": "2026-12-04",
+    "date_label": "04.12.2026",
+    "duration": "03.48 min",
+    "url": "https://www.rtve.es/play/videos/telediario-2/2-4-minutos-04-12-26/17345774/",
+    "image": "https://img.rtve.es/v/17345774?w=800&amp;preview=1796414762439.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17345774.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17345774",
+    "transcript": "Comienza el último puente del año El lunes es fiesta en nueve comunidades y en Melilla y se esperan 7,5 millones de desplazamientos. \"Turismo, turismo. Lo que nos de\". Y la consecuencia de tanto viaje como en Vigo, por ejemplo, María Blanco, buenas noches. -Buenas noches. Muchísimo ambiente, esta ciudad se prepara para vivir uno de los fines de semana más multitudinarios, sobre todo aquí se respira ganas de vacaciones y mucha felicidad. 12 mujeres y 10 hombres socialistas asumirán mañana la tarea de conducir al PSOE hasta que haya un nuevo liderazgo. Francina Armengol estará al frente de la gestora que aprobará este sábado el primer comité federal del partido tras la derrota electoral, la pérdida del Gobierno y la dimisión de Sánchez. Armengol hará el discurso de apertura. el Congreso acogerá la celebración del Día de la Constitución. porque el líder VOX no acudirá El buque semihundido frente a la costa de Ibiza No se ha producido contaminación. donde se realizará la operación que siguen en su interior. Esta avioneta ha sobrevolado hoy La Habana, El presidente cubano denuncia Después se ha divisado un caza cubano. cuando Trump ejerce una política de máxima presión sobre Cuba. La Copa del Rey ha repartido ya Así han celebrado en Ávila que van a recibir al Real Madrid. Y en Barcelona se ha estrenado hoy para toda una generación.",
+    "summary": [
+      "Le Parti Socialiste Ouvrier Espagnol (PSOE) entame une phase de transition cruciale suite à la démission de Pedro Sánchez et à la perte du pouvoir exécutif. Une commission de gestion, dirigée par Francina Armengol, est chargée de piloter le parti jusqu'à l'élection d'un nouveau leadership lors du prochain comité fédéral.",
+      "Le début du pont de décembre, marqué par une forte mobilité nationale avec 7,5 millions de déplacements prévus, souligne l'importance du secteur touristique pour l'économie espagnole. Cette période de vacances coïncide avec une effervescence particulière dans des villes comme Vigo, devenue un pôle d'attraction majeur pour les festivités de fin d'année.",
+      "Sur le plan international, la tension monte entre Cuba et les États-Unis après le survol de La Havane par un avion privé distribuant des tracts appelant à la liberté. Cet incident, survenu dans un contexte de pression accrue exercée par l'administration Trump, a provoqué une réaction immédiate des autorités cubaines et le déploiement d'un chasseur militaire."
+    ],
+    "vocabulary": [
+      {
+        "term": "puente",
+        "translation": "pont (période de congés intercalés entre deux jours fériés)",
+        "context": "Comienza el último puente del año y el que deja activada la cuenta atrás para la Navidad."
+      },
+      {
+        "term": "gestora",
+        "translation": "commission de gestion (organe provisoire de direction d'un parti)",
+        "context": "Francina Armengol estará al frente de la gestora que aprobará este sábado el primer comité federal."
+      },
+      {
+        "term": "octavillas",
+        "translation": "tracts (feuilles volantes de propagande)",
+        "context": "Esta avioneta ha sobrevolado hoy La Habana, lanzando octavillas en las que se pide libertad."
+      },
+      {
+        "term": "buque semihundido",
+        "translation": "navire semi-immergé",
+        "context": "El buque semihundido frente a la costa de Ibiza ya está en el puerto de Cartagena."
+      },
+      {
+        "term": "divisado",
+        "translation": "aperçu, repéré (terme soutenu pour désigner une observation visuelle)",
+        "context": "Después se ha divisado un caza cubano."
+      },
+      {
+        "term": "máxima presión",
+        "translation": "pression maximale (stratégie diplomatique ou économique)",
+        "context": "cuando Trump ejerce una política de máxima presión sobre Cuba."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17345094",
     "title": "Telediario 1 en 4' -  04/12/26",
     "date": "2026-12-04",
