@@ -1,5 +1,56 @@
 window.TELEDIARIO_DATA = [
   {
+    "id": "17346459",
+    "title": "Telediario 2 en 4' - 05/12/26",
+    "date": "2026-12-05",
+    "date_label": "05.12.2026",
+    "duration": "01.14 min",
+    "url": "https://www.rtve.es/play/videos/telediario-fin-de-semana/2-cuatro-minutos-05-12-26/17346459/",
+    "image": "https://img.rtve.es/v/17346459?w=800&amp;preview=01796500934131.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17346459.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17346459",
+    "transcript": "Satisfacción en el PSOE tras el Comité Federal, que ha elegido por unanimidad la gestora que preside Satisfacción en el PSOE tras el Comité Federal, que ha elegido por unanimidad la gestora que preside En su primer discurso ha pedido hacer una oposición contundente el primero por condena militar en el país desde la Segunda Guerra Mundial. la misma en la que hoy se le ha aplicado la pena capital. Calles repletas en las grandes ciudades aunque la falta de nieve retrasa la temporada de esquí.",
+    "summary": [
+      "El PSOE ha culminado su Comité Federal con la elección unánime de una gestora presidida por Francina Armengol, marcando una nueva etapa de reorganización interna tras la reciente crisis política.",
+      "En el ámbito internacional, Estados Unidos ha ejecutado a Nidal Hasan mediante un pelotón de fusilamiento, siendo la primera aplicación de la pena capital por condena militar desde la Segunda Guerra Mundial.",
+      "El sector turístico español registra cifras de ocupación superiores a las del año anterior durante el puente de diciembre, a pesar de que la escasez de precipitaciones nivales está afectando negativamente al inicio de la temporada de esquí."
+    ],
+    "vocabulary": [
+      {
+        "term": "gestora",
+        "translation": "commission administrative provisoire (organe de direction temporaire d'un parti)",
+        "context": "la gestora que preside Francina Armengol"
+      },
+      {
+        "term": "por unanimidad",
+        "translation": "à l'unanimité",
+        "context": "ha elegido por unanimidad la gestora"
+      },
+      {
+        "term": "pena capital",
+        "translation": "peine de mort",
+        "context": "se le ha aplicado la pena capital"
+      },
+      {
+        "term": "pelotón de fusilamiento",
+        "translation": "peloton d'exécution",
+        "context": "ejecuta a Nidal Hasan mediante un pelotón de fusilamiento"
+      },
+      {
+        "term": "calles repletas",
+        "translation": "rues bondées / pleines à craquer",
+        "context": "Calles repletas en las grandes ciudades"
+      },
+      {
+        "term": "puente de diciembre",
+        "translation": "pont du mois de décembre (période de congés)",
+        "context": "ocupación superior a la de 2025 en el puente de diciembre"
+      }
+    ],
+    "importance": "important",
+    "importance_label": "Comité fédéral du PSOE"
+  },
+  {
     "id": "17346244",
     "title": "Telediario 1 en 4' - 05/12/26",
     "date": "2026-12-05",
