@@ -1,5 +1,57 @@
 [
   {
+    "id": "17347061",
+    "title": "Telediario 2 en 4' - 06/12/26",
+    "date": "2026-12-06",
+    "date_label": "06.12.2026",
+    "duration": "03.10 min",
+    "url": "https://www.rtve.es/play/videos/telediario-fin-de-semana/2-cuatro-minutos-06-12-26/17347061/",
+    "image": "https://img.rtve.es/v/17347061?w=800&amp;preview=01796587411959.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17347061.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17347061",
+    "transcript": "Es la imagen del día. Tan breve como importante. El saludo del presidente del Gobierno en funciones con el futuro presidente. Sánchez ha emplazado a Feijóo a verse próximamente. El líder del PP le ha respondido \"cuando quieras\". Ha sido al término de la recepción institucional de un día de la Constitución especial, con las Cortes disueltas y en plenas negociaciones entre PP y Vox para formar gobierno. Buenas tardes. antes del 23 de diciembre, según Feijóo dice que el traspaso de poderes será ejemplar. que el que yo recibí en 2018\". \"Una coalición bien fundada, bien fundamentada, La jornada ha comenzado con el solemne izado de la bandera y el desfile ante el Congreso. En Israel, a punto de acabar el plazo fijado, para reemplazar a Netanyahu, con una coalición en minoría Detenido una vez más el histórico narcotraficante gallego Sito Miñanco para llegar a la costa de Gran Canaria. Lo ha encontrado un pesquero. El rescatado llevaba un chaleco. sus cuerpos los recuperaba esta mañana Salvamento Marítimo. Estamos en pleno puente de diciembre. España ha conocido hoy a sus rivales Un título de la que es vigente campeona. grupo con Polonia, Chequia e Islas Feroes.",
+    "summary": [
+      "El presidente del Gobierno en funciones, Pedro Sánchez, y el líder del Partido Popular, Alberto Núñez Feijóo, han acordado iniciar contactos para una transición de poderes ejemplar tras la recepción institucional del Día de la Constitución.",
+      "En el ámbito internacional, Israel se encuentra en una fase crítica de su proceso político, con Gadi Eisenkot anunciando la obtención de apoyos necesarios para la formación de un nuevo Ejecutivo, lo que marcaría el fin del mandato de Netanyahu.",
+      "La crónica de sucesos destaca la detención del histórico narcotraficante Sito Miñanco en una macrooperación en Galicia, mientras que en Canarias, los servicios de emergencia han rescatado a un superviviente de una patera, hallando además varios cuerpos sin vida en el mar.",
+      "En el plano deportivo, la selección española de fútbol ha conocido a sus rivales para la fase de clasificación de la Eurocopa, torneo en el que defiende su condición de vigente campeona, quedando encuadrada en un grupo junto a Polonia, Chequia e Islas Feroe."
+    ],
+    "vocabulary": [
+      {
+        "term": "emplazar a alguien",
+        "translation": "convoquer, citer ou inviter quelqu'un à une action",
+        "context": "Sánchez ha emplazado a Feijóo a verse próximamente."
+      },
+      {
+        "term": "traspaso de poderes",
+        "translation": "passation de pouvoirs",
+        "context": "dice que el traspaso de poderes será ejemplar."
+      },
+      {
+        "term": "Cortes disueltas",
+        "translation": "Parlement dissous",
+        "context": "con las Cortes disueltas y en plenas negociaciones."
+      },
+      {
+        "term": "izado de la bandera",
+        "translation": "levée des couleurs / du drapeau",
+        "context": "La jornada ha comenzado con el solemne izado de la bandera."
+      },
+      {
+        "term": "vigente campeona",
+        "translation": "championne en titre",
+        "context": "torneo de la que es vigente campeona."
+      },
+      {
+        "term": "puente de diciembre",
+        "translation": "pont du mois de décembre (période de congés)",
+        "context": "Estamos en pleno puente de diciembre."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17346905",
     "title": "Telediario 1 en 4' - 06/12/26",
     "date": "2026-12-06",
