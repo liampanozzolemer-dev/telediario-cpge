@@ -1,5 +1,57 @@
 [
   {
+    "id": "17348018",
+    "title": "Telediario 2 en 4' - 07/12/26",
+    "date": "2026-12-07",
+    "date_label": "07.12.2026",
+    "duration": "03.36 min",
+    "url": "https://www.rtve.es/play/videos/telediario-2/cuatro-minutos-07-12-26/17348018/",
+    "image": "https://img.rtve.es/v/17348018?w=800&amp;preview=01796673858004.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17348018.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17348018",
+    "transcript": "del liar patrocinan, aquí la Tierra Qué tal, muy buenas noches. para que haya un nuevo gobierno, hoy hemos conocido que el Partido Popular pide a Pedro Sánchez y a su ejecutivo conocer de antemano las decisiones que vayan a tomar En este documento hay 93 peticiones: los populares quieren saber Aunque la legislación no prohíbe expresamente al gobierno conceder indultos. Exigencias que llegan mientras PP y Vox continúan negociando Ambos partidos vuelven a cuestionar el sistema electoral pese a los resultados del pasado 29 de noviembre, Los dos partidos han alcanzado un primer acuerdo por el Fernando Grande-Marlaska renuncia a recoger el acta de diputado. funciones jurisdiccionales. El primer español que presidirá el Banco Central Europeo Pablo Hernández de Cos ha defendido que el BCE debe velar Gadi Eisenkot está apunto de convertirse en el primer ministro de Israel. En menos de una semana, el parlamento israelí debe aprobar, dar el voto de confianza a su gobierno en minoría. Necesitará el apoyo, o al menos la abstención La bola negra sigue rodando r umbo a los Oscar y vuelve a hacer historia. La película de Javier Calvo tiene dos opciones de premio. Y esta es la imagen con la que la familia real felicita Hoteles prácticamente llenos y restaurantes completos. como cualquier día del puente. la Policía Local ha habilitado un dispositivo con cortes puntuales de tráfico, restricciones al casco histórico",
+    "summary": [
+      "El Partido Popular ha presentado un documento con 93 exigencias al Ejecutivo, condicionando la gobernabilidad a una mayor transparencia y control sobre las decisiones gubernamentales, incluyendo la política de indultos.",
+      "En el ámbito parlamentario, el PP y Vox han formalizado una alianza estratégica para investigar el sistema electoral y cuestionar la legitimidad de los resultados obtenidos en Melilla el pasado 29 de noviembre.",
+      "El panorama internacional destaca la inminente investidura de Gadi Eisenkot como primer ministro de Israel, quien deberá gestionar un gobierno en minoría, mientras Pablo Hernández de Cos reafirma desde el Parlamento europeo la prioridad del BCE por la estabilidad de precios.",
+      "En el plano cultural y social, la película 'La bola negra' continúa su exitosa trayectoria internacional con nuevas nominaciones, mientras la familia real ha difundido su tradicional mensaje navideño apelando a la serenidad y la paz para el año 2027."
+    ],
+    "vocabulary": [
+      {
+        "term": "conocer de antemano",
+        "translation": "être informé au préalable",
+        "context": "el Partido Popular pide a Pedro Sánchez y a su ejecutivo conocer de antemano las decisiones que vayan a tomar"
+      },
+      {
+        "term": "indultos",
+        "translation": "grâces présidentielles / mesures de clémence",
+        "context": "Aunque la legislación no prohíbe expresamente al gobierno conceder indultos."
+      },
+      {
+        "term": "renunciar a recoger el acta",
+        "translation": "renoncer à son mandat parlementaire",
+        "context": "Fernando Grande-Marlaska renuncia a recoger el acta de diputado."
+      },
+      {
+        "term": "velar por",
+        "translation": "veiller à / garantir",
+        "context": "Pablo Hernández de Cos ha defendido que el BCE debe velar por la estabilidad de los precios."
+      },
+      {
+        "term": "gobierno en minoría",
+        "translation": "gouvernement minoritaire",
+        "context": "el parlamento israelí debe aprobar, dar el voto de confianza a su gobierno en minoría."
+      },
+      {
+        "term": "puente",
+        "translation": "pont (week-end prolongé)",
+        "context": "como cualquier día del puente."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17347712",
     "title": "Telediario 1 en 4' -  07/12/26",
     "date": "2026-12-07",
