@@ -1,5 +1,57 @@
 window.TELEDIARIO_DATA = [
   {
+    "id": "17348163",
+    "title": "Telediario matinal en 4' - 08/12/2026",
+    "date": "2026-12-08",
+    "date_label": "08.12.2026",
+    "duration": "03.29 min",
+    "url": "https://www.rtve.es/play/videos/telediario-matinal/telediario-matinal-4-minutos-08-12-2026/17348163/",
+    "image": "https://img.rtve.es/v/17348163?w=800&amp;preview=01796559540475.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17348163.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17348163",
+    "transcript": "Todavía no hay acuerdo de gobierno ni fecha para la investidura, pero Alberto Núñez Feijóo —en un documento sin precedentes— plantea a Pedro Sánchez 93 peticiones para el traspaso de poderes.\n\nQuiere información sobre las cuentas públicas, sobre los compromisos ya firmados, exige que no haya nombramientos ni ceses, que no se cierren acuerdos para varios años ni se concedan indultos. Moncloa defiende que el traspaso será ejemplar y que respetará escrupulosamente la ley que define cuáles son las competencias de un Gobierno en funciones.\n\nLas conversaciones para cerrar un acuerdo de coalición son discretas, pero PP y Vox han alcanzado un primer acuerdo: quieren investigar en el Congreso las garantías del sistema electoral. Impugnarán el resultado en Melilla, donde dicen que hubo irregularidades. Allí, ganó el PSOE.\n\nPablo Hernández de Cos supera con amplia mayoría el examen de la Eurocámara y está un paso más cerca de presidir el Banco Central Europeo. Promete que velará por la estabilidad de precios y que actuará con contundencia para controlar la inflación \n\nDonald Trump amenaza con retirar sus tropas de Europa, Asia y África. También con reducir la ayuda internacional, incluida la de Ucrania. La razón quiere presionar para que los demócratas voten a favor de sus presupuestos este sábado. Si no salen adelante, se producirá un cierre del Gobierno, un bloqueo parcial de la administración pública.",
+    "summary": [
+      "Alberto Núñez Feijóo a présenté un document inédit contenant 93 requêtes adressées à Pedro Sánchez, visant à encadrer strictement le transfert de pouvoirs et à limiter les prérogatives du gouvernement en fonctions.",
+      "Le PP et Vox ont scellé une alliance stratégique au Congrès pour contester la transparence du système électoral, en ciblant particulièrement les résultats obtenus par le PSOE à Melilla.",
+      "Pablo Hernández de Cos a franchi une étape décisive vers la présidence de la Banque Centrale Européenne, après avoir reçu un soutien massif de l'Eurochambre pour sa politique de lutte contre l'inflation.",
+      "Donald Trump exerce une pression diplomatique intense en menaçant de retirer les troupes américaines et de réduire l'aide internationale, afin de contraindre les démocrates à valider son projet de budget."
+    ],
+    "vocabulary": [
+      {
+        "term": "traspaso de poderes",
+        "translation": "passation de pouvoirs",
+        "context": "plantea a Pedro Sánchez 93 peticiones para el traspaso de poderes."
+      },
+      {
+        "term": "Gobierno en funciones",
+        "translation": "gouvernement par intérim / gouvernement expédiant les affaires courantes",
+        "context": "cuáles son las competencias de un Gobierno en funciones."
+      },
+      {
+        "term": "impugnar",
+        "translation": "contester / contester en justice",
+        "context": "Impugnarán el resultado en Melilla, donde dicen que hubo irregularidades."
+      },
+      {
+        "term": "velar por",
+        "translation": "veiller à / garantir",
+        "context": "Promete que velará por la estabilidad de precios."
+      },
+      {
+        "term": "actuar con contundencia",
+        "translation": "agir avec fermeté / détermination",
+        "context": "actuará con contundencia para controlar la inflación."
+      },
+      {
+        "term": "salir adelante",
+        "translation": "aboutir / être adopté (pour une loi ou un budget)",
+        "context": "Si no salen adelante, se producirá un cierre del Gobierno."
+      }
+    ],
+    "importance": "important",
+    "importance_label": "Exigences de Feijoo pour la transition"
+  },
+  {
     "id": "17348018",
     "title": "Telediario 2 en 4' - 07/12/26",
     "date": "2026-12-07",
