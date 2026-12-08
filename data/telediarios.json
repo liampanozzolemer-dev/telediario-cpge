@@ -1,5 +1,57 @@
 [
   {
+    "id": "17348603",
+    "title": "Telediario 1 en 4' – 08/12/26",
+    "date": "2026-12-08",
+    "date_label": "08.12.2026",
+    "duration": "03.37 min",
+    "url": "https://www.rtve.es/play/videos/telediario-1/1-cuatro-minutos-081226/17348603/",
+    "image": "https://img.rtve.es/v/17348603?w=800&amp;preview=1796739161943.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17348603.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17348603",
+    "transcript": "Acaba el puente de la Constitución y la Inmaculada. A esta hora miles de personas regresan a casa. El tráfico va en aumento en las entradas a las grandes ciudades donde se concentran los primeros atascos. Las mayores retenciones, según la DGT, se esperan entre las 4 de la tarde y las 11 de la noche. Hola, buenas tardes. Se acaba el puente y la niebla puede complicar los desplazamientos. -Fuertes retenciones en todas las entradas a Madrid, sobre todo en la A-4, que conecta con Andalucía, continúa sin conexión ferroviaria. Han cortado la AP siete Han cortado la AP 7 × 1 accidente. en los aeropuertos con miles de vuelos programados. En El Prat, de momento, normalidad en una nueva jornada de huelga de los vigilantes de seguridad. Y gran afluencia también en las estaciones de tren y de autobús. Sito Miñanco se niega a declarar ante el juez tras ser detenido con un alijo de más de 5 toneladas de cocaína con una organización de Europa del Este -Sabemos que han declarado y pasado a disposición judicial casi todos los detenidos, pero desconocemos la decisión de la jueza, si los manda o no a prisión y con qué cargos. A las 9:05 entraba sonriente y saludando, pero no lo hemos visto salir. pero el hermetismo sobre sus negociaciones es absoluto. Su intención, insisten, es cerrar un acuerdo programático Y la reunión entre Sánchez y Feijóo para hablar del traspaso sigue sin fecha. En Alemania, la ultraderecha gobernará por primera vez lo hará en la región de Sajonia Anhalt donde el candidato de AfD ha ganado la votación de investidura. En Senegal miles de jóvenes están dispuestos a arriesgar su vida para llegar a Canarias, Mientras el país sigue llorando a sus víctimas. El fenómeno de \"La bola negra\" es imparable. Los Javis y Guitarricadelafuente han dado las gracias. ( Habla en inglés) Dicen estar emocionados, y cruzan los dedos para triunfar en la gala de enero. Vuelven los anuncios de Navidad que han evolucionado. que todos recordamos ha dado paso al humor y me ha dado otra vida.",
+    "summary": [
+      "El fin del puente de la Constitución y la Inmaculada ha provocado una intensa movilidad en las infraestructuras españolas, marcada por retenciones significativas en las vías de acceso a las grandes ciudades y una huelga de vigilantes de seguridad en el aeropuerto de El Prat.",
+      "El narcotraficante Sito Miñanco ha comparecido ante la justicia tras la incautación de un alijo de cinco toneladas de cocaína, un caso que pone de relieve la persistencia de las redes de crimen organizado vinculadas a Europa del Este.",
+      "En el ámbito internacional, la ultraderecha alemana ha logrado un hito histórico al alcanzar el gobierno en la región de Sajonia-Anhalt, marcando un precedente inédito desde la Segunda Guerra Mundial.",
+      "La actualidad cultural destaca el éxito internacional de la producción española 'La bola negra', que ha obtenido siete nominaciones a los Globos de Oro, consolidando su impacto en la industria cinematográfica global."
+    ],
+    "vocabulary": [
+      {
+        "term": "puente",
+        "translation": "pont (période de congés intercalée entre deux jours fériés ou un week-end)",
+        "context": "Acaba el puente de la Constitución y la Inmaculada."
+      },
+      {
+        "term": "alijo",
+        "translation": "cargaison illicite, saisie de drogue",
+        "context": "Sito Miñanco se niega a declarar tras ser detenido con un alijo de más de 5 toneladas."
+      },
+      {
+        "term": "hermetismo",
+        "translation": "opacité, secret absolu",
+        "context": "El hermetismo sobre sus negociaciones es absoluto."
+      },
+      {
+        "term": "pasar a disposición judicial",
+        "translation": "être déféré devant le juge",
+        "context": "Sabemos que han declarado y pasado a disposición judicial casi todos los detenidos."
+      },
+      {
+        "term": "votar la investidura",
+        "translation": "voter l'investiture (d'un candidat à une fonction exécutive)",
+        "context": "El candidato de AfD ha ganado la votación de investidura."
+      },
+      {
+        "term": "cruzar los dedos",
+        "translation": "croiser les doigts (espérer un résultat favorable)",
+        "context": "Cruzan los dedos para triunfar en la gala de enero."
+      }
+    ],
+    "importance": "important",
+    "importance_label": "Victoire de l'AfD en Allemagne"
+  },
+  {
     "id": "17348163",
     "title": "Telediario matinal en 4' - 08/12/2026",
     "date": "2026-12-08",
