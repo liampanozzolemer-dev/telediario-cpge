@@ -53,8 +53,8 @@
     }
 
     @keyframes toastSlideUp {
-      0% { opacity: 0; transform: translate(-50%, 24px) scale(0.95); }
-      100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      0% { opacity: 0; transform: translateY(20px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
     .toast-enter {
       animation: toastSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -524,9 +524,9 @@
 
   </main>
 
-  <!-- TOAST DE NOTIFICATION / CÉLÉBRATION SÉRIE -->
-  <div id="app-toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] max-w-sm w-[92%] pointer-events-none">
-    <div id="app-toast-inner" class="toast-enter pointer-events-auto bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-orange-400/50 flex items-center gap-3">
+  <!-- TOAST DE NOTIFICATION / CÉLÉBRATION SÉRIE (CENTRÉ PORTRAIT & PAYSAGE) -->
+  <div id="app-toast" class="hidden fixed bottom-5 inset-x-0 z-[70] px-4 flex justify-center pointer-events-none">
+    <div id="app-toast-inner" class="toast-enter pointer-events-auto max-w-sm w-full bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-orange-400/50 flex items-center gap-3">
       <span id="app-toast-icon" class="text-2xl flex-shrink-0">🔥</span>
       <div class="min-w-0 flex-1">
         <p id="app-toast-title" class="text-xs font-black text-amber-300 truncate"></p>
@@ -535,9 +535,9 @@
     </div>
   </div>
 
-  <!-- BANDEAU FLOTTANT NON BLOQUANT AU 2/3 DE LA LECTURE (NE GÊNE JAMAIS LA VIDÉO) -->
-  <div id="streak-mini-banner-pop" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-[75] max-w-sm w-[94%] pointer-events-none">
-    <div class="toast-enter pointer-events-auto bg-gradient-to-r from-slate-900 via-orange-950 to-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl shadow-orange-500/30 border-2 border-orange-400/70 flex items-center justify-between gap-3">
+  <!-- BANDEAU FLOTTANT NON BLOQUANT AU 2/3 DE LA LECTURE (CENTRÉ PORTRAIT & PAYSAGE) -->
+  <div id="streak-mini-banner-pop" class="hidden fixed bottom-4 inset-x-0 z-[75] px-4 flex justify-center pointer-events-none">
+    <div class="toast-enter pointer-events-auto max-w-sm w-full bg-gradient-to-r from-slate-900 via-orange-950 to-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl shadow-orange-500/30 border-2 border-orange-400/70 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-red-600 to-amber-400 flex items-center justify-center text-2xl shadow-md flame-pulse flex-shrink-0">
           🔥
@@ -754,22 +754,26 @@
           <div id="streak-class-leaderboard" class="flex flex-wrap gap-1.5"></div>
         </div>
 
-        <!-- Rappels Push quotidiens (iPhone & Android via ntfy) -->
-        <div class="dm-subsurface bg-amber-50/50 border-2 border-orange-200 rounded-2xl p-3.5 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
+        <!-- Rappels Push quotidiens (menu dépliable épuré avec petite flèche) -->
+        <div class="dm-subsurface bg-amber-50/50 border border-orange-200 rounded-2xl overflow-hidden">
+          <div class="p-3 flex items-center justify-between gap-2">
+            <button type="button" onclick="togglePushConfigPanel()" class="flex items-center gap-2 min-w-0 flex-1 text-left">
               <div class="w-8 h-8 rounded-xl bg-orange-500 text-white flex items-center justify-center shadow-sm flex-shrink-0">
                 <i class="ph-bold ph-bell-ringing text-base"></i>
               </div>
-              <div class="min-w-0">
-                <h4 class="dm-text-primary text-xs font-black text-slate-900">Rappel Push quotidien (19h15)</h4>
-                <p class="dm-text-secondary text-[10px] text-slate-600">iPhone & Android • ne sonne que si tu n'as pas vu le journal</p>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                  <h4 class="dm-text-primary text-xs font-black text-slate-900 truncate">Rappel Push (19h15)</h4>
+                  <span id="push-status-pill" class="text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-600">Désactivé</span>
+                </div>
+                <p class="dm-text-secondary text-[10px] text-slate-500 truncate">Cliquer pour configurer ou tester</p>
               </div>
-            </div>
+              <i id="push-config-chevron" class="ph-bold ph-caret-down text-slate-400 text-sm flex-shrink-0 transition-transform"></i>
+            </button>
             <input type="checkbox" id="push-reminder-toggle" onchange="onPushReminderToggleChange()" class="w-5 h-5 accent-red-600 rounded cursor-pointer flex-shrink-0">
           </div>
 
-          <div id="push-topic-box" class="hidden space-y-2.5 pt-2 border-t border-amber-200/80">
+          <div id="push-topic-box" class="hidden px-3 pb-3 pt-2.5 space-y-2.5 border-t border-amber-200/80">
             <div class="text-[10px] text-slate-700 dm-text-secondary space-y-1.5 leading-relaxed">
               <p><strong>1.</strong> Installe l'app gratuite <strong>ntfy</strong> (sans compte à créer) :</p>
               <div class="flex gap-1.5">
@@ -3428,6 +3432,7 @@
     }
 
     function openStreakModal() {
+      setPushConfigExpanded(false);
       renderStreakModalContent();
       document.getElementById("streak-modal").classList.remove("hidden");
     }
@@ -3515,12 +3520,19 @@
         });
       }
 
-      // Contrôle du rappel Push (ntfy)
+      // Contrôle du rappel Push (ntfy) — replié par défaut pour garder la fenêtre épurée
       const pushToggle = document.getElementById("push-reminder-toggle");
-      const pushBox = document.getElementById("push-topic-box");
       const pushVal = document.getElementById("push-topic-value");
       const pushOpenLink = document.getElementById("push-open-ntfy-link");
-      pushToggle.checked = Boolean(reminderPrefsLocal.pushEnabled);
+      const pushPill = document.getElementById("push-status-pill");
+      const isEnabled = Boolean(reminderPrefsLocal.pushEnabled);
+      pushToggle.checked = isEnabled;
+      if (pushPill) {
+        pushPill.innerText = isEnabled ? "Activé" : "Désactivé";
+        pushPill.className = isEnabled
+          ? "text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-800"
+          : "text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-600";
+      }
       if (currentStudent) {
         const topic = `${REMINDER_TOPIC_PREFIX}${slugifyStudentName(currentStudent)}`;
         pushVal.innerText = topic;
@@ -3529,8 +3541,25 @@
         pushVal.innerText = "Choisissez d'abord votre nom";
         if (pushOpenLink) pushOpenLink.href = "#";
       }
-      if (reminderPrefsLocal.pushEnabled) pushBox.classList.remove("hidden");
-      else pushBox.classList.add("hidden");
+    }
+
+    function setPushConfigExpanded(expanded) {
+      const pushBox = document.getElementById("push-topic-box");
+      const chevron = document.getElementById("push-config-chevron");
+      if (!pushBox) return;
+      if (expanded) {
+        pushBox.classList.remove("hidden");
+        if (chevron) chevron.className = "ph-bold ph-caret-up text-orange-600 text-sm flex-shrink-0 transition-transform";
+      } else {
+        pushBox.classList.add("hidden");
+        if (chevron) chevron.className = "ph-bold ph-caret-down text-slate-400 text-sm flex-shrink-0 transition-transform";
+      }
+    }
+
+    function togglePushConfigPanel() {
+      const pushBox = document.getElementById("push-topic-box");
+      if (!pushBox) return;
+      setPushConfigExpanded(pushBox.classList.contains("hidden"));
     }
 
     async function registerServiceWorker() {
@@ -3556,6 +3585,7 @@
         reminder_hour: "19:15"
       });
       renderStreakModalContent();
+      setPushConfigExpanded(Boolean(toggle.checked));
       if (toggle.checked) {
         showToast("📱", "Rappel Push activé !", "Abonne-toi à ton canal dans ntfy puis clique sur « Tester Push 🔔 ».");
       }

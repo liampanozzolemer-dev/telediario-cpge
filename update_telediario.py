@@ -1,10 +1,14 @@
 import urllib.request
 import urllib.error
+import base64
 import json
 import re
 import html
 import os
+import shutil
+import subprocess
 import sys
+import tempfile
 import time
 from datetime import datetime, timezone
 
@@ -37,19 +41,22 @@ DEFAULT_CLASS_ROSTER = [
     "Valentin",
 ]
 
-# Modèles Gemini officiels et ultra-rapides testés avec succès
+# Modèles Gemini officiels et ultra-rapides testés avec succès (+ repli multimodal audio)
 GEMINI_MODELS = [
     "gemini-3.1-flash-lite",
     "gemini-3.5-flash-lite",
     "gemini-3-flash-preview",
     "gemini-3.1-flash-lite-preview",
-    "gemini-3.8-flash"
+    "gemini-3.8-flash",
+    "gemini-2.5-flash",
 ]
 
 # Timeouts et tentatives de retry
 RTVE_TIMEOUT = 20
 GEMINI_TIMEOUT = 45
+GEMINI_AUDIO_TIMEOUT = 120
 MAX_RETRIES_PER_MODEL = 2
+MIN_FALLBACK_VTT_CHARS = 1200
 
 INVALID_SUMMARY_MARKERS = (
     "Résumé en cours de traitement",
@@ -224,9 +231,156 @@ def fetch_transcription_and_editorial(video_id):
     except Exception as e:
         print(f"    [!] Avertissement Synopsis RTVE ({video_id}) : {e}")
 
-    # Priorité absolue à la transcription mot-à-mot des sous-titres VTT
-    transcript = vtt_text if len(vtt_text) > 40 else editorial_text
+    # Priorité absolue aux sous-titres VTT (jamais le synopsis court seul comme transcription définitive)
+    transcript = vtt_text if len(vtt_text) >= MIN_FALLBACK_VTT_CHARS else ""
     return transcript, vtt_text, editorial_text
+
+
+def download_episode_audio_mp3(hls_url):
+    """
+    Extrait l'intégralité de la piste audio d'un Telediario en 4' depuis son flux HLS RTVE
+    au format MP3 mono 16 kHz / 32 kbps (~900 Ko pour 4 min) via ffmpeg.
+    """
+    if not hls_url or not shutil.which("ffmpeg"):
+        return None
+
+    tmp_fd, tmp_path = tempfile.mkstemp(prefix="telediario_", suffix=".mp3")
+    os.close(tmp_fd)
+    try:
+        cmd = [
+            "ffmpeg",
+            "-y",
+            "-nostdin",
+            "-loglevel", "error",
+            "-user_agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+            "-i", hls_url,
+            "-vn",
+            "-ac", "1",
+            "-ar", "16000",
+            "-b:a", "32k",
+            "-t", "420",
+            "-f", "mp3",
+            tmp_path,
+        ]
+        res = subprocess.run(cmd, timeout=90, capture_output=True)
+        if res.returncode != 0 or not os.path.exists(tmp_path):
+            err_msg = (res.stderr or b"").decode("utf-8", errors="ignore").strip()
+            print(f"    [!] Avertissement extraction audio ffmpeg : {err_msg[:180]}")
+            return None
+
+        with open(tmp_path, "rb") as f:
+            audio_bytes = f.read()
+
+        # Vérification taille cohérente (entre 40 Ko et 14 Mo pour l'API inline Gemini)
+        if len(audio_bytes) < 40_000 or len(audio_bytes) > 14_000_000:
+            print(f"    [!] Taille audio inattendue ({len(audio_bytes)} octets), ignorée.")
+            return None
+        return audio_bytes
+    except Exception as e:
+        print(f"    [!] Avertissement téléchargement audio HLS : {e}")
+        return None
+    finally:
+        try:
+            if os.path.exists(tmp_path):
+                os.remove(tmp_path)
+        except Exception:
+            pass
+
+
+def clean_audio_transcript_output(raw_text):
+    """Nettoie la sortie texte brut de Gemini sans jamais tronquer le contenu parlé."""
+    if not raw_text:
+        return ""
+    text = raw_text.strip()
+    text = re.sub(r"^```(?:text|txt|markdown)?\s*", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"\s*```$", "", text)
+    # Supprimer une éventuelle phrase d'introduction méta ajoutée par le modèle
+    lines = text.splitlines()
+    if lines and re.match(
+        r"^(?:aquí tienes|esta es la transcripción|transcripción(?: completa| literal)?|voici la transcription)\b",
+        lines[0].strip(),
+        flags=re.IGNORECASE,
+    ):
+        lines = lines[1:]
+    text = "\n".join(lines).strip()
+    # Normaliser les sauts de paragraphes tout en gardant une lecture aérée
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    text = re.sub(r"[ \t]+", " ", text)
+    return text.strip()
+
+
+def transcribe_audio_with_gemini(audio_bytes, title, date, vtt_hint="", editorial_hint=""):
+    """
+    Transcrit mot-à-mot l'INTÉGRALITÉ de l'audio du Telediario (de 0:00 à la fin) via Gemini Audio,
+    afin de combler tous les trous et coupures des sous-titres automatiques RTVE.
+    """
+    if not API_KEY or not audio_bytes:
+        return ""
+
+    hints_block = ""
+    if editorial_hint:
+        hints_block += f"\nSynopsis RTVE (UNIQUEMENT pour vérifier l'orthographe des noms propres) :\n\"\"\"{editorial_hint}\"\"\"\n"
+    if vtt_hint:
+        hints_block += f"\nSous-titres partiels RTVE (incomplets, UNIQUEMENT pour les noms propres) :\n\"\"\"{vtt_hint[:2500]}\"\"\"\n"
+
+    prompt = f"""Eres un transcriptor profesional de televisión española (RTVE).
+Tu ÚNICA misión es transcribir PALABRA POR PALABRA, de principio a fin (desde el segundo 0:00 hasta la última palabra pronunciada), el audio completo de este « Telediario en 4 minutos » ({title}, {date}).
+
+REGLAS ESTRICTAS E INNEGOCIABLES :
+1. Transcribe ABSOLUTAMENTE TODO lo que dicen los presentadores, reporteros y personas entrevistadas, de principio a fin.
+2. NO resumas NUNCA. NO omitas ninguna noticia, ninguna declaración, ni la parte final (cultura, deportes, tiempo o despedida).
+3. NO copies los huecos de los subtítulos parciales ni resumas como el synopsis: el audio es tu fuente principal y completa. Usa las referencias de abajo SOLO para escribir correctamente los nombres propios (políticos, ciudades, instituciones).
+4. Pon una puntuación impecable en español (tildes, comas, puntos, ¿?, ¡!) y separa con un salto de línea en blanco cuando se cambie de noticia.
+5. Devuelve ÚNICAMENTE el texto de la transcripción en español (sin comentarios introductorios, sin marcas de tiempo, sin asteriscos ni listas).
+{hints_block}"""
+
+    b64_audio = base64.b64encode(audio_bytes).decode("ascii")
+    payload = {
+        "contents": [{
+            "parts": [
+                {"text": prompt},
+                {"inlineData": {"mimeType": "audio/mp3", "data": b64_audio}},
+            ]
+        }],
+        "generationConfig": {
+            "temperature": 0.0,
+            "maxOutputTokens": 8192,
+            "responseMimeType": "text/plain",
+        },
+    }
+    encoded_payload = json.dumps(payload).encode("utf-8")
+
+    for model_name in GEMINI_MODELS:
+        endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={API_KEY}"
+        for attempt in range(1, MAX_RETRIES_PER_MODEL + 1):
+            try:
+                req = urllib.request.Request(
+                    endpoint,
+                    data=encoded_payload,
+                    headers={"Content-Type": "application/json"},
+                )
+                with urllib.request.urlopen(req, timeout=GEMINI_AUDIO_TIMEOUT) as res:
+                    data = json.loads(res.read().decode("utf-8"))
+                parts = data["candidates"][0]["content"].get("parts", [])
+                raw_text = "".join(p.get("text", "") for p in parts if isinstance(p, dict))
+                cleaned = clean_audio_transcript_output(raw_text)
+                min_expected = max(800, int(len(vtt_hint or "") * 0.9))
+                if len(cleaned) >= min_expected:
+                    print(f"    - Transcription AUDIO intégrale réussie via {model_name} ({len(cleaned)} car., VTT RTVE n'avait que {len(vtt_hint or '')} car.).")
+                    return cleaned
+                print(f"    [!] Transcription audio trop courte via {model_name} ({len(cleaned)} car. < {min_expected}), nouvelle tentative...")
+            except urllib.error.HTTPError as e:
+                print(f"    [!] Avertissement transcription audio [{model_name} HTTP {e.code}] : {e}")
+                if e.code in (400, 404):
+                    break
+                time.sleep(2 * attempt)
+                continue
+            except Exception as e:
+                print(f"    [!] Avertissement transcription audio [{model_name} tentative {attempt}/{MAX_RETRIES_PER_MODEL}] : {e}")
+                time.sleep(2 * attempt)
+                continue
+
+    return ""
 
 
 def parse_gemini_json(raw_text):
@@ -956,16 +1110,29 @@ def main():
             continue
 
         print(f"\n[+] ANALYSE DE L'ÉDITION : {ep['title']} ({ep['date']}) [ID {ep_id}]")
-        transcript, vtt_text, editorial_text = fetch_transcription_and_editorial(ep_id)
+        vtt_fallback, vtt_text, editorial_text = fetch_transcription_and_editorial(ep_id)
 
+        # Priorité absolue à la transcription intégrale mot-à-mot depuis l'audio complet (zéro trou VTT, zéro résumé)
+        transcript = ""
+        audio_bytes = download_episode_audio_mp3(ep.get("hls_url", ""))
+        if audio_bytes:
+            print(f"    - Audio HLS extrait ({len(audio_bytes) // 1024} Ko) -> transcription mot-à-mot intégrale via Gemini...")
+            transcript = transcribe_audio_with_gemini(audio_bytes, ep["title"], ep["date"], vtt_text, editorial_text)
+
+        if not transcript:
+            transcript = vtt_fallback
+            if transcript:
+                print(f"    - Repli sur sous-titres VTT RTVE ({len(transcript)} car.).")
+
+        probe_start = (transcript[:140] or vtt_text[:140] or "").lower()
         if "Telediario 1" in ep["title"] and (
-            "/telediario-2/" in ep.get("url", "") or "buenas noches" in (vtt_text[:120] or "").lower()
+            "/telediario-2/" in ep.get("url", "") or "buenas noches" in probe_start
         ):
             ep["title"] = ep["title"].replace("Telediario 1", "Telediario 2")
 
         if transcript:
             ep["transcript"] = transcript
-            print(f"    - Transcription mot-à-mot (VTT: {len(vtt_text)} car. | Synopsis RTVE: {len(editorial_text)} car.).")
+            print(f"    - Transcription retenue ({len(transcript)} car. | VTT RTVE: {len(vtt_text)} car. | Synopsis: {len(editorial_text)} car.).")
             try:
                 ai_data = generate_ai_analysis(transcript, editorial_text, ep["title"], ep["date"], existing_labels)
                 ep["summary"] = ai_data.get("summary", [])
