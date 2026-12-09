@@ -1,0 +1,35 @@
+name: Rappels journaliers Série Telediario (Duolingo)
+
+on:
+  schedule:
+    # 18h15 UTC = 19h15 Paris (hiver) / 20h15 Paris (été)
+    - cron: '15 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  send-reminders:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupération du dépôt
+        uses: actions/checkout@v4
+
+      - name: Configuration de Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Synchro permanente et envoi des rappels de série
+        env:
+          SITE_URL: "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
+        run: |
+          python send_daily_reminders.py
+
+      - name: Sauvegarde de l'archive classe mise à jour
+        run: |
+          git config --global user.name "Telediario Bot"
+          git config --global user.email "bot@telediario.local"
+          git add data/class_state.json data/class_state.js
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Archivage état classe & rappels quotidiens [skip ci]" && git push)
