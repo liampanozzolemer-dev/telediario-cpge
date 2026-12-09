@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1796851703,
+  "last_archived_ts": 1796852796,
   "roster": [
     "Ambre",
     "Cédric",
@@ -20,6 +20,11 @@
         "seen": true,
         "ts": 1796767717,
         "date": "2026-12-08"
+      },
+      "Liam": {
+        "seen": true,
+        "ts": 1796851909,
+        "date": "2026-12-09"
       }
     },
     "17314496": {
@@ -62,6 +67,13 @@
         "seen": true,
         "ts": 10,
         "date": ""
+      }
+    },
+    "17348987": {
+      "Liam": {
+        "seen": false,
+        "ts": 1796852084,
+        "date": "2026-12-09"
       }
     }
   },
@@ -282,7 +294,16 @@
       ],
       "favorites_deleted": {},
       "favorites_cleared_ts": 0,
-      "dossiers": {},
+      "dossiers": {
+        "Transicion democratica españa": [
+          {
+            "text": "La scène politique espagnole entame une phase de transition institutionnelle marquée par la constitution imminente des Cortes et la mise en place de la gestora du PSOE sous la direction de Francina Armengol.",
+            "source": "Telediario matinal en 4' - 09/12/2026",
+            "date": "09.12.2026",
+            "ts": 1796852024
+          }
+        ]
+      },
       "dossiers_deleted": {},
       "dossier_items_deleted": {},
       "streak_dates": [
@@ -291,7 +312,7 @@
       "push_reminders": true,
       "reminder_hour": "19:00",
       "prefs_ts": 1796850240,
-      "updated_at": 1796851108
+      "updated_at": 1796852024
     }
   },
   "applied_op_ids": [
@@ -333,6 +354,10 @@
     "restore-liam-fav-26",
     "restore-liam-fav-27",
     "restore-liam-fav-28",
-    "mxgn32pt-79ey4v"
+    "mxgn32pt-79ey4v",
+    "mxgn8edc-kzijvx",
+    "mxgnavam-jo4wps",
+    "mxgnc5fr-l7pm6g",
+    "mxgnc64j-46n11d"
   ]
 }
