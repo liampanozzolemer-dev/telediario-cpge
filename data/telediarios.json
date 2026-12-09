@@ -1,5 +1,56 @@
 [
   {
+    "id": "17348987",
+    "title": "Telediario matinal en 4' - 09/12/2026",
+    "date": "2026-12-09",
+    "date_label": "09.12.2026",
+    "duration": "03.46 min",
+    "url": "https://www.rtve.es/play/videos/telediario-matinal/telediario-matinal-4-minutos-09-12-2026/17348987/",
+    "image": "https://img.rtve.es/v/17348987?w=800&amp;preview=01796761486294.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17348987.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17348987",
+    "transcript": "Es el narcotraficante Quedan exactamente dos semanas para que se constituyan las Cortes. Hoy hay Consejo de Ministros, el orden del día de estas reuniones, Y en el Congreso, desde hoy, los 350 diputados electos Presentarán una declaración de patrimonio Hoy se reúne por primera vez la gestora del PSOE. El equipo que dirige Francina Armengol y ubicar en el calendario las primarias y el congreso del partido. Y en el tiempo, un día más de anticiclón y con gran contraste de las temperaturas En las zonas donde se disipe la niebla la temperatura será agradable. Tensas y persistentes entre Lleida y Huesca. Las temperaturas en general frías, con tendencia a bajar por el oeste. La ultraderecha vuelve a tener poder en Alemania. rompiendo el -hasta ahora férreo cordón sanitario- deportar migrantes, Y en Estados Unidos, el Partido Demócrata se mueve. se descarta de la carrera presidencial. Pero sí aspira a marcar rumbo: Y en Deportes, Así es Álex, cumplieron Villarreal y Barcelona. empezando por los de Flick Los azulgrana se colocan por el momento como líderes de esta fase Liga de la Champions,",
+    "summary": [
+      "La scène politique espagnole entame une phase de transition institutionnelle marquée par la constitution imminente des Cortes et la mise en place de la gestora du PSOE sous la direction de Francina Armengol.",
+      "Le paysage politique européen est bouleversé par la percée de l'extrême droite en Allemagne, qui rompt le traditionnel cordon sanitaire et impose un durcissement des politiques migratoires.",
+      "Sur le plan sportif, le FC Barcelone s'affirme comme un prétendant sérieux en Ligue des Champions, consolidant sa position de leader à l'issue des dernières rencontres européennes."
+    ],
+    "vocabulary": [
+      {
+        "term": "cordón sanitario",
+        "translation": "cordon sanitaire (stratégie d'isolement politique)",
+        "context": "rompiendo el -hasta ahora férreo cordón sanitario-"
+      },
+      {
+        "term": "gestora",
+        "translation": "direction provisoire / comité de gestion",
+        "context": "Hoy se reúne por primera vez la gestora del PSOE."
+      },
+      {
+        "term": "diputados electos",
+        "translation": "députés élus",
+        "context": "los 350 diputados electos tienen que entregar sus credenciales"
+      },
+      {
+        "term": "declaración de patrimonio",
+        "translation": "déclaration de patrimoine",
+        "context": "Presentarán una declaración de patrimonio y de su actividad profesional"
+      },
+      {
+        "term": "gobierno en funciones",
+        "translation": "gouvernement par intérim / gouvernement expédiant les affaires courantes",
+        "context": "la primera reunión del gobierno en funciones"
+      },
+      {
+        "term": "traspaso de poderes",
+        "translation": "passation de pouvoirs",
+        "context": "un documento con 93 exigencias para el traspaso de poderes."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17348603",
     "title": "Telediario 1 en 4' – 08/12/26",
     "date": "2026-12-08",
