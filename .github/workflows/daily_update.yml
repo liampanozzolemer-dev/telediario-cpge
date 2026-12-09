@@ -1,7 +1,9 @@
-name: Mise à jour Telediario (5x par jour)
+name: Mise à jour Telediario & Archive Permanente (6x par jour)
 
 on:
   schedule:
+    # 02h30 UTC = 03h30 Paris (Archivage nocturne permanent < 12h pour ne jamais rien perdre)
+    - cron: '30 2 * * *'
     # 06h45 UTC = 07h45 Paris (Telediario Matinal)
     - cron: '45 6 * * *'
     # 09h30 UTC = 10h30 Paris (Rattrapage Matinal)
@@ -29,7 +31,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Exécution du script de mise à jour
+      - name: Exécution du script de mise à jour et d'archivage permanent
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
@@ -39,5 +41,5 @@ jobs:
         run: |
           git config --global user.name "Telediario Bot"
           git config --global user.email "bot@telediario.local"
-          git add data/telediarios.json data/telediarios.js
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Mise à jour automatique Telediario [skip ci]" && git push)
+          git add data/
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Mise à jour automatique Telediario & archive permanente [skip ci]" && git push)
