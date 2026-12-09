@@ -480,7 +480,10 @@ def write_episode_outputs(all_episodes_sorted):
 # ARCHIVE PERMANENTE INFINIE DE LA CLASSE (VISIONNAGES, DOSSIERS, LEXIQUE, SÉRIES)
 # ==============================================================================
 def is_valid_iso_date(val):
-    return isinstance(val, str) and bool(re.match(r"^\d{4}-\d{2}-\d{2}$", val.strip()))
+    if not isinstance(val, str):
+        return False
+    s = val.strip()
+    return bool(re.match(r"^\d{4}-\d{2}-\d{2}$", s)) and s >= "2025-01-01"
 
 
 def default_class_state():
@@ -590,8 +593,10 @@ def apply_single_op(state, payload, fallback_student="", msg_time=0):
             ep_map = views.setdefault(ep_id, {})
             cur = normalize_view_entry(ep_map.get(student))
             watch_date = payload.get("d", "")
-            if not is_valid_iso_date(watch_date) and msg_time:
+            if not is_valid_iso_date(watch_date) and ts > 1700000000 and msg_time > 1700000000:
                 watch_date = datetime.fromtimestamp(msg_time, tz=timezone.utc).strftime("%Y-%m-%d")
+            elif not is_valid_iso_date(watch_date):
+                watch_date = ""
             new_seen = bool(payload.get("v", True))
             if ts >= cur["ts"]:
                 ep_map[student] = {

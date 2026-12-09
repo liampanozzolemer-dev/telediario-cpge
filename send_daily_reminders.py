@@ -86,11 +86,13 @@ def send_ntfy_push(topic, title, body, tags=None):
         "topic": topic,
         "title": title,
         "message": body,
-        "tags": tags or ["fire", "es"],
-        "priority": 3,
+        "tags": tags or ["es"],
+        "priority": 4,
     }
     if SITE_URL:
-        payload["click"] = SITE_URL
+        base_url = SITE_URL.rstrip("/") + "/"
+        payload["click"] = base_url
+        payload["icon"] = base_url + "icon-192.png"
     req = urllib.request.Request(
         "https://ntfy.sh/",
         data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
@@ -141,7 +143,7 @@ def main():
         )
         topic = f"{REMINDER_TOPIC_PREFIX}{slugify_student_name(student_name)}"
         try:
-            send_ntfy_push(topic, title, msg, tags=["fire", "es"] if streak > 0 else ["bell", "es"])
+            send_ntfy_push(topic, title, msg, tags=["es"])
             bucket["last_push_date"] = today_str
             bucket["last_push_msg_idx"] = chosen_idx
             sent_count += 1

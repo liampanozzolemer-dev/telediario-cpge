@@ -628,17 +628,20 @@
     </div>
   </div>
 
-  <!-- MODAL PROFIL & SAUVEGARDE PERMANENTE / RÉCUPÉRATION -->
+  <!-- MODAL PROFIL ÉLÈVE (ÉPURÉ) -->
   <div id="profile-backup-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="dm-surface bg-white rounded-t-3xl sm:rounded-3xl max-w-md w-full max-h-[88vh] flex flex-col shadow-2xl border-2 border-slate-200 overflow-hidden">
+    <div class="dm-surface bg-white rounded-t-3xl sm:rounded-3xl max-w-sm w-full shadow-2xl border-2 border-slate-200 overflow-hidden">
       <div class="dm-section-head p-4 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-2xl bg-slate-900 text-white flex items-center justify-center shadow">
-            <i class="ph-bold ph-cloud-check text-lg text-emerald-400"></i>
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-red-600 to-amber-500 text-white flex items-center justify-center shadow">
+            <i class="ph-bold ph-user text-lg"></i>
           </div>
           <div>
             <h3 id="profile-modal-name" class="dm-text-primary text-sm font-black text-slate-900">Mon profil</h3>
-            <p class="dm-text-secondary text-[11px] text-emerald-700 font-semibold">Sauvegarde permanente infinie</p>
+            <p class="dm-text-secondary text-[11px] text-emerald-700 font-semibold flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
+              <span>Sauvegarde automatique</span>
+            </p>
           </div>
         </div>
         <button onclick="closeProfileBackupModal()" class="dm-btn-neutral w-8 h-8 rounded-full bg-white hover:bg-slate-100 text-slate-500 flex items-center justify-center border border-slate-200">
@@ -646,61 +649,42 @@
         </button>
       </div>
 
-      <div class="p-4 overflow-y-auto space-y-3.5 custom-scrollbar">
-        <!-- Statut de l'archive permanente -->
-        <div class="dm-subsurface p-3 rounded-2xl border border-emerald-200 bg-emerald-50/60 space-y-1.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-emerald-900 dm-text-primary flex items-center gap-1.5">
-              <span id="profile-sync-dot" class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
-              <span id="profile-sync-label">Archive permanente synchronisée</span>
-            </span>
-            <span id="profile-archive-time" class="text-[10px] font-mono text-emerald-800 dm-text-secondary"></span>
+      <div class="p-4 space-y-4">
+        <!-- 4 statistiques claires -->
+        <div class="grid grid-cols-4 gap-2 text-center">
+          <div class="dm-subsurface bg-orange-50/70 rounded-2xl p-2.5 border border-orange-200/80">
+            <div id="profile-stat-streak" class="text-base font-black text-orange-600">0 🔥</div>
+            <div class="text-[10px] text-slate-500 dm-text-secondary font-semibold">Série</div>
           </div>
-          <p class="text-[11px] text-slate-600 dm-text-secondary leading-relaxed">
-            Chaque visionnage, mot favori, dossier thématique et jour de série est enregistré en triple (mémoire persistante locale + synchro temps réel + archive Git permanente conservée à vie).
-          </p>
-          <div class="grid grid-cols-3 gap-2 pt-1.5 text-center">
-            <div class="dm-surface bg-white rounded-xl p-2 border border-slate-200">
-              <div id="profile-stat-views" class="text-sm font-black text-slate-900 dm-text-primary">0</div>
-              <div class="text-[10px] text-slate-500 dm-text-secondary font-semibold">Vus</div>
-            </div>
-            <div class="dm-surface bg-white rounded-xl p-2 border border-slate-200">
-              <div id="profile-stat-dossiers" class="text-sm font-black text-amber-700">0</div>
-              <div class="text-[10px] text-slate-500 dm-text-secondary font-semibold">Actualités</div>
-            </div>
-            <div class="dm-surface bg-white rounded-xl p-2 border border-slate-200">
-              <div id="profile-stat-favs" class="text-sm font-black text-red-600">0</div>
-              <div class="text-[10px] text-slate-500 dm-text-secondary font-semibold">Mots</div>
-            </div>
+          <div class="dm-subsurface bg-slate-50 rounded-2xl p-2.5 border border-slate-200">
+            <div id="profile-stat-views" class="text-base font-black text-slate-900 dm-text-primary">0</div>
+            <div class="text-[10px] text-slate-500 dm-text-secondary font-semibold">Vus</div>
+          </div>
+          <div class="dm-subsurface bg-amber-50/60 rounded-2xl p-2.5 border border-amber-200/80">
+            <div id="profile-stat-dossiers" class="text-base font-black text-amber-700">0</div>
+            <div class="text-[10px] text-slate-500 dm-text-secondary font-semibold">Fiches</div>
+          </div>
+          <div class="dm-subsurface bg-red-50/60 rounded-2xl p-2.5 border border-red-200/80">
+            <div id="profile-stat-favs" class="text-base font-black text-red-600">0</div>
+            <div class="text-[10px] text-slate-500 dm-text-secondary font-semibold">Mots</div>
           </div>
         </div>
 
-        <!-- Bouton forcer synchro / récupération -->
-        <button onclick="forceFullSyncAndRecover()" class="w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs font-bold transition flex items-center justify-center gap-2 shadow-sm">
-          <i class="ph-bold ph-arrows-clockwise text-sm"></i>
-          <span>Synchroniser & ancrer les données de cet appareil</span>
-        </button>
+        <p class="dm-text-secondary text-[11px] text-slate-500 text-center leading-relaxed">
+          Tes visionnages, tes dossiers et ton carnet de vocabulaire sont automatiquement sauvegardés sur ton profil.
+        </p>
 
-        <!-- Bloc Récupération anciennes données + Transfert Safari/PWA/PC -->
-        <div class="dm-subsurface p-3 rounded-2xl border border-amber-200 bg-amber-50/50 space-y-2.5">
-          <div class="flex items-center gap-1.5">
-            <i class="ph-bold ph-lifebuoy text-amber-700 text-base"></i>
-            <h4 class="dm-text-primary text-xs font-black text-slate-900">Sauvegarde / Récupération manuelle</h4>
-          </div>
-          <p class="text-[11px] text-slate-600 dm-text-secondary leading-relaxed">
-            Si d'anciennes sauvegardes existent encore sur un autre navigateur (ex. Safari au lieu de l'icône écran d'accueil, ou votre PC), ouvrez le site dessus : elles seront fusionnées automatiquement, ou utilisez l'export/import ci-dessous.
-          </p>
-          <div class="grid grid-cols-2 gap-2">
-            <button onclick="exportPersonalBackupJson()" class="dm-btn-neutral py-2 px-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
-              <i class="ph-bold ph-download-simple"></i>
-              <span>Exporter .json</span>
-            </button>
-            <label class="dm-btn-neutral py-2 px-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 text-[11px] font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
-              <i class="ph-bold ph-upload-simple"></i>
-              <span>Importer .json</span>
-              <input type="file" id="import-backup-file" accept=".json,application/json" onchange="importPersonalBackupJson(event)" class="hidden">
-            </label>
-          </div>
+        <!-- Actions discrètes d'export / import -->
+        <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-100">
+          <button onclick="exportPersonalBackupJson()" class="dm-btn-neutral py-2 px-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
+            <i class="ph-bold ph-download-simple"></i>
+            <span>Exporter (.json)</span>
+          </button>
+          <label class="dm-btn-neutral py-2 px-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <i class="ph-bold ph-upload-simple"></i>
+            <span>Importer (.json)</span>
+            <input type="file" id="import-backup-file" accept=".json,application/json" onchange="importPersonalBackupJson(event)" class="hidden">
+          </label>
         </div>
       </div>
     </div>
@@ -770,94 +754,50 @@
           <div id="streak-class-leaderboard" class="flex flex-wrap gap-1.5"></div>
         </div>
 
-        <!-- Rappels journaliers & notifications -->
-        <div class="dm-subsurface bg-amber-50/50 border border-amber-200 rounded-2xl p-3.5 space-y-3">
-          <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-xl bg-orange-500 text-white flex items-center justify-center shadow-sm">
-              <i class="ph-bold ph-bell-ringing text-base"></i>
+        <!-- Rappels Push quotidiens (iPhone & Android via ntfy) -->
+        <div class="dm-subsurface bg-amber-50/50 border-2 border-orange-200 rounded-2xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-8 h-8 rounded-xl bg-orange-500 text-white flex items-center justify-center shadow-sm flex-shrink-0">
+                <i class="ph-bold ph-bell-ringing text-base"></i>
+              </div>
+              <div class="min-w-0">
+                <h4 class="dm-text-primary text-xs font-black text-slate-900">Rappel Push quotidien (19h15)</h4>
+                <p class="dm-text-secondary text-[10px] text-slate-600">iPhone & Android • ne sonne que si tu n'as pas vu le journal</p>
+              </div>
             </div>
-            <div>
-              <h4 class="dm-text-primary text-xs font-black text-slate-900">Rappel quotidien (style Duolingo)</h4>
-              <p class="dm-text-secondary text-[10px] text-slate-600">Notifications variées avec ton nombre de jours de série</p>
-            </div>
+            <input type="checkbox" id="push-reminder-toggle" onchange="onPushReminderToggleChange()" class="w-5 h-5 accent-red-600 rounded cursor-pointer flex-shrink-0">
           </div>
 
-          <!-- OPTION 1 (RECOMMANDÉE) : Push 100% fiable même téléphone verrouillé (iPhone & Android via ntfy) -->
-          <div class="dm-surface bg-white rounded-2xl border-2 border-orange-300 p-3 space-y-2.5 shadow-sm">
-            <div class="flex items-center justify-between gap-2">
-              <label for="push-reminder-toggle" class="dm-text-primary text-xs font-black text-slate-900 cursor-pointer flex items-center gap-1.5 flex-wrap">
-                <span>📱 Rappel Push (19h15)</span>
-                <span class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">100% fiable iPhone & Android</span>
-              </label>
-              <input type="checkbox" id="push-reminder-toggle" onchange="onPushReminderToggleChange()" class="w-5 h-5 accent-red-600 rounded cursor-pointer flex-shrink-0">
-            </div>
-
-            <p class="text-[10px] text-slate-600 dm-text-secondary leading-relaxed">
-              Fonctionne <strong>même navigateur fermé et téléphone verrouillé</strong> (ne sonne pas si tu as déjà regardé aujourd'hui !).
-            </p>
-
-            <div id="push-topic-box" class="hidden space-y-2 pt-1 border-t border-slate-200/70">
-              <div class="text-[10px] text-slate-700 dm-text-secondary space-y-1 leading-relaxed">
-                <p><strong>1.</strong> Télécharge l'app gratuite <strong>ntfy</strong> (sans compte) :</p>
-                <div class="flex gap-1.5">
-                  <a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener" class="dm-btn-neutral flex-1 text-center py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[10px] font-bold border border-slate-200">
-                    🍎 App Store (iPhone)
-                  </a>
-                  <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener" class="dm-btn-neutral flex-1 text-center py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[10px] font-bold border border-slate-200">
-                    🤖 Google Play (Android)
-                  </a>
-                </div>
-                <p class="pt-1"><strong>2.</strong> Abonne-toi à ton canal perso dans <strong>ntfy</strong> :</p>
-              </div>
-
-              <div class="flex items-center gap-1.5">
-                <code id="push-topic-value" class="dm-input flex-1 text-[10px] font-mono bg-slate-50 border border-slate-300 rounded-lg px-2 py-1.5 truncate select-all"></code>
-                <button onclick="copyPushTopic()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-[10px] font-bold flex-shrink-0">
-                  Copier
-                </button>
-              </div>
-
-              <div class="grid grid-cols-2 gap-1.5">
-                <a id="push-open-ntfy-link" href="#" class="text-center py-2 px-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-[11px] font-bold shadow-sm transition">
-                  Ouvrir dans ntfy
+          <div id="push-topic-box" class="hidden space-y-2.5 pt-2 border-t border-amber-200/80">
+            <div class="text-[10px] text-slate-700 dm-text-secondary space-y-1.5 leading-relaxed">
+              <p><strong>1.</strong> Installe l'app gratuite <strong>ntfy</strong> (sans compte à créer) :</p>
+              <div class="flex gap-1.5">
+                <a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener" class="dm-btn-neutral flex-1 text-center py-1.5 px-2 rounded-lg bg-white hover:bg-slate-100 text-slate-800 text-[10px] font-bold border border-slate-200">
+                  🍎 App Store (iPhone)
                 </a>
-                <button onclick="sendTestNtfyPush()" class="py-2 px-2 rounded-xl bg-red-600 hover:bg-red-700 active:scale-95 text-white text-[11px] font-bold shadow-sm transition">
-                  Tester Push 🔔
-                </button>
+                <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener" class="dm-btn-neutral flex-1 text-center py-1.5 px-2 rounded-lg bg-white hover:bg-slate-100 text-slate-800 text-[10px] font-bold border border-slate-200">
+                  🤖 Google Play (Android)
+                </a>
               </div>
-            </div>
-          </div>
-
-          <!-- OPTION 2 : Notifications navigateur / PWA (Android Chrome / PC) -->
-          <div class="pt-1 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <label for="reminder-enabled-toggle" class="dm-text-primary text-xs font-bold text-slate-800 cursor-pointer">
-                Notifications navigateur (Android / PC)
-              </label>
-              <input type="checkbox" id="reminder-enabled-toggle" onchange="onReminderToggleChange()" class="w-5 h-5 accent-orange-500 rounded cursor-pointer">
+              <p class="pt-0.5"><strong>2.</strong> Abonne-toi à ton canal perso dans <strong>ntfy</strong> :</p>
             </div>
 
-            <div class="flex items-center justify-between gap-2">
-              <label for="reminder-time-input" class="dm-text-secondary text-xs font-semibold text-slate-600">
-                Heure du rappel navigateur / calendrier :
-              </label>
-              <input type="time" id="reminder-time-input" value="19:00" onchange="onReminderHourChange()" class="dm-input text-xs font-bold px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white outline-none">
+            <div class="flex items-center gap-1.5">
+              <code id="push-topic-value" class="dm-input flex-1 text-[10px] font-mono bg-white border border-slate-300 rounded-lg px-2 py-1.5 truncate select-all"></code>
+              <button onclick="copyPushTopic()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-[10px] font-bold flex-shrink-0">
+                Copier
+              </button>
             </div>
 
-            <button onclick="sendTestStreakNotification()" class="dm-btn-neutral w-full py-2 px-3 rounded-xl bg-white hover:bg-amber-100 active:scale-95 text-slate-800 border border-amber-300 text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5">
-              <i class="ph-bold ph-sparkle text-orange-500"></i>
-              <span>Tester une notification navigateur</span>
-            </button>
-
-            <p id="notif-permission-hint" class="text-[10px] text-slate-500 dm-text-secondary leading-relaxed"></p>
-          </div>
-
-          <!-- OPTION 3 : Alarme calendrier .ics (sans app) -->
-          <div class="pt-2 border-t border-amber-200/80">
-            <button onclick="downloadDailyReminderICS()" class="dm-btn-neutral w-full py-2 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-bold transition flex items-center justify-center gap-1.5">
-              <i class="ph-bold ph-calendar-plus text-sm text-orange-600"></i>
-              <span>Alternative sans app : rappel Calendrier (.ics)</span>
-            </button>
+            <div class="grid grid-cols-2 gap-1.5">
+              <a id="push-open-ntfy-link" href="#" class="text-center py-2 px-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-[11px] font-bold shadow-sm transition">
+                Ouvrir dans ntfy
+              </a>
+              <button onclick="sendTestNtfyPush()" class="py-2 px-2 rounded-xl bg-red-600 hover:bg-red-700 active:scale-95 text-white text-[11px] font-bold shadow-sm transition">
+                Tester Push 🔔
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -1148,7 +1088,9 @@
     }
 
     function isValidIsoDate(val) {
-      return typeof val === "string" && /^\d{4}-\d{2}-\d{2}$/.test(val.trim());
+      if (typeof val !== "string") return false;
+      const s = val.trim();
+      return /^\d{4}-\d{2}-\d{2}$/.test(s) && s >= "2025-01-01";
     }
 
     function generateOpId() {
@@ -1396,7 +1338,9 @@
         if (epId && student) {
           if (!state.views[epId]) state.views[epId] = {};
           const cur = normalizeViewEntry(state.views[epId][student]);
-          const watchDate = isValidIsoDate(payload.d) ? payload.d : (msgTime ? localIsoDate(new Date(msgTime * 1000)) : "");
+          const watchDate = isValidIsoDate(payload.d)
+            ? payload.d
+            : (ts > 1700000000 && msgTime > 1700000000 ? localIsoDate(new Date(msgTime * 1000)) : "");
           const newSeen = Boolean(payload.v);
           if (ts >= cur.ts) {
             state.views[epId][student] = { seen: newSeen, ts, date: watchDate || cur.date };
@@ -2203,19 +2147,9 @@
 
     function updateSyncStatusIndicators() {
       const dot = document.getElementById("sync-status-dot");
-      const unsent = pendingOps.filter((p) => !p.sentAt).length;
-      const pendingCount = pendingOps.length;
       if (dot) {
-        if (unsent > 0) {
-          dot.className = "w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse flex-shrink-0";
-          dot.title = `${unsent} sauvegarde(s) en attente de réseau`;
-        } else if (pendingCount > 0) {
-          dot.className = "w-1.5 h-1.5 rounded-full bg-sky-500 flex-shrink-0";
-          dot.title = "Synchronisé en direct, archivage Git imminent";
-        } else {
-          dot.className = "w-1.5 h-1.5 rounded-full bg-emerald-500 flex-shrink-0";
-          dot.title = "Ancré à l'infini dans l'archive permanente";
-        }
+        dot.className = "w-1.5 h-1.5 rounded-full bg-emerald-500 flex-shrink-0";
+        dot.title = "Sauvegarde automatique active";
       }
       renderProfileBackupStats();
     }
@@ -3581,10 +3515,7 @@
         });
       }
 
-      // Contrôles de rappels
-      document.getElementById("reminder-enabled-toggle").checked = Boolean(reminderPrefsLocal.enabled);
-      document.getElementById("reminder-time-input").value = reminderPrefsLocal.hour || "19:00";
-
+      // Contrôle du rappel Push (ntfy)
       const pushToggle = document.getElementById("push-reminder-toggle");
       const pushBox = document.getElementById("push-topic-box");
       const pushVal = document.getElementById("push-topic-value");
@@ -3600,92 +3531,13 @@
       }
       if (reminderPrefsLocal.pushEnabled) pushBox.classList.remove("hidden");
       else pushBox.classList.add("hidden");
-
-      updateNotifPermissionHint();
-    }
-
-    function updateNotifPermissionHint() {
-      const hint = document.getElementById("notif-permission-hint");
-      if (!hint) return;
-      const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-      if (!("Notification" in window)) {
-        hint.innerText = isIos
-          ? "🍎 Sur iPhone, Safari bloque les notifications web. Activez le « Rappel Push (19h15) » ci-dessus (100 % fiable même iPhone verrouillé) !"
-          : "ℹ️ Ce navigateur ne supporte pas les notifications Web. Utilisez le « Rappel Push (19h15) » ci-dessus (100 % fiable).";
-      } else if (Notification.permission === "denied") {
-        hint.innerText = "⚠️ Les notifications navigateur sont bloquées dans vos réglages. Activez plutôt le « Rappel Push (19h15) » ci-dessus.";
-      } else if (Notification.permission === "granted") {
-        hint.innerText = "✅ Notifications navigateur autorisées (quand le site est ouvert). Pour les recevoir à coup sûr même app fermée, activez aussi le « Rappel Push (19h15) » ci-dessus.";
-      } else {
-        hint.innerText = "💡 Sur mobile, le « Rappel Push (19h15) » ci-dessus est beaucoup plus fiable que les notifications navigateur.";
-      }
     }
 
     async function registerServiceWorker() {
       if (!("serviceWorker" in navigator) || !window.location.protocol.startsWith("http")) return;
       try {
         swRegistration = await navigator.serviceWorker.register("./sw.js");
-        if (reminderPrefsLocal.enabled) {
-          registerPeriodicReminderSync();
-        }
-      } catch (e) {
-        console.warn("Enregistrement Service Worker indisponible :", e);
-      }
-    }
-
-    async function registerPeriodicReminderSync() {
-      try {
-        if (swRegistration && "periodicSync" in swRegistration) {
-          const status = await navigator.permissions.query({ name: "periodic-background-sync" });
-          if (status.state === "granted") {
-            await swRegistration.periodicSync.register("telediario-daily-reminder", {
-              minInterval: 4 * 60 * 60 * 1000
-            });
-          }
-        }
       } catch (e) {}
-    }
-
-    async function onReminderToggleChange() {
-      const toggle = document.getElementById("reminder-enabled-toggle");
-      if (toggle.checked) {
-        if ("Notification" in window) {
-          let perm = Notification.permission;
-          if (perm === "default") {
-            perm = await Notification.requestPermission();
-          }
-          if (perm !== "granted") {
-            toggle.checked = false;
-            reminderPrefsLocal.enabled = false;
-            saveReminderPrefsLocal();
-            updateNotifPermissionHint();
-            showToast("⚠️", "Permission requise", "Autorisez les notifications dans le navigateur ou activez le rappel Push app fermée.");
-            return;
-          }
-        }
-        reminderPrefsLocal.enabled = true;
-        saveReminderPrefsLocal();
-        registerPeriodicReminderSync();
-        showToast("🔔", "Rappel quotidien activé !", `Rendez-vous chaque jour à ${reminderPrefsLocal.hour || "19:00"} pour garder ta flamme 🔥`);
-      } else {
-        reminderPrefsLocal.enabled = false;
-        saveReminderPrefsLocal();
-      }
-      updateNotifPermissionHint();
-    }
-
-    function onReminderHourChange() {
-      const val = document.getElementById("reminder-time-input").value || "19:00";
-      reminderPrefsLocal.hour = val;
-      saveReminderPrefsLocal();
-      if (currentStudent) {
-        enqueueAndPushOp({
-          op: "prefs",
-          s: currentStudent,
-          push_reminders: Boolean(reminderPrefsLocal.pushEnabled),
-          reminder_hour: val
-        });
-      }
     }
 
     function onPushReminderToggleChange() {
@@ -3701,11 +3553,11 @@
         op: "prefs",
         s: currentStudent,
         push_reminders: Boolean(toggle.checked),
-        reminder_hour: reminderPrefsLocal.hour || "19:00"
+        reminder_hour: "19:15"
       });
       renderStreakModalContent();
       if (toggle.checked) {
-        showToast("📱", "Rappel Push soir activé !", "Copiez votre canal ntfy ci-dessous pour recevoir les alertes même app fermée.");
+        showToast("📱", "Rappel Push activé !", "Abonne-toi à ton canal dans ntfy puis clique sur « Tester Push 🔔 ».");
       }
     }
 
@@ -3726,6 +3578,8 @@
       const stats = computeStreakStats(getStudentStreakDates(currentStudent));
       const { title, body } = pickRandomStreakMessage(stats.currentStreak);
       try {
+        const baseSiteUrl = window.location.href.split("#")[0];
+        const iconUrl = new URL("icon-192.png", baseSiteUrl).href;
         const res = await fetch("https://ntfy.sh/", {
           method: "POST",
           headers: { "Content-Type": "application/json; charset=utf-8" },
@@ -3733,102 +3587,26 @@
             topic,
             title,
             message: body,
-            tags: ["fire", "es"],
-            click: window.location.href.split("#")[0]
+            tags: ["es"],
+            priority: 4,
+            icon: iconUrl,
+            click: baseSiteUrl
           })
         });
         if (res.ok) {
-          showToast("📲", "Notification Push envoyée !", `Vérifiez votre téléphone (app ntfy abonnée à « ${topic} »).`, 5500);
+          showToast("📲", "Notification Push envoyée !", `Vérifie ton téléphone (canal « ${topic} »).`, 5000);
         } else {
-          showToast("⚠️", "Envoi Push échoué", "Vérifiez votre connexion Internet et réessayez.");
+          showToast("⚠️", "Envoi échoué", "Vérifie ta connexion Internet et réessaie.");
         }
       } catch (e) {
-        showToast("⚠️", "Erreur réseau", "Impossible de joindre ntfy.sh pour le moment.");
+        showToast("⚠️", "Erreur réseau", "Impossible d'envoyer le test pour le moment.");
       }
-    }
-
-    async function fireNativeNotification(title, body, tag = "telediario-daily-streak") {
-      if (!("Notification" in window) || Notification.permission !== "granted") {
-        return { ok: false, reason: "permission" };
-      }
-      try {
-        if ("serviceWorker" in navigator) {
-          let reg = swRegistration || (await navigator.serviceWorker.getRegistration());
-          if (!reg && window.location.protocol.startsWith("http")) {
-            reg = await navigator.serviceWorker.register("./sw.js");
-          }
-          // Indispensable sur Android Chrome : attendre que le Service Worker soit réellement actif
-          const readyReg = await Promise.race([
-            navigator.serviceWorker.ready,
-            new Promise((resolve) => setTimeout(() => resolve(reg), 3500))
-          ]);
-          if (readyReg && readyReg.showNotification) {
-            swRegistration = readyReg;
-            await readyReg.showNotification(title, {
-              body,
-              icon: "./icon-192.png",
-              badge: "./icon-192.png",
-              tag,
-              renotify: true,
-              vibrate: [120, 60, 120],
-              data: { url: "./index.html" }
-            });
-            return { ok: true };
-          }
-        }
-        new Notification(title, { body, icon: "./icon-192.png", tag });
-        return { ok: true };
-      } catch (e) {
-        console.warn("Notification navigateur échouée :", e);
-        return { ok: false, reason: e && e.message ? e.message : "error" };
-      }
-    }
-
-    async function sendTestStreakNotification() {
-      const stats = computeStreakStats(currentStudent ? getStudentStreakDates(currentStudent) : []);
-      const { title, body } = pickRandomStreakMessage(stats.currentStreak);
-
-      if ("Notification" in window && Notification.permission === "default") {
-        await Notification.requestPermission();
-        updateNotifPermissionHint();
-      }
-      const res = await fireNativeNotification(title, body, "telediario-test-" + Date.now());
-      if (res.ok) {
-        showToast("🔔", title, body, 5500);
-      } else if (res.reason === "permission") {
-        showToast("⚠️", "Notifications navigateur non autorisées", "Utilisez plutôt le « Rappel Push (19h15) » juste au-dessus (100 % fiable) !", 6000);
-      } else {
-        showToast("🦉", "Aperçu du rappel (notifs Chrome bloquées par le système)", body, 6000);
-      }
-    }
-
-    function checkDailyInAppReminder() {
-      if (!reminderPrefsLocal.enabled || !currentStudent) return;
-      const now = new Date();
-      const today = localIsoDate(now);
-      if (reminderPrefsLocal.lastNotifiedDate === today) return;
-
-      const [remH, remM] = String(reminderPrefsLocal.hour || "19:00").split(":").map(Number);
-      const nowMin = now.getHours() * 60 + now.getMinutes();
-      const remMin = (isNaN(remH) ? 19 : remH) * 60 + (isNaN(remM) ? 0 : remM);
-      if (nowMin < remMin) return;
-
-      const stats = computeStreakStats(getStudentStreakDates(currentStudent));
-      if (stats.doneToday) return;
-
-      const { title, body } = pickRandomStreakMessage(stats.currentStreak);
-      reminderPrefsLocal.lastNotifiedDate = today;
-      saveReminderPrefsLocal();
-      fireNativeNotification(title, body);
-      showToast("🔥", title, body, 6000);
     }
 
     let reminderLoopStarted = false;
     function startReminderSchedulerLoop() {
       if (reminderLoopStarted) return;
       reminderLoopStarted = true;
-      checkDailyInAppReminder();
-      setInterval(checkDailyInAppReminder, 60 * 1000);
       // Actualisation automatique en direct des pastilles des autres élèves toutes les 3 minutes
       setInterval(() => {
         if (!document.hidden && window.location.protocol.startsWith("http")) {
@@ -3836,11 +3614,8 @@
         }
       }, 3 * 60 * 1000);
       document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) {
-          checkDailyInAppReminder();
-          if (window.location.protocol.startsWith("http") && (nowUnixSec() - lastCloudSyncAt > 45)) {
-            loadPermanentArchiveAndLiveSync();
-          }
+        if (!document.hidden && window.location.protocol.startsWith("http") && (nowUnixSec() - lastCloudSyncAt > 45)) {
+          loadPermanentArchiveAndLiveSync();
         }
       });
       document.addEventListener("keydown", (e) => {
@@ -3848,47 +3623,8 @@
       });
     }
 
-    function downloadDailyReminderICS() {
-      const [h, m] = String(reminderPrefsLocal.hour || "19:00").split(":").map((x) => x.padStart(2, "0"));
-      const now = new Date();
-      const y = now.getFullYear();
-      const mo = String(now.getMonth() + 1).padStart(2, "0");
-      const d = String(now.getDate()).padStart(2, "0");
-      const siteUrl = window.location.href.split("#")[0];
-      const ics = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//Telediario CPGE//Streak Reminder//FR",
-        "BEGIN:VEVENT",
-        `UID:telediario-cpge-streak-${Date.now()}@cpge`,
-        `DTSTAMP:${y}${mo}${d}T${h}${m}00`,
-        `DTSTART:${y}${mo}${d}T${h}${m}00`,
-        `DTEND:${y}${mo}${d}T${h}${String(Math.min(59, Number(m) + 5)).padStart(2, "0")}00`,
-        "RRULE:FREQ=DAILY",
-        "SUMMARY:🔥 Telediario CPGE (4 min) — Garde ta série !",
-        `DESCRIPTION:4 minutes d'actualité espagnole pour garder ta flamme allumée ! ${siteUrl}`,
-        `URL:${siteUrl}`,
-        "BEGIN:VALARM",
-        "TRIGGER:-PT0M",
-        "ACTION:DISPLAY",
-        "DESCRIPTION:🔥 Ton Telediario en 4' t'attend pour sauver ta série !",
-        "END:VALARM",
-        "END:VEVENT",
-        "END:VCALENDAR"
-      ].join("\r\n");
-
-      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "rappel-telediario-cpge.ics";
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast("📅", "Rappel calendrier téléchargé !", "Ouvrez le fichier .ics pour activer votre alarme quotidienne.");
-    }
-
     // =========================================================================
-    // PROFIL ÉLÈVE, SAUVEGARDE PERMANENTE & EXPORT / IMPORT RÉCUPÉRATION
+    // PROFIL ÉLÈVE (ÉPURÉ) & EXPORT / IMPORT
     // =========================================================================
     function openStudentProfileModal() {
       if (currentStudent) {
@@ -3911,54 +3647,19 @@
     function renderProfileBackupStats() {
       const nameEl = document.getElementById("profile-modal-name");
       if (!nameEl || !currentStudent) return;
-      nameEl.innerText = `Profil : ${currentStudent}`;
+      nameEl.innerText = currentStudent;
 
+      const streakStats = computeStreakStats(getStudentStreakDates(currentStudent));
       const viewsCount = getStudentTotalSeenCount(currentStudent);
       let dossiersCount = 0;
       Object.values(dossiers || {}).forEach((arr) => { dossiersCount += (arr || []).length; });
       const favsCount = (favorites || []).length;
 
+      const streakEl = document.getElementById("profile-stat-streak");
+      if (streakEl) streakEl.innerText = `${streakStats.currentStreak} 🔥`;
       document.getElementById("profile-stat-views").innerText = String(viewsCount);
       document.getElementById("profile-stat-dossiers").innerText = String(dossiersCount);
       document.getElementById("profile-stat-favs").innerText = String(favsCount);
-
-      const dot = document.getElementById("profile-sync-dot");
-      const label = document.getElementById("profile-sync-label");
-      const timeEl = document.getElementById("profile-archive-time");
-
-      const unsent = pendingOps.filter((p) => !p.sentAt).length;
-      if (unsent > 0) {
-        dot.className = "w-2 h-2 rounded-full bg-amber-500 animate-pulse inline-block";
-        label.innerText = `${unsent} action(s) en attente réseau`;
-      } else if (pendingOps.length > 0) {
-        dot.className = "w-2 h-2 rounded-full bg-sky-500 inline-block";
-        label.innerText = `Synchronisé (${pendingOps.length} en cours d'archivage Git)`;
-      } else {
-        dot.className = "w-2 h-2 rounded-full bg-emerald-500 inline-block";
-        label.innerText = "Ancré à l'infini dans l'archive permanente";
-      }
-
-      if (classState.last_archived_ts > 0) {
-        const dt = new Date(classState.last_archived_ts * 1000);
-        timeEl.innerText = `Archive : ${dt.toLocaleDateString("fr-FR")} ${dt.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`;
-      } else {
-        timeEl.innerText = "";
-      }
-    }
-
-    async function forceFullSyncAndRecover() {
-      extractLegacyLocalStorageIntoState();
-      await loadPermanentArchiveAndLiveSync();
-      const queued = queueUnarchivedLocalDataForCloud();
-      await flushPendingOps(true);
-      refreshAllStudentDependentUI();
-      showToast(
-        "☁️",
-        "Synchronisation terminée !",
-        queued > 0
-          ? `${queued} élément(s) locaux récupérés et envoyés vers l'archive permanente.`
-          : "Toutes vos données sont à jour et ancrées à l'infini."
-      );
     }
 
     function exportPersonalBackupJson() {
