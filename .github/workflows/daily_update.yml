@@ -15,6 +15,64 @@ on:
     # 21h45 UTC = 22h45 Paris (Telediario 2 du soir + consolidation complète)
     - cron: '45 21 * * *'
   workflow_dispatch:
+    inputs:
+      test_video_id:
+        description: "Optionnel : ID vidéo RTVE pour tester la transcription audio à blanc (ex: 17347712), sans modifier l'archive"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  update-telediarios:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupération du dépôt
+        uses: actions/checkout@v4
+
+      - name: Configuration de Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Vérification de ffmpeg (pour transcription audio intégrale)
+        run: |
+          command -v ffmpeg >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+
+      - name: Exécution du script de mise à jour et d'archivage permanent
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TEST_VIDEO_ID: ${{ github.event.inputs.test_video_id }}
+        run: |
+          if [ -n "$TEST_VIDEO_ID" ]; then
+            python update_telediario.py --test-audio "$TEST_VIDEO_ID"
+          else
+            python update_telediario.py
+          fi
+
+      - name: Sauvegarde et publication automatique
+        run: |
+          git config --global user.name "Telediario Bot"
+          git config --global user.email "bot@telediario.local"
+          git add data/
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Mise à jour automatique Telediario & archive permanente [skip ci]" && git push)name: Mise à jour Telediario & Archive Permanente (6x par jour)
+
+on:
+  schedule:
+    # 02h30 UTC = 03h30 Paris (Archivage nocturne permanent < 12h pour ne jamais rien perdre)
+    - cron: '30 2 * * *'
+    # 06h45 UTC = 07h45 Paris (Telediario Matinal)
+    - cron: '45 6 * * *'
+    # 09h30 UTC = 10h30 Paris (Rattrapage Matinal)
+    - cron: '30 9 * * *'
+    # 14h45 UTC = 15h45 Paris (Telediario 1 de 15h)
+    - cron: '45 14 * * *'
+    # 17h30 UTC = 18h30 Paris (Rattrapage Telediario 1)
+    - cron: '30 17 * * *'
+    # 21h45 UTC = 22h45 Paris (Telediario 2 du soir + consolidation complète)
+    - cron: '45 21 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
