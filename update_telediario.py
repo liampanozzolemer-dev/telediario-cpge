@@ -41,14 +41,12 @@ DEFAULT_CLASS_ROSTER = [
     "Valentin",
 ]
 
-# Modèles Gemini officiels et ultra-rapides testés avec succès (+ repli multimodal audio)
+# Modèles Gemini officiels vérifiés (tous compatibles audio natif + texte/JSON)
 GEMINI_MODELS = [
-    "gemini-3.1-flash-lite",
-    "gemini-3.5-flash-lite",
+    "gemini-2.5-flash",
     "gemini-3-flash-preview",
     "gemini-3.1-flash-lite-preview",
-    "gemini-3.8-flash",
-    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
 ]
 
 # Timeouts et tentatives de retry
@@ -309,6 +307,16 @@ def clean_audio_transcript_output(raw_text):
     return text.strip()
 
 
+def extract_gemini_response_text(data):
+    """Extrait le texte utile de la réponse Gemini en ignorant les blocs internes de réflexion (thought)."""
+    candidates = data.get("candidates") or []
+    if not candidates:
+        return ""
+    parts = (candidates[0].get("content") or {}).get("parts") or []
+    visible = [p.get("text", "") for p in parts if isinstance(p, dict) and not p.get("thought") and p.get("text")]
+    return "".join(visible)
+
+
 def transcribe_audio_with_gemini(audio_bytes, title, date, vtt_hint="", editorial_hint=""):
     """
     Transcrit mot-à-mot l'INTÉGRALITÉ de l'audio du Telediario (de 0:00 à la fin) via Gemini Audio,
@@ -338,13 +346,13 @@ REGLAS ESTRICTAS E INNEGOCIABLES :
     payload = {
         "contents": [{
             "parts": [
-                {"text": prompt},
                 {"inlineData": {"mimeType": "audio/mp3", "data": b64_audio}},
+                {"text": prompt},
             ]
         }],
         "generationConfig": {
             "temperature": 0.0,
-            "maxOutputTokens": 8192,
+            "maxOutputTokens": 16384,
             "responseMimeType": "text/plain",
         },
     }
@@ -361,8 +369,7 @@ REGLAS ESTRICTAS E INNEGOCIABLES :
                 )
                 with urllib.request.urlopen(req, timeout=GEMINI_AUDIO_TIMEOUT) as res:
                     data = json.loads(res.read().decode("utf-8"))
-                parts = data["candidates"][0]["content"].get("parts", [])
-                raw_text = "".join(p.get("text", "") for p in parts if isinstance(p, dict))
+                raw_text = extract_gemini_response_text(data)
                 cleaned = clean_audio_transcript_output(raw_text)
                 min_expected = max(800, int(len(vtt_hint or "") * 0.9))
                 if len(cleaned) >= min_expected:
@@ -370,7 +377,12 @@ REGLAS ESTRICTAS E INNEGOCIABLES :
                     return cleaned
                 print(f"    [!] Transcription audio trop courte via {model_name} ({len(cleaned)} car. < {min_expected}), nouvelle tentative...")
             except urllib.error.HTTPError as e:
-                print(f"    [!] Avertissement transcription audio [{model_name} HTTP {e.code}] : {e}")
+                err_body = ""
+                try:
+                    err_body = e.read().decode("utf-8", errors="ignore")[:260].replace("\n", " ")
+                except Exception:
+                    pass
+                print(f"    [!] Avertissement transcription audio [{model_name} HTTP {e.code}] : {err_body or e}")
                 if e.code in (400, 404):
                     break
                 time.sleep(2 * attempt)
@@ -464,7 +476,7 @@ Consignes impératives :
                 )
                 with urllib.request.urlopen(req, timeout=GEMINI_TIMEOUT) as res:
                     data = json.loads(res.read().decode("utf-8"))
-                text_response = data["candidates"][0]["content"]["parts"][0]["text"]
+                text_response = extract_gemini_response_text(data)
                 parsed = parse_gemini_json(text_response)
                 if (
                     isinstance(parsed.get("summary"), list)
@@ -1054,6 +1066,28 @@ def sync_permanent_class_state():
 
 def main():
     args = set(sys.argv[1:])
+
+    if "--test-audio" in sys.argv:
+        idx_arg = sys.argv.index("--test-audio")
+        vid = sys.argv[idx_arg + 1] if idx_arg + 1 < len(sys.argv) else "17347712"
+        print("=" * 68)
+        print(f"   TEST À BLANC TRANSCRIPTION AUDIO GEMINI (ID {vid}, SANS MODIFIER L'ARCHIVE)")
+        print("=" * 68)
+        _, vtt_text, editorial_text = fetch_transcription_and_editorial(vid)
+        print(f"[*] VTT RTVE actuel : {len(vtt_text)} caractères | Synopsis : {len(editorial_text)} caractères")
+        audio_bytes = download_episode_audio_mp3(f"https://ztnr.rtve.es/ztnr/{vid}.m3u8")
+        if not audio_bytes:
+            print("[!] Échec extraction audio HLS.")
+            sys.exit(1)
+        print(f"[*] Audio MP3 extrait : {len(audio_bytes) // 1024} Ko")
+        transcript = transcribe_audio_with_gemini(audio_bytes, f"Telediario Test {vid}", "test", vtt_text, editorial_text)
+        if not transcript:
+            print("[!] Échec transcription Gemini Audio.")
+            sys.exit(1)
+        print(f"\n[OK] Longueur transcription Gemini Audio : {len(transcript)} caractères (vs {len(vtt_text)} car. en VTT RTVE)")
+        print("\n--- DÉBUT ---\n" + transcript[:600])
+        print("\n--- FIN ---\n" + transcript[-600:])
+        return
 
     if "--sync-only" in args:
         print("=" * 68)
