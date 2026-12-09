@@ -6,13 +6,36 @@ import html
 import os
 import sys
 import time
+from datetime import datetime, timezone
 
 # Clé API Gemini (récupérée de manière sécurisée depuis les variables d'environnement / GitHub Secrets)
 API_KEY = os.environ.get("GEMINI_API_KEY", "")
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+MONTHS_DIR = os.path.join(DATA_DIR, "months")
 OUTPUT_FILE = os.path.join(DATA_DIR, "telediarios.json")
 OUTPUT_JS_FILE = os.path.join(DATA_DIR, "telediarios.js")
+RECENT_FILE = os.path.join(DATA_DIR, "recent.json")
+INDEX_FILE = os.path.join(DATA_DIR, "index.json")
+CLASS_STATE_FILE = os.path.join(DATA_DIR, "class_state.json")
+CLASS_STATE_JS_FILE = os.path.join(DATA_DIR, "class_state.js")
+
+RECENT_EPISODES_LIMIT = 15
+CLASS_SYNC_TOPIC = "telediario_cpge_2026_class_tracker_v1"
+MAX_APPLIED_OP_IDS = 2500
+
+DEFAULT_CLASS_ROSTER = [
+    "Ambre",
+    "Cédric",
+    "Gabriel",
+    "Ines",
+    "Liam",
+    "Marylou",
+    "Mme Madrid",
+    "Nicolas",
+    "Paul",
+    "Valentin",
+]
 
 # Modèles Gemini officiels et ultra-rapides testés avec succès
 GEMINI_MODELS = [
@@ -387,7 +410,512 @@ def enforce_unique_importance_labels(episodes_sorted):
                 seen_labels.add(norm_lbl)
 
 
+def get_episode_month(ep):
+    """Retourne le mois YYYY-MM d'une édition pour le découpage rapide."""
+    date_str = str(ep.get("date") or "").strip()
+    if re.match(r"^\d{4}-\d{2}", date_str):
+        return date_str[:7]
+    return "other"
+
+
+def write_episode_outputs(all_episodes_sorted):
+    """
+    Génère :
+      - data/telediarios.json (archive intégrale complète, jamais tronquée)
+      - data/telediarios.js (repli hors-ligne file://, minifié)
+      - data/recent.json (15 éditions les plus récentes complètes pour démarrage ultra-rapide)
+      - data/index.json (index léger de TOUTES les éditions pour carrousel & filtres instantanés)
+      - data/months/YYYY-MM.json (archives mensuelles chargées à la demande)
+    """
+    os.makedirs(DATA_DIR, exist_ok=True)
+    os.makedirs(MONTHS_DIR, exist_ok=True)
+
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+        json.dump(all_episodes_sorted, f, indent=2, ensure_ascii=False)
+
+    # Minifié pour réduire la taille du fallback local file://
+    with open(OUTPUT_JS_FILE, "w", encoding="utf-8") as f:
+        f.write("window.TELEDIARIO_DATA=" + json.dumps(all_episodes_sorted, separators=(",", ":"), ensure_ascii=False) + ";\n")
+
+    # Groupement par mois + index léger complet
+    months_map = {}
+    index_entries = []
+    for ep in all_episodes_sorted:
+        month = get_episode_month(ep)
+        months_map.setdefault(month, []).append(ep)
+        index_entries.append({
+            "id": str(ep.get("id", "")),
+            "title": ep.get("title", ""),
+            "date": ep.get("date", ""),
+            "date_label": ep.get("date_label", ""),
+            "duration": ep.get("duration", "4 min"),
+            "importance": ep.get("importance", "normal"),
+            "importance_label": ep.get("importance_label", ""),
+            "month": month,
+        })
+
+    months_sorted = sorted(months_map.keys(), reverse=True)
+    for month, eps in months_map.items():
+        month_path = os.path.join(MONTHS_DIR, f"{month}.json")
+        with open(month_path, "w", encoding="utf-8") as f:
+            json.dump(eps, f, separators=(",", ":"), ensure_ascii=False)
+
+    recent_payload = {
+        "generated_at": int(time.time()),
+        "total_episodes": len(all_episodes_sorted),
+        "recent_count": min(RECENT_EPISODES_LIMIT, len(all_episodes_sorted)),
+        "months": months_sorted,
+        "episodes": all_episodes_sorted[:RECENT_EPISODES_LIMIT],
+    }
+    with open(RECENT_FILE, "w", encoding="utf-8") as f:
+        json.dump(recent_payload, f, separators=(",", ":"), ensure_ascii=False)
+
+    with open(INDEX_FILE, "w", encoding="utf-8") as f:
+        json.dump(index_entries, f, separators=(",", ":"), ensure_ascii=False)
+
+    return months_sorted
+
+
+# ==============================================================================
+# ARCHIVE PERMANENTE INFINIE DE LA CLASSE (VISIONNAGES, DOSSIERS, LEXIQUE, SÉRIES)
+# ==============================================================================
+def is_valid_iso_date(val):
+    return isinstance(val, str) and bool(re.match(r"^\d{4}-\d{2}-\d{2}$", val.strip()))
+
+
+def default_class_state():
+    return {
+        "version": 2,
+        "last_archived_ts": 0,
+        "roster": sorted(DEFAULT_CLASS_ROSTER, key=lambda s: s.lower()),
+        "roster_ts": 0,
+        "views": {},
+        "students": {},
+        "applied_op_ids": [],
+    }
+
+
+def load_class_state():
+    state = default_class_state()
+    if os.path.exists(CLASS_STATE_FILE):
+        try:
+            with open(CLASS_STATE_FILE, "r", encoding="utf-8") as f:
+                raw = json.load(f)
+            if isinstance(raw, dict):
+                state["version"] = 2
+                state["last_archived_ts"] = int(raw.get("last_archived_ts", 0) or 0)
+                if isinstance(raw.get("roster"), list) and raw["roster"]:
+                    state["roster"] = list(dict.fromkeys(str(n).strip() for n in raw["roster"] if str(n).strip()))
+                state["roster_ts"] = int(raw.get("roster_ts", 0) or 0)
+                if isinstance(raw.get("views"), dict):
+                    state["views"] = raw["views"]
+                if isinstance(raw.get("students"), dict):
+                    state["students"] = raw["students"]
+                if isinstance(raw.get("applied_op_ids"), list):
+                    state["applied_op_ids"] = [str(x) for x in raw["applied_op_ids"]][-MAX_APPLIED_OP_IDS:]
+        except Exception as e:
+            print(f"[!] Erreur lecture {CLASS_STATE_FILE} : {e}")
+    return state
+
+
+def ensure_student_bucket(state, student_name):
+    name = str(student_name or "").strip()
+    if not name:
+        return None
+    students = state.setdefault("students", {})
+    bucket = students.get(name)
+    if not isinstance(bucket, dict):
+        bucket = {}
+        students[name] = bucket
+    bucket.setdefault("favorites", [])
+    bucket.setdefault("favorites_deleted", {})
+    bucket.setdefault("favorites_cleared_ts", 0)
+    bucket.setdefault("dossiers", {})
+    bucket.setdefault("dossiers_deleted", {})
+    bucket.setdefault("dossier_items_deleted", {})
+    bucket.setdefault("streak_dates", [])
+    bucket.setdefault("push_reminders", False)
+    bucket.setdefault("reminder_hour", "19:00")
+    bucket.setdefault("prefs_ts", 0)
+    bucket.setdefault("updated_at", 0)
+    return bucket
+
+
+def record_op_id(state, op_id):
+    if not op_id:
+        return
+    op_id_str = str(op_id).strip()
+    if not op_id_str:
+        return
+    applied = state.setdefault("applied_op_ids", [])
+    if op_id_str not in applied:
+        applied.append(op_id_str)
+        if len(applied) > MAX_APPLIED_OP_IDS:
+            del applied[:-MAX_APPLIED_OP_IDS]
+
+
+def normalize_view_entry(entry):
+    if isinstance(entry, dict):
+        return {
+            "seen": bool(entry.get("seen", False)),
+            "ts": int(entry.get("ts", 0) or 0),
+            "date": entry.get("date", "") if is_valid_iso_date(entry.get("date", "")) else "",
+        }
+    return {"seen": bool(entry), "ts": 0, "date": ""}
+
+
+def apply_single_op(state, payload, fallback_student="", msg_time=0):
+    """Applique de façon idempotente et commutative (CRDT/LWW) une opération de synchronisation."""
+    if not isinstance(payload, dict):
+        return False
+
+    changed = False
+    ts = int(payload.get("ts") or msg_time or int(time.time()))
+    op = payload.get("op")
+    student = str(payload.get("s") or fallback_student or "").strip()
+    op_id = payload.get("opId")
+
+    if op == "batch" and isinstance(payload.get("ops"), list):
+        for inner in payload["ops"]:
+            if apply_single_op(state, inner, fallback_student=student, msg_time=ts):
+                changed = True
+        record_op_id(state, op_id)
+        return changed
+
+    # --- Format v2 : view ---
+    if op == "view":
+        ep_id = str(payload.get("ep") or "").strip()
+        if ep_id and student:
+            views = state.setdefault("views", {})
+            ep_map = views.setdefault(ep_id, {})
+            cur = normalize_view_entry(ep_map.get(student))
+            watch_date = payload.get("d", "")
+            if not is_valid_iso_date(watch_date) and msg_time:
+                watch_date = datetime.fromtimestamp(msg_time, tz=timezone.utc).strftime("%Y-%m-%d")
+            new_seen = bool(payload.get("v", True))
+            if ts >= cur["ts"]:
+                ep_map[student] = {
+                    "seen": new_seen,
+                    "ts": ts,
+                    "date": watch_date or cur["date"],
+                }
+                changed = True
+            if new_seen and is_valid_iso_date(watch_date):
+                bucket = ensure_student_bucket(state, student)
+                if watch_date not in bucket["streak_dates"]:
+                    bucket["streak_dates"].append(watch_date)
+                    bucket["streak_dates"].sort()
+                    bucket["updated_at"] = max(int(bucket.get("updated_at", 0)), ts)
+                    changed = True
+        record_op_id(state, op_id)
+        return changed
+
+    # --- Format v2 : fav_add ---
+    if op == "fav_add" and student:
+        item = payload.get("item")
+        if isinstance(item, dict) and item.get("term"):
+            term = str(item.get("term", "")).strip()
+            term_key = term.lower()
+            bucket = ensure_student_bucket(state, student)
+            cleared_ts = int(bucket.get("favorites_cleared_ts", 0) or 0)
+            del_ts = int(bucket["favorites_deleted"].get(term_key, 0) or 0)
+            if ts >= cleared_ts and ts >= del_ts:
+                existing_idx = next(
+                    (i for i, f in enumerate(bucket["favorites"]) if str(f.get("term", "")).strip().lower() == term_key),
+                    None,
+                )
+                new_entry = {
+                    "term": term,
+                    "translation": str(item.get("translation", "")).strip(),
+                    "context": str(item.get("context", "")).strip(),
+                    "date": str(item.get("date", "")).strip(),
+                    "ts": ts,
+                }
+                if existing_idx is None:
+                    bucket["favorites"].insert(0, new_entry)
+                    bucket["updated_at"] = max(int(bucket.get("updated_at", 0)), ts)
+                    changed = True
+                else:
+                    old_ts = int(bucket["favorites"][existing_idx].get("ts", 0) or 0)
+                    if ts > old_ts:
+                        bucket["favorites"][existing_idx] = new_entry
+                        bucket["updated_at"] = max(int(bucket.get("updated_at", 0)), ts)
+                        changed = True
+        record_op_id(state, op_id)
+        return changed
+
+    # --- Format v2 : fav_del ---
+    if op == "fav_del" and student:
+        term_key = str(payload.get("term", "")).strip().lower()
+        if term_key:
+            bucket = ensure_student_bucket(state, student)
+            prev_del = int(bucket["favorites_deleted"].get(term_key, 0) or 0)
+            if ts >= prev_del:
+                bucket["favorites_deleted"][term_key] = ts
+                before = len(bucket["favorites"])
+                bucket["favorites"] = [
+                    f for f in bucket["favorites"]
+                    if not (str(f.get("term", "")).strip().lower() == term_key and int(f.get("ts", 0) or 0) <= ts)
+                ]
+                if len(bucket["favorites"]) != before or ts > prev_del:
+                    bucket["updated_at"] = max(int(bucket.get("updated_at", 0)), ts)
+                    changed = True
+        record_op_id(state, op_id)
+        return changed
+
+    # --- Format v2 : fav_clear ---
+    if op == "fav_clear" and student:
+        bucket = ensure_student_bucket(state, student)
+        prev_clear = int(bucket.get("favorites_cleared_ts", 0) or 0)
+        if ts >= prev_clear:
+            bucket["favorites_cleared_ts"] = ts
+            before = len(bucket["favorites"])
+            bucket["favorites"] = [f for f in bucket["favorites"] if int(f.get("ts", 0) or 0) > ts]
+            if len(bucket["favorites"]) != before or ts > prev_clear:
+                bucket["updated_at"] = max(int(bucket.get("updated_at", 0)), ts)
+                changed = True
+        record_op_id(state, op_id)
+        return changed
+
+    # --- Format v2 : dos_add ---
+    if op == "dos_add" and student:
+        name = str(payload.get("name", "")).strip()
+        item = payload.get("item")
+        if name and isinstance(item, dict) and item.get("text"):
+            text = str(item.get("text", "")).strip()
+            item_key = f"{name}::{text}"
+            bucket = ensure_student_bucket(state, student)
+            dos_del_ts = int(bucket["dossiers_deleted"].get(name, 0) or 0)
+            item_del_ts = int(bucket["dossier_items_deleted"].get(item_key, 0) or 0)
+            if ts >= dos_del_ts and ts >= item_del_ts:
+                items = bucket["dossiers"].setdefault(name, [])
+                existing_idx = next(
+                    (i for i, it in enumerate(items) if str(it.get("text", "")).strip() == text),
+                    None,
+                )
+                new_entry = {
+                    "text": text,
+                    "source": str(item.get("source", "")).strip(),
+                    "date": str(item.get("date", "")).strip(),
+                    "ts": ts,
+                }
+                if existing_idx is None:
+                    items.insert(0, new_entry)
+                    bucket["updated_at"] = max(int(bucket.get("updated_at", 0)), ts)
+                    changed = True
+                else:
+                    old_ts = int(items[existing_idx].get("ts", 0) or 0)
+                    if ts > old_ts:
+                        items[existing_idx] = new_entry
+                        bucket["updated_at"] = max(int(bucket.get("updated_at", 0)), ts)
+                        changed = True
+        record_op_id(state, op_id)
+        return changed
+
+    # --- Format v2 : dos_del ---
+    if op == "dos_del" and student:
+        name = str(payload.get("name", "")).strip()
+        text = str(payload.get("text", "")).strip()
+        if name and text:
+            item_key = f"{name}::{text}"
+            bucket = ensure_student_bucket(state, student)
+            prev_del = int(bucket["dossier_items_deleted"].get(item_key, 0) or 0)
+            if ts >= prev_del:
+                bucket["dossier_items_deleted"][item_key] = ts
+                if name in bucket["dossiers"]:
+                    before = len(bucket["dossiers"][name])
+                    bucket["dossiers"][name] = [
+                        it for it in bucket["dossiers"][name]
+                        if not (str(it.get("text", "")).strip() == text and int(it.get("ts", 0) or 0) <= ts)
+                    ]
+                    if len(bucket["dossiers"][name]) != before or ts > prev_del:
+                        bucket["updated_at"] = max(int(bucket.get("updated_at", 0)), ts)
+                        changed = True
+        record_op_id(state, op_id)
+        return changed
+
+    # --- Format v2 : dos_rm ---
+    if op == "dos_rm" and student:
+        name = str(payload.get("name", "")).strip()
+        if name:
+            bucket = ensure_student_bucket(state, student)
+            prev_del = int(bucket["dossiers_deleted"].get(name, 0) or 0)
+            if ts >= prev_del:
+                bucket["dossiers_deleted"][name] = ts
+                if name in bucket["dossiers"]:
+                    kept = [it for it in bucket["dossiers"][name] if int(it.get("ts", 0) or 0) > ts]
+                    if kept:
+                        bucket["dossiers"][name] = kept
+                    else:
+                        del bucket["dossiers"][name]
+                    bucket["updated_at"] = max(int(bucket.get("updated_at", 0)), ts)
+                    changed = True
+        record_op_id(state, op_id)
+        return changed
+
+    # --- Format v2 : streak_add ---
+    if op == "streak_add" and student:
+        dates = payload.get("dates")
+        if isinstance(dates, list):
+            bucket = ensure_student_bucket(state, student)
+            for d in dates:
+                if is_valid_iso_date(d) and d not in bucket["streak_dates"]:
+                    bucket["streak_dates"].append(d)
+                    changed = True
+            if changed:
+                bucket["streak_dates"].sort()
+                bucket["updated_at"] = max(int(bucket.get("updated_at", 0)), ts)
+        record_op_id(state, op_id)
+        return changed
+
+    # --- Format v2 : prefs ---
+    if op == "prefs" and student:
+        bucket = ensure_student_bucket(state, student)
+        if ts >= int(bucket.get("prefs_ts", 0) or 0):
+            if "push_reminders" in payload:
+                bucket["push_reminders"] = bool(payload["push_reminders"])
+            if isinstance(payload.get("reminder_hour"), str) and re.match(r"^\d{2}:\d{2}$", payload["reminder_hour"]):
+                bucket["reminder_hour"] = payload["reminder_hour"]
+            bucket["prefs_ts"] = ts
+            bucket["updated_at"] = max(int(bucket.get("updated_at", 0)), ts)
+            changed = True
+        record_op_id(state, op_id)
+        return changed
+
+    # --- Format v2 : roster ---
+    if op == "roster" and isinstance(payload.get("roster"), list):
+        if ts >= int(state.get("roster_ts", 0) or 0):
+            cleaned = sorted(
+                list(dict.fromkeys(str(n).strip() for n in payload["roster"] if str(n).strip())),
+                key=lambda s: s.lower(),
+            )
+            if cleaned:
+                state["roster"] = cleaned
+                state["roster_ts"] = ts
+                changed = True
+        record_op_id(state, op_id)
+        return changed
+
+    # --- Compatibilité ascendante : ancien format v1 (replaceRoster / roster / views) ---
+    if payload.get("replaceRoster") and isinstance(payload.get("roster"), list):
+        if ts >= int(state.get("roster_ts", 0) or 0):
+            cleaned = sorted(
+                list(dict.fromkeys(str(n).strip() for n in payload["roster"] if str(n).strip())),
+                key=lambda s: s.lower(),
+            )
+            if cleaned:
+                state["roster"] = cleaned
+                state["roster_ts"] = ts
+                changed = True
+    elif isinstance(payload.get("roster"), list) and not op:
+        for name in payload["roster"]:
+            clean_n = str(name or "").strip()
+            if clean_n and clean_n not in state["roster"]:
+                state["roster"].append(clean_n)
+                changed = True
+        state["roster"].sort(key=lambda s: s.lower())
+
+    if isinstance(payload.get("views"), dict) and not op:
+        views = state.setdefault("views", {})
+        fallback_date = datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%d") if ts else ""
+        for ep_id, viewers_obj in payload["views"].items():
+            if not isinstance(viewers_obj, dict):
+                continue
+            ep_key = str(ep_id).strip()
+            ep_map = views.setdefault(ep_key, {})
+            for s_name, val in viewers_obj.items():
+                clean_s = str(s_name or "").strip()
+                if not clean_s:
+                    continue
+                cur = normalize_view_entry(ep_map.get(clean_s))
+                new_seen = bool(val)
+                if ts >= cur["ts"]:
+                    ep_map[clean_s] = {
+                        "seen": new_seen,
+                        "ts": ts,
+                        "date": fallback_date or cur["date"],
+                    }
+                    changed = True
+                if new_seen and is_valid_iso_date(fallback_date):
+                    bucket = ensure_student_bucket(state, clean_s)
+                    if fallback_date not in bucket["streak_dates"]:
+                        bucket["streak_dates"].append(fallback_date)
+                        bucket["streak_dates"].sort()
+                        bucket["updated_at"] = max(int(bucket.get("updated_at", 0)), ts)
+                        changed = True
+
+    record_op_id(state, op_id)
+    return changed
+
+
+def save_class_state(state):
+    os.makedirs(DATA_DIR, exist_ok=True)
+    with open(CLASS_STATE_FILE, "w", encoding="utf-8") as f:
+        json.dump(state, f, indent=2, ensure_ascii=False)
+    with open(CLASS_STATE_JS_FILE, "w", encoding="utf-8") as f:
+        f.write("window.TELEDIARIO_CLASS_STATE=" + json.dumps(state, separators=(",", ":"), ensure_ascii=False) + ";\n")
+
+
+def sync_permanent_class_state():
+    """
+    Récupère les événements récents sur ntfy.sh (< 12h) et les ancre définitivement
+    dans data/class_state.json (conservé à l'infini dans Git).
+    """
+    state = load_class_state()
+    url = f"https://ntfy.sh/{CLASS_SYNC_TOPIC}/json?poll=1&since=all"
+    msg_count = 0
+    applied_changes = 0
+
+    try:
+        raw_ndjson = http_get_text(url, timeout=RTVE_TIMEOUT, retries=3)
+        lines = [ln.strip() for ln in raw_ndjson.splitlines() if ln.strip()]
+        for ln in lines:
+            try:
+                envelope = json.loads(ln)
+            except Exception:
+                continue
+            if envelope.get("event") != "message" or not envelope.get("message"):
+                continue
+            msg_count += 1
+            msg_time = int(envelope.get("time") or int(time.time()))
+            try:
+                payload = json.loads(envelope["message"])
+            except Exception:
+                continue
+            if apply_single_op(state, payload, msg_time=msg_time):
+                applied_changes += 1
+    except Exception as e:
+        print(f"[!] Avertissement synchro ntfy.sh : {e}")
+
+    state["last_archived_ts"] = int(time.time())
+    save_class_state(state)
+    print(f"[OK] Archive permanente classe synchronisée : {msg_count} événement(s) lu(s), {applied_changes} mise(s) à jour ancrée(s) dans {CLASS_STATE_FILE}.")
+    return state
+
+
 def main():
+    args = set(sys.argv[1:])
+
+    if "--sync-only" in args:
+        print("=" * 68)
+        print("   SYNCHRONISATION PERMANENTE DE L'ÉTAT DE CLASSE (NTFY -> GIT)")
+        print("=" * 68)
+        sync_permanent_class_state()
+        return
+
+    if "--rebuild-split" in args:
+        print("=" * 68)
+        print("   RECONSTRUCTION DES ARCHIVES RAPIDES + SYNCHRO PERMANENTE")
+        print("=" * 68)
+        os.makedirs(DATA_DIR, exist_ok=True)
+        existing_db = load_existing_data()
+        all_episodes_sorted = sort_episodes_chronologically(existing_db)
+        enforce_unique_importance_labels(all_episodes_sorted)
+        months = write_episode_outputs(all_episodes_sorted)
+        print(f"[OK] {len(all_episodes_sorted)} éditions découpées sur {len(months)} mois ({', '.join(months)}).")
+        sync_permanent_class_state()
+        return
+
     print("=" * 68)
     print("   MISE À JOUR AUTOMATIQUE DU TELEDIARIO EXPRESS CPGE (HISTORIQUE COMPLET)")
     print("=" * 68)
@@ -400,6 +928,7 @@ def main():
     if not catalog_episodes:
         print("[!] Aucun épisode récupéré depuis RTVE lors de cet appel.")
         if not existing_db:
+            sync_permanent_class_state()
             return
     else:
         print(f"[*] {len(catalog_episodes)} éditions trouvées sur le catalogue RTVE.")
@@ -471,14 +1000,12 @@ def main():
     all_episodes_sorted = sort_episodes_chronologically(merged_db)
     enforce_unique_importance_labels(all_episodes_sorted)
 
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        json.dump(all_episodes_sorted, f, indent=2, ensure_ascii=False)
-
-    with open(OUTPUT_JS_FILE, "w", encoding="utf-8") as f:
-        f.write("window.TELEDIARIO_DATA = " + json.dumps(all_episodes_sorted, indent=2, ensure_ascii=False) + ";\n")
+    months = write_episode_outputs(all_episodes_sorted)
+    sync_permanent_class_state()
 
     print("\n" + "=" * 68)
     print(f"[OK] Total d'éditions conservées (sans suppression) : {len(all_episodes_sorted)}")
+    print(f"[OK] Archives rapides générées : recent.json, index.json, {len(months)} mois")
     print(f"[OK] Fichier JSON actualisé : {OUTPUT_FILE}")
     print(f"[OK] Fichier JS local actualisé : {OUTPUT_JS_FILE}")
     print(f"[OK] {new_count} nouvelle(s) édition(s) enrichie(s).")

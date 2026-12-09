@@ -1,16 +1,29 @@
 {
   "name": "Telediario 4' CPGE",
   "short_name": "Telediario 4'",
-  "description": "Actualités Telediario en 4 minutes et vocabulaire d'espagnol CPGE",
+  "description": "Actualités Telediario en 4 minutes, lexique CPGE, dossiers thématiques et série quotidienne",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "theme_color": "#dc2626",
   "icons": [
     {
-      "src": "https://img.rtve.es/favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/x-icon"
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
   ]
 }
