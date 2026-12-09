@@ -41,12 +41,11 @@ DEFAULT_CLASS_ROSTER = [
     "Valentin",
 ]
 
-# Modèles Gemini officiels vérifiés (tous compatibles audio natif + texte/JSON)
+# Modèles Gemini officiels validés en conditions réelles (audio natif + texte/JSON)
 GEMINI_MODELS = [
-    "gemini-2.5-flash",
     "gemini-3-flash-preview",
+    "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite-preview",
-    "gemini-2.5-flash-lite",
 ]
 
 # Timeouts et tentatives de retry
