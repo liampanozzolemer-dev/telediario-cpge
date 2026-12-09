@@ -1,5 +1,57 @@
 [
   {
+    "id": "17350698",
+    "title": "Telediario 2 en 4' - 09/12/26",
+    "date": "2026-12-09",
+    "date_label": "09.12.2026",
+    "duration": "04.34 min",
+    "url": "https://www.rtve.es/play/videos/telediario-2/2-4-minutos-09-12-26/17350698/",
+    "image": "https://img.rtve.es/v/17350698?w=800&amp;preview=1796846576512.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17350698.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17350698",
+    "transcript": "En un texto publicado hoy ¿Qué tal?, muy buenas noches. Vox entrará en el Gobierno y formará coalición con el PP. Por eso apuesta, al menos, la Fundación Disenso, Fundación del partido ultraderechista y Fundación que preside Santiago Abascal. En un texto publicado hoy la Fundación rebate a quienes recomiendan a Vox investir a Núñez Feijóo como presidente pero quedarse fuera del Gobierno. DISENSO concluye que existe una oportunidad histórica para España y que hay que aprovecharla. Pero para que haya gobierno tienen que constituirse primero Y el proceso para esa constitución está paralizado porque VOX ha llevado a la Junta Electoral Central Considera desproporcionado el aumento del voto, que ha tenido el PSOE fuera de España, las juntas provinciales las primeras en responder, han dejado claro que no hay nada que investigar. La reclamación se ha elevado. Y ya hay fecha para el encuentro entre Sánchez y Feijoo para hablar del traspaso del poder. Será este lunes 14 de diciembre en Moncloa. Y anoten otras fechas, las consultas del rey para testar si Feijoo tiene apoyos para ser presidente podrían ser el 28 y 29 de diciembre. Y hoy se ha constituido la gestora Aún tienen que decidir quien será su portavoz en el Congreso. Su presidenta asegura que los socialistas harán Hemos tenido, decía, el PP haciendo la peor oposición de la historia democrática. Tampoco saben ganar las elecciones. Y eso democráticamente dice mucho. Y otra consecuencia Y donde siguen en estado de shock político y social porque la extrema derecha va a gobernar una región Mélanie Stüber. La oposición ha visto que no ha sido capaz que temen que puedan perder derechos adquiridos El Tribunal Supremo confirma la absolución de Dani Alves por la agresión sexual a una joven. Se llama Muse y desde esta semana ya está disponible en España. ¿Qué es? El nuevo asistente virtual de Meta, Para Carmen Machi es un regalo volver a presentar los Goya. será la segunda vez que la actriz se ponga al frente de la ceremonia, esta vez, el 6 de febrero, en Pamplona. Es la prenda de ropa más cara jamás subastada. la noche que el principe Carlos confesó en televisión",
+    "summary": [
+      "La Fundación Disenso, organe idéologique de Vox, préconise une entrée formelle du parti au sein d'un gouvernement de coalition avec le Parti Populaire, rejetant l'idée d'un simple soutien extérieur à l'investiture de Núñez Feijóo.",
+      "Le processus de formation du gouvernement est actuellement entravé par des recours déposés par Vox auprès de la Junta Electoral Central, contestant la régularité du vote des expatriés, bien que les instances provinciales aient déjà écarté ces allégations.",
+      "Sur la scène internationale, l'Allemagne traverse une crise politique majeure suite à la percée historique de l'extrême droite, qui s'apprête à diriger une région pour la première fois depuis 1945, suscitant des inquiétudes quant aux droits fondamentaux.",
+      "Le Tribunal Supremo a confirmé l'acquittement de Dani Alves dans l'affaire d'agression sexuelle, clôturant ainsi un volet judiciaire très médiatisé."
+    ],
+    "vocabulary": [
+      {
+        "term": "apostar por",
+        "translation": "parier sur, miser sur, préconiser",
+        "context": "Por eso apuesta, al menos, la Fundación Disenso."
+      },
+      {
+        "term": "rebate",
+        "translation": "réfute, conteste",
+        "context": "La Fundación rebate a quienes recomiendan a Vox investir a Núñez Feijóo."
+      },
+      {
+        "term": "desproporcionado",
+        "translation": "disproportionné, excessif",
+        "context": "Considera desproporcionado el aumento del voto, que ha tenido el PSOE fuera de España."
+      },
+      {
+        "term": "gestora",
+        "translation": "comité de direction provisoire",
+        "context": "Hoy se ha constituido la gestora que gobernará provisionalmente el PSOE."
+      },
+      {
+        "term": "testar",
+        "translation": "sonder, évaluer",
+        "context": "Las consultas del rey para testar si Feijoo tiene apoyos para ser presidente."
+      },
+      {
+        "term": "derechos adquiridos",
+        "translation": "droits acquis",
+        "context": "Temen que puedan perder derechos adquiridos."
+      }
+    ],
+    "importance": "important",
+    "importance_label": "Coalition gouvernementale Vox et PP"
+  },
+  {
     "id": "17348987",
     "title": "Telediario matinal en 4' - 09/12/2026",
     "date": "2026-12-09",
