@@ -2,8 +2,29 @@ name: Rappels journaliers Série Telediario (Duolingo)
 
 on:
   schedule:
-    # 18h15 UTC = 19h15 Paris (hiver) / 20h15 Paris (été)
-    - cron: '15 18 * * *'
+    # Créneaux off-peak légèrement en avance : send_daily_reminders.py planifie ensuite
+    # l'arrivée exacte à la seconde près via ntfy (07h30, 07h55, 19h15, 22h00, 22h30 heure de Paris).
+    # Les deux décalages UTC (+1 hiver / +2 été) sont couverts automatiquement !
+
+    # 07h30 Paris (06h07 UTC en hiver / 05h07 UTC en été)
+    - cron: '7 6 * * *'
+    - cron: '7 5 * * *'
+
+    # 07h55 Paris (06h46 UTC en hiver / 05h46 UTC en été)
+    - cron: '46 6 * * *'
+    - cron: '46 5 * * *'
+
+    # 19h15 Paris (17h53 UTC en hiver / 16h53 UTC en été)
+    - cron: '53 17 * * *'
+    - cron: '53 16 * * *'
+
+    # 22h00 Paris (20h38 UTC en hiver / 19h38 UTC en été)
+    - cron: '38 20 * * *'
+    - cron: '38 19 * * *'
+
+    # 22h30 Paris — Dernier rappel urgent (21h19 UTC en hiver / 20h19 UTC en été)
+    - cron: '19 21 * * *'
+    - cron: '19 20 * * *'
   workflow_dispatch:
 
 permissions:
@@ -22,9 +43,9 @@ jobs:
           python-version: '3.11'
 
       - name: Synchro permanente et envoi des rappels de série
-        env:
-          SITE_URL: "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
         run: |
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          export SITE_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${REPO_NAME}/"
           python send_daily_reminders.py
 
       - name: Sauvegarde de l'archive classe mise à jour
@@ -32,4 +53,8 @@ jobs:
           git config --global user.name "Telediario Bot"
           git config --global user.email "bot@telediario.local"
           git add data/class_state.json data/class_state.js
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Archivage état classe & rappels quotidiens [skip ci]" && git push)
+          if ! git diff --quiet || ! git diff --staged --quiet; then
+            git commit -m "Archivage état classe & rappels quotidiens [skip ci]"
+            git pull --rebase origin main || true
+            git push
+          fi
