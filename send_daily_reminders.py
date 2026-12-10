@@ -1,17 +1,51 @@
 import os
 import re
+import sys
 import json
 import random
 import unicodedata
 import urllib.request
+import urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from update_telediario import sync_permanent_class_state, save_class_state
+from update_telediario import (
+    sync_permanent_class_state,
+    save_class_state,
+    is_valid_iso_date,
+)
 
 PARIS_TZ = ZoneInfo("Europe/Paris")
-SITE_URL = os.environ.get("SITE_URL", "").strip()
+DEFAULT_SITE_URL = "https://liampanozzolemer-dev.github.io/telediario-cpge/"
+SITE_URL = (os.environ.get("SITE_URL", "").strip() or DEFAULT_SITE_URL)
+if SITE_URL.endswith("//"):
+    SITE_URL = DEFAULT_SITE_URL
 REMINDER_TOPIC_PREFIX = "telediario_cpge_rappel_"
+
+# 5 créneaux quotidiens (heure de Paris, gère automatiquement été/hiver)
+# (slot_id, target_h, target_m, win_start_min, win_end_min, priority, tone)
+REMINDER_SLOTS = [
+    ("07h30", 7, 30, 7 * 60 + 0,  7 * 60 + 43, 4, "morning_1"),
+    ("07h55", 7, 55, 7 * 60 + 44, 8 * 60 + 40, 4, "morning_2"),
+    ("19h15", 19, 15, 18 * 60 + 45, 20 * 60 + 59, 4, "evening"),
+    ("22h00", 22, 0,  21 * 60 + 30, 22 * 60 + 17, 4, "late"),
+    ("22h30", 22, 30, 22 * 60 + 18, 23 * 60 + 50, 5, "final"),
+]
+
+MORNING_1_ACTIVE = [
+    "☀️ Bonjour {name} ! 4 minutes de Telediario au petit-déj et ta série de {streak} {jour} passe à {next_streak} dès le matin !",
+    "☕ Un café, 4 minutes d'actu espagnole, et ta flamme de {streak} {jour} est sécurisée pour toute la journée !",
+    "🌅 Bien démarrer la journée, {name} : valide déjà ton {next_streak}e jour de série avant d'arriver en cours !",
+    "🎧 7h30 : le Telediario matinal est prêt ! Garde tes {streak} {jour} d'affilée sans stress ce soir.",
+    "🇪🇸 ¡Buenos días, {name}! 4 minutes d'espagnol ce matin pour prolonger ta série de {streak} {jour}.",
+]
+
+MORNING_2_ACTIVE = [
+    "🎒 7h55 ! Juste le temps d'un Telediario en 4' avant la sonnerie pour sécuriser tes {streak} {jour} de série !",
+    "🚶‍♂️ Sur le chemin de la prépa, {name} ? Enfile tes écouteurs 4 minutes et passe à {next_streak} jours de série !",
+    "⏰ Petit rappel avant les cours : 4 minutes d'audio maintenant = zéro stress ce soir pour ta série de {streak} {jour} !",
+    "🔥 {name}, sécurise ta flamme de {streak} {jour} dès ce matin — Mme Madrid approuve à 100 % !",
+]
 
 STREAK_MESSAGES_ACTIVE = [
     "😱 Tu n'es quand même pas en train de laisser tomber Mme Madrid… Si ? Sauve ta série de {streak} {jour} en 4 minutes !",
@@ -41,6 +75,20 @@ STREAK_MESSAGES_ACTIVE = [
     "🔥 Pas question de tout perdre à {streak} {jour}, {name} ! Reviens 4 minutes sur le Telediario CPGE.",
 ]
 
+LATE_2200_ACTIVE = [
+    "🌙 22h, {name} ! Plus que 2 heures avant minuit pour sauver ta série de {streak} {jour} !",
+    "👻 Il est 22h et le fantôme de Mme Madrid commence à rôder… 4 minutes de Telediario pour sauver tes {streak} {jour} !",
+    "🕯️ Alerte 22h ! Ta flamme de {streak} {jour} vacille dangereusement — 4 minutes avant d'aller dormir et c'est gagné !",
+    "😱 Tu n'es quand même pas en train de laisser tomber Mme Madrid à 22h… Si ? Sauve ta série de {streak} {jour} !",
+]
+
+FINAL_2230_ACTIVE = [
+    "🚨 DERNIER RAPPEL (22h30) ! Dans 1h30 ta série de {streak} {jour} disparaît à jamais, {name} ! 4 minutes chrono !",
+    "👻 DERNIÈRE CHANCE ! À minuit ta flamme de {streak} {jour} s'éteint et le fantôme de Mme Madrid débarque !",
+    "🔥 URGENCE FLAMME (22h30) : {streak} {jour} d'efforts en jeu ! Écoute 4 petites minutes avant de dormir, ¡vamos!",
+    "⏰ 22h30 — Ultime rappel, {name} ! Ne gâche pas tes {streak} {jour} d'affilée maintenant !",
+]
+
 STREAK_MESSAGES_ZERO = [
     "🔥 Prêt(e) à lancer une nouvelle série, {name} ? 4 minutes de Telediario suffisent pour allumer la flamme !",
     "🇪🇸 L'actualité espagnole du jour t'attend ! Lance ton Jour 1 dès maintenant.",
@@ -50,6 +98,7 @@ STREAK_MESSAGES_ZERO = [
     "📰 Les titres du jour en Espagne sont en ligne, {name} ! Viens allumer ta première flamme 🔥",
     "💡 Un seul journal de 4 minutes pour relancer la machine. ¡Vamos a por ello!",
     "🎯 Objectif du jour : 1 Telediario, 5 mots de vocabulaire, 1 flamme allumée !",
+    "👻 N'oublie pas l'espagnol ou le fantôme de Mme Madrid viendra te hanter… Lance ta série dès aujourd'hui !",
 ]
 
 
@@ -60,8 +109,19 @@ def slugify_student_name(name):
     return slug or "eleve"
 
 
+def collect_student_streak_dates(state, student_name, bucket):
+    dates = set(d for d in (bucket.get("streak_dates") or []) if is_valid_iso_date(d))
+    for viewers in (state.get("views") or {}).values():
+        if not isinstance(viewers, dict):
+            continue
+        entry = viewers.get(student_name)
+        if isinstance(entry, dict) and entry.get("seen") and is_valid_iso_date(entry.get("date", "")):
+            dates.add(entry["date"].strip())
+    return sorted(dates)
+
+
 def compute_streak(dates_list, today_dt):
-    valid = sorted({d for d in (dates_list or []) if re.match(r"^\d{4}-\d{2}-\d{2}$", str(d))})
+    valid = sorted({d for d in (dates_list or []) if is_valid_iso_date(d)})
     dates_set = set(valid)
     today_str = today_dt.strftime("%Y-%m-%d")
     yesterday_str = (today_dt - timedelta(days=1)).strftime("%Y-%m-%d")
@@ -81,78 +141,181 @@ def compute_streak(dates_list, today_dt):
     return streak, done_today
 
 
-def send_ntfy_push(topic, title, body, tags=None):
+def detect_active_slot(now_paris, force_manual=False):
+    now_min = now_paris.hour * 60 + now_paris.minute
+    for slot_id, target_h, target_m, start_min, end_min, prio, tone in REMINDER_SLOTS:
+        if start_min <= now_min <= end_min:
+            target_dt = now_paris.replace(hour=target_h, minute=target_m, second=0, microsecond=0)
+            return {
+                "id": slot_id,
+                "target_dt": target_dt,
+                "priority": prio,
+                "tone": tone,
+            }
+    if force_manual:
+        return {
+            "id": f"manual-{now_paris.strftime('%H%M')}",
+            "target_dt": now_paris,
+            "priority": 4,
+            "tone": "evening",
+        }
+    return None
+
+
+def choose_message_pool(streak, tone):
+    if streak <= 0:
+        return STREAK_MESSAGES_ZERO
+    if tone == "morning_1":
+        return MORNING_1_ACTIVE + STREAK_MESSAGES_ACTIVE[:5]
+    if tone == "morning_2":
+        return MORNING_2_ACTIVE + STREAK_MESSAGES_ACTIVE[:5]
+    if tone == "late":
+        return LATE_2200_ACTIVE + STREAK_MESSAGES_ACTIVE[:6]
+    if tone == "final":
+        return FINAL_2230_ACTIVE
+    return STREAK_MESSAGES_ACTIVE
+
+
+def send_ntfy_push(topic, title, body, priority=4, tags=None, delay_unix=None):
+    base_url = SITE_URL.rstrip("/") + "/"
     payload = {
         "topic": topic,
         "title": title,
         "message": body,
         "tags": tags or ["es"],
-        "priority": 4,
+        "priority": int(priority),
+        "click": base_url,
+        "icon": base_url + "icon-192.png",
+        "actions": [
+            {
+                "action": "view",
+                "label": "🎧 Ouvrir Telediario",
+                "url": base_url,
+                "clear": True,
+            }
+        ],
     }
-    if SITE_URL:
-        base_url = SITE_URL.rstrip("/") + "/"
-        payload["click"] = base_url
-        payload["icon"] = base_url + "icon-192.png"
-    req = urllib.request.Request(
-        "https://ntfy.sh/",
-        data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
-        headers={"Content-Type": "application/json; charset=utf-8"},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        return resp.status
+    if delay_unix:
+        payload["delay"] = str(int(delay_unix))
+
+    def _post(data_dict):
+        req = urllib.request.Request(
+            "https://ntfy.sh/",
+            data=json.dumps(data_dict, ensure_ascii=False).encode("utf-8"),
+            headers={"Content-Type": "application/json; charset=utf-8"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            return resp.status
+
+    try:
+        return _post(payload)
+    except urllib.error.HTTPError as e:
+        # Si jamais delay est refusé par ntfy, retenter immédiatement sans delay
+        if "delay" in payload:
+            print(f"    [!] ntfy delay refusé (HTTP {e.code}), envoi immédiat en repli...")
+            payload.pop("delay", None)
+            return _post(payload)
+        raise
 
 
 def main():
-    state = sync_permanent_class_state()
+    args = set(sys.argv[1:])
+    event_name = os.environ.get("GITHUB_EVENT_NAME", "").strip()
+    scheduled_only = "--scheduled-only" in args
+    force_manual = (not scheduled_only) and (("--force" in args) or (event_name == "workflow_dispatch"))
+
     now_paris = datetime.now(PARIS_TZ)
     today_str = now_paris.strftime("%Y-%m-%d")
+    slot = detect_active_slot(now_paris, force_manual=force_manual)
+
+    print(f"[*] Heure Paris actuelle : {now_paris.strftime('%Y-%m-%d %H:%M:%S')} (event={event_name or 'local'})")
+    if not slot:
+        print("[SKIP] Hors fenêtre de rappel (créneaux : 07h30, 07h55, 19h15, 22h00, 22h30). Aucun envoi.")
+        return
+
+    state = sync_permanent_class_state()
     students = state.get("students", {})
     sent_count = 0
+
+    now_ts = int(now_paris.timestamp())
+    target_ts = int(slot["target_dt"].timestamp())
+    # Planification exacte à la seconde près via ntfy delay si on est entre 15s et 45min avant l'heure cible
+    delay_unix = target_ts if (not force_manual and 15 <= (target_ts - now_ts) <= 2700) else None
+    slot_key = f"{today_str}:{slot['id']}"
+
+    print(
+        f"[*] Créneau actif : {slot['id']} (priorité {slot['priority']}, "
+        f"{'planifié à ' + slot['target_dt'].strftime('%H:%M') if delay_unix else 'envoi immédiat'})"
+    )
 
     for student_name, bucket in students.items():
         if not isinstance(bucket, dict):
             continue
         if not bucket.get("push_reminders"):
             continue
-        if bucket.get("last_push_date") == today_str:
-            print(f"[SKIP] {student_name} déjà notifié aujourd'hui.")
+
+        # Garder uniquement les créneaux envoyés aujourd'hui
+        raw_slots = bucket.get("sent_push_slots")
+        if not isinstance(raw_slots, list):
+            raw_slots = []
+        today_slots = [s for s in raw_slots if isinstance(s, str) and s.startswith(f"{today_str}:")]
+
+        if not force_manual and slot_key in today_slots:
+            print(f"[SKIP] {student_name} déjà notifié pour le créneau {slot['id']} aujourd'hui.")
             continue
 
-        streak, done_today = compute_streak(bucket.get("streak_dates", []), now_paris)
-        if done_today:
+        all_dates = collect_student_streak_dates(state, student_name, bucket)
+        streak, done_today = compute_streak(all_dates, now_paris)
+        if done_today and not force_manual:
             print(f"[OK] {student_name} a déjà validé son Telediario aujourd'hui (série : {streak} j).")
             continue
 
-        pool = STREAK_MESSAGES_ACTIVE if streak > 0 else STREAK_MESSAGES_ZERO
-        last_idx = bucket.get("last_push_msg_idx", -1)
-        candidates = [i for i in range(len(pool)) if i != last_idx] or [0]
-        chosen_idx = random.choice(candidates)
+        pool = choose_message_pool(streak, slot["tone"])
+        last_msg = bucket.get("last_push_msg_text", "")
+        candidates = [m for m in pool if m != last_msg] or pool
+        chosen_template = random.choice(candidates)
+
         jour = "jours" if streak > 1 else "jour"
-        msg = pool[chosen_idx].format(
+        msg = chosen_template.format(
             name=student_name,
             streak=streak,
             next_streak=streak + 1,
             jour=jour,
         )
 
-        title = (
-            f"🔥 {student_name} — Série de {streak} {jour} !"
-            if streak > 0
-            else f"🔥 {student_name} — Allume ta flamme Telediario !"
-        )
+        if slot["tone"] == "final" and streak > 0:
+            title = f"🚨 {student_name} — Dernier rappel ({streak} {jour}) !"
+        elif streak > 0:
+            title = f"🔥 {student_name} — Série de {streak} {jour} !"
+        else:
+            title = f"🔥 {student_name} — Allume ta flamme Telediario !"
+
         topic = f"{REMINDER_TOPIC_PREFIX}{slugify_student_name(student_name)}"
         try:
-            send_ntfy_push(topic, title, msg, tags=["es"])
+            send_ntfy_push(
+                topic=topic,
+                title=title,
+                body=msg,
+                priority=slot["priority"],
+                tags=["es"],
+                delay_unix=delay_unix,
+            )
+            if slot_key not in today_slots:
+                today_slots.append(slot_key)
+            bucket["sent_push_slots"] = today_slots
             bucket["last_push_date"] = today_str
-            bucket["last_push_msg_idx"] = chosen_idx
+            bucket["last_push_msg_text"] = chosen_template
             sent_count += 1
-            print(f"[SENT] Rappel envoyé à {student_name} (topic={topic}, série={streak} j).")
+            print(
+                f"[SENT] Rappel {slot['id']} envoyé à {student_name} "
+                f"(topic={topic}, prio={slot['priority']}, série={streak} j, delay={delay_unix})."
+            )
         except Exception as err:
             print(f"[!] Erreur envoi rappel pour {student_name} : {err}")
 
     save_class_state(state)
-    print(f"[DONE] {sent_count} rappel(s) quotidien(s) envoyé(s).")
+    print(f"[DONE] {sent_count} rappel(s) envoyé(s) pour le créneau {slot['id']}.")
 
 
 if __name__ == "__main__":

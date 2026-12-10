@@ -763,10 +763,10 @@
               </div>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5">
-                  <h4 class="dm-text-primary text-xs font-black text-slate-900 truncate">Rappel Push (19h15)</h4>
+                  <h4 class="dm-text-primary text-xs font-black text-slate-900 truncate">Rappels Push quotidiens</h4>
                   <span id="push-status-pill" class="text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-600">Désactivé</span>
                 </div>
-                <p class="dm-text-secondary text-[10px] text-slate-500 truncate">Cliquer pour configurer ou tester</p>
+                <p class="dm-text-secondary text-[10px] text-slate-500 truncate">7h30 • 7h55 • 19h15 • 22h • 22h30</p>
               </div>
               <i id="push-config-chevron" class="ph-bold ph-caret-down text-slate-400 text-sm flex-shrink-0 transition-transform"></i>
             </button>
@@ -3620,7 +3620,15 @@
             tags: ["es"],
             priority: 4,
             icon: iconUrl,
-            click: baseSiteUrl
+            click: baseSiteUrl,
+            actions: [
+              {
+                action: "view",
+                label: "🎧 Ouvrir Telediario",
+                url: baseSiteUrl,
+                clear: true
+              }
+            ]
           })
         });
         if (res.ok) {
