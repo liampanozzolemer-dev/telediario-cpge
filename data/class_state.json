@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1796931462,
+  "last_archived_ts": 1796931591,
   "roster": [
     "Ambre",
     "Cédric",
@@ -94,6 +94,13 @@
         "ts": 1796882761,
         "date": "2026-12-10"
       }
+    },
+    "17350913": {
+      "Liam": {
+        "seen": true,
+        "ts": 1796931523,
+        "date": "2026-12-10"
+      }
     }
   },
   "students": {
@@ -131,7 +138,7 @@
         "2026-12-10:19h15"
       ],
       "last_push_date": "2026-12-10",
-      "last_push_msg_text": "👻 N'oublie pas l'espagnol ou le fantôme de Mme Madrid viendra te hanter… Ta série de {streak} {jour} est en jeu !"
+      "last_push_msg_text": "⏰ Tic-tac, {name} ! Ta série de {streak} {jour} attend son Telediario quotidien. ¡No te rindas!"
     },
     "Liam": {
       "favorites": [
@@ -358,17 +365,18 @@
       "dossier_items_deleted": {},
       "streak_dates": [
         "2026-11-07",
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-10"
       ],
       "push_reminders": true,
       "reminder_hour": "19:00",
       "prefs_ts": 1796850240,
-      "updated_at": 1796853451,
+      "updated_at": 1796931523,
       "sent_push_slots": [
         "2026-12-10:19h15"
       ],
       "last_push_date": "2026-12-10",
-      "last_push_msg_text": "⏳ Plus que quelques heures avant minuit ! Ta série de {streak} {jour} compte sur toi. ¡Ánimo!"
+      "last_push_msg_text": "⏰ Tic-tac, {name} ! Ta série de {streak} {jour} attend son Telediario quotidien. ¡No te rindas!"
     }
   },
   "applied_op_ids": [
@@ -432,6 +440,7 @@
     "mxhozu4y-0pchzs",
     "mxhpaohy-od899o",
     "mxhpasko-tv9j5y",
-    "mxhqnvth-0rdwlp"
+    "mxhqnvth-0rdwlp",
+    "mxhymtne-izfaog"
   ]
 }
