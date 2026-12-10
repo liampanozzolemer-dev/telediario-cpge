@@ -1,5 +1,56 @@
 [
   {
+    "id": "17352643",
+    "title": "Telediario 2 en 4' - 10/12/26",
+    "date": "2026-12-10",
+    "date_label": "10.12.2026",
+    "duration": "04.06 min",
+    "url": "https://www.rtve.es/play/videos/telediario-2/2-4-minutos-10-12-26/17352643/",
+    "image": "https://img.rtve.es/v/17352643?w=800&amp;preview=01796933539703.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17352643.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17352643",
+    "transcript": "¿Qué tal? Muy buenas noches. PP y Vox vuelven a enviar a los medios dos comunicados idénticos para decir que siguen negociando en secreto y en la dirección correcta, dicen. Los comunicados se envían solo horas después de que emergiera la primera grieta pública entre los posibles socios de gobierno. En su Comité Ejecutivo Nacional de esta mañana, Vox había mostrado su perplejidad ante el acuerdo de cooperación sellado ayer en Bruselas entre populares, socialistas y liberales. Ese acuerdo bruselense, decían en Vox, va en dirección diametralmente opuesta a lo que se negocia en España.\n\nY en el Congreso siguen paralizadas las acreditaciones de los nuevos diputados por la denuncia de Vox de irregularidades en el voto exterior. Mañana comienza a deliberar la Junta Electoral Central, pero no está claro que mañana mismo haya solución.\n\nY lo que se aplaza a enero, a petición de Pedro Sánchez, es el Consejo Europeo que debe decidir el presupuesto comunitario. Bruselas acepta esperar al nuevo presidente del Gobierno español, como pedía Sánchez. El PP critica que no se ha enterado por él.\n\nY en Israel están a punto de votar en el Parlamento la elección como primer ministro de Gadi Eisenkot. A priori, Marc Campdelacreu tiene garantizados los votos para poner fin a la era Netanyahu.\n\nSí, la votación se está retrasando porque está siendo un pleno de investidura lleno de interrupciones, pero el momento final se está acercando porque vemos ya cómo todos los diputados han vuelto al hemiciclo. Entre ellos está ya sentado Gadi Eisenkot, que en principio sí cuenta con los apoyos necesarios, los de los partidos de su gobierno de coalición, además del apoyo externo de los partidos árabes.\n\nLa Unión Europea da un paso más para implantar el euro digital, una alternativa de pago distinta de las tarjetas de crédito y que busca reducir nuestra dependencia de Estados Unidos. Hoy les explicamos cómo funciona.\n\nEn Avilés, la policía ha detenido a cuatro personas por maltratar y agredir sexualmente a tres hermanas. Sufrieron durante una década todo tipo de vejaciones. Los agresores son la madre, dos parejas de la madre y el hermano de las tres víctimas.\n\nY el nombre del día es el de Inés Fernández-Ordóñez, elegida directora de la Real Academia de la Lengua. Es la primera mujer al frente de la institución en sus tres siglos de vida. Elena Carranza.\n\nSí, y sus primeras palabras a los medios de Inés Fernández-Ordóñez han sido: \"Soy consciente del valor simbólico que entraña esta elección\", ha dicho, en una institución cuya imagen pública es la de no haber sido muy sensible a los méritos de las mujeres. Inés Fernández-Ordóñez se convierte en la primera mujer al frente de la RAE en sus más de tres siglos de historia tras haberse impuesto en el pleno de hoy al otro candidato, Juan Luis Cebrián, por mayoría absoluta.\n\n\"Estoy buscando un Lego de una moto que es Kawasaki, que es el modelo que tiene mi novio y quiero hacerlo, montarlo en Lego\". Hace tiempo dejaron de ser niños, pero son ellos quienes impulsan el aumento de ventas que la industria del juguete espera esta Navidad. Un 4 % de incremento, sobre todo por los juegos de mesa.\n\nY esta imagen que van a ver es, desde luego, una de las imágenes del jueves. 12 motoristas de la Guardia Real en Harley escoltando la llegada a Zarzuela, también en moto, de Marc Márquez, al que esperaba el rey para la recepción a los campeones del mundo de motociclismo.",
+    "summary": [
+      "Las negociaciones entre el PP y Vox para la formación de gobierno continúan bajo un estricto secretismo, a pesar de las tensiones surgidas por los acuerdos alcanzados en Bruselas por los populares. Mientras tanto, el Congreso mantiene bloqueada la acreditación de los nuevos diputados debido a las impugnaciones presentadas por Vox respecto al voto exterior.",
+      "En el plano internacional, Israel se encuentra en un momento de transición histórica con la inminente votación parlamentaria para elegir a Gadi Eisenkot como primer ministro, lo que pondría fin a la era de Netanyahu. Simultáneamente, la Unión Europea acelera los trámites para la creación del euro digital, buscando reducir la dependencia financiera de las infraestructuras de pago estadounidenses.",
+      "La Real Academia Española vive un hito histórico con la elección de Inés Fernández-Ordóñez como su primera directora tras tres siglos de existencia, superando en la votación a Juan Luis Cebrián. En el ámbito social, la policía ha desarticulado un grave caso de maltrato familiar en Avilés, mientras que la industria del juguete reporta un crecimiento del 4 % impulsado por el público adulto."
+    ],
+    "vocabulary": [
+      {
+        "term": "grieta",
+        "translation": "fissure / lézard (au sens figuré)",
+        "context": "después de que emergiera la primera grieta pública entre los posibles socios de gobierno"
+      },
+      {
+        "term": "voto exterior",
+        "translation": "vote des expatriés / vote à l'étranger",
+        "context": "denuncia de Vox de irregularidades en el voto exterior"
+      },
+      {
+        "term": "hemiciclo",
+        "translation": "hémicycle",
+        "context": "vemos ya cómo todos los diputados han vuelto al hemiciclo"
+      },
+      {
+        "term": "vejaciones",
+        "translation": "sévices / humiliations / brimades",
+        "context": "Sufrieron durante una década todo tipo de vejaciones"
+      },
+      {
+        "term": "entrañar",
+        "translation": "comporter / impliquer",
+        "context": "Soy consciente del valor simbólico que entraña esta elección"
+      },
+      {
+        "term": "impulsar",
+        "translation": "stimuler / dynamiser / booster",
+        "context": "son ellos quienes impulsan el aumento de ventas que la industria del juguete espera"
+      }
+    ],
+    "importance": "important",
+    "importance_label": "Première femme à la tête de la RAE"
+  },
+  {
     "id": "17351889",
     "title": "Telediario 1 en 4' -  10/12/26",
     "date": "2026-12-10",
