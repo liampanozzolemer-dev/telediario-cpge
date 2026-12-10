@@ -1,5 +1,108 @@
 [
   {
+    "id": "17351889",
+    "title": "Telediario 1 en 4' -  10/12/26",
+    "date": "2026-12-10",
+    "date_label": "10.12.2026",
+    "duration": "03.44 min",
+    "url": "https://www.rtve.es/play/videos/telediario-1/1-4-minutos-10-12-26/17351889/",
+    "image": "https://img.rtve.es/v/17351889?w=800&amp;preview=1796911293468.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17351889.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17351889",
+    "transcript": "Hola, ¿qué tal? Muy buenas tardes. Bruselas deja para mediados de enero el Consejo Europeo que debe aprobar los nuevos presupuestos de la Unión Europea para que sea Feijóo el que vaya a esa reunión. Lo había pedido esta misma mañana Pedro Sánchez porque recuerda, está en funciones y en esa cumbre se van a tomar importantes decisiones, Malena Gancedo.\n\nEl presidente del Consejo, Antonio Costa, ha decidido aplazar esa negociación de los presupuestos. Toma esta decisión después de recibir la carta de Pedro Sánchez en la que dice que no puede tomar decisiones que condicionen al próximo gobierno. Antonio Costa ha hablado con Alberto Núñez Feijóo y con varios líderes europeos con los que ha consultado esta decisión, entre otros el francés Macron, que quería un acuerdo antes de final de año.\n\nEl PP celebra ese aplazamiento pero critica que se hayan enterado por los medios de esa petición de Sánchez. Sobre sus negociaciones con Vox, dice que todo se sabrá cuando el acuerdo se haya cerrado, pero sí avanzan que derogarán la ley de amnistía y la ley de memoria democrática cuando lleguen al gobierno.\n\nLos españoles no teníamos que pedir perdón a los golpistas, que es lo que significa la amnistía. Segundo, la ley de memoria democrática también el presidente Feijóo ha dicho que va a ser derogada. No podemos tener en vigor una ley que ha sido escrita y dictada a la orden de Bildu.\n\nY en plena negociación con el PP, Vox apunta al Ministerio de Exteriores. Y en Madrid piden a Ayuso que aplique ya la prioridad nacional. No le ha gustado a la presidenta madrileña, que le ha recordado a la portavoz de Vox que sus partidos están intentando cerrar un acuerdo.\n\nAhora que ustedes también van a entrar, o no, o sí, o no, en el gobierno, cuando se aclaren, nos van a demostrar si es tan fácil hacer algo contra el sentido común o contra la Constitución.\n\nEl nuevo presidente de Sajonia-Anhalt, el ultraderechista Ulrich Siegmund, participa en su primera reunión con el resto de líderes regionales y el canciller Merz. Algunos presidentes ya han pedido que no se les pase información sensible. \n\nY en Israel, a partir de las cuatro y media de esta tarde, sesión de investidura del candidato a primer ministro Gadi Eisenkot. Plantea un gobierno de coalición para el que ha conseguido apoyos de partidos muy dispares. Marc de la Creu, el equilibrio es complicado.\n\nSí, es un equilibrio complicado porque es un gobierno con 25 ministros y con cinco partidos metidos dentro. Pero salvo sorpresas, esta tarde tendrán el apoyo para empezar a trabajar y para que Gadi Eisenkot reemplace a Benjamin Netanyahu.\n\nDani Alves suspende la rueda de prensa que había anunciado para mañana después de ser absuelto por el Supremo de agresión sexual a una joven. El Barça había rectificado y no le cedía finalmente un espacio del club para esa comparecencia.\n\nY la policía ha dado hoy todos los detalles sobre la detención de Sito Miñanco. Llevaban un año investigándole y el narcotraficante intentó huir tirándose desde el muelle a la desembocadura del Miño.\n\nPuede estar catalogada como la más activa no solamente de Galicia, sino posiblemente de España. Eran personas que se movían muchísimo y estaban introduciendo mucha droga.\n\nLas muñecas K-pop, los Legos, los videojuegos son algunos de los regalos más demandados en las cartas a Papá Noel y los Reyes Magos. Triunfan también los juguetes para los no tan jóvenes, que ya consumen un tercio de los que se fabrican. Y cuidado, por cierto, con las falsificaciones y las compras online. Son los juguetes estrella, ¿vale? Que están más demandados...",
+    "summary": [
+      "Bruselas aplaza el Consejo Europeo sobre los presupuestos hasta mediados de enero a petición de Pedro Sánchez, permitiendo así que Alberto Núñez Feijóo represente a España tras el traspaso de poderes. El PP critica la falta de comunicación directa pero confirma su intención de derogar leyes clave como la de amnistía y la de memoria democrática.",
+      "En Alemania, el canciller Friedrich Merz se reúne por primera vez con Ulrich Siegmund, el nuevo presidente de Sajonia-Anhalt perteneciente a la ultraderecha, lo que genera tensiones sobre el acceso a información sensible por parte de líderes regionales extremistas.",
+      "Gadi Eisenkot se somete a una sesión de investidura en Israel para liderar un gobierno de coalición heterogéneo que busca suceder a Netanyahu, mientras que en el ámbito judicial español, Dani Alves cancela su comparecencia tras ser absuelto por el Tribunal Supremo."
+    ],
+    "vocabulary": [
+      {
+        "term": "en funciones",
+        "translation": "chargé des affaires courantes (gouvernement intérimaire)",
+        "context": "está en funciones y en esa cumbre se van a tomar importantes decisiones"
+      },
+      {
+        "term": "derogar",
+        "translation": "abroger / révoquer (une loi)",
+        "context": "avanzan que derogarán la ley de amnistía y la ley de memoria democrática"
+      },
+      {
+        "term": "sesión de investidura",
+        "translation": "séance d'investiture",
+        "context": "sesión de investidura del candidato a primer ministro Gadi Eisenkot"
+      },
+      {
+        "term": "dispares",
+        "translation": "hétéroclites / disparates",
+        "context": "ha conseguido apoyos de partidos muy dispares"
+      },
+      {
+        "term": "absuelto",
+        "translation": "acquitté",
+        "context": "después de ser absuelto por el Supremo de agresión sexual a una joven"
+      },
+      {
+        "term": "falsificaciones",
+        "translation": "contrefaçons",
+        "context": "cuidado, por cierto, con las falsificaciones y las compras online"
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
+    "id": "17350913",
+    "title": "Telediario matinal en 4' - 10/12/2026",
+    "date": "2026-12-10",
+    "date_label": "10.12.2026",
+    "duration": "59.12 min",
+    "url": "https://www.rtve.es/play/videos/telediario-matinal/telediario-matinal-4-minutos-10-12-2026/17350913/",
+    "image": "https://img.rtve.es/v/17350913?w=800&amp;preview=01796725483536.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17350913.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17350913",
+    "transcript": "El próximo lunes se reunirán Pedro Sánchez y Alberto Núñez Feijóo para tratar los detalles del traspaso de poderes. Uno ha perdido en las urnas, otro ha ganado y tiene opciones de lograr una mayoría y formar gobierno. Y a partir de ahí, el camino de la nueva legislatura trae curvas.\n\nA menos de dos semanas de la constitución de las Cortes, Vox ha logrado paralizar la entrega de credenciales a los diputados electos. Vox vuelve a cuestionar los resultados electorales. « Vox pues persigue toda el tipo de irregularidades y entonces hay que intentar a través de este procedimiento esa revisión detectarlas para poderlas denunciar y poderlas subsanar ». Ha recurrido el voto exterior en todas las provincias. Sospechan, dicen, del apoyo al PSOE. La oficina de la Junta Electoral Central reabre hoy después de que algunos recursos ya han sido rechazados. El Gobierno en funciones les reprocha que sigan alentando dudas sobre las garantías del proceso electoral. « Me parece una irresponsabilidad poner en cuestión el sistema electoral de nuestro país ». También han respondido varias juntas provinciales: aseguran que el recuento no guarda correspondencia con el voto.\n\nSegundo paso: solo un gobierno de coalición suma mayoría. Y hasta ahora, Vox no se había pronunciado. Sí lo ha hecho Disenso, la fundación y laboratorio de ideas de Vox que preside el propio Abascal. Disenso defiende que sí la habrá: « Una coalición —eso sí— bien entendida ». Relevante será también quién dará la réplica desde el PSOE el día de la investidura. La gestora de los socialistas ya trabaja en ello. Pasan los días, las negociaciones continúan y ninguna de las partes se pronuncia públicamente. Los de Abascal deciden si entran o se quedan fuera.\n\nErnest Urtasun, ministro de Cultura en funciones, ha anunciado que no formará parte del próximo ejecutivo. Sumar busca otros perfiles distintos de quienes lideraron el Gobierno de coalición. Seguirá, eso sí, en la dirección de los Comunes y Movimiento Sumar.\n\nEl Supremo confirma la absolución por la agresión sexual a una joven en el baño de una discoteca. Los magistrados no creen que ella mintiese, pero consideran que no existen pruebas suficientes que acrediten su relato.\n\nEl Barça ofreció a Alves el auditorio del Camp Nou para una rueda de prensa. Horas después, el club ha cambiado de idea.\n\nSalvo sorpresas, hoy termina la era Netanyahu y comienza un nuevo tiempo. Aunque el proyecto de Eisenkot no promete grandes cambios.\n\nY en deportes, dos a cuatro en casa del Arsenal, con doblete de Mbappé para liderar en Europa. Un partido que comenzaron en modo apisonadora. El Atlético dejó escapar los tres puntos con un empate a uno ante el PSV, después de ir mandando setenta minutos gracias a un gol de penalti de Grimaldo.\n\nY en el tiempo, hoy repetimos situación, con nieblas, frío, pero también calima en Canarias. Aumentarán las nubes en el Cantábrico. Nieblas en todo el interior. Persistirá en buena parte de la jornada en la meseta norte. En el sur, soleado. Alguna nube en el Mediterráneo. Las nieblas no se disiparán en la zona de Castilla y León.",
+    "summary": [
+      "Pedro Sánchez y Alberto Núñez Feijóo iniciarán el próximo lunes las reuniones para el traspaso de poderes, en un contexto donde el líder del PP busca conformar una mayoría suficiente para la investidura.",
+      "Vox ha judicializado el proceso de constitución de las Cortes mediante recursos contra el voto exterior, lo que ha paralizado temporalmente la entrega de credenciales a los diputados electos y generado críticas por parte del Gobierno en funciones.",
+      "En el seno de la coalición Sumar, Ernest Urtasun anuncia que no formará parte del próximo Ejecutivo, mientras la formación busca renovar sus perfiles ministeriales para la nueva legislatura.",
+      "El Tribunal Supremo ha confirmado la absolución en un caso de agresión sexual por falta de pruebas concluyentes, a pesar de no cuestionar la veracidad del testimonio de la víctima."
+    ],
+    "vocabulary": [
+      {
+        "term": "traspaso de poderes",
+        "translation": "passation de pouvoir",
+        "context": "se reunirán Pedro Sánchez y Alberto Núñez Feijóo para tratar los detalles del traspaso de poderes."
+      },
+      {
+        "term": "las urnas",
+        "translation": "les urnes / le scrutin",
+        "context": "Uno ha perdido en las urnas, otro ha ganado y tiene opciones de lograr una mayoría."
+      },
+      {
+        "term": "recoger sus credenciales",
+        "translation": "retirer son accréditation (parlementaire)",
+        "context": "Primer paso: que los diputados electos recojan sus credenciales y entreguen documentación."
+      },
+      {
+        "term": "gobierno en funciones",
+        "translation": "gouvernement chargé des affaires courantes",
+        "context": "El Gobierno en funciones les reprocha que sigan alentando dudas sobre las garantías del proceso electoral."
+      },
+      {
+        "term": "dar la réplica",
+        "translation": "donner la réplique / répondre (lors d'un débat)",
+        "context": "Relevante será también quién dará la réplica desde el PSOE el día de la investidura."
+      },
+      {
+        "term": "acreditar su relato",
+        "translation": "étayer son témoignage / prouver sa version des faits",
+        "context": "consideran que no existen pruebas suficientes que acrediten su relato."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17350698",
     "title": "Telediario 2 en 4' - 09/12/26",
     "date": "2026-12-09",

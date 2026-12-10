@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1796852796,
+  "last_archived_ts": 1796922861,
   "roster": [
     "Ambre",
     "Cédric",
@@ -75,23 +75,58 @@
         "ts": 1796852084,
         "date": "2026-12-09"
       }
+    },
+    "17304949": {
+      "Liam": {
+        "seen": true,
+        "ts": 10,
+        "date": "2026-11-07"
+      }
+    },
+    "17350698": {
+      "Liam": {
+        "seen": true,
+        "ts": 1796853709,
+        "date": "2026-12-09"
+      },
+      "Ambre": {
+        "seen": true,
+        "ts": 1796882761,
+        "date": "2026-12-10"
+      }
     }
   },
   "students": {
     "Ambre": {
-      "favorites": [],
+      "favorites": [
+        {
+          "term": "testar",
+          "translation": "sonder, évaluer",
+          "context": "Las consultas del rey para testar si Feijoo tiene apoyos para ser presidente.",
+          "date": "10/12/2026",
+          "ts": 1796915846
+        },
+        {
+          "term": "gestora",
+          "translation": "comité de direction provisoire",
+          "context": "Hoy se ha constituido la gestora que gobernará provisionalmente el PSOE.",
+          "date": "10/12/2026",
+          "ts": 1796915840
+        }
+      ],
       "favorites_deleted": {},
       "favorites_cleared_ts": 0,
       "dossiers": {},
       "dossiers_deleted": {},
       "dossier_items_deleted": {},
       "streak_dates": [
-        "2026-12-08"
+        "2026-12-08",
+        "2026-12-10"
       ],
-      "push_reminders": false,
-      "reminder_hour": "19:00",
-      "prefs_ts": 0,
-      "updated_at": 1796767717
+      "push_reminders": true,
+      "reminder_hour": "19:15",
+      "prefs_ts": 1796882739,
+      "updated_at": 1796915846
     },
     "Liam": {
       "favorites": [
@@ -292,7 +327,9 @@
           "ts": 1796851081
         }
       ],
-      "favorites_deleted": {},
+      "favorites_deleted": {
+        "cordón sanitario": 1796853428
+      },
       "favorites_cleared_ts": 0,
       "dossiers": {
         "Transicion democratica españa": [
@@ -302,17 +339,26 @@
             "date": "09.12.2026",
             "ts": 1796852024
           }
+        ],
+        "Subida de la extrema deracha": [
+          {
+            "text": "Le paysage politique européen est bouleversé par la percée de l'extrême droite en Allemagne, qui rompt le traditionnel cordon sanitaire et impose un durcissement des politiques migratoires.",
+            "source": "Telediario matinal en 4' - 09/12/2026",
+            "date": "09.12.2026",
+            "ts": 1796853451
+          }
         ]
       },
       "dossiers_deleted": {},
       "dossier_items_deleted": {},
       "streak_dates": [
+        "2026-11-07",
         "2026-12-09"
       ],
       "push_reminders": true,
       "reminder_hour": "19:00",
       "prefs_ts": 1796850240,
-      "updated_at": 1796852024
+      "updated_at": 1796853451
     }
   },
   "applied_op_ids": [
@@ -358,6 +404,24 @@
     "mxgn8edc-kzijvx",
     "mxgnavam-jo4wps",
     "mxgnc5fr-l7pm6g",
-    "mxgnc64j-46n11d"
+    "mxgnc64j-46n11d",
+    "mxh5hlcn-dnt14a",
+    "mxh5hlcn-bhc8lu",
+    "mxh5hlco-jdjva1",
+    "mxh5l7a3-hpj0qr",
+    "mxh5lnz7-3xw7ek",
+    "mxgo4vir-gthiwz",
+    "mxgo4yse-7ybrcr",
+    "mxgo5ggr-isstou",
+    "mxgoazxo-a08fwe",
+    "mxhak903-39ottc",
+    "mxhak903-qs6yzf",
+    "mxhak904-53a048",
+    "mxhbrr1e-95z9t7",
+    "mxhak929-yqw0yv",
+    "mxhozu4y-0pchzs",
+    "mxhpaohy-od899o",
+    "mxhpasko-tv9j5y",
+    "mxhqnvth-0rdwlp"
   ]
 }
