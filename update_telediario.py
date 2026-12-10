@@ -406,8 +406,60 @@ def parse_gemini_json(raw_text):
     return json.loads(text)
 
 
+FRENCH_ONLY_CHARS_RE = re.compile(r"[àâçèêëîïôùûüœæÀÂÇÈÊËÎÏÔÙÛŒÆ]")
+FRENCH_STOPWORDS_RE = re.compile(
+    r"\b(?:le|les|des|une|dans|avec|pour|est|sont|ont|qui|sur|par|aux|cette|cet|ces|chez|dont|"
+    r"très|après|être|fait|mais|ainsi|afin|lors|tandis|selon|depuis|contre|entre|vers|sous|sans|"
+    r"notamment|marquée|marqué|visant|envers|également|cependant|toutefois|auprès|devant)\b",
+    re.IGNORECASE,
+)
+SPANISH_STOPWORDS_RE = re.compile(
+    r"\b(?:el|los|las|del|una|unos|unas|por|para|con|como|sobre|ante|tras|según|hacia|desde|"
+    r"pero|también|además|está|están|han|sido|gobierno|españa|español|española|país|mientras|"
+    r"aunque|mediante|durante|hasta|donde|quien|quienes|cuya|cuyo|nuevo|nueva|nuevos|nuevas)\b",
+    re.IGNORECASE,
+)
+
+
+def is_summary_in_spanish(summary_list):
+    """
+    Vérifie que chaque point clé de 'summary' est bien rédigé en ESPAGNOL (et non en français).
+    Empêche définitivement les résumés en français de passer.
+    """
+    if not isinstance(summary_list, list) or not summary_list:
+        return False
+
+    full_text = " ".join(str(s or "") for s in summary_list)
+    if len(full_text.strip()) < 30:
+        return False
+
+    # 1. Diacritiques exclusivement français (absents de l'espagnol ; 'ü' est rare en espagnol donc exclu du test strict)
+    strict_fr_chars = re.findall(r"[àâçèêëîïôùûœæÀÂÇÈÊËÎÏÔÙÛŒÆ]", full_text)
+    fr_words = FRENCH_STOPWORDS_RE.findall(full_text)
+    es_words = SPANISH_STOPWORDS_RE.findall(full_text)
+
+    # Si plusieurs accents exclusivement français ou plus de mots français que d'espagnols -> rejet !
+    if len(strict_fr_chars) >= 3:
+        return False
+    if len(fr_words) >= 4 and len(fr_words) >= len(es_words):
+        return False
+
+    # Vérifier aussi point par point qu'aucun tiret individuel n'est en français
+    for item in summary_list:
+        txt = str(item or "")
+        item_fr_chars = re.findall(r"[àâçèêëîïôùûœæÀÂÇÈÊËÎÏÔÙÛŒÆ]", txt)
+        item_fr_words = FRENCH_STOPWORDS_RE.findall(txt)
+        item_es_words = SPANISH_STOPWORDS_RE.findall(txt)
+        if len(item_fr_chars) >= 2 and len(item_fr_words) > len(item_es_words):
+            return False
+        if len(item_fr_words) >= 4 and len(item_fr_words) > len(item_es_words):
+            return False
+
+    return len(es_words) >= 2
+
+
 def generate_ai_analysis(transcript, editorial_text, title, date, existing_labels):
-    """Génère le résumé et le lexique CPGE ainsi que le niveau d'importance via Gemini avec retries."""
+    """Génère le résumé (100 % en espagnol) et le lexique CPGE ainsi que le niveau d'importance via Gemini."""
     if not API_KEY:
         raise RuntimeError("GEMINI_API_KEY non définie dans l'environnement.")
 
@@ -415,59 +467,66 @@ def generate_ai_analysis(transcript, editorial_text, title, date, existing_label
 
     context_editorial = f"\nSynopsis éditorial RTVE (contexte complémentaire) :\n\"\"\"{editorial_text}\"\"\"\n" if editorial_text else ""
 
-    prompt = f"""Tu es un professeur agrégé d'espagnol en CPGE (classes préparatoires aux grandes écoles).
-Tu analyses la transcription intégrale mot-à-mot de cette édition du journal d'actualité RTVE « Telediario en 4 minutos » :
-- Titre : {title}
-- Date : {date}
+    base_prompt = f"""Eres un profesor agrégé de español en CPGE (classes préparatoires aux grandes écoles).
+Analizas la transcripción íntegra palabra por palabra de esta edición del telediario de RTVE « Telediario en 4 minutos »:
+- Título: {title}
+- Fecha: {date}
 {context_editorial}
-Transcription intégrale du journal :
+Transcripción íntegra del telediario:
 \"\"\"{transcript}\"\"\"
 
-Ta mission est de produire une ressource pédagogique d'actualité de haute qualité pour des étudiants de CPGE préparant les concours des grandes écoles.
-Génère STRICTEMENT un objet JSON valide (aucun commentaire, pas de balises markdown) ayant exactement cette structure :
+Tu misión es producir un recurso pedagógico de actualidad de alta calidad para estudiantes franceses de CPGE.
+Genera ESTRICTAMENTE un objeto JSON válido (sin comentarios ni bloques markdown) con exactamente esta estructura:
 {{
   "importance": "normal",
   "importance_label": "",
   "summary": [
-    "Premier point clé en espagnol d'actualité soutenu : fait marquant, acteurs et enjeux politiques ou économiques (2 à 3 phrases).",
-    "Deuxième point clé sur un autre sujet abordé...",
-    "Troisième point clé..."
+    "El Gobierno español impulsa una nueva medida clave en el Congreso, generando un intenso debate político sobre sus consecuencias institucionales y económicas.",
+    "En el ámbito internacional, los líderes europeos analizan las tensiones geopolíticas actuales y coordinan una respuesta común ante la crisis.",
+    "En el plano social y económico, los últimos indicadores muestran una evolución significativa que impacta directamente en los ciudadanos."
   ],
   "vocabulary": [
     {{
-      "term": "mot ou expression idiomatique en espagnol présent dans le journal",
-      "translation": "traduction précise en français adaptée au contexte concours CPGE",
-      "context": "phrase courte d'illustration extraite du journal"
+      "term": "mot ou expression idiomatique EN ESPAGNOL présent dans le journal",
+      "translation": "traduction précise EN FRANÇAIS adaptée aux concours CPGE",
+      "context": "frase corta de ilustración EN ESPAÑOL extraída del telediario"
     }}
   ]
 }}
 
-Consignes impératives :
+REGLAS ESTRICTAS DE IDIOMA (OBLIGATORIO):
+- 'summary': 3 a 4 puntos sintéticos (2 a 3 frases cada uno) REDACTADOS 100 % EN ESPAÑOL PERIODÍSTICO FORMAL. PROHIBIDO ESCRIBIR 'summary' EN FRANCÉS.
+- 'vocabulary[].term' y 'vocabulary[].context': 100 % EN ESPAÑOL.
+- 'vocabulary[].translation': EN FRANCÉS.
+- 'importance_label': EN FRANCÉS (solo si 'importance' es "important" o "major").
+
+Consignes de fond :
 1. 'importance' :
    - Mets "normal" pour la majorité des éditions quotidiennes (environ 75% des journaux).
    - Mets "important" (affiché en bleu) uniquement si l'édition annonce pour la première fois un fait politique, économique ou géopolitique notable.
    - Mets "major" (affiché en rouge, très rare) uniquement pour un choc historique exceptionnel (catastrophe nationale, démission d'un ministre de premier plan, bascule électorale historique).
 2. 'importance_label' :
    - Si 'importance' vaut "normal", laisse "".
-   - Si 'importance' vaut "important" ou "major", donne un intitulé très court et sobre en français (3 à 5 mots, SANS AUCUN EMOJI, ex: "Démission d'Óscar Puente", "Collision ferroviaire à Urda").
+   - Si 'importance' vaut "important" ou "major", donne un intitulé très court et sobre EN FRANÇAIS (3 à 5 mots, SANS AUCUN EMOJI, ex: "Démission d'Óscar Puente", "Collision ferroviaire à Urda").
    - Cet intitulé doit être STRICTEMENT UNIQUE et ne JAMAIS reprendre un sujet déjà étiqueté dans cette liste : [{forbidden_labels}]. Si l'événement principal a déjà été étiqueté dans une édition précédente, mets 'importance': "normal" et 'importance_label': "".
-3. 'summary' : 3 à 4 tirets synthétiques en espagnol journalistique soutenu.
+3. 'summary' : 3 à 4 tirets synthétiques STRICTEMENT EN ESPAGNOL (ESPAÑOL).
 4. 'vocabulary' : 5 à 7 termes ou tournures de niveau concours.
 """
 
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "temperature": 0.2,
-            "responseMimeType": "application/json"
-        }
-    }
-
     last_error = None
+    force_spanish_reminder = ""
     for model_name in GEMINI_MODELS:
         endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={API_KEY}"
         for attempt in range(1, MAX_RETRIES_PER_MODEL + 1):
             try:
+                prompt_text = base_prompt + force_spanish_reminder
+                payload = {
+                    "contents": [{"parts": [{"text": prompt_text}]}],
+                    "generationConfig": {
+                        "temperature": 0.2,
+                        "responseMimeType": "application/json"
+                    }
+                }
                 req = urllib.request.Request(
                     endpoint,
                     data=json.dumps(payload).encode("utf-8"),
@@ -483,6 +542,15 @@ Consignes impératives :
                     and isinstance(parsed.get("vocabulary"), list)
                     and len(parsed["vocabulary"]) > 0
                 ):
+                    if not is_summary_in_spanish(parsed["summary"]):
+                        last_error = f"[{model_name} tentative {attempt}] Résumé généré en français au lieu de l'espagnol, rejeté."
+                        print(f"    [!] {last_error}")
+                        force_spanish_reminder = (
+                            "\n\n¡ATENCIÓN CRÍTICA! Tu respuesta anterior tenía 'summary' en francés. "
+                            "ESCRIBE TODOS LOS ELEMENTOS DE 'summary' EXCLUSIVAMENTE EN ESPAÑOL (ni una sola frase en francés)."
+                        )
+                        time.sleep(1.5)
+                        continue
                     return parsed
             except Exception as e:
                 last_error = f"[{model_name} tentative {attempt}/{MAX_RETRIES_PER_MODEL}] {e}"
