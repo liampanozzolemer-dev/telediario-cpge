@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1796922861,
+  "last_archived_ts": 1796931462,
   "roster": [
     "Ambre",
     "Cédric",
@@ -126,7 +126,12 @@
       "push_reminders": true,
       "reminder_hour": "19:15",
       "prefs_ts": 1796882739,
-      "updated_at": 1796915846
+      "updated_at": 1796915846,
+      "sent_push_slots": [
+        "2026-12-10:19h15"
+      ],
+      "last_push_date": "2026-12-10",
+      "last_push_msg_text": "👻 N'oublie pas l'espagnol ou le fantôme de Mme Madrid viendra te hanter… Ta série de {streak} {jour} est en jeu !"
     },
     "Liam": {
       "favorites": [
@@ -358,7 +363,12 @@
       "push_reminders": true,
       "reminder_hour": "19:00",
       "prefs_ts": 1796850240,
-      "updated_at": 1796853451
+      "updated_at": 1796853451,
+      "sent_push_slots": [
+        "2026-12-10:19h15"
+      ],
+      "last_push_date": "2026-12-10",
+      "last_push_msg_text": "⏳ Plus que quelques heures avant minuit ! Ta série de {streak} {jour} compte sur toi. ¡Ánimo!"
     }
   },
   "applied_op_ids": [
