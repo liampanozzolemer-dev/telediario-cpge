@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1797014254,
+  "last_archived_ts": 1797025983,
   "roster": [
     "Ambre",
     "Cédric",
@@ -107,6 +107,25 @@
         "seen": true,
         "ts": 1796968590,
         "date": "2026-12-11"
+      },
+      "Liam": {
+        "seen": false,
+        "ts": 1797018865,
+        "date": "2026-12-11"
+      }
+    },
+    "17352831": {
+      "Liam": {
+        "seen": true,
+        "ts": 1797018775,
+        "date": "2026-12-11"
+      }
+    },
+    "17346459": {
+      "Liam": {
+        "seen": true,
+        "ts": 1797018941,
+        "date": "2026-12-11"
       }
     }
   },
@@ -150,6 +169,13 @@
     },
     "Liam": {
       "favorites": [
+        {
+          "term": "al frente de",
+          "translation": "à la tête de",
+          "context": "Es la primera mujer al frente de esta institución en tres siglos.",
+          "date": "11/12/2026",
+          "ts": 1797018752
+        },
         {
           "term": "no temblarle el pulso a alguien",
           "translation": "ne pas hésiter / ne pas trembler au moment de prendre une décision ferme",
@@ -367,6 +393,22 @@
             "date": "09.12.2026",
             "ts": 1796853451
           }
+        ],
+        "Sitio de la mujer en el mundo hispanico": [
+          {
+            "text": "La filóloga Inés Fernández-Ordóñez hace historia al ser elegida como la primera mujer directora de la Real Academia Española en sus tres siglos de existencia. Este nombramiento supone un hito simbólico para la institución, coincidiendo con un periodo de cambios en la representación de género en las altas esferas culturales.",
+            "source": "Telediario matinal en 4' - 11/12/2026",
+            "date": "11.12.2026",
+            "ts": 1797018847
+          }
+        ],
+        "Ee.uu": [
+          {
+            "text": "En el ámbito internacional, Estados Unidos ha ejecutado a Nidal Hasan mediante un pelotón de fusilamiento, siendo la primera aplicación de la pena capital por condena militar desde la Segunda Guerra Mundial.",
+            "source": "Telediario 2 en 4' - 05/12/26",
+            "date": "05.12.2026",
+            "ts": 1797018981
+          }
         ]
       },
       "dossiers_deleted": {},
@@ -374,12 +416,13 @@
       "streak_dates": [
         "2026-11-07",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ],
       "push_reminders": true,
       "reminder_hour": "19:00",
       "prefs_ts": 1796850240,
-      "updated_at": 1796931523,
+      "updated_at": 1797018981,
       "sent_push_slots": [
         "2026-12-11:07h55",
         "2026-12-11:19h15"
@@ -452,6 +495,16 @@
     "mxhqnvth-0rdwlp",
     "mxhymtne-izfaog",
     "mxhyomm4-2a07ib",
-    "mxikpam2-k446c9"
+    "mxikpam2-k446c9",
+    "mxjekf8h-gz9lmy",
+    "mxjekxkp-c91cfs",
+    "mxjem4p0-axx5hr",
+    "mxjemgnz-5z4mdn",
+    "mxjemqs8-9k1uxy",
+    "mxjemrkt-hvvglx",
+    "mxjemsqk-2m7s04",
+    "mxjemuuc-a2kgna",
+    "mxjeoh97-r9r6w6",
+    "mxjepcge-3crkhw"
   ]
 }
