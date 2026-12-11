@@ -1,5 +1,57 @@
 [
   {
+    "id": "17354688",
+    "title": "Telediario 2 en 4' - 11/12/26",
+    "date": "2026-12-11",
+    "date_label": "11.12.2026",
+    "duration": "04.14 min",
+    "url": "https://www.rtve.es/play/videos/telediario-2/2-4-minutos-11-12-26/17354688/",
+    "image": "https://img.rtve.es/v/17354688?w=800&amp;preview=1797022725814.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17354688.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17354688",
+    "transcript": "¿Qué tal? Muy buenas noches. La Audiencia Nacional suspende la extinción de la Fundación Francisco Franco y suspende también la retirada de una estatua del dictador en Tenerife. Ambas son medidas cautelares. La Audiencia atiende la petición de la Fundación franquista que recurrió la resolución del Ministerio de Cultura en la que ordenaba a la Abogacía del Estado iniciar los trámites para su desaparición en aplicación de la Ley de Memoria Democrática.\n\nY la Junta Electoral Central avala los resultados de las elecciones en Melilla y rechaza, por tanto, los recursos de PP y Vox que llegaron a plantear la repetición de elecciones por presuntas irregularidades. El PSOE ganó los comicios en la ciudad autónoma y se llevó el único diputado en juego. La Junta Electoral argumenta que no hay ningún indicio de irregularidad que afecte a ese resultado. Ahora el PP anuncia que acudirá a los tribunales.\n\nEs un día emocionante el que la gente viene y con muchísima ilusión para conocer el Congreso de los Diputados y para mí... Jornada de puertas abiertas en el Congreso con Armengol ejerciendo por última vez como presidenta de la Cámara. Cámara en la que siguen sin poder acreditarse todos los diputados. La Junta Electoral seguirá analizando mañana sábado las denuncias de los de Abascal.\n\nY Moncloa pedirá a Bruselas otro aplazamiento para esperar al nuevo gobierno. El lunes se deben prorrogar las sanciones a 68 dirigentes del chavismo, pero se levantan las sanciones a Delcy Rodríguez. El PP pidió al Ejecutivo en funciones que vote en contra. Moncloa replicó que era una decisión de consenso de la alta representante de la Unión Europea y dio dos opciones: pedir el retraso o votar favorablemente advirtiendo de que el futuro gobierno no está de acuerdo. Al final se ha pedido el retraso.\n\nY el exalcalde de Algeciras, que dimitió por denuncias de agresión, denuncia a su vez por extorsión a dos altos cargos del PP andaluz. Todos habían estado en el mismo partido. El exalcalde asegura que le ofrecieron no llevar la agresión sexual a la Fiscalía a cambio de que dimitiera. Y aporta sonidos como este: No sé si le he dicho que si me da unos días para no meterla en el sistema, me ha dicho que... que sí, que... que si ella no... que si no hay de... que si tú dimites no hay... no hay denuncia posible.\n\nEn Israel, el nuevo gobierno de Eisenkot empieza a tomar decisiones. Reinstaura el llamado arresto administrativo de judíos colonos en Cisjordania. Trata de frenar allí la ola de violencia contra los palestinos. Pero en Gaza nada ha cambiado. De hecho, el ejército israelí ha matado hoy a ocho personas en la Franja.\n\nHito histórico en el Hospital La Paz de Madrid con el trasplante de los dos pulmones de Julieta cuando tenía seis meses y que vivía hasta entonces conectada a una máquina por una rara alteración genética. El donante es un bebé de tres días, el caso más joven documentado en la literatura médica.\n\nY la de este viernes para muchos va a ser una noche larga. Bares y restaurantes viven ahora mismo el primer pico importante de cenas navideñas, sobre todo cenas de empresa. Andrea Vicente, ahí en la que tú estás, ¿paga o no paga el jefe?\n\nPues esa es la gran pregunta, pero en este restaurante nos dicen que hoy en el 80% de los casos quien paga es el jefe. Estamos aquí, como decimos, en un restaurante de Sant Cugat del Vallès donde hay 450 personas hoy de siete empresas distintas. Son muchos los restaurantes que cuelgan el cartel de completo. Este viernes es uno de los días con más cenas de empresa.",
+    "summary": [
+      "La Audiencia Nacional ha dictado medidas cautelares que suspenden temporalmente la extinción de la Fundación Francisco Franco y la retirada de una estatua del dictador en Tenerife. Esta decisión judicial atiende el recurso de la organización contra la resolución del Ministerio de Cultura, frenando de momento la aplicación de la Ley de Memoria Democrática.",
+      "La Junta Electoral Central ha ratificado los resultados de las elecciones en Melilla, rechazando las peticiones de repetición de los comicios presentadas por el PP y Vox. El organismo arbitral asegura que no existen indicios de irregularidades que alteren la victoria del PSOE en la ciudad autónoma, aunque la oposición ya ha anunciado que recurrirá a los tribunales.",
+      "En el plano internacional, el Gobierno español ha solicitado a Bruselas un aplazamiento en la decisión sobre las sanciones a dirigentes venezolanos para esperar a la formación del nuevo ejecutivo. Esta medida coincide con el levantamiento de las restricciones a Delcy Rodríguez, lo que ha provocado duras críticas por parte de la oposición parlamentaria.",
+      "En Israel, el nuevo gobierno liderado por Eisenkot ha comenzado a aplicar el arresto administrativo contra colonos judíos en Cisjordania para intentar frenar la violencia en la zona. Mientras tanto, en el ámbito científico, el Hospital La Paz de Madrid ha logrado un hito histórico al realizar un trasplante bipulmonar en un bebé de seis meses."
+    ],
+    "vocabulary": [
+      {
+        "term": "medidas cautelares",
+        "translation": "mesures conservatoires / mesures provisoires",
+        "context": "La Audiencia Nacional suspende la extinción de la Fundación Francisco Franco y suspende también la retirada de una estatua del dictador en Tenerife. Ambas son medidas cautelares."
+      },
+      {
+        "term": "avalar",
+        "translation": "cautionner / valider",
+        "context": "La Junta Electoral Central avala los resultados de las elecciones en Melilla y rechaza, por tanto, los recursos de PP y Vox."
+      },
+      {
+        "term": "comicios",
+        "translation": "élections / scrutin",
+        "context": "El PSOE ganó los comicios en la ciudad autónoma y se llevó el único diputado en juego."
+      },
+      {
+        "term": "ejecutivo en funciones",
+        "translation": "gouvernement démissionnaire / chargé des affaires courantes",
+        "context": "El PP pidió al Ejecutivo en funciones que vote en contra."
+      },
+      {
+        "term": "arresto administrativo",
+        "translation": "détention administrative",
+        "context": "Reinstaura el llamado arresto administrativo de judíos colonos en Cisjordania."
+      },
+      {
+        "term": "hito",
+        "translation": "jalon / tournant historique / prouesse",
+        "context": "Hito histórico en el Hospital La Paz de Madrid con el trasplante de los dos pulmones de Julieta."
+      }
+    ],
+    "importance": "important",
+    "importance_label": "Suspension de l'extinction de la Fondation Franco"
+  },
+  {
     "id": "17353891",
     "title": "Telediario 1 en 4' -  11/12/26",
     "date": "2026-12-11",

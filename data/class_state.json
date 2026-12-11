@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1797027901,
+  "last_archived_ts": 1797033501,
   "roster": [
     "Ambre",
     "Cédric",
@@ -126,6 +126,13 @@
         "seen": true,
         "ts": 1797018941,
         "date": "2026-12-11"
+      }
+    },
+    "17353891": {
+      "Valentin": {
+        "seen": true,
+        "ts": 1797031542,
+        "date": "2026-12-12"
       }
     }
   },
@@ -429,6 +436,21 @@
       ],
       "last_push_date": "2026-12-11",
       "last_push_msg_text": "🇪🇸 {streak} {jour} d'affilée au top, {name} ! Un petit Telediario en 4' aujourd'hui pour continuer sur ta lancée ?"
+    },
+    "Valentin": {
+      "favorites": [],
+      "favorites_deleted": {},
+      "favorites_cleared_ts": 0,
+      "dossiers": {},
+      "dossiers_deleted": {},
+      "dossier_items_deleted": {},
+      "streak_dates": [
+        "2026-12-12"
+      ],
+      "push_reminders": false,
+      "reminder_hour": "19:00",
+      "prefs_ts": 0,
+      "updated_at": 1797031542
     }
   },
   "applied_op_ids": [
@@ -505,6 +527,7 @@
     "mxjemsqk-2m7s04",
     "mxjemuuc-a2kgna",
     "mxjeoh97-r9r6w6",
-    "mxjepcge-3crkhw"
+    "mxjepcge-3crkhw",
+    "mxjm6k1h-sisl4k"
   ]
 }
