@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1796957437,
+  "last_archived_ts": 1796973634,
   "roster": [
     "Ambre",
     "Cédric",
@@ -101,6 +101,13 @@
         "ts": 1796931523,
         "date": "2026-12-10"
       }
+    },
+    "17352643": {
+      "Ambre": {
+        "seen": true,
+        "ts": 1796968590,
+        "date": "2026-12-11"
+      }
     }
   },
   "students": {
@@ -128,12 +135,13 @@
       "dossier_items_deleted": {},
       "streak_dates": [
         "2026-12-08",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ],
       "push_reminders": true,
       "reminder_hour": "19:15",
       "prefs_ts": 1796882739,
-      "updated_at": 1796915846,
+      "updated_at": 1796968590,
       "sent_push_slots": [
         "2026-12-10:19h15"
       ],
@@ -373,10 +381,10 @@
       "prefs_ts": 1796850240,
       "updated_at": 1796931523,
       "sent_push_slots": [
-        "2026-12-10:19h15"
+        "2026-12-11:07h55"
       ],
-      "last_push_date": "2026-12-10",
-      "last_push_msg_text": "⏰ Tic-tac, {name} ! Ta série de {streak} {jour} attend son Telediario quotidien. ¡No te rindas!"
+      "last_push_date": "2026-12-11",
+      "last_push_msg_text": "😱 Tu n'es quand même pas en train de laisser tomber Mme Madrid… Si ? Sauve ta série de {streak} {jour} en 4 minutes !"
     }
   },
   "applied_op_ids": [
@@ -442,6 +450,7 @@
     "mxhpasko-tv9j5y",
     "mxhqnvth-0rdwlp",
     "mxhymtne-izfaog",
-    "mxhyomm4-2a07ib"
+    "mxhyomm4-2a07ib",
+    "mxikpam2-k446c9"
   ]
 }

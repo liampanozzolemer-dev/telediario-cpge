@@ -1,5 +1,62 @@
 [
   {
+    "id": "17352831",
+    "title": "Telediario matinal en 4' - 11/12/2026",
+    "date": "2026-12-11",
+    "date_label": "11.12.2026",
+    "duration": "03.21 min",
+    "url": "https://www.rtve.es/play/videos/telediario-matinal/telediario-matinal-4-minutos-11-12-2026/17352831/",
+    "image": "https://img.rtve.es/v/17352831?w=800&amp;preview=01796935244161.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17352831.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17352831",
+    "transcript": "Gadi Eisenkot es ya primer ministro de Israel y pone fin a la etapa de Netanyahu que ha gobernado durante 19 años de las últimas tres décadas. Eisenkot tendrá que mantener el equilibrio sobre una frágil mayoría de seis partidos para, veremos, si demuestra o no si esta nueva etapa es también una nueva forma de gobernar su país.\n\nSeis de la mañana, cinco en Canarias. ¿Qué tal? Muy buenos días. Partido Popular y Vox otra vez con dos comunicados idénticos aseguran que siguen negociando y que van, afirman, en la dirección correcta, hablando de un entendimiento total.\n\nPlantean tumbar la ley de memoria democrática, también la ley de amnistía y quieren auditar las cuentas públicas. Todo mientras Bruselas aplazaba, tras la petición de Pedro Sánchez, el Consejo Europeo que tiene que aprobar los presupuestos comunitarios hasta el próximo mes de enero. La posición de España, por tanto, ya en esa fecha la tendrá que defender en esa reunión el próximo presidente del Gobierno.\n\nAquí sigue paralizado el proceso de acreditación de los diputados. La Junta Electoral Central se reúne esta mañana para analizar los recursos de Vox por el voto exterior. Examinará también la queja conjunta de populares y de los de Abascal por los resultados en Melilla.\n\nLluvias en el Cantábrico y viento fuerte en el nordeste para comenzar el fin de semana, Lluís. Ya se han superado los 100 kilómetros por hora en el norte de Castellón. Avisos activos precisamente en esa zona, en Tarragona, también en puntos de Aragón por esos vientos que en algunos casos, como decimos, superan los 100 kilómetros por hora. Atención también a la calima en Canarias, a las temperaturas bajas y a la niebla que seguirá presente especialmente en la meseta norte. Por lo tanto, un viernes marcado, sin duda, por ese cambio de tiempo que nos dejará lluvias débiles en el Cantábrico, cota de nieve de unos 1600 metros, calima en Canarias, cielos despejados en el resto, viento fuerte y el fin de semana más tranquilo pero con temperaturas bajas.\n\nLa filóloga Inés Fernández-Ordóñez será la nueva directora de la Real Academia Española. Dice ser consciente del valor simbólico de su elección. Es la primera mujer al frente de esta institución en tres siglos.\n\nY en deportes, el fútbol español vuelve a brillar, esta vez gracias a la sub-17, Joaquín. Así es, Álex, porque gracias a la selección sub-17 vamos a ver una nueva final de un mundial de fútbol.\n\nLos de David Cubillo se han impuesto a Senegal en los penaltis decisivos, como en el partido de cuartos, y jugarán ante Italia por lograr la primera estrella en esta categoría.\n\nY en Europa, victoria de la Real Sociedad anoche por 3 a 2 al Turreense portugués para coger aire. Empate a uno entre Olympique de Marsella y Celta de Vigo, que complica a los de Giráldez su clasificación. Y en Conference, primer triunfo del Getafe ante el Inter Escaldes por 4 a 1.",
+    "summary": [
+      "Gadi Eisenkot asume la jefatura del Gobierno en Israel, poniendo fin a casi dos décadas de mandato de Benjamín Netanyahu. El nuevo primer ministro lidera una coalición heterogénea de seis partidos, enfrentando el reto de mantener la estabilidad institucional en un escenario político fragmentado.",
+      "En España, el Partido Popular y Vox avanzan en sus negociaciones para alcanzar un acuerdo de gobierno, centrando sus prioridades en la derogación de la Ley de Memoria Democrática y la Ley de Amnistía. Mientras tanto, la Junta Electoral Central analiza las impugnaciones presentadas por el voto exterior y los resultados en Melilla.",
+      "En el ámbito europeo, Bruselas ha aplazado el Consejo Europeo para la aprobación de los presupuestos comunitarios a petición de Pedro Sánchez. Esta decisión implica que la defensa de los intereses de España en dicha reunión recaerá sobre el próximo presidente del Gobierno, en un contexto de parálisis en la acreditación de diputados.",
+      "La filóloga Inés Fernández-Ordóñez hace historia al ser elegida como la primera mujer directora de la Real Academia Española en sus tres siglos de existencia. Este nombramiento supone un hito simbólico para la institución, coincidiendo con un periodo de cambios en la representación de género en las altas esferas culturales."
+    ],
+    "vocabulary": [
+      {
+        "term": "poner fin a",
+        "translation": "mettre fin à",
+        "context": "Gadi Eisenkot es ya primer ministro de Israel y pone fin a la etapa de Netanyahu."
+      },
+      {
+        "term": "mantener el equilibrio",
+        "translation": "maintenir l'équilibre",
+        "context": "Eisenkot tendrá que mantener el equilibrio sobre una frágil mayoría de seis partidos."
+      },
+      {
+        "term": "tumbar una ley",
+        "translation": "abroger / faire tomber une loi",
+        "context": "Plantean tumbar la ley de memoria democrática, también la ley de amnistía."
+      },
+      {
+        "term": "auditar las cuentas",
+        "translation": "auditer les comptes",
+        "context": "Quieren auditar las cuentas públicas."
+      },
+      {
+        "term": "voto exterior",
+        "translation": "vote des expatriés / vote de l'étranger",
+        "context": "La Junta Electoral Central se reúne esta mañana para analizar los recursos de Vox por el voto exterior."
+      },
+      {
+        "term": "al frente de",
+        "translation": "à la tête de",
+        "context": "Es la primera mujer al frente de esta institución en tres siglos."
+      },
+      {
+        "term": "coger aire",
+        "translation": "reprendre son souffle / se donner de l'air",
+        "context": "Victoria de la Real Sociedad anoche por 3 a 2 al Turreense portugués para coger aire."
+      }
+    ],
+    "importance": "important",
+    "importance_label": "Gadi Eisenkot, Premier ministre d'Israël"
+  },
+  {
     "id": "17352643",
     "title": "Telediario 2 en 4' - 10/12/26",
     "date": "2026-12-10",
