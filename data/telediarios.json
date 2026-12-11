@@ -1,5 +1,57 @@
 [
   {
+    "id": "17353891",
+    "title": "Telediario 1 en 4' -  11/12/26",
+    "date": "2026-12-11",
+    "date_label": "11.12.2026",
+    "duration": "03.58 min",
+    "url": "https://www.rtve.es/play/videos/telediario-1/1-4-minutos-11-12-26/17353891/",
+    "image": "https://img.rtve.es/v/17353891?w=800&amp;preview=1796998776546.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17353891.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17353891",
+    "transcript": "¡Qué guapa está! Hola.\n\nJulieta tiene apenas 9 meses y ahora ya por fin respira por sí sola. Y lo hace gracias a un prodigio de la medicina: un trasplante de los pulmones más pequeños del mundo, apenas 8 centímetros. Lo han conseguido en el Hospital de La Paz en Madrid después de 4 meses de angustia en los que médicos y padres llegaron a pensar que perderían a la pequeña. Nos llegamos incluso a despedir de ella en varias ocasiones porque pensábamos que la niña se moría. Sentarte a verla respirar es hipnótico. Podemos decir que damos esperanza a muchas más familias.\n\nHola, ¿qué tal? Muy buenas tardes. Vox dice que las negociaciones con el PP avanzan de manera adecuada, pero el acuerdo está todavía lejos. El hermetismo sigue siendo absoluto, pero en público los de Abascal presionan al PP con la migración y las deportaciones. Si una persona que es de fuera necesita recibir ayudas públicas para subsistir, esa persona lo que deberá hacer es regresar a su país. Política migratoria es... no se resuelve, no responde a una varita mágica. Es un fenómeno extraordinariamente complejo que ha venido para quedarse. El PP tiene un auténtico reto en España que es civilizar muchas de las propuestas de Vox.\n\nDe momento el primer pacto entre Feijóo y Abascal será para ver quién preside el Congreso. Hoy Francina Armengol ha abierto por última vez como presidenta las puertas de la Cámara a los ciudadanos. El día 23 dejará el cargo cuando se constituyan las Cortes.\n\nY allí en el Congreso los nuevos diputados siguen presentando a cuentagotas sus credenciales. Hoy solo unos pocos han ido a la Cámara. La mayoría está a la espera de que la Junta Electoral resuelva los recursos de Vox contra el voto exterior. Macarena Bartolomé. Ya han echado para atrás una docena de esos recursos por estar fuera de plazo. Mañana se volverán a reunir para estudiar la treintena que queda y que sí se presentaron a tiempo. La Junta Electoral Central, además, ha rechazado el recurso de Vox que pedía repetir las elecciones en Melilla.\n\nEl nuevo primer ministro de Israel, Gadi Eisenkot, ya ha reunido a su gobierno y ha tomado las primeras decisiones. Ha nombrado a su gabinete de seguridad que va a decidir la estrategia militar y ha hablado ya con Donald Trump. Marc Campdelacreu. Sí, y eso dice mucho de lo que es ahora mismo Israel. Eisenkot por un lado ya tiene un núcleo duro para tomar decisiones de emergencia si se reactiva una guerra y prioriza mejorar relaciones con su gran aliado, con Estados Unidos.\n\nNúñez Feijóo, por cierto, ha felicitado ya a Eisenkot y promete abrir una nueva etapa en las relaciones de España con Israel. Y ha pedido a Sánchez que en el Consejo Europeo de Asuntos Exteriores España vote en contra de levantar las sanciones a la presidenta encargada de Venezuela, Delcy Rodríguez.\n\nY hoy es viernes y no busquen mesas en los restaurantes porque está todo lleno. Es el día de las grandes comidas y cenas de empresa. De media nos vamos a gastar unos 30 euros sin contar la bebida. Se nota en la reserva de los restaurantes que estamos en la semana grande de las cenas de empresa. Una celebración que busca nuevas fórmulas para alargar esta sobremesa.\n\nY ha muerto Don McLean, el hombre que cantó al fin del sueño americano. So bye-bye, Miss American Pie. Su American Pie se convirtió en todo un himno y pervive todavía hoy más de medio siglo después. El tema de ocho minutos de duración está repleto de imágenes crípticas.",
+    "summary": [
+      "Hito en la medicina pediátrica española: el Hospital de La Paz en Madrid realiza con éxito un trasplante de pulmones de tan solo ocho centímetros a una lactante de nueve meses, tras cuatro meses de extrema gravedad.",
+      "En el plano político, Vox y el Partido Popular mantienen negociaciones discretas para la Mesa del Congreso, marcadas por la presión de la formación de Abascal en materia migratoria y la exigencia de repatriaciones.",
+      "La actualidad internacional destaca la formación del nuevo gabinete de seguridad en Israel bajo el mando de Gadi Eisenkot, mientras la oposición española insta al Gobierno a mantener las sanciones europeas contra la administración venezolana.",
+      "La sociedad española inicia la temporada de cenas de empresa con una alta ocupación en el sector de la restauración, en una jornada marcada también por el fallecimiento del cantautor estadounidense Don McLean."
+    ],
+    "vocabulary": [
+      {
+        "term": "A cuentagotas",
+        "translation": "Au compte-gouttes",
+        "context": "En el Congreso los nuevos diputados siguen presentando a cuentagotas sus credenciales."
+      },
+      {
+        "term": "Hermetismo",
+        "translation": "Secret absolu / mutisme",
+        "context": "El hermetismo sigue siendo absoluto, pero en público los de Abascal presionan al PP."
+      },
+      {
+        "term": "Echar para atrás",
+        "translation": "Rejeter / repousser",
+        "context": "Ya han echado para atrás una docena de esos recursos por estar fuera de plazo."
+      },
+      {
+        "term": "Núcleo duro",
+        "translation": "Noyau dur",
+        "context": "Eisenkot por un lado ya tiene un núcleo duro para tomar decisiones de emergencia."
+      },
+      {
+        "term": "Sobremesa",
+        "translation": "Fin de repas (moment passé à table après avoir mangé)",
+        "context": "Una celebración que busca nuevas fórmulas para alargar esta sobremesa."
+      },
+      {
+        "term": "Varita mágica",
+        "translation": "Baguette magique",
+        "context": "Política migratoria es... no se resuelve, no responde a una varita mágica."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17352831",
     "title": "Telediario matinal en 4' - 11/12/2026",
     "date": "2026-12-11",

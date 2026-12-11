@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1796987494,
+  "last_archived_ts": 1797014254,
   "roster": [
     "Ambre",
     "Cédric",
@@ -381,10 +381,11 @@
       "prefs_ts": 1796850240,
       "updated_at": 1796931523,
       "sent_push_slots": [
-        "2026-12-11:07h55"
+        "2026-12-11:07h55",
+        "2026-12-11:19h15"
       ],
       "last_push_date": "2026-12-11",
-      "last_push_msg_text": "😱 Tu n'es quand même pas en train de laisser tomber Mme Madrid… Si ? Sauve ta série de {streak} {jour} en 4 minutes !"
+      "last_push_msg_text": "🇪🇸 {streak} {jour} d'affilée au top, {name} ! Un petit Telediario en 4' aujourd'hui pour continuer sur ta lancée ?"
     }
   },
   "applied_op_ids": [
