@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1797043528,
+  "last_archived_ts": 1797059750,
   "roster": [
     "Ambre",
     "Cédric",
@@ -169,10 +169,10 @@
       "prefs_ts": 1796882739,
       "updated_at": 1796968590,
       "sent_push_slots": [
-        "2026-12-10:19h15"
+        "2026-12-12:07h55"
       ],
-      "last_push_date": "2026-12-10",
-      "last_push_msg_text": "⏰ Tic-tac, {name} ! Ta série de {streak} {jour} attend son Telediario quotidien. ¡No te rindas!"
+      "last_push_date": "2026-12-12",
+      "last_push_msg_text": "🕵️‍♀️ Mme Madrid a un sixième sens pour savoir qui a raté son Telediario… Ne brise pas ta série de {streak} {jour}, {name} !"
     },
     "Liam": {
       "favorites": [
@@ -431,11 +431,10 @@
       "prefs_ts": 1796850240,
       "updated_at": 1797018981,
       "sent_push_slots": [
-        "2026-12-11:07h55",
-        "2026-12-11:19h15"
+        "2026-12-12:07h55"
       ],
-      "last_push_date": "2026-12-11",
-      "last_push_msg_text": "🇪🇸 {streak} {jour} d'affilée au top, {name} ! Un petit Telediario en 4' aujourd'hui pour continuer sur ta lancée ?"
+      "last_push_date": "2026-12-12",
+      "last_push_msg_text": "🎒 7h55 ! Juste le temps d'un Telediario en 4' avant la sonnerie pour sécuriser tes {streak} {jour} de série !"
     },
     "Valentin": {
       "favorites": [],
