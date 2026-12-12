@@ -11,6 +11,7 @@ import sys
 import tempfile
 import time
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
 # Clé API Gemini (récupérée de manière sécurisée depuis les variables d'environnement / GitHub Secrets)
 API_KEY = os.environ.get("GEMINI_API_KEY", "")
@@ -23,6 +24,44 @@ RECENT_FILE = os.path.join(DATA_DIR, "recent.json")
 INDEX_FILE = os.path.join(DATA_DIR, "index.json")
 CLASS_STATE_FILE = os.path.join(DATA_DIR, "class_state.json")
 CLASS_STATE_JS_FILE = os.path.join(DATA_DIR, "class_state.js")
+MONTHLY_PACK_LATEST_FILE = os.path.join(DATA_DIR, "monthly_pack_latest.json")
+MONTHLY_PACK_LATEST_JS_FILE = os.path.join(DATA_DIR, "monthly_pack_latest.js")
+MONTHLY_PACKS_ARCHIVE_FILE = os.path.join(DATA_DIR, "monthly_packs.json")
+
+PARIS_TZ = ZoneInfo("Europe/Paris")
+FIRST_AUTO_MONTHLY_PACK = "2026-12"  # 1er bilan auto généré dès le 1er janvier 2027 (bilan décembre 2026)
+
+FRENCH_MONTH_NAMES = {
+    1: "Janvier", 2: "Février", 3: "Mars", 4: "Avril",
+    5: "Mai", 6: "Juin", 7: "Juillet", 8: "Août",
+    9: "Septembre", 10: "Octobre", 11: "Novembre", 12: "Décembre",
+}
+
+# Éléments déjà offerts dans le Cadeau de Noël (exclus automatiquement du bilan de décembre 2026 pour éviter toute redite)
+CHRISTMAS_PACK_EXCLUDED_TEXTS = {
+    "Carles Puigdemont regresa a Cataluña tras nueve años de estancia en Waterloo, Bélgica, acogiéndose a la ley de amnistía. Su retorno marca un hito en la política nacional, culminando con un recibimiento institucional en el Parlament tras haber huido para evitar el juicio por el 'procés'.",
+    "La Junta Electoral Central ha ratificado los resultados de las elecciones en Melilla, rechazando las peticiones de repetición de los comicios presentadas por el PP y Vox. El organismo arbitral asegura que no existen indicios de irregularidades que alteren la victoria del PSOE en la ciudad autónoma, aunque la oposición ya ha anunciado que recurrirá a los tribunales.",
+    "En España, el Partido Popular y Vox avanzan en sus negociaciones para alcanzar un acuerdo de gobierno, centrando sus prioridades en la derogación de la Ley de Memoria Democrática y la Ley de Amnistía. Mientras tanto, la Junta Electoral Central analiza las impugnaciones presentadas por el voto exterior y los resultados en Melilla.",
+    "Pedro Sánchez y Alberto Núñez Feijóo iniciarán el próximo lunes las reuniones para el traspaso de poderes, en un contexto donde el líder del PP busca conformar una mayoría suficiente para la investidura.",
+    "El líder del PP, Alberto Núñez Feijóo, ha remitido al Gobierno en funciones un pliego de 93 exigencias para la transición de poderes, una iniciativa que Moncloa ha desestimado apelando al marco legal vigente.",
+    "El PSOE ha culminado su Comité Federal con la elección unánime de una gestora presidida por Francina Armengol, marcando una nueva etapa de reorganización interna tras la reciente crisis política.",
+    "La Audiencia Nacional ha dictado medidas cautelares que suspenden temporalmente la extinción de la Fundación Francisco Franco y la retirada de una estatua del dictador en Tenerife, frenando de momento la aplicación de la Ley de Memoria Democrática.",
+    "La Real Academia Española vive un hito histórico con la elección de Inés Fernández-Ordóñez como su primera directora tras tres siglos de existencia, superando en la votación a Juan Luis Cebrián.",
+    "En el ámbito europeo, Bruselas ha aplazado el Consejo Europeo para la aprobación de los presupuestos comunitarios a petición de Pedro Sánchez, permitiendo que el próximo presidente del Gobierno represente a España en dicha reunión.",
+    "La Unión Europea acelera los trámites para la creación del euro digital, buscando reducir la dependencia financiera de las infraestructuras de pago estadounidenses.",
+    "La ultraderecha alemana (AfD) ha logrado un hito histórico al alcanzar el gobierno en la región de Sajonia-Anhalt, marcando un precedente inédito desde la Segunda Guerra Mundial.",
+    "En el ámbito internacional, destaca el anuncio de Donald Trump sobre un alto el fuego navideño en Ucrania acordado con Vladímir Putin.",
+    "Gadi Eisenkot asume la jefatura del Gobierno en Israel, poniendo fin a casi dos décadas de mandato de Benjamín Netanyahu al frente de una coalición heterogénea de seis partidos.",
+    "El Gobierno español ha solicitado a Bruselas un aplazamiento en la decisión sobre las sanciones a dirigentes venezolanos para esperar a la formación del nuevo ejecutivo, provocando duras críticas de la oposición.",
+}
+
+CHRISTMAS_PACK_EXCLUDED_TERMS = {
+    "tumbar una ley", "impugnar", "la hoja de ruta", "una gestora",
+    "el traspaso de poderes", "medidas cautelares", "el voto exterior",
+    "al frente de", "velar por", "actuar con contundencia",
+    "pasar a disposición judicial", "poner en evidencia", "a la deriva",
+    "los aranceles", "salir adelante",
+}
 
 RECENT_EPISODES_LIMIT = 15
 CLASS_SYNC_TOPIC = "telediario_cpge_2026_class_tracker_v1"
@@ -728,6 +767,7 @@ def default_class_state():
         "views": {},
         "students": {},
         "applied_op_ids": [],
+        "notified_monthly_packs": [],
     }
 
 
@@ -749,6 +789,10 @@ def load_class_state():
                     state["students"] = raw["students"]
                 if isinstance(raw.get("applied_op_ids"), list):
                     state["applied_op_ids"] = [str(x) for x in raw["applied_op_ids"]][-MAX_APPLIED_OP_IDS:]
+                if isinstance(raw.get("notified_monthly_packs"), list):
+                    state["notified_monthly_packs"] = list(dict.fromkeys(
+                        str(x).strip() for x in raw["notified_monthly_packs"] if str(x).strip()
+                    ))
         except Exception as e:
             print(f"[!] Erreur lecture {CLASS_STATE_FILE} : {e}")
     return state
@@ -992,6 +1036,40 @@ def apply_single_op(state, payload, fallback_student="", msg_time=0):
         record_op_id(state, op_id)
         return changed
 
+    # --- Format v2 : dos_rename (renommage ou fusion de dossier existant) ---
+    if op == "dos_rename" and student:
+        old_name = str(payload.get("old_name", "")).strip()
+        new_name = str(payload.get("new_name", "")).strip()
+        if old_name and new_name and old_name != new_name:
+            bucket = ensure_student_bucket(state, student)
+            prev_old_del = int(bucket["dossiers_deleted"].get(old_name, 0) or 0)
+            if ts >= prev_old_del and old_name in bucket["dossiers"]:
+                old_items = bucket["dossiers"].get(old_name) or []
+                moving = [it for it in old_items if int(it.get("ts", 0) or 0) <= ts]
+                kept_newer = [it for it in old_items if int(it.get("ts", 0) or 0) > ts]
+                if moving:
+                    target_list = bucket["dossiers"].setdefault(new_name, [])
+                    existing_texts = {str(x.get("text", "")).strip() for x in target_list}
+                    for it in moving:
+                        txt = str(it.get("text", "")).strip()
+                        if not txt or txt in existing_texts:
+                            continue
+                        new_entry = dict(it)
+                        new_entry["text"] = txt
+                        new_entry["ts"] = max(int(it.get("ts", 0) or 0), ts)
+                        target_list.append(new_entry)
+                        existing_texts.add(txt)
+                    target_list.sort(key=lambda x: int(x.get("ts", 0) or 0), reverse=True)
+                bucket["dossiers_deleted"][old_name] = max(prev_old_del, ts)
+                if kept_newer:
+                    bucket["dossiers"][old_name] = kept_newer
+                else:
+                    bucket["dossiers"].pop(old_name, None)
+                bucket["updated_at"] = max(int(bucket.get("updated_at", 0)), ts)
+                changed = True
+        record_op_id(state, op_id)
+        return changed
+
     # --- Format v2 : streak_add ---
     if op == "streak_add" and student:
         dates = payload.get("dates")
@@ -1145,8 +1223,373 @@ def sync_permanent_class_state():
     return state
 
 
+# =============================================================================
+# BILAN MENSUEL AUTOMATIQUE « AU CAS OÙ VOUS L'AURIEZ MANQUÉ… » (1ER DU MOIS)
+# =============================================================================
+
+def format_month_label_fr(month_key):
+    """Transforme '2026-12' en 'Décembre 2026'."""
+    m = re.match(r"^(\d{4})-(\d{2})$", str(month_key or "").strip())
+    if not m:
+        return str(month_key or "")
+    year, month_num = int(m.group(1)), int(m.group(2))
+    return f"{FRENCH_MONTH_NAMES.get(month_num, str(month_num))} {year}"
+
+
+def previous_month_key(now_dt=None):
+    """Retourne 'YYYY-MM' du mois précédent (heure de Paris)."""
+    dt = now_dt or datetime.now(PARIS_TZ)
+    if dt.month == 1:
+        return f"{dt.year - 1:04d}-12"
+    return f"{dt.year:04d}-{dt.month - 1:02d}"
+
+
+def load_monthly_packs_archive():
+    if os.path.exists(MONTHLY_PACKS_ARCHIVE_FILE):
+        try:
+            with open(MONTHLY_PACKS_ARCHIVE_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if isinstance(data, dict):
+                return data
+        except Exception as e:
+            print(f"[!] Erreur lecture {MONTHLY_PACKS_ARCHIVE_FILE} : {e}")
+    return {}
+
+
+def write_monthly_pack_outputs(pack, archive=None):
+    """Écrit data/monthly_pack_latest.json, data/monthly_pack_latest.js et l'archive data/monthly_packs.json."""
+    os.makedirs(DATA_DIR, exist_ok=True)
+    packs_map = dict(archive if isinstance(archive, dict) else load_monthly_packs_archive())
+    month_key = pack.get("month")
+    if month_key:
+        packs_map[month_key] = pack
+
+    with open(MONTHLY_PACKS_ARCHIVE_FILE, "w", encoding="utf-8") as f:
+        json.dump(packs_map, f, ensure_ascii=False, indent=2)
+
+    with open(MONTHLY_PACK_LATEST_FILE, "w", encoding="utf-8") as f:
+        json.dump(pack, f, ensure_ascii=False, indent=2)
+
+    with open(MONTHLY_PACK_LATEST_JS_FILE, "w", encoding="utf-8") as f:
+        f.write("window.TELEDIARIO_MONTHLY_PACK = ")
+        json.dump(pack, f, ensure_ascii=False)
+        f.write(";\n")
+
+
+def build_month_candidate_catalog(all_episodes_sorted, month_key):
+    """
+    Construit le catalogue numéroté des vraies actualités (summary) et mots de vocabulaire
+    du mois month_key (triés du plus récent au plus ancien), en excluant les doublons
+    et, pour 2026-12, les éléments déjà offerts dans le Cadeau de Noël.
+    """
+    exclude_christmas = (month_key == "2026-12")
+    news_items = []
+    seen_texts = set()
+    vocab_items = []
+    seen_terms = set()
+
+    month_eps = [
+        ep for ep in all_episodes_sorted
+        if str(ep.get("date") or "").startswith(f"{month_key}-")
+    ]
+
+    for ep in month_eps:
+        ep_id = str(ep.get("id") or "")
+        date_iso = str(ep.get("date") or "")
+        date_label = str(ep.get("date_label") or date_iso)
+        ep_title = str(ep.get("title") or "").strip()
+
+        summary_list = ep.get("summary") or []
+        if isinstance(summary_list, list):
+            for raw_txt in summary_list:
+                txt = str(raw_txt or "").strip()
+                if len(txt) < 35:
+                    continue
+                if exclude_christmas and txt in CHRISTMAS_PACK_EXCLUDED_TEXTS:
+                    continue
+                # Éviter d'inclure un éventuel ancien résumé en français
+                if not is_summary_in_spanish([txt]):
+                    continue
+                if txt in seen_texts:
+                    continue
+                seen_texts.add(txt)
+                news_items.append({
+                    "ref": len(news_items) + 1,
+                    "ep_id": ep_id,
+                    "date_iso": date_iso,
+                    "date": date_label,
+                    "source": ep_title,
+                    "text": txt,
+                })
+
+        vocab_list = ep.get("vocabulary") or []
+        if isinstance(vocab_list, list):
+            for v in vocab_list:
+                if not isinstance(v, dict):
+                    continue
+                term = str(v.get("term") or "").strip()
+                translation = str(v.get("translation") or "").strip()
+                context = str(v.get("context") or "").strip()
+                tkey = term.lower()
+                if not term or not translation:
+                    continue
+                if exclude_christmas and tkey in CHRISTMAS_PACK_EXCLUDED_TERMS:
+                    continue
+                if tkey in seen_terms:
+                    continue
+                seen_terms.add(tkey)
+                vocab_items.append({
+                    "vref": len(vocab_items) + 1,
+                    "term": term,
+                    "translation": translation,
+                    "context": context,
+                })
+
+    return month_eps, news_items, vocab_items
+
+
+def generate_monthly_recap_pack(all_episodes_sorted, month_key):
+    """
+    Génère via Gemini le pack mensuel « Au cas où vous l'auriez manqué… » :
+      - Exactement 3 dossiers thématiques (titres EN ESPAGNOL, mots-clés bilingues ES+FR)
+      - 2 à 8 vraies actualités EN ESPAGNOL tirées mot pour mot des Telediarios du mois,
+        triées par ordre chronologique décroissant (dernière actu en premier)
+      - 8 à 10 mots clés incontournables du mois
+    """
+    if not API_KEY:
+        raise RuntimeError("GEMINI_API_KEY non définie pour la génération du bilan mensuel.")
+
+    month_eps, news_items, vocab_items = build_month_candidate_catalog(all_episodes_sorted, month_key)
+    if len(month_eps) < 3 or len(news_items) < 6:
+        print(f"[SKIP] Pas assez d'éditions/infos espagnoles pour {month_key} ({len(month_eps)} éditions, {len(news_items)} infos).")
+        return None
+
+    news_by_ref = {it["ref"]: it for it in news_items}
+    vocab_by_ref = {v["vref"]: v for v in vocab_items}
+
+    # Limiter proprement la taille du catalogue si un mois dépasse 450 items
+    capped_news = news_items[:420]
+    capped_vocab = vocab_items[:280]
+
+    news_lines = "\n".join(
+        f"[#{it['ref']} | {it['date']} | {it['source']}] {it['text']}"
+        for it in capped_news
+    )
+    vocab_lines = "\n".join(
+        f"[V{v['vref']}] {v['term']} -> {v['translation']} ({v['context']})"
+        for v in capped_vocab
+    )
+    month_label_fr = format_month_label_fr(month_key)
+
+    prompt = f"""Eres un profesor agrégé de español en CPGE (classes préparatoires aux grandes écoles).
+Debes crear el resumen mensual de actualidad « Au cas où vous l'auriez manqué… » del mes de {month_label_fr} ({month_key}) a partir EXCLUSIVAMENTE de las noticias reales y el léxico real extraídos de los Telediarios de RTVE de ese mes.
+
+NOTICIAS REALES DEL MES (ordenadas de la más reciente a la más antigua):
+{news_lines}
+
+LÉXICO REAL DEL MES:
+{vocab_lines}
+
+Genera ESTRICTAMENTE un objeto JSON válido (sin markdown ni comentarios) con exactamente esta estructura:
+{{
+  "dossiers": [
+    {{
+      "id": "slug_snake_case",
+      "name": "Título temático claro EN ESPAÑOL (3 a 7 palabras, sin emojis)",
+      "keywords": ["palabra_es", "mot_fr", "otra_palabra_es", "autre_mot_fr"],
+      "item_refs": [12, 24, 58, 91]
+    }}
+  ],
+  "word_refs": [2, 7, 15, 29, 41, 56, 63, 78, 92]
+}}
+
+REGLAS OBLIGATORIAS:
+1. 'dossiers': EXACTAMENTE 3 dossiers temáticos que cubran los 3 grandes ejes/temas que había que seguir este mes (España, mundo hispánico, Europa o geopolítica de nivel concurso CPGE).
+2. 'dossiers[].name': OBLIGATORIAMENTE EN ESPAÑOL, conciso y periodístico (ej.: "Transición política y pactos en España", "Crisis migratoria en Canarias", "Tensiones geopolíticas y economía europea"). Sin emojis.
+3. 'dossiers[].keywords': entre 12 y 20 palabras clave en minúsculas SIN acentos que mezclen términos EN ESPAÑOL Y EN FRANCÉS sobre ese tema (sirven para detectar automáticamente si el alumno ya tiene un dossier similar, tanto en francés como en español).
+4. 'dossiers[].item_refs': entre 2 y 8 números enteros (#ref) de la lista de noticias reales por dossier, según la importancia real del tema durante el mes (más noticias para el gran tema del mes, menos para temas más puntuales). PROHIBIDO inventar números o repetir un mismo #ref en dos dossiers distintos.
+5. 'word_refs': entre 8 y 10 números enteros (Vref) del léxico real del mes que correspondan a las expresiones periodísticas más útiles para una khôlle o un concurso CPGE.
+"""
+
+    last_error = None
+    for model_name in GEMINI_MODELS:
+        endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={API_KEY}"
+        for attempt in range(1, MAX_RETRIES_PER_MODEL + 1):
+            try:
+                payload = {
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "generationConfig": {
+                        "temperature": 0.25,
+                        "responseMimeType": "application/json",
+                    },
+                }
+                req = urllib.request.Request(
+                    endpoint,
+                    data=json.dumps(payload).encode("utf-8"),
+                    headers={"Content-Type": "application/json"},
+                )
+                with urllib.request.urlopen(req, timeout=60) as res:
+                    data = json.loads(res.read().decode("utf-8"))
+                text_response = extract_gemini_response_text(data)
+                parsed = parse_gemini_json(text_response)
+
+                raw_dossiers = parsed.get("dossiers")
+                raw_word_refs = parsed.get("word_refs") or []
+                if not isinstance(raw_dossiers, list) or len(raw_dossiers) < 3:
+                    raise ValueError(f"Nombre de dossiers invalide ({len(raw_dossiers) if isinstance(raw_dossiers, list) else 0})")
+
+                used_news_refs = set()
+                cleaned_dossiers = []
+                for idx_d, d in enumerate(raw_dossiers[:3], start=1):
+                    if not isinstance(d, dict):
+                        continue
+                    d_name = str(d.get("name") or "").strip()
+                    if not d_name:
+                        continue
+                    raw_refs = d.get("item_refs") or []
+                    resolved = []
+                    for r in raw_refs:
+                        try:
+                            r_int = int(str(r).lstrip("#"))
+                        except Exception:
+                            continue
+                        if r_int in news_by_ref and r_int not in used_news_refs:
+                            used_news_refs.add(r_int)
+                            resolved.append(news_by_ref[r_int])
+
+                    # Tri chronologique strict : dernière actu en premier (date_iso DESC, ep_id DESC)
+                    resolved.sort(
+                        key=lambda x: (x["date_iso"], int(x["ep_id"]) if x["ep_id"].isdigit() else 0),
+                        reverse=True,
+                    )
+                    resolved = resolved[:8]
+                    if len(resolved) < 2:
+                        raise ValueError(f"Dossier '{d_name}' a seulement {len(resolved)} info(s) valide(s) (min 2)")
+
+                    raw_kws = d.get("keywords") or []
+                    clean_kws = []
+                    seen_kw = set()
+                    for kw in raw_kws:
+                        s_kw = str(kw or "").strip().lower()
+                        if s_kw and s_kw not in seen_kw:
+                            seen_kw.add(s_kw)
+                            clean_kws.append(s_kw)
+
+                    cleaned_dossiers.append({
+                        "id": f"monthly_{month_key.replace('-', '_')}_d{idx_d}",
+                        "name": d_name,
+                        "keywords": clean_kws[:24],
+                        "items": [
+                            {
+                                "date": it["date"],
+                                "date_iso": it["date_iso"],
+                                "source": it["source"],
+                                "text": it["text"],
+                            }
+                            for it in resolved
+                        ],
+                    })
+
+                if len(cleaned_dossiers) != 3:
+                    raise ValueError(f"Seulement {len(cleaned_dossiers)} dossiers valides sur 3")
+
+                # Résoudre les 8 à 10 mots clés du mois
+                cleaned_words = []
+                used_vrefs = set()
+                for vr in raw_word_refs:
+                    try:
+                        v_int = int(str(vr).lstrip("Vv#"))
+                    except Exception:
+                        continue
+                    if v_int in vocab_by_ref and v_int not in used_vrefs:
+                        used_vrefs.add(v_int)
+                        v = vocab_by_ref[v_int]
+                        cleaned_words.append({
+                            "term": v["term"],
+                            "translation": v["translation"],
+                            "context": v["context"],
+                        })
+                        if len(cleaned_words) >= 10:
+                            break
+
+                # Compléter proprement jusqu'à 8 mots minimum si Gemini en a renvoyé 6-7
+                if len(cleaned_words) < 8:
+                    for v in capped_vocab:
+                        if v["vref"] not in used_vrefs:
+                            used_vrefs.add(v["vref"])
+                            cleaned_words.append({
+                                "term": v["term"],
+                                "translation": v["translation"],
+                                "context": v["context"],
+                            })
+                            if len(cleaned_words) >= 8:
+                                break
+
+                pack = {
+                    "id": f"monthly_pack_{month_key}",
+                    "kind": "monthly",
+                    "month": month_key,
+                    "month_label": month_label_fr,
+                    "title": "Au cas où vous l'auriez manqué…",
+                    "subtitle": f"Les 3 dossiers à retenir & {len(cleaned_words)} mots clés de {month_label_fr.lower()} — coche ce que tu veux garder ou compléter.",
+                    "generated_at": int(time.time()),
+                    "dossiers": cleaned_dossiers,
+                    "words": cleaned_words,
+                }
+                return pack
+            except Exception as e:
+                last_error = f"[{model_name} tentative {attempt}/{MAX_RETRIES_PER_MODEL}] {e}"
+                print(f"    [!] Avertissement bilan mensuel {last_error}")
+                time.sleep(2 * attempt)
+                continue
+
+    raise RuntimeError(f"Échec génération bilan mensuel {month_key} : {last_error}")
+
+
+def ensure_monthly_pack_up_to_date(all_episodes_sorted, now_paris=None):
+    """
+    Le 1er de chaque mois (à partir du 1er janvier 2027 pour décembre 2026),
+    génère automatiquement le pack « Au cas où vous l'auriez manqué… » du mois écoulé
+    s'il n'existe pas encore dans data/monthly_packs.json.
+    """
+    dt = now_paris or datetime.now(PARIS_TZ)
+    target_month = previous_month_key(dt)
+    if target_month < FIRST_AUTO_MONTHLY_PACK:
+        return None
+
+    archive = load_monthly_packs_archive()
+    if target_month in archive and os.path.exists(MONTHLY_PACK_LATEST_FILE):
+        return archive[target_month]
+
+    print(f"\n[*] Génération automatique du bilan mensuel « Au cas où vous l'auriez manqué… » ({target_month})...")
+    pack = generate_monthly_recap_pack(all_episodes_sorted, target_month)
+    if pack:
+        write_monthly_pack_outputs(pack, archive=archive)
+        print(
+            f"[OK] Bilan mensuel {pack['month_label']} généré : 3 dossiers "
+            f"({', '.join(d['name'] + ' [' + str(len(d['items'])) + ']' for d in pack['dossiers'])}) "
+            f"+ {len(pack['words'])} mots clés."
+        )
+    return pack
+
+
 def main():
     args = set(sys.argv[1:])
+
+    if "--test-monthly-pack" in sys.argv:
+        idx_arg = sys.argv.index("--test-monthly-pack")
+        target_m = sys.argv[idx_arg + 1] if idx_arg + 1 < len(sys.argv) else "2026-11"
+        print("=" * 68)
+        print(f"   TEST À BLANC BILAN MENSUEL ({target_m}, SANS MODIFIER L'ARCHIVE)")
+        print("=" * 68)
+        existing_db = load_existing_data()
+        all_eps = sort_episodes_chronologically(existing_db)
+        pack = generate_monthly_recap_pack(all_eps, target_m)
+        if not pack:
+            print("[!] Impossible de générer un pack pour ce mois.")
+            sys.exit(1)
+        print(json.dumps(pack, ensure_ascii=False, indent=2))
+        return
 
     if "--test-audio" in sys.argv:
         idx_arg = sys.argv.index("--test-audio")
@@ -1289,6 +1732,11 @@ def main():
 
     months = write_episode_outputs(all_episodes_sorted)
     sync_permanent_class_state()
+
+    try:
+        ensure_monthly_pack_up_to_date(all_episodes_sorted)
+    except Exception as monthly_err:
+        print(f"[!] Avertissement bilan mensuel (sera retenté au prochain passage) : {monthly_err}")
 
     print("\n" + "=" * 68)
     print(f"[OK] Total d'éditions conservées (sans suppression) : {len(all_episodes_sorted)}")

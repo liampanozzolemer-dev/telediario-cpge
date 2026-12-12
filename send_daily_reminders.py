@@ -13,6 +13,7 @@ from update_telediario import (
     sync_permanent_class_state,
     save_class_state,
     is_valid_iso_date,
+    MONTHLY_PACK_LATEST_FILE,
 )
 
 PARIS_TZ = ZoneInfo("Europe/Paris")
@@ -219,22 +220,125 @@ def send_ntfy_push(topic, title, body, priority=4, tags=None, delay_unix=None):
         raise
 
 
+def load_latest_monthly_pack():
+    if not os.path.exists(MONTHLY_PACK_LATEST_FILE):
+        return None
+    try:
+        with open(MONTHLY_PACK_LATEST_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        if isinstance(data, dict) and data.get("id") and isinstance(data.get("dossiers"), list):
+            return data
+    except Exception as e:
+        print(f"[!] Erreur lecture {MONTHLY_PACK_LATEST_FILE} : {e}")
+    return None
+
+
+def send_monthly_pack_notification_if_due(state, now_paris, force_monthly=False):
+    """
+    Le 1er du mois à 19h30 (heure de Paris), notifie TOUTE la classe (même sans l'option Push cochée)
+    qu'un nouveau bilan « Au cas où vous l'auriez manqué… » est disponible.
+    Protégé par state['notified_monthly_packs'] pour ne partir strictement qu'une seule fois par mois.
+    """
+    pack = load_latest_monthly_pack()
+    if not pack:
+        return 0
+
+    pack_id = str(pack.get("id") or "").strip()
+    if not pack_id:
+        return 0
+
+    notified_list = state.setdefault("notified_monthly_packs", [])
+    if not force_monthly and pack_id in notified_list:
+        return 0
+
+    now_min = now_paris.hour * 60 + now_paris.minute
+    # Fenêtre d'envoi soir : dès 18h20 Paris (planifié exactement à 19h30 via ntfy delay) jusqu'à 22h59
+    if not force_monthly and not (18 * 60 + 20 <= now_min <= 22 * 60 + 59):
+        print(f"[INFO] Bilan mensuel {pack_id} prêt — en attente du créneau 19h30 (Paris) pour notifier la classe.")
+        return 0
+
+    target_dt = now_paris.replace(hour=19, minute=30, second=0, microsecond=0)
+    delta_sec = int(target_dt.timestamp()) - int(now_paris.timestamp())
+    delay_unix = int(target_dt.timestamp()) if (not force_monthly and 15 <= delta_sec <= 4500) else None
+
+    # Envoyer à TOUTE la classe (roster + étudiants connus), même sans push_reminders coché
+    roster_names = []
+    seen_lower = set()
+    for n in list(state.get("roster") or []) + list((state.get("students") or {}).keys()):
+        clean = str(n or "").strip()
+        if clean and clean.lower() not in seen_lower:
+            seen_lower.add(clean.lower())
+            roster_names.append(clean)
+
+    month_label = str(pack.get("month_label") or pack.get("month") or "du mois").strip()
+    dossiers = pack.get("dossiers") or []
+    words = pack.get("words") or []
+    dossier_names = [str(d.get("name") or "").strip() for d in dossiers if isinstance(d, dict) and d.get("name")]
+    preview = " • ".join(dossier_names[:3])
+
+    title = f"📰 Au cas où vous l'auriez manqué — {month_label} !"
+    sent_count = 0
+
+    print(
+        f"[*] Envoi du bilan mensuel {pack_id} à toute la classe ({len(roster_names)} élèves, "
+        f"{'planifié à 19h30 Paris' if delay_unix else 'envoi immédiat'})..."
+    )
+
+    for student_name in roster_names:
+        topic = f"{REMINDER_TOPIC_PREFIX}{slugify_student_name(student_name)}"
+        body = (
+            f"Coucou {student_name} ! Le bilan de {month_label.lower()} est prêt : "
+            f"{len(dossiers)} dossiers incontournables"
+            + (f" ({preview})" if preview else "")
+            + f" + {len(words)} mots clés à ajouter en 1 clic !"
+        )
+        try:
+            send_ntfy_push(
+                topic=topic,
+                title=title,
+                body=body,
+                priority=4,
+                tags=["es"],
+                delay_unix=delay_unix,
+            )
+            sent_count += 1
+            print(f"  [MONTHLY SENT] {student_name} -> {topic} (delay={delay_unix})")
+        except Exception as err:
+            print(f"  [!] Erreur envoi bilan mensuel pour {student_name} : {err}")
+
+    if sent_count > 0 or not roster_names:
+        if pack_id not in notified_list:
+            notified_list.append(pack_id)
+        save_class_state(state)
+        print(f"[OK] Notification mensuelle {pack_id} envoyée à {sent_count} élève(s) et marquée comme traitée.")
+    return sent_count
+
+
 def main():
     args = set(sys.argv[1:])
     event_name = os.environ.get("GITHUB_EVENT_NAME", "").strip()
     scheduled_only = "--scheduled-only" in args
     force_manual = (not scheduled_only) and (("--force" in args) or (event_name == "workflow_dispatch"))
+    force_monthly = "--force-monthly" in args
 
     now_paris = datetime.now(PARIS_TZ)
     today_str = now_paris.strftime("%Y-%m-%d")
     slot = detect_active_slot(now_paris, force_manual=force_manual)
 
     print(f"[*] Heure Paris actuelle : {now_paris.strftime('%Y-%m-%d %H:%M:%S')} (event={event_name or 'local'})")
+
+    # Vérifier d'abord si une notification mensuelle (19h30 Paris) est due, même hors créneau de série
+    pending_pack = load_latest_monthly_pack()
     if not slot:
-        print("[SKIP] Hors fenêtre de rappel (créneaux : 07h30, 07h55, 19h15, 22h00, 22h30). Aucun envoi.")
+        if pending_pack:
+            state = sync_permanent_class_state()
+            send_monthly_pack_notification_if_due(state, now_paris, force_monthly=force_monthly)
+        else:
+            print("[SKIP] Hors fenêtre de rappel (créneaux : 07h30, 07h55, 19h15, 22h00, 22h30). Aucun envoi.")
         return
 
     state = sync_permanent_class_state()
+    send_monthly_pack_notification_if_due(state, now_paris, force_monthly=force_monthly)
     students = state.get("students", {})
     sent_count = 0
 

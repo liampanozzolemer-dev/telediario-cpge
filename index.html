@@ -1070,6 +1070,9 @@
           <i class="ph-bold ph-copy"></i>
           <span id="dossier-copy-label">Copier la fiche de ce thème</span>
         </button>
+        <button id="dossier-rename-btn" type="button" onclick="openRenameDossierModal()" class="dm-btn-neutral py-2.5 px-3 text-xs font-bold text-slate-700 hover:bg-slate-100 rounded-xl transition border border-slate-200" title="Renommer ce dossier">
+          <i class="ph-bold ph-pencil-simple text-base"></i>
+        </button>
         <button id="dossier-delete-btn" onclick="deleteCurrentDossier()" class="py-2.5 px-3 text-xs font-bold text-red-600 hover:bg-red-50 rounded-xl transition border border-red-200" title="Supprimer ce dossier">
           <i class="ph-bold ph-trash text-base"></i>
         </button>
@@ -1118,22 +1121,93 @@
     </div>
   </div>
 
-  <!-- MODAL 4 : Cadeau de Noël unique multi-appareils (5 dossiers thématiques & 15 mots clés CPGE) -->
+  <!-- MODAL 3B : Renommer (ou fusionner) un dossier existant -->
+  <div id="rename-dossier-modal" class="modal-backdrop fixed inset-0 z-[62] bg-slate-900/65 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="dm-surface bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border-2 border-amber-300 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-amber-500 text-amber-950 flex items-center justify-center font-bold">
+            <i class="ph-bold ph-pencil-simple text-base"></i>
+          </div>
+          <h4 class="dm-text-primary text-sm font-black text-slate-900">Renommer ce dossier</h4>
+        </div>
+        <button type="button" onclick="closeRenameDossierModal()" class="text-slate-400 hover:text-slate-600">
+          <i class="ph-bold ph-x text-base"></i>
+        </button>
+      </div>
+
+      <div class="space-y-1.5">
+        <label for="rename-dossier-input" class="dm-text-primary text-xs font-bold text-slate-700">Nouveau nom du dossier :</label>
+        <input type="text" id="rename-dossier-input" oninput="onRenameDossierInputChange()" onkeydown="if(event.key==='Enter') confirmRenameDossier()" placeholder="Ex: Transición política en España" class="dm-input w-full text-xs font-semibold p-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-amber-500 outline-none">
+        <p id="rename-dossier-merge-hint" class="hidden text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-2.5 py-1.5">
+          Un dossier portant ce nom existe déjà : les deux dossiers seront fusionnés sans doublon.
+        </p>
+      </div>
+
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="closeRenameDossierModal()" class="flex-1 py-2.5 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl transition">
+          Annuler
+        </button>
+        <button type="button" onclick="confirmRenameDossier()" class="flex-1 py-2.5 text-xs font-bold bg-red-600 hover:bg-red-700 text-white rounded-xl shadow-md shadow-red-600/20 transition">
+          Enregistrer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3C : Modifier ou déplacer une actualité dans un autre dossier -->
+  <div id="edit-dossier-item-modal" class="modal-backdrop fixed inset-0 z-[62] bg-slate-900/65 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="dm-surface bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border-2 border-amber-300 space-y-3.5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-amber-500 text-amber-950 flex items-center justify-center font-bold">
+            <i class="ph-bold ph-note-pencil text-base"></i>
+          </div>
+          <h4 class="dm-text-primary text-sm font-black text-slate-900">Modifier / Déplacer l'actu</h4>
+        </div>
+        <button type="button" onclick="closeEditDossierItemModal()" class="text-slate-400 hover:text-slate-600">
+          <i class="ph-bold ph-x text-base"></i>
+        </button>
+      </div>
+
+      <div class="space-y-1.5">
+        <label for="edit-item-dossier-select" class="dm-text-primary text-xs font-bold text-slate-700">Dossier de destination :</label>
+        <select id="edit-item-dossier-select" class="dm-input w-full text-xs font-semibold p-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-amber-500 outline-none"></select>
+        <input type="text" id="edit-item-new-dossier" placeholder="Ou déplacer vers un nouveau dossier…" class="dm-input w-full text-xs p-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-amber-500 outline-none">
+      </div>
+
+      <div class="space-y-1.5">
+        <label for="edit-item-text-input" class="dm-text-primary text-xs font-bold text-slate-700">Texte de la fiche :</label>
+        <textarea id="edit-item-text-input" rows="4" class="dm-input w-full text-xs p-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-amber-500 outline-none leading-relaxed"></textarea>
+      </div>
+
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="closeEditDossierItemModal()" class="flex-1 py-2.5 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl transition">
+          Annuler
+        </button>
+        <button type="button" onclick="confirmEditDossierItem()" class="flex-1 py-2.5 text-xs font-bold bg-red-600 hover:bg-red-700 text-white rounded-xl shadow-md shadow-red-600/20 transition">
+          Enregistrer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4 : Recommandation unique multi-appareils (Cadeau de Noël ou Bilan mensuel « Au cas où vous l'auriez manqué… ») -->
   <div id="starter-pack-modal" class="modal-backdrop fixed inset-0 z-[65] bg-slate-900/75 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="modal-sheet-card dm-surface bg-white rounded-t-3xl sm:rounded-3xl max-w-xl w-full flex flex-col shadow-2xl border-2 border-b-0 sm:border-b-2 border-amber-300 overflow-hidden">
 
-      <!-- En-tête chaleureux Cadeau de Noël -->
-      <div class="flex-shrink-0 p-4 bg-gradient-to-r from-red-700 via-red-600 to-emerald-700 text-white relative">
+      <!-- En-tête adaptatif (Cadeau de Noël ou Bilan mensuel) -->
+      <div id="starter-pack-header" class="flex-shrink-0 p-4 bg-gradient-to-r from-red-700 via-red-600 to-emerald-700 text-white relative">
         <button type="button" onclick="dismissStarterPackModal()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition" title="Passer sans ajouter">
           <i class="ph-bold ph-x text-base"></i>
         </button>
         <div class="flex items-center gap-3 pr-8">
-          <div class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center text-2xl shadow-inner flex-shrink-0">
+          <div id="starter-pack-icon" class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center text-2xl shadow-inner flex-shrink-0">
             🎄
           </div>
           <div class="min-w-0">
             <h3 id="starter-pack-title" class="text-sm sm:text-base font-black tracking-tight truncate">Cadeau de Noël — Pack Actualité</h3>
-            <p class="text-[11px] text-amber-50/95 leading-snug">
+            <p id="starter-pack-subtitle" class="text-[11px] text-amber-50/95 leading-snug">
               Joyeux Noël ! Voici 5 dossiers thématiques &amp; 15 mots clés offerts — coche ce que tu veux garder (cadeau proposé 1 seule fois).
             </p>
           </div>
@@ -1143,12 +1217,12 @@
         <div class="grid grid-cols-2 gap-1.5 mt-3.5 bg-black/20 p-1 rounded-2xl">
           <button type="button" id="starter-tab-dossiers" onclick="switchStarterPackTab('dossiers')" class="py-2 px-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-white text-red-700 shadow-sm">
             <i class="ph-bold ph-folders text-sm"></i>
-            <span>5 Dossiers</span>
+            <span id="starter-tab-dossiers-label">5 Dossiers</span>
             <span id="starter-dossiers-count-pill" class="text-[10px] px-1.5 py-0.2 rounded-full bg-amber-100 text-amber-900 font-black">0</span>
           </button>
           <button type="button" id="starter-tab-words" onclick="switchStarterPackTab('words')" class="py-2 px-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 text-white/90 hover:bg-white/10">
             <i class="ph-fill ph-star text-amber-300 text-sm"></i>
-            <span>15 Mots clés</span>
+            <span id="starter-tab-words-label">15 Mots clés</span>
             <span id="starter-words-count-pill" class="text-[10px] px-1.5 py-0.2 rounded-full bg-white/20 text-white font-black">0</span>
           </button>
         </div>
@@ -1309,6 +1383,9 @@
     let isFlushingOps = false;
     let lastCloudSyncAt = 0;
     let cloudSyncVerified = false;
+    let monthlyPackFetchDone = false;
+    let latestMonthlyPack = null;
+    let activeRecommendationPack = null;
     let starterPackDismissedThisSession = false;
     let starterPackState = null;
     let autoMarkedEpisodeIds = new Set(); // Évite de re-cocher au 2/3 si l'élève décoche manuellement
@@ -1528,7 +1605,8 @@
         roster_ts: 0,
         views: {},
         students: {},
-        applied_op_ids: []
+        applied_op_ids: [],
+        notified_monthly_packs: []
       };
     }
 
@@ -1755,6 +1833,38 @@
             const kept = b.dossiers[name].filter((it) => Number(it.ts || 0) > ts);
             if (kept.length > 0) b.dossiers[name] = kept;
             else delete b.dossiers[name];
+            b.updated_at = Math.max(b.updated_at, ts);
+            changed = true;
+          }
+        }
+        recordAppliedOpId(state, opId);
+        return changed;
+      }
+
+      if (op === "dos_rename" && student && payload.old_name && payload.new_name) {
+        const oldName = String(payload.old_name).trim();
+        const newName = String(payload.new_name).trim();
+        if (oldName && newName && oldName !== newName) {
+          const b = ensureStudentBucket(state, student);
+          const prevOldDel = Number(b.dossiers_deleted[oldName] || 0);
+          if (ts >= prevOldDel && Array.isArray(b.dossiers[oldName])) {
+            const oldItems = b.dossiers[oldName];
+            const moving = oldItems.filter((it) => Number(it.ts || 0) <= ts);
+            const keptNewer = oldItems.filter((it) => Number(it.ts || 0) > ts);
+            if (moving.length > 0) {
+              if (!Array.isArray(b.dossiers[newName])) b.dossiers[newName] = [];
+              const existingTexts = new Set(b.dossiers[newName].map((x) => String(x.text || "").trim()));
+              moving.forEach((it) => {
+                const txt = String(it.text || "").trim();
+                if (!txt || existingTexts.has(txt)) return;
+                b.dossiers[newName].push(Object.assign({}, it, { text: txt, ts: Math.max(Number(it.ts || 0), ts) }));
+                existingTexts.add(txt);
+              });
+              b.dossiers[newName].sort((a, c) => Number(c.ts || 0) - Number(a.ts || 0));
+            }
+            b.dossiers_deleted[oldName] = Math.max(prevOldDel, ts);
+            if (keptNewer.length > 0) b.dossiers[oldName] = keptNewer;
+            else delete b.dossiers[oldName];
             b.updated_at = Math.max(b.updated_at, ts);
             changed = true;
           }
@@ -2053,6 +2163,16 @@
         incoming.applied_op_ids.forEach((id) => recordAppliedOpId(target, id));
       }
 
+      if (Array.isArray(incoming.notified_monthly_packs)) {
+        if (!Array.isArray(target.notified_monthly_packs)) target.notified_monthly_packs = [];
+        incoming.notified_monthly_packs.forEach((pid) => {
+          const cleanPid = String(pid || "").trim();
+          if (cleanPid && !target.notified_monthly_packs.includes(cleanPid)) {
+            target.notified_monthly_packs.push(cleanPid);
+          }
+        });
+      }
+
       return changed;
     }
 
@@ -2281,6 +2401,8 @@
           pl.ep || "",
           pl.term || (pl.item && pl.item.term) || "",
           pl.name || "",
+          pl.old_name || "",
+          pl.new_name || "",
           pl.text || (pl.item && pl.item.text) || "",
           Array.isArray(pl.dates) ? pl.dates.join(",") : "",
           pl.pack_id || ""
@@ -2409,8 +2531,29 @@
         .then(async (r) => ({ ok: r.ok, text: r.ok ? await r.text() : "" }))
         .catch(() => ({ ok: false, text: "" }));
 
-      const [archiveData, ntfyRes] = await Promise.all([archivePromise, ntfyPromise]);
+      const monthlyPackPromise = isHttp
+        ? fetch("data/monthly_pack_latest.json?v=" + Date.now(), { cache: "no-store" })
+            .then((r) => (r.ok ? r.json() : null))
+            .catch(() => null)
+        : Promise.resolve(window.TELEDIARIO_MONTHLY_PACK || null);
+
+      const [archiveData, ntfyRes, monthlyPackData] = await Promise.all([
+        archivePromise,
+        ntfyPromise,
+        monthlyPackPromise
+      ]);
       const ntfyRaw = ntfyRes && ntfyRes.text ? ntfyRes.text : "";
+
+      monthlyPackFetchDone = true;
+      if (
+        monthlyPackData &&
+        typeof monthlyPackData === "object" &&
+        monthlyPackData.id &&
+        Array.isArray(monthlyPackData.dossiers) &&
+        monthlyPackData.dossiers.length > 0
+      ) {
+        latestMonthlyPack = monthlyPackData;
+      }
 
       if (archiveData && typeof archiveData === "object") {
         remoteArchivedState = archiveData;
@@ -2460,11 +2603,12 @@
         cloudSyncVerified = true;
       }
 
-      // Si un autre appareil de cet élève vient de traiter le pack, fermer la fenêtre si elle était ouverte
+      // Si un autre appareil de cet élève vient de traiter le pack actif, fermer la fenêtre si elle était ouverte
       const spModal = document.getElementById("starter-pack-modal");
-      if (currentStudent && hasStudentSeenStarterPack(currentStudent) && spModal && !spModal.classList.contains("hidden")) {
+      const activePackId = activeRecommendationPack ? activeRecommendationPack.id : (getActivePackToOffer() ? getActivePackToOffer().id : STARTER_PACK_ID);
+      if (currentStudent && activePackId && hasStudentSeenPack(currentStudent, activePackId) && spModal && !spModal.classList.contains("hidden")) {
         spModal.classList.add("hidden");
-      } else if (cloudSyncVerified && currentStudent) {
+      } else if (cloudSyncVerified && monthlyPackFetchDone && currentStudent) {
         setTimeout(() => maybeShowStarterPackForCurrentStudent(), 450);
       }
     }
@@ -2685,8 +2829,13 @@
         // Mode local file:// (double-clic sur PC sans serveur)
         await Promise.all([
           loadScriptDynamic("data/telediarios.js"),
-          loadScriptDynamic("data/class_state.js")
+          loadScriptDynamic("data/class_state.js"),
+          loadScriptDynamic("data/monthly_pack_latest.js")
         ]);
+        if (window.TELEDIARIO_MONTHLY_PACK && window.TELEDIARIO_MONTHLY_PACK.id && Array.isArray(window.TELEDIARIO_MONTHLY_PACK.dossiers)) {
+          latestMonthlyPack = window.TELEDIARIO_MONTHLY_PACK;
+        }
+        monthlyPackFetchDone = true;
         if (window.TELEDIARIO_CLASS_STATE) {
           remoteArchivedState = window.TELEDIARIO_CLASS_STATE;
           mergeFullClassStates(classState, window.TELEDIARIO_CLASS_STATE);
@@ -3457,6 +3606,8 @@
       "fav-modal",
       "thematic-modal",
       "save-item-modal",
+      "rename-dossier-modal",
+      "edit-dossier-item-modal",
       "starter-pack-modal",
       "streak-celebration-overlay"
     ];
@@ -5019,6 +5170,7 @@
       const titleEl = document.getElementById("thematic-modal-title");
       const subEl = document.getElementById("thematic-modal-subtitle");
       const copyLabel = document.getElementById("dossier-copy-label");
+      const renameBtn = document.getElementById("dossier-rename-btn");
       const delBtn = document.getElementById("dossier-delete-btn");
 
       if (titleEl) {
@@ -5032,8 +5184,11 @@
       if (copyLabel) {
         copyLabel.innerText = isOwn ? "Copier la fiche de ce thème" : `Copier cette fiche (${ownerLabel})`;
       }
+      if (renameBtn) {
+        renameBtn.classList.toggle("hidden", !isOwn || !activeDossierName);
+      }
       if (delBtn) {
-        delBtn.classList.toggle("hidden", !isOwn);
+        delBtn.classList.toggle("hidden", !isOwn || !activeDossierName);
       }
 
       renderDossierStudentBar();
@@ -5196,13 +5351,26 @@
         card.appendChild(left);
 
         if (isOwn) {
+          const actionsWrap = document.createElement("div");
+          actionsWrap.className = "flex flex-col sm:flex-row items-center gap-0.5 flex-shrink-0";
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "text-slate-400 hover:text-amber-600 p-1";
+          editBtn.title = "Modifier le texte ou déplacer vers un autre dossier";
+          editBtn.innerHTML = `<i class="ph-bold ph-pencil-simple text-sm"></i>`;
+          editBtn.onclick = () => openEditDossierItemModal(idx);
+
           const delBtn = document.createElement("button");
           delBtn.type = "button";
-          delBtn.className = "text-slate-400 hover:text-red-600 p-1 flex-shrink-0";
+          delBtn.className = "text-slate-400 hover:text-red-600 p-1";
           delBtn.title = "Supprimer";
           delBtn.innerHTML = `<i class="ph-bold ph-trash text-sm"></i>`;
           delBtn.onclick = () => removeDossierItem(idx);
-          card.appendChild(delBtn);
+
+          actionsWrap.appendChild(editBtn);
+          actionsWrap.appendChild(delBtn);
+          card.appendChild(actionsWrap);
         } else {
           const alreadyMine = isNewsItemInMyDossiers(it.text);
           const copyBtn = document.createElement("button");
@@ -5220,6 +5388,197 @@
 
         container.appendChild(card);
       });
+    }
+
+    let editingDossierItemCtx = null;
+
+    function openRenameDossierModal() {
+      if (!isViewingOwnDossiers() || !activeDossierName || !dossiers[activeDossierName]) return;
+      const input = document.getElementById("rename-dossier-input");
+      const hint = document.getElementById("rename-dossier-merge-hint");
+      if (input) input.value = activeDossierName;
+      if (hint) hint.classList.add("hidden");
+      document.getElementById("rename-dossier-modal").classList.remove("hidden");
+      if (input) {
+        setTimeout(() => {
+          input.focus();
+          input.select();
+        }, 80);
+      }
+    }
+
+    function closeRenameDossierModal() {
+      document.getElementById("rename-dossier-modal").classList.add("hidden");
+    }
+
+    function onRenameDossierInputChange() {
+      const input = document.getElementById("rename-dossier-input");
+      const hint = document.getElementById("rename-dossier-merge-hint");
+      if (!input || !hint) return;
+      const newName = input.value.trim();
+      const willMerge = Boolean(newName && newName !== activeDossierName && Array.isArray(dossiers[newName]));
+      hint.classList.toggle("hidden", !willMerge);
+    }
+
+    function confirmRenameDossier() {
+      if (!isViewingOwnDossiers() || !activeDossierName || !dossiers[activeDossierName]) {
+        closeRenameDossierModal();
+        return;
+      }
+      const input = document.getElementById("rename-dossier-input");
+      const oldName = activeDossierName;
+      const newName = (input ? input.value : "").trim();
+      if (!newName) {
+        alert("Veuillez saisir un nom de dossier.");
+        return;
+      }
+      if (newName === oldName) {
+        closeRenameDossierModal();
+        return;
+      }
+      const isMerge = Array.isArray(dossiers[newName]);
+      if (isMerge && !confirm(`Le dossier « ${newName} » existe déjà. Fusionner « ${oldName} » dedans sans doublon ?`)) {
+        return;
+      }
+
+      if (currentStudent) {
+        enqueueAndPushOp({
+          op: "dos_rename",
+          s: currentStudent,
+          old_name: oldName,
+          new_name: newName
+        });
+      } else {
+        const moving = dossiers[oldName] || [];
+        if (!Array.isArray(dossiers[newName])) dossiers[newName] = [];
+        const existingTexts = new Set(dossiers[newName].map((x) => String(x.text || "").trim()));
+        moving.forEach((it) => {
+          const txt = String(it.text || "").trim();
+          if (txt && !existingTexts.has(txt)) {
+            dossiers[newName].push(Object.assign({}, it, { ts: nowUnixSec() }));
+            existingTexts.add(txt);
+          }
+        });
+        delete dossiers[oldName];
+        persistAllLocalBackups();
+      }
+
+      activeDossierName = newName;
+      closeRenameDossierModal();
+      updateDossierBadge();
+      renderThematicModalContent();
+      showToast(
+        isMerge ? "🔗" : "✏️",
+        isMerge ? "Dossiers fusionnés !" : "Dossier renommé !",
+        isMerge ? `« ${oldName} » a été fusionné dans « ${newName} ».` : `Nouveau nom : « ${newName} ».`
+      );
+    }
+
+    function openEditDossierItemModal(idx) {
+      if (!isViewingOwnDossiers() || !activeDossierName || !Array.isArray(dossiers[activeDossierName])) return;
+      const item = dossiers[activeDossierName][idx];
+      if (!item) return;
+
+      editingDossierItemCtx = {
+        oldDossier: activeDossierName,
+        idx,
+        oldItem: Object.assign({}, item)
+      };
+
+      const select = document.getElementById("edit-item-dossier-select");
+      const newInput = document.getElementById("edit-item-new-dossier");
+      const textArea = document.getElementById("edit-item-text-input");
+
+      if (select) {
+        select.innerHTML = "";
+        Object.keys(dossiers).forEach((k) => {
+          const opt = document.createElement("option");
+          opt.value = k;
+          opt.innerText = `${k} (${(dossiers[k] || []).length})`;
+          if (k === activeDossierName) opt.selected = true;
+          select.appendChild(opt);
+        });
+      }
+      if (newInput) newInput.value = "";
+      if (textArea) textArea.value = String(item.text || "");
+
+      document.getElementById("edit-dossier-item-modal").classList.remove("hidden");
+    }
+
+    function closeEditDossierItemModal() {
+      document.getElementById("edit-dossier-item-modal").classList.add("hidden");
+      editingDossierItemCtx = null;
+    }
+
+    function confirmEditDossierItem() {
+      if (!editingDossierItemCtx || !isViewingOwnDossiers()) {
+        closeEditDossierItemModal();
+        return;
+      }
+      const { oldDossier, idx, oldItem } = editingDossierItemCtx;
+      const selectVal = (document.getElementById("edit-item-dossier-select").value || "").trim();
+      const newDosVal = (document.getElementById("edit-item-new-dossier").value || "").trim();
+      const targetDossier = newDosVal || selectVal || oldDossier;
+      const newText = (document.getElementById("edit-item-text-input").value || "").trim();
+
+      if (!newText) {
+        alert("Le texte de la fiche ne peut pas être vide.");
+        return;
+      }
+      if (targetDossier === oldDossier && newText === String(oldItem.text || "").trim()) {
+        closeEditDossierItemModal();
+        return;
+      }
+
+      if (currentStudent) {
+        enqueueAndPushOp({
+          op: "dos_del",
+          s: currentStudent,
+          name: oldDossier,
+          text: oldItem.text
+        }, true);
+        enqueueAndPushOp({
+          op: "dos_add",
+          s: currentStudent,
+          name: targetDossier,
+          item: {
+            text: newText,
+            source: oldItem.source || "",
+            date: oldItem.date || ""
+          }
+        }, true);
+        savePendingOpsLocal();
+        flushPendingOps();
+      } else {
+        if (Array.isArray(dossiers[oldDossier])) {
+          dossiers[oldDossier].splice(idx, 1);
+          if (dossiers[oldDossier].length === 0 && targetDossier !== oldDossier) {
+            delete dossiers[oldDossier];
+          }
+        }
+        if (!Array.isArray(dossiers[targetDossier])) dossiers[targetDossier] = [];
+        if (!dossiers[targetDossier].some((x) => String(x.text || "").trim() === newText)) {
+          dossiers[targetDossier].unshift({
+            text: newText,
+            source: oldItem.source || "",
+            date: oldItem.date || "",
+            ts: nowUnixSec()
+          });
+        }
+        persistAllLocalBackups();
+      }
+
+      if (!dossiers[activeDossierName] || dossiers[activeDossierName].length === 0) {
+        activeDossierName = targetDossier;
+      }
+      closeEditDossierItemModal();
+      updateDossierBadge();
+      renderThematicModalContent();
+      showToast(
+        "✏️",
+        targetDossier !== oldDossier ? "Fiche déplacée !" : "Fiche modifiée !",
+        targetDossier !== oldDossier ? `Déplacée dans « ${targetDossier} ».` : `Mise à jour enregistrée dans « ${targetDossier} ».`
+      );
     }
 
     function removeDossierItem(idx) {
@@ -5911,10 +6270,28 @@
       return bestScore >= 15 ? bestName : null;
     }
 
-    function hasStudentSeenStarterPack(studentName) {
-      if (!studentName) return false;
+    function getActivePackToOffer() {
+      // Dès qu'un bilan mensuel « Au cas où vous l'auriez manqué… » est publié (à partir du 1er janv. 2027),
+      // il prend automatiquement le relais (un seul pack à la fois, jamais 2 popups empilées).
+      if (latestMonthlyPack && latestMonthlyPack.id && Array.isArray(latestMonthlyPack.dossiers) && latestMonthlyPack.dossiers.length > 0) {
+        return latestMonthlyPack;
+      }
+      return STARTER_PACK_DATA;
+    }
+
+    function getCurrentModalPack() {
+      return activeRecommendationPack || getActivePackToOffer();
+    }
+
+    function hasStudentSeenPack(studentName, packId) {
+      if (!studentName || !packId) return false;
       const b = classState.students && classState.students[studentName];
-      return Boolean(b && Array.isArray(b.seen_packs) && b.seen_packs.includes(STARTER_PACK_ID));
+      return Boolean(b && Array.isArray(b.seen_packs) && b.seen_packs.includes(packId));
+    }
+
+    function hasStudentSeenStarterPack(studentName) {
+      const pack = getActivePackToOffer();
+      return hasStudentSeenPack(studentName, pack ? pack.id : STARTER_PACK_ID);
     }
 
     function isItemInDossierName(dossierName, text) {
@@ -5924,8 +6301,10 @@
     }
 
     function maybeShowStarterPackForCurrentStudent() {
-      if (!currentStudent || !cloudSyncVerified || starterPackDismissedThisSession) return;
-      if (hasStudentSeenStarterPack(currentStudent)) return;
+      if (!currentStudent || !cloudSyncVerified || !monthlyPackFetchDone || starterPackDismissedThisSession) return;
+      const pack = getActivePackToOffer();
+      if (!pack || !pack.id) return;
+      if (hasStudentSeenPack(currentStudent, pack.id)) return;
 
       // Ne pas couper un autre dialogue prioritaire déjà ouvert
       const blockingIds = ["student-modal", "streak-celebration-overlay", "admin-modal", "starter-pack-modal"];
@@ -5934,15 +6313,19 @@
         if (el && !el.classList.contains("hidden")) return;
       }
 
-      openStarterPackModal();
+      openStarterPackModal(pack);
     }
 
-    function openStarterPackModal() {
+    function openStarterPackModal(packOverride = null) {
+      const pack = packOverride || getActivePackToOffer();
+      if (!pack || !Array.isArray(pack.dossiers) || pack.dossiers.length === 0) return;
+      activeRecommendationPack = pack;
+
       const existingKeys = Object.keys(dossiers || {});
       const dossierItemChecked = {};
       const dossierTarget = {};
 
-      STARTER_PACK_DATA.dossiers.forEach((dDef) => {
+      pack.dossiers.forEach((dDef) => {
         const similar = findSimilarExistingDossier(dDef, dossiers);
         const destName = similar || dDef.name;
         dossierTarget[dDef.id] = {
@@ -5950,29 +6333,56 @@
           targetName: destName,
           detectedSimilar: similar
         };
-        dossierItemChecked[dDef.id] = dDef.items.map((it) => {
+        dossierItemChecked[dDef.id] = (dDef.items || []).map((it) => {
           if (similar && isItemInDossierName(similar, it.text)) return false;
           return true;
         });
       });
 
-      const wordChecked = STARTER_PACK_DATA.words.map((w) => !isFavorite(w.term));
+      const packWords = Array.isArray(pack.words) ? pack.words : [];
+      const wordChecked = packWords.map((w) => !isFavorite(w.term));
 
       starterPackState = {
+        packId: pack.id,
         activeTab: "dossiers",
-        expandedDossierIds: new Set([STARTER_PACK_DATA.dossiers[0].id]),
+        expandedDossierIds: new Set([pack.dossiers[0].id]),
         existingDossierNames: existingKeys,
         dossierItemChecked,
         dossierTarget,
         wordChecked
       };
 
+      const isMonthly = pack.kind === "monthly";
+      const headerEl = document.getElementById("starter-pack-header");
+      const iconEl = document.getElementById("starter-pack-icon");
       const titleEl = document.getElementById("starter-pack-title");
-      if (titleEl) {
-        titleEl.innerText = currentStudent
-          ? `🎄 Cadeau de Noël pour ${currentStudent}`
-          : "🎄 Cadeau de Noël — Pack Actualité";
+      const subEl = document.getElementById("starter-pack-subtitle");
+      const tabDosLbl = document.getElementById("starter-tab-dossiers-label");
+      const tabWordsLbl = document.getElementById("starter-tab-words-label");
+
+      if (headerEl) {
+        headerEl.className = isMonthly
+          ? "flex-shrink-0 p-4 bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 text-white relative"
+          : "flex-shrink-0 p-4 bg-gradient-to-r from-red-700 via-red-600 to-emerald-700 text-white relative";
       }
+      if (iconEl) iconEl.innerText = isMonthly ? "📰" : "🎄";
+      if (titleEl) {
+        if (isMonthly) {
+          const monthSuffix = pack.month_label ? ` — ${pack.month_label}` : "";
+          titleEl.innerText = `${pack.title || "Au cas où vous l'auriez manqué…"}${monthSuffix}`;
+        } else {
+          titleEl.innerText = currentStudent
+            ? `🎄 Cadeau de Noël pour ${currentStudent}`
+            : "🎄 Cadeau de Noël — Pack Actualité";
+        }
+      }
+      if (subEl) {
+        subEl.innerText = isMonthly
+          ? (pack.subtitle || `Les ${pack.dossiers.length} dossiers à retenir & ${packWords.length} mots clés du mois — coche ce que tu veux garder ou compléter.`)
+          : "Joyeux Noël ! Voici 5 dossiers thématiques & 15 mots clés offerts — coche ce que tu veux garder (cadeau proposé 1 seule fois).";
+      }
+      if (tabDosLbl) tabDosLbl.innerText = `${pack.dossiers.length} Dossiers`;
+      if (tabWordsLbl) tabWordsLbl.innerText = `${packWords.length} Mots clés`;
 
       renderStarterPackModal();
       document.getElementById("starter-pack-modal").classList.remove("hidden");
@@ -5996,11 +6406,12 @@
 
     function toggleStarterDossierMaster(dossierId, checked) {
       if (!starterPackState) return;
-      const dDef = STARTER_PACK_DATA.dossiers.find((d) => d.id === dossierId);
+      const pack = getCurrentModalPack();
+      const dDef = (pack.dossiers || []).find((d) => d.id === dossierId);
       const target = starterPackState.dossierTarget[dossierId];
       if (!dDef || !target) return;
 
-      starterPackState.dossierItemChecked[dossierId] = dDef.items.map((it) => {
+      starterPackState.dossierItemChecked[dossierId] = (dDef.items || []).map((it) => {
         if (!checked) return false;
         if (target.mode === "merge" && isItemInDossierName(target.targetName, it.text)) return false;
         return true;
@@ -6016,7 +6427,8 @@
 
     function setStarterDossierDestination(dossierId, mode, targetName) {
       if (!starterPackState) return;
-      const dDef = STARTER_PACK_DATA.dossiers.find((d) => d.id === dossierId);
+      const pack = getCurrentModalPack();
+      const dDef = (pack.dossiers || []).find((d) => d.id === dossierId);
       const prev = starterPackState.dossierTarget[dossierId];
       if (!dDef || !prev) return;
 
@@ -6030,7 +6442,7 @@
 
       // Décocher automatiquement les infos déjà présentes dans le dossier de destination choisi
       const curChecks = starterPackState.dossierItemChecked[dossierId] || [];
-      starterPackState.dossierItemChecked[dossierId] = dDef.items.map((it, idx) => {
+      starterPackState.dossierItemChecked[dossierId] = (dDef.items || []).map((it, idx) => {
         if (resolvedMode === "merge" && isItemInDossierName(resolvedName, it.text)) return false;
         return Boolean(curChecks[idx]);
       });
@@ -6054,17 +6466,18 @@
 
     function starterPackSelectAllCurrentTab(selectAll) {
       if (!starterPackState) return;
+      const pack = getCurrentModalPack();
       if (starterPackState.activeTab === "dossiers") {
-        STARTER_PACK_DATA.dossiers.forEach((dDef) => {
+        (pack.dossiers || []).forEach((dDef) => {
           const target = starterPackState.dossierTarget[dDef.id];
-          starterPackState.dossierItemChecked[dDef.id] = dDef.items.map((it) => {
+          starterPackState.dossierItemChecked[dDef.id] = (dDef.items || []).map((it) => {
             if (!selectAll) return false;
             if (target && target.mode === "merge" && isItemInDossierName(target.targetName, it.text)) return false;
             return true;
           });
         });
       } else {
-        starterPackState.wordChecked = STARTER_PACK_DATA.words.map((w) => {
+        starterPackState.wordChecked = (pack.words || []).map((w) => {
           if (!selectAll) return false;
           return !isFavorite(w.term);
         });
@@ -6077,8 +6490,9 @@
       let selectedDossiers = 0;
       let selectedWords = 0;
       if (!starterPackState) return { selectedInfos, selectedDossiers, selectedWords };
+      const pack = getCurrentModalPack();
 
-      STARTER_PACK_DATA.dossiers.forEach((dDef) => {
+      (pack.dossiers || []).forEach((dDef) => {
         const arr = starterPackState.dossierItemChecked[dDef.id] || [];
         const cnt = arr.filter(Boolean).length;
         if (cnt > 0) selectedDossiers++;
@@ -6090,6 +6504,7 @@
 
     function renderStarterPackModal() {
       if (!starterPackState) return;
+      const pack = getCurrentModalPack();
       const body = document.getElementById("starter-pack-body");
       const tabDossiers = document.getElementById("starter-tab-dossiers");
       const tabWords = document.getElementById("starter-tab-words");
@@ -6143,11 +6558,11 @@
       if (isDossiersTab) {
         const existingKeys = starterPackState.existingDossierNames || [];
 
-        STARTER_PACK_DATA.dossiers.forEach((dDef) => {
+        (pack.dossiers || []).forEach((dDef) => {
           const checks = starterPackState.dossierItemChecked[dDef.id] || [];
           const target = starterPackState.dossierTarget[dDef.id];
           const checkedCount = checks.filter(Boolean).length;
-          const totalCount = dDef.items.length;
+          const totalCount = (dDef.items || []).length;
           const isExpanded = starterPackState.expandedDossierIds.has(dDef.id);
 
           const card = document.createElement("div");
@@ -6291,11 +6706,11 @@
             card.appendChild(mergeBox);
           }
 
-          // Liste individuelle des infos du dossier (dépliable)
+          // Liste individuelle des infos du dossier (dépliable, ordre chronologique décroissant : dernière actu en premier)
           if (isExpanded) {
             const listWrap = document.createElement("div");
             listWrap.className = "px-3 pb-3 pt-1 space-y-1.5 border-t border-amber-200/70";
-            dDef.items.forEach((it, idx) => {
+            (dDef.items || []).forEach((it, idx) => {
               const alreadyInDest = target.mode === "merge" && isItemInDossierName(target.targetName, it.text);
               const isChecked = Boolean(checks[idx]);
               const row = document.createElement("label");
@@ -6332,8 +6747,8 @@
           body.appendChild(card);
         });
       } else {
-        // Onglet 15 Mots clés
-        STARTER_PACK_DATA.words.forEach((w, idx) => {
+        // Onglet Mots clés
+        (pack.words || []).forEach((w, idx) => {
           const alreadyOwned = isFavorite(w.term);
           const isChecked = Boolean(starterPackState.wordChecked[idx]);
 
@@ -6371,14 +6786,16 @@
     }
 
     function dismissStarterPackModal() {
+      const pack = getCurrentModalPack();
+      const packId = (starterPackState && starterPackState.packId) || (pack && pack.id) || STARTER_PACK_ID;
       starterPackDismissedThisSession = true;
       const modal = document.getElementById("starter-pack-modal");
       if (modal) modal.classList.add("hidden");
-      if (currentStudent) {
+      if (currentStudent && packId) {
         enqueueAndPushOp({
           op: "pack_seen",
           s: currentStudent,
-          pack_id: STARTER_PACK_ID
+          pack_id: packId
         });
       }
     }
@@ -6389,6 +6806,9 @@
         return;
       }
 
+      const pack = getCurrentModalPack();
+      const packId = starterPackState.packId || (pack && pack.id) || STARTER_PACK_ID;
+      const isMonthly = pack && pack.kind === "monthly";
       let addedInfos = 0;
       let touchedDossiers = new Set();
       let addedWords = 0;
@@ -6398,32 +6818,39 @@
       enqueueAndPushOp({
         op: "pack_seen",
         s: currentStudent,
-        pack_id: STARTER_PACK_ID
+        pack_id: packId
       }, true);
 
-      // 2. Enregistrer les actualités sélectionnées dans leurs dossiers (complétion ou création)
-      STARTER_PACK_DATA.dossiers.forEach((dDef) => {
+      // 2. Enregistrer les actualités sélectionnées en conservant l'ordre chronologique décroissant (dernière actu en premier !)
+      //    On enfile de la plus ancienne vers la plus récente avec ts croissant afin que la plus récente soit en tête du dossier.
+      const baseTs = nowUnixSec();
+      (pack.dossiers || []).forEach((dDef) => {
         const checks = starterPackState.dossierItemChecked[dDef.id] || [];
         const target = starterPackState.dossierTarget[dDef.id];
         if (!target) return;
         const destName = target.mode === "merge" ? target.targetName : dDef.name;
+        const items = dDef.items || [];
+        let tsStep = 0;
 
-        dDef.items.forEach((it, idx) => {
-          if (!checks[idx]) return;
-          if (isItemInDossierName(destName, it.text)) return;
+        for (let idx = items.length - 1; idx >= 0; idx--) {
+          if (!checks[idx]) continue;
+          const it = items[idx];
+          if (isItemInDossierName(destName, it.text)) continue;
           enqueueAndPushOp({
             op: "dos_add",
             s: currentStudent,
             name: destName,
-            item: { text: it.text, source: it.source, date: it.date }
+            item: { text: it.text, source: it.source, date: it.date },
+            ts: baseTs + tsStep
           }, true);
+          tsStep++;
           addedInfos++;
           touchedDossiers.add(destName);
-        });
+        }
       });
 
       // 3. Enregistrer les mots clés sélectionnés
-      STARTER_PACK_DATA.words.forEach((w, idx) => {
+      (pack.words || []).forEach((w, idx) => {
         if (!starterPackState.wordChecked[idx]) return;
         if (isFavorite(w.term)) return;
         enqueueAndPushOp({
@@ -6446,7 +6873,12 @@
         const parts = [];
         if (addedInfos > 0) parts.push(`${addedInfos} info${addedInfos > 1 ? "s" : ""} (${touchedDossiers.size} dossier${touchedDossiers.size > 1 ? "s" : ""})`);
         if (addedWords > 0) parts.push(`${addedWords} mot${addedWords > 1 ? "s" : ""}`);
-        showToast("🎄", "Cadeau de Noël ajouté !", `${parts.join(" et ")} ancré(s) à l'infini sur ton profil.`, 5500);
+        showToast(
+          isMonthly ? "📰" : "🎄",
+          isMonthly ? `Bilan ${pack.month_label || "mensuel"} ajouté !` : "Cadeau de Noël ajouté !",
+          `${parts.join(" et ")} ancré(s) à l'infini sur ton profil.`,
+          5500
+        );
       } else {
         showToast("👌", "C'est noté !", "Tes dossiers et ton lexique restent inchangés.");
       }
