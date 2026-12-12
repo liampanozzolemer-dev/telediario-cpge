@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Telediario CPGE — Prépa Espagnol</title>
 
   <!-- PWA Meta tags & icônes locales -->
@@ -31,10 +31,67 @@
   <script defer src="https://unpkg.com/@phosphor-icons/web"></script>
 
   <style>
+    html, body {
+      overscroll-behavior-y: none;
+    }
     body {
       -webkit-tap-highlight-color: transparent;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    /* Verrouillage strict de l'arrière-plan quand une fenêtre modale est ouverte (supprime le décalage et la bande noire sur mobile) */
+    html.modal-scroll-locked {
+      overflow: hidden !important;
+      overscroll-behavior: none !important;
+    }
+    body.modal-scroll-locked {
+      position: fixed !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+      overflow: hidden !important;
+      overscroll-behavior: none !important;
+    }
+    /* Mode application installée (PWA standalone) : en-tête verrouillé en haut comme une vraie appli native */
+    @media (display-mode: standalone) {
+      html, body {
+        height: 100%;
+        height: 100dvh;
+        overflow: hidden;
+        overscroll-behavior: none;
+      }
+      #app-scroll-container {
+        flex: 1 1 0%;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        -webkit-overflow-scrolling: touch;
+      }
+      body.modal-scroll-locked {
+        position: static !important;
+      }
+      body.modal-scroll-locked #app-scroll-container {
+        overflow-y: hidden !important;
+        touch-action: none !important;
+      }
+    }
+    .modal-backdrop {
+      height: 100vh;
+      height: 100dvh;
+      overscroll-behavior: none;
+    }
+    .modal-sheet-card {
+      max-height: 90vh;
+      max-height: 90dvh;
+    }
+    .modal-scroll-area {
+      min-height: 0;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+    }
+    .modal-footer-safe {
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
     }
     .custom-scrollbar::-webkit-scrollbar {
       display: none;
@@ -285,11 +342,13 @@
 </head>
 <body data-theme="light" class="bg-gradient-to-b from-amber-50/70 via-slate-50 to-red-50/40 text-slate-900 min-h-screen flex flex-col antialiased selection:bg-amber-400 selection:text-red-950">
 
-  <!-- Liseré supérieur Drapeau Espagnol -->
-  <div class="h-1.5 w-full bandera-espana shadow-sm"></div>
+  <!-- Barre supérieure figée (Drapeau espagnol + En-tête Telediario toujours en haut) -->
+  <div id="app-top-chrome" class="sticky top-0 z-40 flex-shrink-0">
+    <!-- Liseré supérieur Drapeau Espagnol -->
+    <div class="h-1.5 w-full bandera-espana shadow-sm"></div>
 
-  <!-- En-tête -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-amber-200/80 px-2.5 sm:px-4 py-2.5 shadow-sm">
+    <!-- En-tête -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-amber-200/80 px-2.5 sm:px-4 py-2.5 shadow-sm">
     <div class="max-w-2xl mx-auto flex items-center justify-between gap-1.5 sm:gap-2">
 
       <!-- Logo 4' (Triple-clic = Accès Code Secret PCSI2) & Titre -->
@@ -345,10 +404,13 @@
       </div>
 
     </div>
-  </header>
+    </header>
+  </div>
 
-  <!-- Contenu Principal -->
-  <main class="flex-1 max-w-2xl w-full mx-auto p-4 space-y-3.5 pb-24">
+  <!-- Conteneur principal défilant (App-Shell natif en mode PWA) -->
+  <div id="app-scroll-container" class="flex-1 flex flex-col">
+    <!-- Contenu Principal -->
+    <main class="flex-1 max-w-2xl w-full mx-auto p-4 space-y-3.5 pb-24">
 
     <!-- Bannière discrète de rappel de série (façon Duolingo, affichée uniquement si le jour n'est pas encore validé) -->
     <div id="streak-inline-banner" class="hidden dm-streak-banner bg-gradient-to-r from-orange-50 via-amber-50 to-red-50 border-2 border-orange-200 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 shadow-sm">
@@ -610,7 +672,8 @@
       </div>
     </section>
 
-  </main>
+    </main>
+  </div>
 
   <!-- TOAST DE NOTIFICATION / CÉLÉBRATION SÉRIE (CENTRÉ PORTRAIT & PAYSAGE) -->
   <div id="app-toast" class="hidden fixed bottom-5 inset-x-0 z-[70] px-4 flex justify-center pointer-events-none">
@@ -645,7 +708,7 @@
   </div>
 
   <!-- OVERLAY PLEIN ÉCRAN : ANIMATION INCRÉMENTATION DE SÉRIE (DUOLINGO 🔥) -->
-  <div id="streak-celebration-overlay" onclick="if(event.target===this) closeBigStreakCelebration()" class="hidden fixed inset-0 z-[80] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-5">
+  <div id="streak-celebration-overlay" onclick="if(event.target===this) closeBigStreakCelebration()" class="modal-backdrop hidden fixed inset-0 z-[80] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-5">
     <div id="streak-celebration-card" class="celebration-card-in relative max-w-sm w-full rounded-[2rem] bg-gradient-to-b from-slate-900 via-slate-900 to-orange-950 border-2 border-orange-400/60 p-6 text-center text-white shadow-2xl shadow-orange-500/30 overflow-hidden">
       <!-- Halo radial chaud en arrière-plan -->
       <div class="absolute -top-16 left-1/2 -translate-x-1/2 w-64 h-64 bg-gradient-to-b from-orange-500/40 via-amber-400/20 to-transparent rounded-full blur-3xl pointer-events-none"></div>
@@ -691,7 +754,7 @@
   </div>
 
   <!-- MODAL 0 : Choix épuré de l'élève quand on rentre sur le site -->
-  <div id="student-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+  <div id="student-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
     <div class="dm-surface bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border-2 border-slate-200 space-y-3.5">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
@@ -712,14 +775,14 @@
         ⚠️ <strong>Attention :</strong> Choisissez bien votre <strong>vrai nom</strong>. Vos visionnages, dossiers, mots favoris et votre série seront sauvegardés à l'infini sur votre profil.
       </div>
 
-      <div id="student-modal-list" class="flex flex-wrap gap-1.5 max-h-56 overflow-y-auto custom-scrollbar pt-1"></div>
+      <div id="student-modal-list" class="flex flex-wrap gap-1.5 max-h-56 overflow-y-auto modal-scroll-area custom-scrollbar pt-1"></div>
     </div>
   </div>
 
   <!-- MODAL PROFIL ÉLÈVE (ÉPURÉ) -->
-  <div id="profile-backup-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="dm-surface bg-white rounded-t-3xl sm:rounded-3xl max-w-sm w-full shadow-2xl border-2 border-slate-200 overflow-hidden">
-      <div class="dm-section-head p-4 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
+  <div id="profile-backup-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="dm-surface bg-white rounded-t-3xl sm:rounded-3xl max-w-sm w-full shadow-2xl border-2 border-b-0 sm:border-b-2 border-slate-200 overflow-hidden">
+      <div class="dm-section-head flex-shrink-0 p-4 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-red-600 to-amber-500 text-white flex items-center justify-center shadow">
             <i class="ph-bold ph-user text-lg"></i>
@@ -737,7 +800,7 @@
         </button>
       </div>
 
-      <div class="p-4 space-y-4">
+      <div class="p-4 modal-footer-safe space-y-4">
         <!-- 4 statistiques claires -->
         <div class="grid grid-cols-4 gap-2 text-center">
           <div class="dm-subsurface bg-orange-50/70 rounded-2xl p-2.5 border border-orange-200/80">
@@ -779,10 +842,10 @@
   </div>
 
   <!-- MODAL SÉRIE QUOTIDIENNE (DUOLINGO 🔥) & RAPPELS -->
-  <div id="streak-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="dm-surface bg-white rounded-t-3xl sm:rounded-3xl max-w-md w-full max-h-[90vh] flex flex-col shadow-2xl border-2 border-orange-300 overflow-hidden">
+  <div id="streak-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="modal-sheet-card dm-surface bg-white rounded-t-3xl sm:rounded-3xl max-w-md w-full flex flex-col shadow-2xl border-2 border-b-0 sm:border-b-2 border-orange-300 overflow-hidden">
       <!-- En-tête flamme -->
-      <div class="p-4 bg-gradient-to-br from-orange-500 via-red-500 to-amber-500 text-white relative">
+      <div class="flex-shrink-0 p-4 bg-gradient-to-br from-orange-500 via-red-500 to-amber-500 text-white relative">
         <button onclick="closeStreakModal()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition">
           <i class="ph-bold ph-x text-base"></i>
         </button>
@@ -817,7 +880,7 @@
         </div>
       </div>
 
-      <div class="p-4 overflow-y-auto space-y-4 custom-scrollbar">
+      <div class="p-4 modal-footer-safe overflow-y-auto flex-1 modal-scroll-area space-y-4 custom-scrollbar">
         <!-- Calendrier 7 derniers jours (style Duolingo) -->
         <div class="dm-subsurface bg-orange-50/60 border border-orange-200 rounded-2xl p-3 space-y-2">
           <div class="flex items-center justify-between gap-2">
@@ -842,7 +905,7 @@
           <p class="dm-text-secondary text-[10px] text-slate-500 leading-snug">
             Clique sur <strong>🔔 Relancer</strong> pour envoyer un rappel Push à un camarade qui n'a pas encore fait sa série aujourd'hui.
           </p>
-          <div id="streak-class-leaderboard" class="space-y-1.5 max-h-52 overflow-y-auto custom-scrollbar pr-0.5"></div>
+          <div id="streak-class-leaderboard" class="space-y-1.5"></div>
         </div>
 
         <!-- Rappels Push quotidiens (menu dépliable épuré avec petite flèche) -->
@@ -900,7 +963,7 @@
   </div>
 
   <!-- MODAL ADMIN (Déclenchée par triple-clic sur le logo 4') : Code secret PCSI2 -->
-  <div id="admin-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+  <div id="admin-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
     <div class="dm-surface bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border-2 border-slate-200 space-y-4">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
@@ -941,10 +1004,10 @@
   </div>
 
   <!-- MODAL 1 : Mon Carnet de Vocabulaire (Favoris & Camarades) -->
-  <div id="fav-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="dm-surface bg-white rounded-t-3xl sm:rounded-3xl max-w-lg w-full max-h-[88vh] flex flex-col shadow-2xl border-2 border-amber-200 overflow-hidden">
-      <div class="dm-section-head p-4 border-b border-amber-100 bg-amber-50 flex items-center justify-between">
-        <div class="flex items-center gap-2 min-w-0">
+  <div id="fav-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="modal-sheet-card dm-surface bg-white rounded-t-3xl sm:rounded-3xl max-w-lg w-full flex flex-col shadow-2xl border-2 border-b-0 sm:border-b-2 border-amber-200 overflow-hidden">
+      <div class="dm-section-head flex-shrink-0 p-4 border-b border-amber-100 bg-amber-50 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-8 h-8 rounded-xl bg-red-600 text-white flex items-center justify-center shadow flex-shrink-0">
             <i class="ph-fill ph-star text-amber-300 text-base"></i>
           </div>
@@ -958,12 +1021,12 @@
         </button>
       </div>
 
-      <!-- Sélecteur d'élève : Mon carnet ou celui d'un camarade -->
-      <div id="fav-student-bar" class="dm-section-head px-3 py-2 bg-slate-50/90 border-b border-amber-100 flex items-center gap-1.5 overflow-x-auto custom-scrollbar"></div>
+      <!-- Sélecteur d'élève aéré : Moi + menu camarade -->
+      <div id="fav-student-bar" class="dm-section-head flex-shrink-0 px-3.5 py-2.5 bg-slate-50/90 border-b border-amber-100 flex items-center gap-2"></div>
 
-      <div id="favorites-container" class="p-4 overflow-y-auto space-y-2.5 flex-1 custom-scrollbar"></div>
+      <div id="favorites-container" class="p-4 overflow-y-auto space-y-2.5 flex-1 modal-scroll-area custom-scrollbar"></div>
 
-      <div class="dm-section-head p-3 border-t border-slate-100 bg-slate-50 flex gap-2">
+      <div class="dm-section-head flex-shrink-0 p-3 modal-footer-safe border-t border-slate-100 bg-slate-50 flex gap-2">
         <button onclick="copyAllFavorites()" class="flex-1 py-2.5 text-xs font-bold bg-red-600 hover:bg-red-700 active:scale-95 text-white rounded-xl transition flex items-center justify-center gap-1.5 shadow-md shadow-red-600/20">
           <i class="ph-bold ph-copy"></i>
           <span id="fav-copy-label">Copier ma liste de vocabulaire</span>
@@ -976,10 +1039,10 @@
   </div>
 
   <!-- MODAL 2 : Mes Dossiers Thématiques d'Actualité (& Camarades) -->
-  <div id="thematic-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="dm-surface bg-white rounded-t-3xl sm:rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border-2 border-amber-300 overflow-hidden">
+  <div id="thematic-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="modal-sheet-card dm-surface bg-white rounded-t-3xl sm:rounded-3xl max-w-xl w-full flex flex-col shadow-2xl border-2 border-b-0 sm:border-b-2 border-amber-300 overflow-hidden">
 
-      <div class="dm-section-head p-4 border-b border-amber-100 bg-gradient-to-r from-amber-50 to-red-50 flex items-center justify-between">
+      <div class="dm-section-head flex-shrink-0 p-4 border-b border-amber-100 bg-gradient-to-r from-amber-50 to-red-50 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-9 h-9 rounded-2xl bg-amber-500 text-amber-950 flex items-center justify-center shadow flex-shrink-0">
             <i class="ph-bold ph-folder-notch-open text-xl"></i>
@@ -994,14 +1057,15 @@
         </button>
       </div>
 
-      <!-- Sélecteur d'élève : Mes dossiers ou ceux d'un camarade -->
-      <div id="dossier-student-bar" class="dm-section-head px-3 py-2 bg-slate-50/90 border-b border-amber-100 flex items-center gap-1.5 overflow-x-auto custom-scrollbar"></div>
+      <!-- Sélecteur d'élève aéré : Moi + menu camarade -->
+      <div id="dossier-student-bar" class="dm-section-head flex-shrink-0 px-3.5 py-2.5 bg-slate-50/90 border-b border-amber-100 flex items-center gap-2"></div>
 
-      <div class="dm-section-head p-3 bg-amber-50/50 border-b border-amber-100 flex items-center gap-2 overflow-x-auto custom-scrollbar" id="dossier-tabs-list"></div>
+      <!-- Onglets des dossiers lisibles sur plusieurs lignes sans coupure -->
+      <div class="dm-section-head flex-shrink-0 px-3.5 py-2.5 bg-amber-50/50 border-b border-amber-100 flex flex-wrap gap-2 max-h-36 overflow-y-auto modal-scroll-area custom-scrollbar" id="dossier-tabs-list"></div>
 
-      <div class="p-4 overflow-y-auto space-y-3 flex-1 custom-scrollbar" id="dossier-items-container"></div>
+      <div class="p-4 overflow-y-auto space-y-3 flex-1 modal-scroll-area custom-scrollbar" id="dossier-items-container"></div>
 
-      <div class="dm-section-head p-3 border-t border-slate-200 bg-white flex gap-2">
+      <div class="dm-section-head flex-shrink-0 p-3 modal-footer-safe border-t border-slate-200 bg-white flex gap-2">
         <button onclick="copyCurrentDossier()" class="flex-1 py-2.5 text-xs font-bold bg-amber-500 hover:bg-amber-600 active:scale-95 text-amber-950 rounded-xl transition flex items-center justify-center gap-1.5 shadow">
           <i class="ph-bold ph-copy"></i>
           <span id="dossier-copy-label">Copier la fiche de ce thème</span>
@@ -1015,7 +1079,7 @@
   </div>
 
   <!-- MODAL 3 : Dialogue pour enregistrer un point dans un dossier -->
-  <div id="save-item-modal" class="fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+  <div id="save-item-modal" class="modal-backdrop fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
     <div class="dm-surface bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border-2 border-amber-300 space-y-4">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
@@ -1054,29 +1118,29 @@
     </div>
   </div>
 
-  <!-- MODAL 4 : Proposition unique multi-appareils (5 dossiers thématiques & 15 mots clés CPGE) -->
-  <div id="starter-pack-modal" class="fixed inset-0 z-[65] bg-slate-900/75 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="dm-surface bg-white rounded-t-3xl sm:rounded-3xl max-w-xl w-full max-h-[92vh] flex flex-col shadow-2xl border-2 border-amber-300 overflow-hidden">
+  <!-- MODAL 4 : Cadeau de Noël unique multi-appareils (5 dossiers thématiques & 15 mots clés CPGE) -->
+  <div id="starter-pack-modal" class="modal-backdrop fixed inset-0 z-[65] bg-slate-900/75 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="modal-sheet-card dm-surface bg-white rounded-t-3xl sm:rounded-3xl max-w-xl w-full flex flex-col shadow-2xl border-2 border-b-0 sm:border-b-2 border-amber-300 overflow-hidden">
 
-      <!-- En-tête chaleureux -->
-      <div class="p-4 bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 text-white relative">
+      <!-- En-tête chaleureux Cadeau de Noël -->
+      <div class="flex-shrink-0 p-4 bg-gradient-to-r from-red-700 via-red-600 to-emerald-700 text-white relative">
         <button type="button" onclick="dismissStarterPackModal()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition" title="Passer sans ajouter">
           <i class="ph-bold ph-x text-base"></i>
         </button>
         <div class="flex items-center gap-3 pr-8">
           <div class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center text-2xl shadow-inner flex-shrink-0">
-            🎁
+            🎄
           </div>
           <div class="min-w-0">
-            <h3 id="starter-pack-title" class="text-sm sm:text-base font-black tracking-tight truncate">Pack Actualité CPGE</h3>
+            <h3 id="starter-pack-title" class="text-sm sm:text-base font-black tracking-tight truncate">Cadeau de Noël — Pack Actualité</h3>
             <p class="text-[11px] text-amber-50/95 leading-snug">
-              5 dossiers d'actualité & 15 mots clés prêts à l'emploi — coche ce que tu veux garder (proposé 1 seule fois).
+              Joyeux Noël ! Voici 5 dossiers thématiques &amp; 15 mots clés offerts — coche ce que tu veux garder (cadeau proposé 1 seule fois).
             </p>
           </div>
         </div>
 
         <!-- Onglets Dossiers / Mots clés -->
-        <div class="grid grid-cols-2 gap-1.5 mt-3.5 bg-black/15 p-1 rounded-2xl">
+        <div class="grid grid-cols-2 gap-1.5 mt-3.5 bg-black/20 p-1 rounded-2xl">
           <button type="button" id="starter-tab-dossiers" onclick="switchStarterPackTab('dossiers')" class="py-2 px-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-white text-red-700 shadow-sm">
             <i class="ph-bold ph-folders text-sm"></i>
             <span>5 Dossiers</span>
@@ -1091,7 +1155,7 @@
       </div>
 
       <!-- Barre d'actions rapides -->
-      <div class="dm-section-head px-4 py-2 bg-amber-50/60 border-b border-amber-100 flex items-center justify-between gap-2 text-[11px]">
+      <div class="dm-section-head flex-shrink-0 px-4 py-2 bg-amber-50/60 border-b border-amber-100 flex items-center justify-between gap-2 text-[11px]">
         <span id="starter-toolbar-hint" class="dm-text-secondary text-amber-900/90 font-semibold truncate">
           Sélectionne les dossiers ou déplie-les pour choisir info par info
         </span>
@@ -1106,10 +1170,10 @@
       </div>
 
       <!-- Contenu scrollable -->
-      <div id="starter-pack-body" class="p-4 overflow-y-auto space-y-3 flex-1 custom-scrollbar"></div>
+      <div id="starter-pack-body" class="p-4 overflow-y-auto space-y-3 flex-1 modal-scroll-area custom-scrollbar"></div>
 
       <!-- Pied de fenêtre -->
-      <div class="dm-section-head p-3.5 border-t border-slate-200 bg-slate-50 flex items-center gap-2">
+      <div class="dm-section-head flex-shrink-0 p-3.5 modal-footer-safe border-t border-slate-200 bg-slate-50 flex items-center gap-2">
         <button type="button" onclick="dismissStarterPackModal()" class="dm-btn-neutral px-3.5 py-2.5 rounded-xl text-xs font-bold bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 transition flex-shrink-0">
           Passer
         </button>
@@ -2531,6 +2595,7 @@
     // =========================================================================
     async function initApp() {
       initVisualTheme();
+      initModalScrollLockObserver();
       requestPersistentBrowserStorage();
       registerServiceWorker();
 
@@ -3270,14 +3335,25 @@
       }
     }
 
+    function getTopChromeHeight() {
+      const topChrome = document.getElementById("app-top-chrome") || document.querySelector("header");
+      return topChrome ? topChrome.offsetHeight : 64;
+    }
+
+    function isStandaloneAppShell() {
+      const scroller = document.getElementById("app-scroll-container");
+      if (!scroller) return false;
+      const st = window.getComputedStyle(scroller);
+      return (st.overflowY === "auto" || st.overflowY === "scroll") && scroller.scrollHeight > scroller.clientHeight + 2;
+    }
+
     function setVideoPinnedState(shouldPin) {
       const anchor = document.getElementById("video-sticky-anchor");
       const pinBox = document.getElementById("video-pin-box");
       const repinPill = document.getElementById("video-repin-pill");
-      const headerEl = document.querySelector("header");
       if (!anchor || !pinBox) return;
 
-      const topPx = (headerEl ? headerEl.offsetHeight : 58) + 6;
+      const topPx = getTopChromeHeight() + 6;
       pinBox.style.setProperty("--video-pin-top", `${topPx}px`);
       if (repinPill) repinPill.style.top = `${topPx}px`;
 
@@ -3312,8 +3388,7 @@
         return;
       }
 
-      const headerEl = document.querySelector("header");
-      const topThreshold = (headerEl ? headerEl.offsetHeight : 58) + 6;
+      const topThreshold = getTopChromeHeight() + 6;
       const rect = anchor.getBoundingClientRect();
 
       if (rect.top > topThreshold + 4) {
@@ -3350,15 +3425,80 @@
 
     function scrollToVideoAnchor() {
       const anchor = document.getElementById("video-sticky-anchor");
-      const headerEl = document.querySelector("header");
       if (!anchor) return;
-      const topOffset = (headerEl ? headerEl.offsetHeight : 58) + 14;
-      const y = anchor.getBoundingClientRect().top + window.scrollY - topOffset;
-      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      const topOffset = getTopChromeHeight() + 14;
+      const scroller = document.getElementById("app-scroll-container");
+      if (isStandaloneAppShell() && scroller) {
+        const scrollerRect = scroller.getBoundingClientRect();
+        const anchorRect = anchor.getBoundingClientRect();
+        const targetTop = scroller.scrollTop + (anchorRect.top - scrollerRect.top) - 10;
+        scroller.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+      } else {
+        const y = anchor.getBoundingClientRect().top + window.scrollY - topOffset;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      }
     }
 
     window.addEventListener("scroll", scheduleVideoStickyCheck, { passive: true });
     window.addEventListener("resize", scheduleVideoStickyCheck, { passive: true });
+    const appScrollEl = document.getElementById("app-scroll-container");
+    if (appScrollEl) {
+      appScrollEl.addEventListener("scroll", scheduleVideoStickyCheck, { passive: true });
+    }
+
+    // =========================================================================
+    // VERROUILLAGE ANTI-SAUT & ANTI-BANDE NOIRE POUR TOUTES LES MODALES MOBILE
+    // =========================================================================
+    const TRACKED_MODAL_IDS = [
+      "student-modal",
+      "profile-backup-modal",
+      "streak-modal",
+      "admin-modal",
+      "fav-modal",
+      "thematic-modal",
+      "save-item-modal",
+      "starter-pack-modal",
+      "streak-celebration-overlay"
+    ];
+    let isBodyScrollLocked = false;
+    let savedBodyScrollY = 0;
+
+    function syncBodyScrollLock() {
+      const anyModalOpen = TRACKED_MODAL_IDS.some((id) => {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains("hidden");
+      });
+
+      if (anyModalOpen && !isBodyScrollLocked) {
+        isBodyScrollLocked = true;
+        const standalone = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches;
+        if (!standalone) {
+          savedBodyScrollY = window.scrollY || window.pageYOffset || 0;
+          document.body.style.top = `-${savedBodyScrollY}px`;
+        }
+        document.documentElement.classList.add("modal-scroll-locked");
+        document.body.classList.add("modal-scroll-locked");
+      } else if (!anyModalOpen && isBodyScrollLocked) {
+        isBodyScrollLocked = false;
+        const standalone = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches;
+        document.documentElement.classList.remove("modal-scroll-locked");
+        document.body.classList.remove("modal-scroll-locked");
+        if (!standalone) {
+          document.body.style.top = "";
+          window.scrollTo(0, savedBodyScrollY);
+        }
+      }
+    }
+
+    function initModalScrollLockObserver() {
+      if (typeof MutationObserver === "undefined") return;
+      const obs = new MutationObserver(() => syncBodyScrollLock());
+      TRACKED_MODAL_IDS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) obs.observe(el, { attributes: true, attributeFilter: ["class"] });
+      });
+      syncBodyScrollLock();
+    }
 
     // =========================================================================
     // SUIVI DE LA CLASSE (PERMANENT À L'INFINI)
@@ -4909,44 +5049,59 @@
       const isOwnActive = isViewingOwnDossiers();
       const myCount = getDossiersMapTotalItems(dossiers);
 
-      // Pastille "Mes dossiers" toujours en premier
+      // Bouton "Moi" toujours bien lisible en 1 clic
       const meBtn = document.createElement("button");
       meBtn.type = "button";
       meBtn.onclick = () => selectDossierStudent(currentStudent || "");
-      meBtn.className = `flex-shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-bold border transition flex items-center gap-1.5 ${
+      meBtn.className = `flex-shrink-0 px-3 py-2 rounded-xl text-xs font-extrabold border transition flex items-center gap-1.5 ${
         isOwnActive
-          ? "bg-slate-900 text-white border-slate-900 shadow-sm"
-          : "dm-subsurface bg-white text-slate-700 border-slate-200 hover:border-amber-400"
+          ? "bg-slate-900 text-white border-amber-400/70 shadow-sm"
+          : "dm-subsurface bg-white text-slate-700 border-slate-300 hover:border-amber-400"
       }`;
       meBtn.innerHTML = `
-        <i class="ph-bold ph-user text-xs"></i>
-        <span>${currentStudent ? `Moi (${escapeHtml(currentStudent)})` : "Mes dossiers"}</span>
-        <span class="text-[10px] px-1.5 py-0.2 rounded-full ${isOwnActive ? "bg-amber-400 text-slate-950 font-black" : "bg-slate-100 text-slate-600 font-bold"}">${myCount}</span>
+        <i class="ph-bold ph-user text-sm"></i>
+        <span>${currentStudent ? escapeHtml(currentStudent) : "Moi"}</span>
+        <span class="text-[10px] px-1.5 py-0.5 rounded-full leading-none ${isOwnActive ? "bg-amber-400 text-slate-950 font-black" : "bg-slate-200 text-slate-700 font-bold"}">${myCount}</span>
       `;
       bar.appendChild(meBtn);
 
-      // Camarades triés par nombre total d'actualités classées décroissant
+      // Menu déroulant spacieux pour choisir n'importe quel camarade sans texte coupé
       const others = getKnownClassStudents()
         .filter((name) => name !== currentStudent)
         .map((name) => ({ name, count: getDossiersMapTotalItems(getStudentDossiersMap(name)) }))
         .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "fr"));
 
+      const select = document.createElement("select");
+      select.setAttribute("aria-label", "Voir les dossiers d'un camarade");
+      select.className = `flex-1 min-w-0 dm-input text-xs font-bold px-3 py-2 rounded-xl border outline-none transition cursor-pointer ${
+        !isOwnActive
+          ? "bg-amber-50 border-amber-500 text-amber-950 ring-2 ring-amber-400/50"
+          : "bg-white border-slate-300 text-slate-700"
+      }`;
+
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      const activeCount = others.filter((o) => o.count > 0).length;
+      placeholder.innerText = activeCount > 0
+        ? `👥 Voir un camarade (${activeCount} avec fiches)…`
+        : "👥 Voir les dossiers d'un camarade…";
+      if (isOwnActive) placeholder.selected = true;
+      select.appendChild(placeholder);
+
       others.forEach(({ name, count }) => {
-        const isActive = !isOwnActive && dossierViewingStudent === name;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.onclick = () => selectDossierStudent(name);
-        btn.className = `flex-shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-bold border transition flex items-center gap-1.5 ${
-          isActive
-            ? "bg-amber-500 text-amber-950 border-amber-600 shadow-sm"
-            : `dm-subsurface bg-white text-slate-700 border-slate-200 hover:border-amber-400 ${count === 0 ? "opacity-60" : ""}`
-        }`;
-        btn.innerHTML = `
-          <span>${escapeHtml(name)}</span>
-          <span class="text-[10px] px-1.5 py-0.2 rounded-full ${isActive ? "bg-white/80 text-amber-950 font-black" : "bg-slate-100 text-slate-600 font-bold"}">${count}</span>
-        `;
-        bar.appendChild(btn);
+        const opt = document.createElement("option");
+        opt.value = name;
+        const unit = count > 1 ? "fiches" : "fiche";
+        opt.innerText = count > 0 ? `${name} (${count} ${unit})` : `${name} (0)`;
+        if (!isOwnActive && dossierViewingStudent === name) opt.selected = true;
+        select.appendChild(opt);
       });
+
+      select.onchange = () => {
+        if (select.value) selectDossierStudent(select.value);
+        else selectDossierStudent(currentStudent || "");
+      };
+      bar.appendChild(select);
     }
 
     function renderDossierTabs() {
@@ -4956,7 +5111,7 @@
       const targetMap = getStudentDossiersMap(dossierViewingStudent);
       const keys = Object.keys(targetMap);
       if (keys.length === 0) {
-        container.innerHTML = `<span class="text-xs text-amber-900/80 dm-text-secondary italic px-2 py-1">${
+        container.innerHTML = `<span class="text-xs text-amber-900/80 dm-text-secondary italic px-1 py-1">${
           isOwn
             ? "Aucun dossier créé pour le moment."
             : `${escapeHtml(dossierViewingStudent)} n'a pas encore créé de dossier thématique.`
@@ -4966,20 +5121,21 @@
       keys.forEach((name) => {
         const count = (targetMap[name] || []).length;
         const btn = document.createElement("button");
+        btn.type = "button";
         const isActive = name === activeDossierName;
         btn.onclick = () => {
           activeDossierName = name;
           renderDossierTabs();
           renderDossierItems();
         };
-        btn.className = `flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 ${
+        btn.className = `px-3 py-1.5 rounded-xl text-xs font-bold border transition inline-flex items-center gap-1.5 max-w-full text-left leading-snug ${
           isActive
             ? "bg-red-600 text-white border-red-500 shadow-sm"
             : "dm-subsurface bg-white text-slate-700 border-amber-200 hover:border-amber-400"
         }`;
         btn.innerHTML = `
-          <span>${escapeHtml(name)}</span>
-          <span class="text-[10px] px-1.5 py-0.2 rounded-full ${isActive ? "bg-amber-400 text-red-950 font-black" : "bg-slate-100 text-slate-600 font-bold"}">${count}</span>
+          <span class="break-words">${escapeHtml(name)}</span>
+          <span class="flex-shrink-0 text-[10px] px-1.5 py-0.5 rounded-full leading-none ${isActive ? "bg-amber-400 text-red-950 font-black" : "bg-slate-200 text-slate-700 font-bold"}">${count}</span>
         `;
         container.appendChild(btn);
       });
@@ -5211,15 +5367,15 @@
       const meBtn = document.createElement("button");
       meBtn.type = "button";
       meBtn.onclick = () => selectFavStudent(currentStudent || "");
-      meBtn.className = `flex-shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-bold border transition flex items-center gap-1.5 ${
+      meBtn.className = `flex-shrink-0 px-3 py-2 rounded-xl text-xs font-extrabold border transition flex items-center gap-1.5 ${
         isOwnActive
-          ? "bg-slate-900 text-white border-slate-900 shadow-sm"
-          : "dm-subsurface bg-white text-slate-700 border-slate-200 hover:border-red-400"
+          ? "bg-slate-900 text-white border-amber-400/70 shadow-sm"
+          : "dm-subsurface bg-white text-slate-700 border-slate-300 hover:border-red-400"
       }`;
       meBtn.innerHTML = `
-        <i class="ph-bold ph-user text-xs"></i>
-        <span>${currentStudent ? `Moi (${escapeHtml(currentStudent)})` : "Mon carnet"}</span>
-        <span class="text-[10px] px-1.5 py-0.2 rounded-full ${isOwnActive ? "bg-amber-400 text-slate-950 font-black" : "bg-slate-100 text-slate-600 font-bold"}">${myCount}</span>
+        <i class="ph-bold ph-user text-sm"></i>
+        <span>${currentStudent ? escapeHtml(currentStudent) : "Moi"}</span>
+        <span class="text-[10px] px-1.5 py-0.5 rounded-full leading-none ${isOwnActive ? "bg-amber-400 text-slate-950 font-black" : "bg-slate-200 text-slate-700 font-bold"}">${myCount}</span>
       `;
       bar.appendChild(meBtn);
 
@@ -5228,22 +5384,37 @@
         .map((name) => ({ name, count: getStudentFavoritesList(name).length }))
         .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "fr"));
 
+      const select = document.createElement("select");
+      select.setAttribute("aria-label", "Voir le carnet de vocabulaire d'un camarade");
+      select.className = `flex-1 min-w-0 dm-input text-xs font-bold px-3 py-2 rounded-xl border outline-none transition cursor-pointer ${
+        !isOwnActive
+          ? "bg-red-50 border-red-500 text-red-950 ring-2 ring-red-400/50"
+          : "bg-white border-slate-300 text-slate-700"
+      }`;
+
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      const activeCount = others.filter((o) => o.count > 0).length;
+      placeholder.innerText = activeCount > 0
+        ? `👥 Voir un camarade (${activeCount} avec mots)…`
+        : "👥 Voir le carnet d'un camarade…";
+      if (isOwnActive) placeholder.selected = true;
+      select.appendChild(placeholder);
+
       others.forEach(({ name, count }) => {
-        const isActive = !isOwnActive && favViewingStudent === name;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.onclick = () => selectFavStudent(name);
-        btn.className = `flex-shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-bold border transition flex items-center gap-1.5 ${
-          isActive
-            ? "bg-red-600 text-white border-red-600 shadow-sm"
-            : `dm-subsurface bg-white text-slate-700 border-slate-200 hover:border-red-400 ${count === 0 ? "opacity-60" : ""}`
-        }`;
-        btn.innerHTML = `
-          <span>${escapeHtml(name)}</span>
-          <span class="text-[10px] px-1.5 py-0.2 rounded-full ${isActive ? "bg-amber-300 text-red-950 font-black" : "bg-slate-100 text-slate-600 font-bold"}">${count}</span>
-        `;
-        bar.appendChild(btn);
+        const opt = document.createElement("option");
+        opt.value = name;
+        const unit = count > 1 ? "mots" : "mot";
+        opt.innerText = count > 0 ? `${name} (${count} ${unit})` : `${name} (0)`;
+        if (!isOwnActive && favViewingStudent === name) opt.selected = true;
+        select.appendChild(opt);
       });
+
+      select.onchange = () => {
+        if (select.value) selectFavStudent(select.value);
+        else selectFavStudent(currentStudent || "");
+      };
+      bar.appendChild(select);
     }
 
     function renderFavoritesModal() {
@@ -5799,8 +5970,8 @@
       const titleEl = document.getElementById("starter-pack-title");
       if (titleEl) {
         titleEl.innerText = currentStudent
-          ? `Pack Actualité CPGE pour ${currentStudent}`
-          : "Pack Actualité CPGE";
+          ? `🎄 Cadeau de Noël pour ${currentStudent}`
+          : "🎄 Cadeau de Noël — Pack Actualité";
       }
 
       renderStarterPackModal();
@@ -6275,7 +6446,7 @@
         const parts = [];
         if (addedInfos > 0) parts.push(`${addedInfos} info${addedInfos > 1 ? "s" : ""} (${touchedDossiers.size} dossier${touchedDossiers.size > 1 ? "s" : ""})`);
         if (addedWords > 0) parts.push(`${addedWords} mot${addedWords > 1 ? "s" : ""}`);
-        showToast("🎁", "Pack Actualité ajouté !", `${parts.join(" et ")} ancré(s) à l'infini sur ton profil.`, 5500);
+        showToast("🎄", "Cadeau de Noël ajouté !", `${parts.join(" et ")} ancré(s) à l'infini sur ton profil.`, 5500);
       } else {
         showToast("👌", "C'est noté !", "Tes dossiers et ton lexique restent inchangés.");
       }
