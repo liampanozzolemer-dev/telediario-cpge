@@ -1,5 +1,62 @@
 [
   {
+    "id": "17354755",
+    "title": "Telediario matinal en 4'- 12/12/26",
+    "date": "2026-12-12",
+    "date_label": "12.12.2026",
+    "duration": "03.25 min",
+    "url": "https://www.rtve.es/play/videos/telediario-matinal/telediario-matinal-cuatro-minutos-12-12-26/17354755/",
+    "image": "https://img.rtve.es/v/17354755?w=800&amp;preview=01797057445558.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17354755.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17354755",
+    "transcript": "Esta es imagen en directo desde Baric, a 30 kilómetros de Belgrado, la capital serbia. Allí se han registrado esta madrugada cuatro potentes explosiones en un complejo industrial químico que incluye una fábrica de explosivos. Los estallidos se han escuchado a kilómetros a la redonda. No se han reportado por el momento víctimas, aunque las autoridades han ordenado evacuar la zona.\n\nHola, ¿qué tal? Son las siete. Estaremos muy pendientes de lo ocurrido allí en Serbia. El expresident Carles Puigdemont vuelve hoy sábado a Cataluña. Anoche abandonaba su casa de Waterloo, en Bélgica, donde ha vivido los últimos nueve años. Huyó de España para evitar un juicio por el procés y, ya amnistiado, regresa a nuestro país.\n\nEl Partido Popular acudirá a la justicia ordinaria para denunciar fraude electoral en Melilla el pasado 29-N, pese a que la Junta Electoral Central avala los resultados de las elecciones en esa ciudad autónoma y rechaza los recursos de PP y Vox, que llegaron a plantear la repetición de las elecciones por presuntas irregularidades. El PP melillense se aferra a que la Junta ha estimado parcialmente su recurso contra el escrutinio general realizado por la Junta Electoral de Zona para tomar esta decisión. El PSOE ganó los comicios en la ciudad autónoma y se llevó el único diputado en juego.\n\nMoncloa pedirá a Bruselas otro aplazamiento para esperar al nuevo Gobierno. El lunes deben prorrogar las sanciones a 68 dirigentes del chavismo, pero levanta las sanciones a Delcy Rodríguez. El PP pidió al Ejecutivo en funciones que vote en contra. Moncloa repitió que era una decisión de consenso de la alta representante de la Unión Europea y dio dos opciones: pedir el retraso o votar favorablemente, advirtiendo de que el futuro Gobierno no está de acuerdo. Al final se ha pedido ese retraso.\n\nEn Israel, el nuevo Gobierno de Gadi Eisenkot ha tomado sus primeras decisiones. Reinstaura el llamado arresto administrativo de judíos colonos en Cisjordania, tratando así de frenar la ola de violencia contra los palestinos. En Gaza, sin embargo, el ejército de Israel ha matado a ocho personas.\n\nTrump anuncia que ha acordado con Putin un alto el fuego en Ucrania para Año Nuevo y la Navidad ortodoxa. El presidente ruso habría accedido a cambio de un canje de 3.404 prisioneros.\n\nHoy seguiremos con predominio del sol, aunque también con nieblas que pueden ser persistentes en zonas del interior peninsular, sobre todo Galicia, Castilla y León, puntos de Extremadura e incluso en Aragón y en Cataluña. Además, lloverá un poco en el Cantábrico oriental. Tendremos algunas nubes en el norte del archipiélago balear sin descartar precipitaciones débiles y calima en el archipiélago canario. Las temperaturas van a continuar muy condicionadas por la niebla. Donde se queden, donde no levanten, hará frío durante todo el día, máximas previstas de cinco o",
+    "summary": [
+      "Carles Puigdemont regresa a Cataluña tras nueve años de estancia en Waterloo, Bélgica, acogiéndose a la ley de amnistía. Su retorno marca un hito en la política nacional, culminando con un recibimiento institucional en el Parlament tras haber huido para evitar el juicio por el 'procés'.",
+      "El Partido Popular acudirá a la justicia ordinaria para denunciar un presunto fraude electoral en Melilla durante los comicios del 29 de noviembre. Esta decisión surge tras el rechazo de la Junta Electoral Central a los recursos presentados por PP y Vox contra la victoria del PSOE en la ciudad autónoma.",
+      "En el ámbito internacional, destaca el anuncio de Donald Trump sobre un alto el fuego navideño en Ucrania acordado con Vladímir Putin. Asimismo, el nuevo Gobierno israelí de Gadi Eisenkot comienza a revertir políticas de Netanyahu, enfocándose en frenar la violencia de los colonos en Cisjordania.",
+      "En Serbia, se han registrado potentes explosiones en un complejo industrial químico cerca de Belgrado, provocando la evacuación de la zona. Aunque no se reportan víctimas por el momento, el incidente ha generado gran alarma debido a la proximidad de una fábrica de explosivos."
+    ],
+    "vocabulary": [
+      {
+        "term": "amnistiado",
+        "translation": "amnistié",
+        "context": "Huyó de España para evitar un juicio por el procés y, ya amnistiado, regresa a nuestro país."
+      },
+      {
+        "term": "escrutinio",
+        "translation": "dépouillement (des voix)",
+        "context": "El PP melillense se aferra a que la Junta ha estimado parcialmente su recurso contra el escrutinio general."
+      },
+      {
+        "term": "en funciones",
+        "translation": "chargé des affaires courantes / sortant",
+        "context": "El PP pidió al Ejecutivo en funciones que vote en contra."
+      },
+      {
+        "term": "canje",
+        "translation": "échange",
+        "context": "El presidente ruso habría accedido a cambio de un canje de 3.404 prisioneros."
+      },
+      {
+        "term": "a la redonda",
+        "translation": "à la ronde",
+        "context": "Los estallidos se han escuchado a kilómetros a la redonda."
+      },
+      {
+        "term": "recursos",
+        "translation": "recours",
+        "context": "La Junta Electoral Central avala los resultados y rechaza los recursos de PP y Vox."
+      },
+      {
+        "term": "alto el fuego",
+        "translation": "cessez-le-feu",
+        "context": "Trump anuncia que ha acordado con Putin un alto el fuego en Ucrania."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17354688",
     "title": "Telediario 2 en 4' - 11/12/26",
     "date": "2026-12-11",
