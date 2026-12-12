@@ -1,5 +1,57 @@
 [
   {
+    "id": "17355037",
+    "title": "Telediario 1 en 4' - 12/12/26",
+    "date": "2026-12-12",
+    "date_label": "12.12.2026",
+    "duration": "03.04 min",
+    "url": "https://www.rtve.es/play/videos/telediario-fin-de-semana/1-cuatro-minutos-12-12-26/17355037/",
+    "image": "https://img.rtve.es/v/17355037?w=800&amp;preview=01797084621991.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17355037.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17355037",
+    "transcript": "Carles Puigdemont vuelve a España nueve años después de su huida a Bélgica tras la declaración unilateral de independencia de Cataluña. El expresident y líder de Junts regresa amparado en la ley de amnistía y sin cuentas pendientes con la justicia, que nunca pudo juzgarle como al resto de su gobierno al declararlo en rebeldía.\n\nTras visitar el Parlament y reunirse con su antiguo gobierno y otros expresidentes, primer acto multitudinario: unas ocho mil personas le han aclamado en el Parc de la Ciutadella, donde Puigdemont ha pronunciado un discurso y ha defendido su huida y ha insistido en su proyecto independentista.\n\nMuchas imágenes y reacciones. En su primer discurso, el expresident ha reivindicado la legalidad y la legitimidad de lo hecho en 2017. Sí, pese a ser consciente de que la sociedad catalana ha cambiado, ha dicho, apuesta por reactivar la vía independentista. \"Prop el país necesita garantir el seu futur. La fórmula existeix i sabem que funciona. Entre tots l'hem de tornar a posar en marxa. L'hem de posar al dia.\"\n\nOnce muertos de momento y mil seiscientos heridos, conmoción en Serbia por varias detonaciones en una fábrica de explosivos de uso militar cerca de Belgrado.\n\nLos daños materiales son enormes en la población afectada de siete mil habitantes, que ha sido totalmente evacuada. Las autoridades investigan las causas y no descartan un sabotaje.\n\nEstados Unidos ha evitado in extremis un cierre del gobierno que hubiera dejado sin sueldo a funcionarios federales y dejado en suspenso algunos servicios públicos. Demócratas y republicanos han llegado a un acuerdo de mínimos en el Senado para prorrogar las cuentas hasta marzo.\n\nY a menos de dos semanas para el primer asalto navideño, comprobamos que estamos ante la Navidad más cara de la historia. Todo sube: carne, pescado, marisco, dulces... Lo más caro: las angulas, los percebes o el jamón ibérico. \"Percebe, de cuarenta a cincuenta, a ochenta, o el doble\". \"Este año es la centolla, que hay poca\". \"El solomillo, las paletillas... todo intentamos que sea nacional y eso también hace que el precio se incremente un poquito más\". \"Besugo, de un día a otro subió un euro o dos\". \"Está caro y sigue caro\".\n\nY esta noche hemos estado en uno de los controles de alcoholemia de la Policía Municipal de Madrid, coincidiendo con las cenas de empresa y amigos. De los ciento noventa controles que se han hecho, trece han dado positivo. \"Me ha avisado su compañero porque no me he dado cuenta de que...\".",
+    "summary": [
+      "Carles Puigdemont regresa a España tras nueve años en el extranjero, acogiéndose a la ley de amnistía para evitar las causas judiciales pendientes. En su primer acto multitudinario en Barcelona, el expresident ha reivindicado la legitimidad del proceso soberanista de 2017 y ha instado a reactivar la vía independentista.",
+      "En el plano internacional, una fuerte explosión en una fábrica de armamento cerca de Belgrado ha causado al menos once muertos y centenares de heridos. Las autoridades serbias han procedido a la evacuación total de la población cercana mientras investigan si el origen de las detonaciones se debe a un sabotaje.",
+      "Estados Unidos logra evitar el cierre de la administración federal tras un acuerdo bipartidista de mínimos en el Senado para prorrogar los presupuestos hasta marzo. Esta medida 'in extremis' garantiza la continuidad de los servicios públicos y el pago de salarios a los funcionarios federales.",
+      "La campaña navideña en España se ve marcada por un incremento histórico en el precio de los alimentos, especialmente en productos como el marisco y el jamón ibérico. Paralelamente, la Policía Municipal de Madrid intensifica los controles de alcoholemia durante las celebraciones de empresa para garantizar la seguridad vial."
+    ],
+    "vocabulary": [
+      {
+        "term": "huida",
+        "translation": "fuite / exil",
+        "context": "Carles Puigdemont vuelve a España nueve años después de su huida a Bélgica."
+      },
+      {
+        "term": "cuentas pendientes",
+        "translation": "comptes à régler / démêlés judiciaires",
+        "context": "El expresident regresa amparado en la ley de amnistía y sin cuentas pendientes con la justicia."
+      },
+      {
+        "term": "declararlo en rebeldía",
+        "translation": "le déclarer en état de contumace",
+        "context": "La justicia nunca pudo juzgarle como al resto de su gobierno al declararlo en rebeldía."
+      },
+      {
+        "term": "acuerdo de mínimos",
+        "translation": "accord a minima",
+        "context": "Demócratas y republicanos han llegado a un acuerdo de mínimos en el Senado."
+      },
+      {
+        "term": "prorrogar las cuentas",
+        "translation": "proroger les budgets / reconduire les comptes",
+        "context": "Han llegado a un acuerdo para prorrogar las cuentas hasta marzo."
+      },
+      {
+        "term": "control de alcoholemia",
+        "translation": "contrôle d'alcoolémie",
+        "context": "Hemos estado en uno de los controles de alcoholemia de la Policía Municipal de Madrid."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17354755",
     "title": "Telediario matinal en 4'- 12/12/26",
     "date": "2026-12-12",

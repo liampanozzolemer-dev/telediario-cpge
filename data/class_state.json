@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1797075257,
+  "last_archived_ts": 1797095798,
   "roster": [
     "Ambre",
     "Cédric",
@@ -134,6 +134,13 @@
         "ts": 1797031542,
         "date": "2026-12-12"
       }
+    },
+    "17354688": {
+      "Liam": {
+        "seen": true,
+        "ts": 1797084295,
+        "date": "2026-12-12"
+      }
     }
   },
   "students": {
@@ -176,6 +183,97 @@
     },
     "Liam": {
       "favorites": [
+        {
+          "term": "los aranceles",
+          "translation": "les droits de douane",
+          "context": "La agenda económica se tensiona ante las nuevas amenazas de aranceles de Trump.",
+          "date": "12/12/2026",
+          "ts": 1797084028
+        },
+        {
+          "term": "a la deriva",
+          "translation": "à la dérive",
+          "context": "La embarcación a la deriva fue localizada frente a las costas de El Hierro.",
+          "date": "12/12/2026",
+          "ts": 1797084028
+        },
+        {
+          "term": "poner en evidencia",
+          "translation": "mettre en lumière / révéler au grand jour",
+          "context": "Una nueva tragedia en alta mar pone en evidencia la peligrosidad de la ruta atlántica.",
+          "date": "12/12/2026",
+          "ts": 1797084028
+        },
+        {
+          "term": "pasar a disposición judicial",
+          "translation": "être déféré devant la justice / le juge",
+          "context": "Casi todos los detenidos han pasado ya a disposición judicial.",
+          "date": "12/12/2026",
+          "ts": 1797084028
+        },
+        {
+          "term": "actuar con contundencia",
+          "translation": "agir avec fermeté / détermination",
+          "context": "Asegura que actuará con contundencia para controlar la inflación.",
+          "date": "12/12/2026",
+          "ts": 1797084028
+        },
+        {
+          "term": "velar por",
+          "translation": "veiller à / garantir",
+          "context": "El nuevo presidente del BCE promete que velará por la estabilidad de precios.",
+          "date": "12/12/2026",
+          "ts": 1797084028
+        },
+        {
+          "term": "el voto exterior",
+          "translation": "le vote des expatriés / de l'étranger",
+          "context": "La Junta Electoral Central analiza los recursos por el voto exterior.",
+          "date": "12/12/2026",
+          "ts": 1797084028
+        },
+        {
+          "term": "medidas cautelares",
+          "translation": "des mesures conservatoires / suspensives",
+          "context": "La Audiencia Nacional ha dictado medidas cautelares que suspenden la extinción.",
+          "date": "12/12/2026",
+          "ts": 1797084028
+        },
+        {
+          "term": "el traspaso de poderes",
+          "translation": "la passation de pouvoirs",
+          "context": "Sánchez y Feijóo inician las reuniones para el traspaso de poderes.",
+          "date": "12/12/2026",
+          "ts": 1797084028
+        },
+        {
+          "term": "una gestora",
+          "translation": "un comité de direction provisoire (d'un parti)",
+          "context": "El Comité Federal ha elegido por unanimidad la gestora del PSOE.",
+          "date": "12/12/2026",
+          "ts": 1797084028
+        },
+        {
+          "term": "la hoja de ruta",
+          "translation": "la feuille de route / la stratégie politique",
+          "context": "El partido se reúne mañana para diseñar su hoja de ruta.",
+          "date": "12/12/2026",
+          "ts": 1797084028
+        },
+        {
+          "term": "impugnar",
+          "translation": "contester en justice / attaquer un résultat",
+          "context": "Impugnarán el resultado en Melilla por presuntas irregularidades.",
+          "date": "12/12/2026",
+          "ts": 1797084028
+        },
+        {
+          "term": "tumbar una ley",
+          "translation": "abroger / faire tomber une loi",
+          "context": "Plantean tumbar la ley de memoria democrática y la ley de amnistía.",
+          "date": "12/12/2026",
+          "ts": 1797084028
+        },
         {
           "term": "al frente de",
           "translation": "à la tête de",
@@ -381,11 +479,54 @@
         }
       ],
       "favorites_deleted": {
-        "cordón sanitario": 1796853428
+        "cordón sanitario": 1796853428,
+        "salir adelante": 1797084036
       },
       "favorites_cleared_ts": 0,
       "dossiers": {
         "Transicion democratica españa": [
+          {
+            "text": "Tras una derrota electoral contundente, Pedro Sánchez ha anunciado su dimisión irrevocable, renunciando tanto a su acta de diputado como a liderar la oposición, lo que precipita una reconfiguración profunda del PSOE bajo una gestora.",
+            "source": "Telediario 1 en 4' - 30/11/26",
+            "date": "30.11.2026",
+            "ts": 1797084028
+          },
+          {
+            "text": "El PSOE ha culminado su Comité Federal con la elección unánime de una gestora presidida por Francina Armengol, marcando una nueva etapa de reorganización interna tras la reciente crisis política.",
+            "source": "Telediario 2 en 4' - 05/12/26",
+            "date": "05.12.2026",
+            "ts": 1797084028
+          },
+          {
+            "text": "El líder del PP, Alberto Núñez Feijóo, ha remitido al Gobierno en funciones un pliego de 93 exigencias para la transición de poderes, una iniciativa que Moncloa ha desestimado apelando al marco legal vigente.",
+            "source": "Telediario 1 en 4' - 07/12/26",
+            "date": "07.12.2026",
+            "ts": 1797084028
+          },
+          {
+            "text": "Pedro Sánchez y Alberto Núñez Feijóo iniciarán el próximo lunes las reuniones para el traspaso de poderes, en un contexto donde el líder del PP busca conformar una mayoría suficiente para la investidura.",
+            "source": "Telediario matinal en 4' - 10/12/2026",
+            "date": "10.12.2026",
+            "ts": 1797084028
+          },
+          {
+            "text": "En España, el Partido Popular y Vox avanzan en sus negociaciones para alcanzar un acuerdo de gobierno, centrando sus prioridades en la derogación de la Ley de Memoria Democrática y la Ley de Amnistía. Mientras tanto, la Junta Electoral Central analiza las impugnaciones presentadas por el voto exterior y los resultados en Melilla.",
+            "source": "Telediario matinal en 4' - 11/12/2026",
+            "date": "11.12.2026",
+            "ts": 1797084028
+          },
+          {
+            "text": "La Junta Electoral Central ha ratificado los resultados de las elecciones en Melilla, rechazando las peticiones de repetición de los comicios presentadas por el PP y Vox. El organismo arbitral asegura que no existen indicios de irregularidades que alteren la victoria del PSOE en la ciudad autónoma, aunque la oposición ya ha anunciado que recurrirá a los tribunales.",
+            "source": "Telediario 2 en 4' - 11/12/26",
+            "date": "11.12.2026",
+            "ts": 1797084028
+          },
+          {
+            "text": "Carles Puigdemont regresa a Cataluña tras nueve años de estancia en Waterloo, Bélgica, acogiéndose a la ley de amnistía. Su retorno marca un hito en la política nacional, culminando con un recibimiento institucional en el Parlament tras haber huido para evitar el juicio por el 'procés'.",
+            "source": "Telediario matinal en 4'- 12/12/26",
+            "date": "12.12.2026",
+            "ts": 1797084028
+          },
           {
             "text": "La scène politique espagnole entame une phase de transition institutionnelle marquée par la constitution imminente des Cortes et la mise en place de la gestora du PSOE sous la direction de Francina Armengol.",
             "source": "Telediario matinal en 4' - 09/12/2026",
@@ -394,6 +535,12 @@
           }
         ],
         "Subida de la extrema deracha": [
+          {
+            "text": "La Audiencia Nacional ha dictado medidas cautelares que suspenden temporalmente la extinción de la Fundación Francisco Franco y la retirada de una estatua del dictador en Tenerife. Esta decisión judicial atiende el recurso de la organización contra la resolución del Ministerio de Cultura, frenando de momento la aplicación de la Ley de Memoria Democrática.",
+            "source": "Telediario 2 en 4' - 11/12/26",
+            "date": "11.12.2026",
+            "ts": 1797084203
+          },
           {
             "text": "Le paysage politique européen est bouleversé par la percée de l'extrême droite en Allemagne, qui rompt le traditionnel cordon sanitaire et impose un durcissement des politiques migratoires.",
             "source": "Telediario matinal en 4' - 09/12/2026",
@@ -411,10 +558,120 @@
         ],
         "Ee.uu": [
           {
+            "text": "En el ámbito internacional, destaca el anuncio de Donald Trump sobre un alto el fuego navideño en Ucrania acordado con Vladímir Putin. Asimismo, el nuevo Gobierno israelí de Gadi Eisenkot comienza a revertir políticas de Netanyahu, enfocándose en frenar la violencia de los colonos en Cisjordania.",
+            "source": "Telediario matinal en 4'- 12/12/26",
+            "date": "12.12.2026",
+            "ts": 1797084119
+          },
+          {
             "text": "En el ámbito internacional, Estados Unidos ha ejecutado a Nidal Hasan mediante un pelotón de fusilamiento, siendo la primera aplicación de la pena capital por condena militar desde la Segunda Guerra Mundial.",
             "source": "Telediario 2 en 4' - 05/12/26",
             "date": "05.12.2026",
             "ts": 1797018981
+          }
+        ],
+        "Catastrophe d'Urda, Transports & Affaire Koldo": [
+          {
+            "text": "El balance del trágico accidente ferroviario de Urda asciende ya a 69 víctimas mortales —entre ellas la exministra de Empleo Fátima Báñez—, sumiendo a España en el luto con emotivos minutos de silencio en las estaciones de Atocha y Santa Justa así como en el Congreso de los Diputados.",
+            "source": "Telediario 1 en 4' - 29/10/26",
+            "date": "29.10.2026",
+            "ts": 1797084028
+          },
+          {
+            "text": "La dimisión de Óscar Puente como ministro de Transportes, a raíz de la grave tragedia ferroviaria de Urda que costó la vida a 69 personas, ha obligado al presidente Pedro Sánchez a nombrar a Carlos Cuerpo. Este relevo de perfil eminentemente técnico busca devolver la confianza institucional en plena precampaña electoral.",
+            "source": "Telediario 1 en 4' - 04/11/26",
+            "date": "04.11.2026",
+            "ts": 1797084028
+          },
+          {
+            "text": "La Unidad Central Operativa (UCO) de la Guardia Civil despliega una nueva operación bajo secreto de sumario por el «caso Koldo», registrando el domicilio del exministro José Luis Ábalos y sedes de ADIF, además de practicar seis detenciones vinculadas al presunto cobro de comisiones mediante pagos a terceros y criptomonedas.",
+            "source": "Telediario 1 en 4' - 05/11/26",
+            "date": "05.11.2026",
+            "ts": 1797084028
+          },
+          {
+            "text": "La Fiscalía Europea ha incoado una investigación sobre presunta malversación de fondos comunitarios en los trabajos de mantenimiento de la línea de alta velocidad Madrid-Sevilla tras el siniestro de Urda, requiriendo documentación a ADIF y a la Agencia Estatal de Seguridad Ferroviaria.",
+            "source": "Telediario 1 en 4' - 06/11/2026",
+            "date": "06.11.2026",
+            "ts": 1797084028
+          },
+          {
+            "text": "La Agencia Estatal de Seguridad Ferroviaria ha endurecido sus protocolos de actuación tras el reciente accidente en Urda, imponiendo medidas estrictas de velocidad y evacuación en caso de fallo de los sistemas informáticos.",
+            "source": "Telediario 2 en 4' - 16/11/26",
+            "date": "16.11.2026",
+            "ts": 1797084028
+          },
+          {
+            "text": "El sector ferroviario evita una huelga de maquinistas tras alcanzar un acuerdo entre el sindicato SEMAF y el Ministerio de Transportes, que incluye la implementación de nuevos protocolos de seguridad y ajustes en los tiempos de conducción.",
+            "source": "Telediario matinal en 4' - 21/11/26",
+            "date": "21.11.2026",
+            "ts": 1797084028
+          }
+        ],
+        "Société espagnole, Mémoire & Crise migratoire": [
+          {
+            "text": "La jornada del 25 de noviembre, Día Internacional contra la Violencia de Género, ha estado marcada por una movilización masiva en toda España, donde miles de ciudadanos han exigido medidas contundentes contra la violencia machista y la abolición de la prostitución.",
+            "source": "Telediario 2 en 4' - 25/11/26",
+            "date": "25.11.2026",
+            "ts": 1797084028
+          },
+          {
+            "text": "Una nueva tragedia migratoria en las costas de El Hierro ha dejado al menos 14 fallecidos tras el rescate de un cayuco a la deriva, evidenciando la persistencia de la crisis humanitaria en la ruta atlántica hacia Canarias.",
+            "source": "Telediario 2 en 4' - 27/11/26",
+            "date": "27.11.2026",
+            "ts": 1797084028
+          },
+          {
+            "text": "La crisis migratoria en las Islas Canarias alcanza niveles críticos, con la UME interviniendo en El Hierro para instalar un hospital de campaña ante el flujo incesante de cayucos y el trágico balance de fallecidos registrado en las últimas semanas.",
+            "source": "Telediario 1 en 4' - 28/11/26",
+            "date": "28.11.2026",
+            "ts": 1797084028
+          },
+          {
+            "text": "La Real Academia Española vive un hito histórico con la elección de Inés Fernández-Ordóñez como su primera directora tras tres siglos de existencia, superando en la votación a Juan Luis Cebrián.",
+            "source": "Telediario 2 en 4' - 10/12/26",
+            "date": "10.12.2026",
+            "ts": 1797084028
+          },
+          {
+            "text": "La Audiencia Nacional ha dictado medidas cautelares que suspenden temporalmente la extinción de la Fundación Francisco Franco y la retirada de una estatua del dictador en Tenerife, frenando de momento la aplicación de la Ley de Memoria Democrática.",
+            "source": "Telediario 2 en 4' - 11/12/26",
+            "date": "11.12.2026",
+            "ts": 1797084028
+          }
+        ],
+        "Europe & Économie": [
+          {
+            "text": "Pablo Hernández de Cos ha sido designado por el Consejo Europeo para presidir el Banco Central Europeo, convirtiéndose en el primer español en ostentar este cargo de máxima relevancia monetaria.",
+            "source": "Telediario matinal en 4' - 27/11/2026",
+            "date": "27.11.2026",
+            "ts": 1797084028
+          },
+          {
+            "text": "La Unión Europea acelera los trámites para la creación del euro digital, buscando reducir la dependencia financiera de las infraestructuras de pago estadounidenses.",
+            "source": "Telediario 2 en 4' - 10/12/26",
+            "date": "10.12.2026",
+            "ts": 1797084028
+          },
+          {
+            "text": "En el ámbito europeo, Bruselas ha aplazado el Consejo Europeo para la aprobación de los presupuestos comunitarios a petición de Pedro Sánchez, permitiendo que el próximo presidente del Gobierno represente a España en dicha reunión.",
+            "source": "Telediario matinal en 4' - 11/12/2026",
+            "date": "11.12.2026",
+            "ts": 1797084028
+          }
+        ],
+        "Géopolitique & Actualité internationale": [
+          {
+            "text": "El Gobierno español ha solicitado a Bruselas un aplazamiento en la decisión sobre las sanciones a dirigentes venezolanos para esperar a la formación del nuevo ejecutivo, provocando duras críticas de la oposición.",
+            "source": "Telediario 2 en 4' - 11/12/26",
+            "date": "11.12.2026",
+            "ts": 1797084028
+          },
+          {
+            "text": "Gadi Eisenkot asume la jefatura del Gobierno en Israel, poniendo fin a casi dos décadas de mandato de Benjamín Netanyahu al frente de una coalición heterogénea de seis partidos.",
+            "source": "Telediario matinal en 4' - 11/12/2026",
+            "date": "11.12.2026",
+            "ts": 1797084028
           }
         ]
       },
@@ -424,17 +681,21 @@
         "2026-11-07",
         "2026-12-09",
         "2026-12-10",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-12"
       ],
       "push_reminders": true,
       "reminder_hour": "19:00",
       "prefs_ts": 1796850240,
-      "updated_at": 1797018981,
+      "updated_at": 1797084295,
       "sent_push_slots": [
         "2026-12-12:07h55"
       ],
       "last_push_date": "2026-12-12",
-      "last_push_msg_text": "🎒 7h55 ! Juste le temps d'un Telediario en 4' avant la sonnerie pour sécuriser tes {streak} {jour} de série !"
+      "last_push_msg_text": "🎒 7h55 ! Juste le temps d'un Telediario en 4' avant la sonnerie pour sécuriser tes {streak} {jour} de série !",
+      "seen_packs": [
+        "starter_pack_dec_2026_v1"
+      ]
     },
     "Valentin": {
       "favorites": [],
@@ -449,7 +710,10 @@
       "push_reminders": false,
       "reminder_hour": "19:00",
       "prefs_ts": 0,
-      "updated_at": 1797031542
+      "updated_at": 1797090065,
+      "seen_packs": [
+        "starter_pack_dec_2026_v1"
+      ]
     }
   },
   "applied_op_ids": [
@@ -527,6 +791,58 @@
     "mxjemuuc-a2kgna",
     "mxjeoh97-r9r6w6",
     "mxjepcge-3crkhw",
-    "mxjm6k1h-sisl4k"
+    "mxjm6k1h-sisl4k",
+    "mxkhfiz7-xjqm72",
+    "mxkhfiza-2om96m",
+    "mxkhfizb-7zsfng",
+    "mxkhfizc-oqhdvh",
+    "mxkhfize-fo6gsf",
+    "mxkhfj0v-pm0q0u",
+    "mxkhfizf-lnov9s",
+    "mxkhfizg-ni1vyl",
+    "mxkhfizi-fgmy5h",
+    "mxkhfizj-398y24",
+    "mxkhfizk-5qomfq",
+    "mxkhfjj0-0uwfy1",
+    "mxkhfizp-gh6l4z",
+    "mxkhfizr-x3b589",
+    "mxkhfizs-mpzdms",
+    "mxkhfizu-f72yva",
+    "mxkhfjuk-wonk72",
+    "mxkhfizv-4k68sc",
+    "mxkhfizx-jcb6nf",
+    "mxkhfizy-7wyokq",
+    "mxkhfizz-0diqxn",
+    "mxkhfk5p-opf5cf",
+    "mxkhfj01-limuoa",
+    "mxkhfj02-od4dis",
+    "mxkhfj03-zlaz78",
+    "mxkhfj05-8vf1oa",
+    "mxkhfj07-coycmz",
+    "mxkhfkgb-1pjccm",
+    "mxkhfj08-bisb0f",
+    "mxkhfj09-d3sedg",
+    "mxkhfj0b-jbqfw4",
+    "mxkhfj0c-di89za",
+    "mxkhfj0e-i0uiys",
+    "mxkhfj0f-wlp6ix",
+    "mxkhfj0h-0umomb",
+    "mxkhfkre-mi5g5a",
+    "mxkhfj0i-n174mq",
+    "mxkhfj0k-cp9lqm",
+    "mxkhfj0l-kj3b4j",
+    "mxkhfj0m-fcr1a5",
+    "mxkhfj0n-z9ax8o",
+    "mxkhfj0p-0cp434",
+    "mxkhfj0q-q6dp2c",
+    "mxkhfj0s-lm8s3n",
+    "mxkhfl2q-ks73ki",
+    "mxkhfp39-y65abu",
+    "mxkhhh7f-to65vf",
+    "mxkhj9xg-uteb70",
+    "mxkhl937-r07rag",
+    "mxkhouvn-u78uoj",
+    "mxkl0tip-zhpnpr",
+    "mxkl0xf0-7i1bzr"
   ]
 }
