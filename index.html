@@ -245,6 +245,42 @@
       background: linear-gradient(135deg, rgba(154, 52, 18, 0.35), rgba(120, 53, 15, 0.35)) !important;
       border-color: rgba(249, 115, 22, 0.45) !important;
     }
+    body[data-theme="dark"] .dm-merge-box {
+      background: rgba(6, 78, 59, 0.38) !important;
+      border-color: rgba(16, 185, 129, 0.45) !important;
+      color: #d1fae5 !important;
+    }
+    body[data-theme="dark"] .dm-merge-box .dm-merge-title {
+      color: #a7f3d0 !important;
+    }
+
+    /* ==========================================================
+       LECTEUR VIDÉO ÉPINGLÉ EN HAUT LORS DU DÉFILEMENT
+       ========================================================== */
+    .video-pinned-floating {
+      position: fixed !important;
+      top: var(--video-pin-top, 64px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(calc(100vw - 1rem), 520px);
+      z-index: 35;
+      border-radius: 1rem;
+      background: rgba(15, 23, 42, 0.96);
+      padding: 0.375rem;
+      box-shadow: 0 16px 36px -6px rgba(15, 23, 42, 0.52), 0 0 0 2px rgba(245, 158, 11, 0.55);
+      backdrop-filter: blur(10px);
+    }
+    .video-pinned-floating .video-stage-frame {
+      border-radius: 0.75rem !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+      max-height: 36vh;
+    }
+    .video-pinned-floating #video-pin-bar {
+      display: flex !important;
+    }
+    .video-pinned-floating #video-engine-row {
+      display: none !important;
+    }
   </style>
 </head>
 <body data-theme="light" class="bg-gradient-to-b from-amber-50/70 via-slate-50 to-red-50/40 text-slate-900 min-h-screen flex flex-col antialiased selection:bg-amber-400 selection:text-red-950">
@@ -358,8 +394,10 @@
     </div>
 
     <!-- Lecteur Multimédia (Audio robuste & Vidéo, initialisation HLS à la demande) -->
-    <section class="dm-surface bg-white rounded-3xl border-2 border-amber-200/80 p-4 shadow-lg shadow-amber-900/5 space-y-3.5 relative overflow-hidden">
-      <div class="decor-blob absolute -right-6 -bottom-6 w-28 h-28 bg-gradient-to-br from-amber-200/40 to-red-200/40 rounded-full blur-2xl pointer-events-none"></div>
+    <section class="dm-surface bg-white rounded-3xl border-2 border-amber-200/80 p-4 shadow-lg shadow-amber-900/5 space-y-3.5 relative">
+      <div class="absolute inset-0 rounded-3xl overflow-hidden pointer-events-none">
+        <div class="decor-blob absolute -right-6 -bottom-6 w-28 h-28 bg-gradient-to-br from-amber-200/40 to-red-200/40 rounded-full blur-2xl pointer-events-none"></div>
+      </div>
 
       <!-- Bascule Mode Audio / Mode Vidéo -->
       <div class="dm-tabs-bar flex bg-amber-100/70 p-1 rounded-2xl border border-amber-200">
@@ -373,18 +411,68 @@
         </button>
       </div>
 
-      <!-- Zone Vidéo -->
+      <!-- Zone Vidéo (s'épingle automatiquement en haut lorsqu'on scrolle vers les rubriques) -->
       <div id="video-wrapper" class="hidden space-y-1.5">
-        <div class="aspect-video rounded-2xl overflow-hidden bg-black border border-slate-300 relative shadow-inner">
-          <video id="media-player" playsinline preload="none" class="w-full h-full object-contain bg-black"></video>
-          <iframe id="video-iframe" class="w-full h-full hidden" src="" frameborder="0" allowfullscreen allow="autoplay"></iframe>
-        </div>
-        <div class="flex justify-end px-1">
-          <button id="toggle-iframe-btn" onclick="toggleVideoEngine()" class="dm-text-secondary text-[11px] text-slate-500 hover:text-red-600 underline font-medium">
-            <span id="toggle-iframe-label">Lecteur externe RTVE</span>
-          </button>
+        <div id="video-sticky-anchor" class="relative">
+          <div id="video-pin-box" class="space-y-1.5">
+            <!-- Mini barre de contrôle visible uniquement quand la vidéo est épinglée en haut -->
+            <div id="video-pin-bar" class="hidden items-center justify-between gap-2 px-1.5 pt-0.5 pb-1 text-white">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="inline-flex items-center gap-1 text-[10px] font-black text-amber-300 bg-amber-500/20 border border-amber-400/30 px-1.5 py-0.5 rounded-md flex-shrink-0">
+                  <i class="ph-fill ph-push-pin text-[11px]"></i>
+                  <span>Épinglée</span>
+                </span>
+                <div id="video-pin-controls" class="flex items-center gap-1">
+                  <button type="button" onclick="seekAudio(-15)" class="w-6 h-6 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition" title="Reculer de 15s">
+                    <i class="ph-bold ph-arrow-counter-clockwise text-xs"></i>
+                  </button>
+                  <button type="button" onclick="togglePlay()" class="w-6 h-6 rounded-lg bg-red-600 hover:bg-red-500 text-white flex items-center justify-center transition shadow" title="Lecture / Pause">
+                    <i id="video-pin-play-icon" class="ph-fill ph-play text-xs"></i>
+                  </button>
+                  <button type="button" onclick="seekAudio(15)" class="w-6 h-6 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition" title="Avancer de 15s">
+                    <i class="ph-bold ph-arrow-clockwise text-xs"></i>
+                  </button>
+                  <span id="video-pin-time" class="text-[10px] font-mono text-slate-300 tabular-nums pl-0.5">0:00</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 flex-shrink-0">
+                <button type="button" onclick="scrollToVideoAnchor()" class="px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-bold text-slate-100 flex items-center gap-0.5 transition" title="Remonter au lecteur">
+                  <i class="ph-bold ph-arrow-up text-[11px]"></i>
+                  <span>Haut</span>
+                </button>
+                <button type="button" onclick="unpinVideoPlayer()" class="w-6 h-6 rounded-lg bg-white/10 hover:bg-red-500/80 text-slate-200 hover:text-white flex items-center justify-center transition" title="Détacher la vidéo">
+                  <i class="ph-bold ph-x text-xs"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="video-stage-frame aspect-video rounded-2xl overflow-hidden bg-black border border-slate-300 relative shadow-inner">
+              <video id="media-player" onclick="if(mediaMode==='video' && !useExternalIframe) togglePlay()" playsinline preload="none" class="w-full h-full object-contain bg-black cursor-pointer"></video>
+              <iframe id="video-iframe" class="w-full h-full hidden" src="" frameborder="0" allowfullscreen allow="autoplay"></iframe>
+              <!-- Fine barre de progression en bas de la vidéo épinglée -->
+              <div id="video-pin-progress-track" class="hidden absolute bottom-0 inset-x-0 h-1 bg-white/20 cursor-pointer" onclick="seekClick(event)">
+                <div id="video-pin-progress-bar" class="h-full bg-gradient-to-r from-red-500 to-amber-400 w-0 transition-all duration-100"></div>
+              </div>
+            </div>
+
+            <div id="video-engine-row" class="flex justify-between items-center px-1 gap-2">
+              <span class="dm-text-secondary text-[10px] text-slate-400 flex items-center gap-1">
+                <i class="ph-bold ph-push-pin text-[11px] text-amber-600"></i>
+                <span>Reste épinglée en haut quand tu descends</span>
+              </span>
+              <button id="toggle-iframe-btn" onclick="toggleVideoEngine()" class="dm-text-secondary text-[11px] text-slate-500 hover:text-red-600 underline font-medium flex-shrink-0">
+                <span id="toggle-iframe-label">Lecteur externe RTVE</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
+
+      <!-- Bouton discret pour ré-épingler si l'élève a fermé la vidéo flottante en restant en bas -->
+      <button id="video-repin-pill" type="button" onclick="repinVideoPlayer()" class="hidden fixed right-3 z-[35] px-3 py-1.5 rounded-full bg-slate-900/95 hover:bg-red-600 text-white text-[11px] font-bold shadow-lg border border-amber-400/60 flex items-center gap-1.5 transition" style="top: 66px;">
+        <i class="ph-fill ph-push-pin text-amber-300 text-xs"></i>
+        <span>Ré-épingler vidéo</span>
+      </button>
 
       <!-- Zone Audio Player (HLS robuste anti-coupure, chargé à la demande) -->
       <div id="audio-container" class="dm-audio-box bg-gradient-to-br from-amber-500/10 via-red-500/10 to-amber-500/15 rounded-2xl p-4 border border-amber-200 flex flex-col items-center justify-center space-y-3 shadow-inner">
@@ -742,16 +830,19 @@
           <div id="streak-week-strip" class="grid grid-cols-7 gap-1.5 pt-1"></div>
         </div>
 
-        <!-- Mini classement des flammes de la classe -->
+        <!-- Classement des flammes & relances entre camarades -->
         <div class="dm-subsurface bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <span class="dm-text-primary text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
               <span>🏆</span>
-              <span>Flammes de la classe</span>
+              <span>Flammes &amp; Relances de la classe</span>
             </span>
-            <span class="text-[10px] text-slate-500 dm-text-secondary font-semibold">En direct</span>
+            <span id="streak-class-done-ratio" class="text-[10px] text-slate-500 dm-text-secondary font-semibold">En direct</span>
           </div>
-          <div id="streak-class-leaderboard" class="flex flex-wrap gap-1.5"></div>
+          <p class="dm-text-secondary text-[10px] text-slate-500 leading-snug">
+            Clique sur <strong>🔔 Relancer</strong> pour envoyer un rappel Push à un camarade qui n'a pas encore fait sa série aujourd'hui.
+          </p>
+          <div id="streak-class-leaderboard" class="space-y-1.5 max-h-52 overflow-y-auto custom-scrollbar pr-0.5"></div>
         </div>
 
         <!-- Rappels Push quotidiens (menu dépliable épuré avec petite flèche) -->
@@ -849,56 +940,62 @@
     </div>
   </div>
 
-  <!-- MODAL 1 : Mon Carnet de Vocabulaire (Favoris) -->
+  <!-- MODAL 1 : Mon Carnet de Vocabulaire (Favoris & Camarades) -->
   <div id="fav-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="dm-surface bg-white rounded-t-3xl sm:rounded-3xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-2xl border-2 border-amber-200 overflow-hidden">
+    <div class="dm-surface bg-white rounded-t-3xl sm:rounded-3xl max-w-lg w-full max-h-[88vh] flex flex-col shadow-2xl border-2 border-amber-200 overflow-hidden">
       <div class="dm-section-head p-4 border-b border-amber-100 bg-amber-50 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-xl bg-red-600 text-white flex items-center justify-center shadow">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-red-600 text-white flex items-center justify-center shadow flex-shrink-0">
             <i class="ph-fill ph-star text-amber-300 text-base"></i>
           </div>
-          <div>
-            <h3 class="dm-text-primary text-sm font-black text-slate-900">Mi Cuaderno de Léxico</h3>
-            <p class="dm-text-secondary text-[11px] text-amber-800">Mots sauvegardés à l'infini pour vos khôlles</p>
+          <div class="min-w-0">
+            <h3 id="fav-modal-title" class="dm-text-primary text-sm font-black text-slate-900 truncate">Mi Cuaderno de Léxico</h3>
+            <p id="fav-modal-subtitle" class="dm-text-secondary text-[11px] text-amber-800 truncate">Mots sauvegardés à l'infini pour vos khôlles</p>
           </div>
         </div>
-        <button onclick="toggleFavoritesModal()" class="dm-btn-neutral w-8 h-8 rounded-full bg-white hover:bg-slate-100 text-slate-500 flex items-center justify-center border border-slate-200">
+        <button onclick="toggleFavoritesModal()" class="dm-btn-neutral w-8 h-8 rounded-full bg-white hover:bg-slate-100 text-slate-500 flex items-center justify-center border border-slate-200 flex-shrink-0">
           <i class="ph-bold ph-x text-base"></i>
         </button>
       </div>
+
+      <!-- Sélecteur d'élève : Mon carnet ou celui d'un camarade -->
+      <div id="fav-student-bar" class="dm-section-head px-3 py-2 bg-slate-50/90 border-b border-amber-100 flex items-center gap-1.5 overflow-x-auto custom-scrollbar"></div>
 
       <div id="favorites-container" class="p-4 overflow-y-auto space-y-2.5 flex-1 custom-scrollbar"></div>
 
       <div class="dm-section-head p-3 border-t border-slate-100 bg-slate-50 flex gap-2">
         <button onclick="copyAllFavorites()" class="flex-1 py-2.5 text-xs font-bold bg-red-600 hover:bg-red-700 active:scale-95 text-white rounded-xl transition flex items-center justify-center gap-1.5 shadow-md shadow-red-600/20">
           <i class="ph-bold ph-copy"></i>
-          <span>Copier ma liste de vocabulaire</span>
+          <span id="fav-copy-label">Copier ma liste de vocabulaire</span>
         </button>
-        <button onclick="clearAllFavorites()" class="py-2.5 px-3 text-xs font-bold text-red-600 hover:bg-red-100 rounded-xl transition" title="Tout effacer">
+        <button id="fav-clear-all-btn" onclick="clearAllFavorites()" class="py-2.5 px-3 text-xs font-bold text-red-600 hover:bg-red-100 rounded-xl transition" title="Tout effacer">
           <i class="ph-bold ph-trash text-base"></i>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 2 : Mes Dossiers Thématiques d'Actualité -->
+  <!-- MODAL 2 : Mes Dossiers Thématiques d'Actualité (& Camarades) -->
   <div id="thematic-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="dm-surface bg-white rounded-t-3xl sm:rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border-2 border-amber-300 overflow-hidden">
 
       <div class="dm-section-head p-4 border-b border-amber-100 bg-gradient-to-r from-amber-50 to-red-50 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-2xl bg-amber-500 text-amber-950 flex items-center justify-center shadow">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-2xl bg-amber-500 text-amber-950 flex items-center justify-center shadow flex-shrink-0">
             <i class="ph-bold ph-folder-notch-open text-xl"></i>
           </div>
-          <div>
-            <h3 class="dm-text-primary text-sm font-black text-slate-900">Dossiers Thématiques d'Actualité</h3>
-            <p class="dm-text-secondary text-[11px] text-amber-900 font-medium">Classement permanent par sujets de khôlle</p>
+          <div class="min-w-0">
+            <h3 id="thematic-modal-title" class="dm-text-primary text-sm font-black text-slate-900 truncate">Dossiers Thématiques d'Actualité</h3>
+            <p id="thematic-modal-subtitle" class="dm-text-secondary text-[11px] text-amber-900 font-medium truncate">Classement permanent par sujets de khôlle</p>
           </div>
         </div>
-        <button onclick="closeThematicModal()" class="dm-btn-neutral w-8 h-8 rounded-full bg-white hover:bg-slate-100 text-slate-500 flex items-center justify-center border border-slate-200">
+        <button onclick="closeThematicModal()" class="dm-btn-neutral w-8 h-8 rounded-full bg-white hover:bg-slate-100 text-slate-500 flex items-center justify-center border border-slate-200 flex-shrink-0">
           <i class="ph-bold ph-x text-base"></i>
         </button>
       </div>
+
+      <!-- Sélecteur d'élève : Mes dossiers ou ceux d'un camarade -->
+      <div id="dossier-student-bar" class="dm-section-head px-3 py-2 bg-slate-50/90 border-b border-amber-100 flex items-center gap-1.5 overflow-x-auto custom-scrollbar"></div>
 
       <div class="dm-section-head p-3 bg-amber-50/50 border-b border-amber-100 flex items-center gap-2 overflow-x-auto custom-scrollbar" id="dossier-tabs-list"></div>
 
@@ -907,9 +1004,9 @@
       <div class="dm-section-head p-3 border-t border-slate-200 bg-white flex gap-2">
         <button onclick="copyCurrentDossier()" class="flex-1 py-2.5 text-xs font-bold bg-amber-500 hover:bg-amber-600 active:scale-95 text-amber-950 rounded-xl transition flex items-center justify-center gap-1.5 shadow">
           <i class="ph-bold ph-copy"></i>
-          <span>Copier la fiche de ce thème</span>
+          <span id="dossier-copy-label">Copier la fiche de ce thème</span>
         </button>
-        <button onclick="deleteCurrentDossier()" class="py-2.5 px-3 text-xs font-bold text-red-600 hover:bg-red-50 rounded-xl transition border border-red-200" title="Supprimer ce dossier">
+        <button id="dossier-delete-btn" onclick="deleteCurrentDossier()" class="py-2.5 px-3 text-xs font-bold text-red-600 hover:bg-red-50 rounded-xl transition border border-red-200" title="Supprimer ce dossier">
           <i class="ph-bold ph-trash text-base"></i>
         </button>
       </div>
@@ -918,7 +1015,7 @@
   </div>
 
   <!-- MODAL 3 : Dialogue pour enregistrer un point dans un dossier -->
-  <div id="save-item-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+  <div id="save-item-modal" class="fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
     <div class="dm-surface bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border-2 border-amber-300 space-y-4">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
@@ -957,12 +1054,80 @@
     </div>
   </div>
 
+  <!-- MODAL 4 : Proposition unique multi-appareils (5 dossiers thématiques & 15 mots clés CPGE) -->
+  <div id="starter-pack-modal" class="fixed inset-0 z-[65] bg-slate-900/75 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="dm-surface bg-white rounded-t-3xl sm:rounded-3xl max-w-xl w-full max-h-[92vh] flex flex-col shadow-2xl border-2 border-amber-300 overflow-hidden">
+
+      <!-- En-tête chaleureux -->
+      <div class="p-4 bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 text-white relative">
+        <button type="button" onclick="dismissStarterPackModal()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition" title="Passer sans ajouter">
+          <i class="ph-bold ph-x text-base"></i>
+        </button>
+        <div class="flex items-center gap-3 pr-8">
+          <div class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center text-2xl shadow-inner flex-shrink-0">
+            🎁
+          </div>
+          <div class="min-w-0">
+            <h3 id="starter-pack-title" class="text-sm sm:text-base font-black tracking-tight truncate">Pack Actualité CPGE</h3>
+            <p class="text-[11px] text-amber-50/95 leading-snug">
+              5 dossiers d'actualité & 15 mots clés prêts à l'emploi — coche ce que tu veux garder (proposé 1 seule fois).
+            </p>
+          </div>
+        </div>
+
+        <!-- Onglets Dossiers / Mots clés -->
+        <div class="grid grid-cols-2 gap-1.5 mt-3.5 bg-black/15 p-1 rounded-2xl">
+          <button type="button" id="starter-tab-dossiers" onclick="switchStarterPackTab('dossiers')" class="py-2 px-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-white text-red-700 shadow-sm">
+            <i class="ph-bold ph-folders text-sm"></i>
+            <span>5 Dossiers</span>
+            <span id="starter-dossiers-count-pill" class="text-[10px] px-1.5 py-0.2 rounded-full bg-amber-100 text-amber-900 font-black">0</span>
+          </button>
+          <button type="button" id="starter-tab-words" onclick="switchStarterPackTab('words')" class="py-2 px-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 text-white/90 hover:bg-white/10">
+            <i class="ph-fill ph-star text-amber-300 text-sm"></i>
+            <span>15 Mots clés</span>
+            <span id="starter-words-count-pill" class="text-[10px] px-1.5 py-0.2 rounded-full bg-white/20 text-white font-black">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barre d'actions rapides -->
+      <div class="dm-section-head px-4 py-2 bg-amber-50/60 border-b border-amber-100 flex items-center justify-between gap-2 text-[11px]">
+        <span id="starter-toolbar-hint" class="dm-text-secondary text-amber-900/90 font-semibold truncate">
+          Sélectionne les dossiers ou déplie-les pour choisir info par info
+        </span>
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <button type="button" onclick="starterPackSelectAllCurrentTab(true)" class="px-2 py-1 rounded-lg bg-white dm-btn-neutral border border-amber-200 hover:bg-amber-100 text-amber-950 font-bold transition">
+            Tout cocher
+          </button>
+          <button type="button" onclick="starterPackSelectAllCurrentTab(false)" class="px-2 py-1 rounded-lg bg-white dm-btn-neutral border border-slate-200 hover:bg-slate-100 text-slate-600 font-bold transition">
+            Tout décocher
+          </button>
+        </div>
+      </div>
+
+      <!-- Contenu scrollable -->
+      <div id="starter-pack-body" class="p-4 overflow-y-auto space-y-3 flex-1 custom-scrollbar"></div>
+
+      <!-- Pied de fenêtre -->
+      <div class="dm-section-head p-3.5 border-t border-slate-200 bg-slate-50 flex items-center gap-2">
+        <button type="button" onclick="dismissStarterPackModal()" class="dm-btn-neutral px-3.5 py-2.5 rounded-xl text-xs font-bold bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 transition flex-shrink-0">
+          Passer
+        </button>
+        <button type="button" id="starter-pack-confirm-btn" onclick="confirmStarterPackSelection()" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-black bg-red-600 hover:bg-red-700 active:scale-95 text-white shadow-md shadow-red-600/20 transition flex items-center justify-center gap-1.5">
+          <i class="ph-bold ph-check-circle text-sm"></i>
+          <span id="starter-pack-confirm-label">Ajouter ma sélection</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // CONSTANTES & CONFIGURATION
     // =========================================================================
     const CLASS_SYNC_TOPIC = "telediario_cpge_2026_class_tracker_v1";
     const REMINDER_TOPIC_PREFIX = "telediario_cpge_rappel_";
+    const STARTER_PACK_ID = "starter_pack_dec_2026_v1";
     const ADMIN_SECRET_CODE = "PCSI2";
     const IDB_NAME = "TelediarioPermanentDB";
     const IDB_STORE = "kv";
@@ -1023,6 +1188,31 @@
       "🎯 Objectif du jour : 1 Telediario, 5 mots de vocabulaire, 1 flamme allumée !"
     ];
 
+    // Messages de relance entre camarades de classe (notifications Push sociales)
+    const NUDGE_COOLDOWN_SEC = 180; // 3 min anti double-clic
+    const CLASSMATE_NUDGE_ACTIVE_MESSAGES = [
+      "🔔 {sender} te rappelle que ta série de {streak} {jour} t'attend ! Tu ne voudrais quand même pas décevoir {sender} ?",
+      "🚨 Coup de pression amical de {sender} : ta série de {streak} {jour} risque de s'éteindre ce soir si tu rates ton Telediario !",
+      "👀 {sender} a vu que tu n'as pas encore fait ton Telediario aujourd'hui… Sauve ta flamme de {streak} {jour} en 4 minutes !",
+      "🔥 {sender} t'envoie une étincelle pour sauver ta série de {streak} {jour} ! 4 minutes d'espagnol et c'est validé.",
+      "😱 {sender} menace de prévenir Mme Madrid si tu laisses mourir ta série de {streak} {jour} aujourd'hui… ¡Corre!",
+      "🏆 {sender} te lance un défi : ne casse pas ta série de {streak} {jour} maintenant, passe à {next} jours aujourd'hui !",
+      "⏰ Rappel VIP de {sender} : il est encore temps de sécuriser tes {streak} {jour} de série avant minuit !",
+      "👻 {sender} te prévient : sans ton Telediario du jour, ta flamme de {streak} {jour} gèle et le fantôme de Mme Madrid arrive…",
+      "🎧 {sender} pense à ta prochaine khôlle d'espagnol ! 4 petites minutes de Telediario pour prolonger tes {streak} {jour}.",
+      "💪 {sender} compte sur toi{targetSuffix} ! Ne lâche pas tes {streak} {jour} d'efforts maintenant, ¡vamos!"
+    ];
+
+    const CLASSMATE_NUDGE_ZERO_MESSAGES = [
+      "🔔 {sender} te rappelle que ta série t'attend ! Tu ne voudrais quand même pas décevoir {sender} ?",
+      "🔥 {sender} t'invite à allumer ta flamme aujourd'hui ! 4 minutes de Telediario et ta série démarre.",
+      "👀 {sender} a remarqué que tu n'as pas encore fait ton Telediario du jour… 4 minutes chrono d'actualité espagnole !",
+      "😱 {sender} t'a à l'œil ! Fais ton Telediario du jour avant que Mme Madrid ne s'en aperçoive…",
+      "🎧 Petit rappel de {sender} : le Telediario en 4' est prêt avec son lexique CPGE. Tu viens allumer ta flamme ?",
+      "🚀 {sender} te lance un défi{targetSuffix} : un seul Telediario aujourd'hui pour démarrer une nouvelle série 🔥",
+      "🇪🇸 {sender} révise son actu espagnole et t'attend sur le Telediario ! 4 minutes pour prendre de l'avance en khôlle."
+    ];
+
     // =========================================================================
     // VARIABLES D'ÉTAT APPLICATION
     // =========================================================================
@@ -1036,6 +1226,9 @@
 
     let mediaMode = "audio";
     let useExternalIframe = false;
+    let isVideoPinned = false;
+    let videoPinDismissed = false;
+    let videoPinRafPending = false;
     let hls = null;
     let currentHlsUrl = "";
     let loadedStreamUrl = "";         // Pour initialisation HLS paresseuse (à la demande)
@@ -1051,6 +1244,9 @@
     let toastTimer = null;
     let isFlushingOps = false;
     let lastCloudSyncAt = 0;
+    let cloudSyncVerified = false;
+    let starterPackDismissedThisSession = false;
+    let starterPackState = null;
     let autoMarkedEpisodeIds = new Set(); // Évite de re-cocher au 2/3 si l'élève décoche manuellement
     let iframeWatchTimer = null;
     let celebrationTimers = [];
@@ -1059,6 +1255,8 @@
 
     let currentStudent = localStorage.getItem("telediario_current_student") || "";
     let activeDossierName = "";
+    let favViewingStudent = "";
+    let dossierViewingStudent = "";
 
     // État unifié permanent (structure v2 identique à data/class_state.json)
     let classState = createEmptyClassState();
@@ -1286,6 +1484,7 @@
       if (!b.dossiers_deleted || typeof b.dossiers_deleted !== "object") b.dossiers_deleted = {};
       if (!b.dossier_items_deleted || typeof b.dossier_items_deleted !== "object") b.dossier_items_deleted = {};
       if (!Array.isArray(b.streak_dates)) b.streak_dates = [];
+      if (!Array.isArray(b.seen_packs)) b.seen_packs = [];
       if (typeof b.push_reminders !== "boolean") b.push_reminders = false;
       if (typeof b.reminder_hour !== "string") b.reminder_hour = "19:00";
       if (typeof b.prefs_ts !== "number") b.prefs_ts = 0;
@@ -1511,6 +1710,20 @@
         if (changed) {
           b.streak_dates.sort();
           b.updated_at = Math.max(b.updated_at, ts);
+        }
+        recordAppliedOpId(state, opId);
+        return changed;
+      }
+
+      if (op === "pack_seen" && student && payload.pack_id) {
+        const packId = String(payload.pack_id).trim();
+        if (packId) {
+          const b = ensureStudentBucket(state, student);
+          if (!b.seen_packs.includes(packId)) {
+            b.seen_packs.push(packId);
+            b.updated_at = Math.max(b.updated_at, ts);
+            changed = true;
+          }
         }
         recordAppliedOpId(state, opId);
         return changed;
@@ -1751,6 +1964,17 @@
             b.streak_dates.sort();
           }
 
+          // Fusion packs déjà proposés (union monotone : proposé 1 seule fois sur tous les appareils !)
+          if (Array.isArray(incB.seen_packs)) {
+            incB.seen_packs.forEach((pid) => {
+              const cleanPid = String(pid || "").trim();
+              if (cleanPid && !b.seen_packs.includes(cleanPid)) {
+                b.seen_packs.push(cleanPid);
+                changed = true;
+              }
+            });
+          }
+
           if (Number(incB.prefs_ts || 0) > Number(b.prefs_ts || 0)) {
             b.push_reminders = Boolean(incB.push_reminders);
             if (incB.reminder_hour) b.reminder_hour = incB.reminder_hour;
@@ -1970,6 +2194,21 @@
         });
       }
 
+      // 5. Packs d'actualité déjà vus non encore archivés (bloque tout réaffichage sur un 2e appareil)
+      const remoteSeenPacks = new Set(remoteB.seen_packs || []);
+      (localB.seen_packs || []).forEach((pid) => {
+        const cleanPid = String(pid || "").trim();
+        if (cleanPid && !remoteSeenPacks.has(cleanPid)) {
+          opsToQueue.push({
+            op: "pack_seen",
+            opId: generateOpId(),
+            s: currentStudent,
+            pack_id: cleanPid,
+            ts: now
+          });
+        }
+      });
+
       if (opsToQueue.length > 0) {
         // Déduplication par signature complète par rapport aux ops déjà en attente
         const makeOpSig = (pl) => JSON.stringify([
@@ -1979,7 +2218,8 @@
           pl.term || (pl.item && pl.item.term) || "",
           pl.name || "",
           pl.text || (pl.item && pl.item.text) || "",
-          Array.isArray(pl.dates) ? pl.dates.join(",") : ""
+          Array.isArray(pl.dates) ? pl.dates.join(",") : "",
+          pl.pack_id || ""
         ]);
         const existingSigs = new Set(pendingOps.map((p) => makeOpSig(p.payload)));
         let added = 0;
@@ -2000,13 +2240,15 @@
       return 0;
     }
 
-    function enqueueAndPushOp(opPayload) {
+    function enqueueAndPushOp(opPayload, deferFlush = false) {
       const opWithMeta = Object.assign({ opId: generateOpId(), ts: nowUnixSec() }, opPayload);
       applyOpToState(classState, opWithMeta, currentStudent, opWithMeta.ts);
       syncActiveStudentBindings();
       pendingOps.push({ opId: opWithMeta.opId, payload: opWithMeta, sentAt: 0 });
       savePendingOpsLocal();
-      flushPendingOps();
+      if (!deferFlush) {
+        flushPendingOps();
+      }
     }
 
     function pruneConfirmedPendingOps(remoteState) {
@@ -2100,10 +2342,11 @@
         : Promise.resolve(window.TELEDIARIO_CLASS_STATE || null);
 
       const ntfyPromise = fetch(`https://ntfy.sh/${CLASS_SYNC_TOPIC}/json?poll=1&since=all`)
-        .then((r) => (r.ok ? r.text() : ""))
-        .catch(() => "");
+        .then(async (r) => ({ ok: r.ok, text: r.ok ? await r.text() : "" }))
+        .catch(() => ({ ok: false, text: "" }));
 
-      const [archiveData, ntfyRaw] = await Promise.all([archivePromise, ntfyPromise]);
+      const [archiveData, ntfyRes] = await Promise.all([archivePromise, ntfyPromise]);
+      const ntfyRaw = ntfyRes && ntfyRes.text ? ntfyRes.text : "";
 
       if (archiveData && typeof archiveData === "object") {
         remoteArchivedState = archiveData;
@@ -2147,6 +2390,19 @@
       }
       lastCloudSyncAt = nowUnixSec();
       updateSyncStatusIndicators();
+
+      // Marquer la synchro cloud vérifiée dès qu'au moins une source distante a répondu (anti-doublon multi-appareils)
+      if ((archiveData && typeof archiveData === "object") || (ntfyRes && ntfyRes.ok)) {
+        cloudSyncVerified = true;
+      }
+
+      // Si un autre appareil de cet élève vient de traiter le pack, fermer la fenêtre si elle était ouverte
+      const spModal = document.getElementById("starter-pack-modal");
+      if (currentStudent && hasStudentSeenStarterPack(currentStudent) && spModal && !spModal.classList.contains("hidden")) {
+        spModal.classList.add("hidden");
+      } else if (cloudSyncVerified && currentStudent) {
+        setTimeout(() => maybeShowStarterPackForCurrentStudent(), 450);
+      }
     }
 
     function updateSyncStatusIndicators() {
@@ -2372,6 +2628,8 @@
           syncActiveStudentBindings();
           refreshAllStudentDependentUI();
         }
+        cloudSyncVerified = true;
+        setTimeout(() => maybeShowStarterPackForCurrentStudent(), 450);
         if (Array.isArray(window.TELEDIARIO_DATA) && window.TELEDIARIO_DATA.length > 0) {
           ingestLegacyFullArray(window.TELEDIARIO_DATA);
           renderEpisodePills();
@@ -2397,6 +2655,14 @@
       renderStudentModalList();
       if (currentEpisodeId && fullEpisodesById[currentEpisodeId]) {
         renderVocabulary(fullEpisodesById[currentEpisodeId].vocabulary);
+      }
+      const favModal = document.getElementById("fav-modal");
+      if (favModal && !favModal.classList.contains("hidden")) {
+        renderFavoritesModal();
+      }
+      const thematicModal = document.getElementById("thematic-modal");
+      if (thematicModal && !thematicModal.classList.contains("hidden")) {
+        renderThematicModalContent();
       }
       updateSyncStatusIndicators();
     }
@@ -2670,6 +2936,7 @@
       playIcon.className = "ph-fill ph-play text-3xl ml-1";
       progressBar.style.width = "0%";
       currentTimeEl.innerText = "0:00";
+      syncPinnedVideoControlsUI();
       hideRetryStatus();
     }
 
@@ -2825,6 +3092,10 @@
         progressBar.style.width = `${pct}%`;
         currentTimeEl.innerText = formatTime(mediaPlayer.currentTime);
         totalDurationEl.innerText = formatTime(mediaPlayer.duration);
+        const pinProg = document.getElementById("video-pin-progress-bar");
+        if (pinProg) pinProg.style.width = `${pct}%`;
+        const pinTime = document.getElementById("video-pin-time");
+        if (pinTime) pinTime.innerText = `${formatTime(mediaPlayer.currentTime)} / ${formatTime(mediaPlayer.duration)}`;
       }
 
       // Validation automatique dès les 2/3 (66,7 %) de la visualisation (sans interrompre la lecture)
@@ -2861,10 +3132,21 @@
       }
     });
 
+    mediaPlayer.addEventListener("play", () => {
+      playIcon.className = "ph-fill ph-pause text-3xl";
+      syncPinnedVideoControlsUI();
+    });
+
+    mediaPlayer.addEventListener("pause", () => {
+      playIcon.className = "ph-fill ph-play text-3xl ml-1";
+      syncPinnedVideoControlsUI();
+    });
+
     mediaPlayer.addEventListener("ended", () => {
       playIcon.className = "ph-fill ph-play text-3xl ml-1";
       progressBar.style.width = "0%";
       lastKnownTime = 0;
+      syncPinnedVideoControlsUI();
       if (
         currentStudent &&
         currentEpisodeId &&
@@ -2912,12 +3194,15 @@
       if (type === "audio") {
         tabAudio.className = "flex-1 py-2 text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5 bg-red-600 text-white shadow-md shadow-red-600/20";
         tabVideo.className = "flex-1 py-2 text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5 text-amber-900 hover:text-red-700";
+        videoPinDismissed = false;
+        setVideoPinnedState(false);
         videoWrapper.classList.add("hidden");
         iframe.src = "";
         clearIframeWatchTimer();
       } else {
         tabVideo.className = "flex-1 py-2 text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5 bg-red-600 text-white shadow-md shadow-red-600/20";
         tabAudio.className = "flex-1 py-2 text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5 text-amber-900 hover:text-red-700";
+        videoPinDismissed = false;
         videoWrapper.classList.remove("hidden");
         if (useExternalIframe && fullEp) {
           mediaPlayer.pause();
@@ -2927,6 +3212,8 @@
         } else if (loadedStreamUrl !== currentHlsUrl && currentHlsUrl) {
           setupAudioStream(currentHlsUrl, lastKnownTime || 0, false);
         }
+        syncPinnedVideoControlsUI();
+        scheduleVideoStickyCheck();
       }
     }
 
@@ -2953,7 +3240,125 @@
         mediaPlayer.classList.remove("hidden");
         label.innerText = "Lecteur externe RTVE";
       }
+      syncPinnedVideoControlsUI();
     }
+
+    // =========================================================================
+    // ÉPINGLAGE FLOTTANT DE LA VIDÉO AU DÉFILEMENT (MODE VIDÉO)
+    // =========================================================================
+    function syncPinnedVideoControlsUI() {
+      const pinControls = document.getElementById("video-pin-controls");
+      const pinPlayIcon = document.getElementById("video-pin-play-icon");
+      const pinProgTrack = document.getElementById("video-pin-progress-track");
+      const pinProgBar = document.getElementById("video-pin-progress-bar");
+      const pinTime = document.getElementById("video-pin-time");
+
+      if (pinControls) {
+        pinControls.classList.toggle("hidden", useExternalIframe);
+      }
+      if (pinPlayIcon) {
+        pinPlayIcon.className = mediaPlayer.paused ? "ph-fill ph-play text-xs" : "ph-fill ph-pause text-xs";
+      }
+      if (pinProgTrack) {
+        pinProgTrack.classList.toggle("hidden", !isVideoPinned || useExternalIframe);
+      }
+      if (pinProgBar && (!mediaPlayer.duration || mediaPlayer.currentTime === 0)) {
+        pinProgBar.style.width = "0%";
+      }
+      if (pinTime && (!mediaPlayer.duration || mediaPlayer.currentTime === 0)) {
+        pinTime.innerText = "0:00";
+      }
+    }
+
+    function setVideoPinnedState(shouldPin) {
+      const anchor = document.getElementById("video-sticky-anchor");
+      const pinBox = document.getElementById("video-pin-box");
+      const repinPill = document.getElementById("video-repin-pill");
+      const headerEl = document.querySelector("header");
+      if (!anchor || !pinBox) return;
+
+      const topPx = (headerEl ? headerEl.offsetHeight : 58) + 6;
+      pinBox.style.setProperty("--video-pin-top", `${topPx}px`);
+      if (repinPill) repinPill.style.top = `${topPx}px`;
+
+      if (shouldPin && !isVideoPinned) {
+        const boxHeight = pinBox.offsetHeight;
+        if (boxHeight > 40) {
+          anchor.style.minHeight = `${boxHeight}px`;
+        }
+        pinBox.classList.add("video-pinned-floating");
+        isVideoPinned = true;
+      } else if (!shouldPin && isVideoPinned) {
+        pinBox.classList.remove("video-pinned-floating");
+        anchor.style.minHeight = "";
+        isVideoPinned = false;
+      }
+
+      if (repinPill) {
+        const showRepin = mediaMode === "video" && videoPinDismissed && !isVideoPinned && anchor.getBoundingClientRect().top < topPx - 10;
+        repinPill.classList.toggle("hidden", !showRepin);
+      }
+      syncPinnedVideoControlsUI();
+    }
+
+    function updateVideoStickyPin() {
+      videoPinRafPending = false;
+      const videoWrapper = document.getElementById("video-wrapper");
+      const anchor = document.getElementById("video-sticky-anchor");
+      const repinPill = document.getElementById("video-repin-pill");
+      if (!videoWrapper || !anchor || mediaMode !== "video" || videoWrapper.classList.contains("hidden")) {
+        setVideoPinnedState(false);
+        if (repinPill) repinPill.classList.add("hidden");
+        return;
+      }
+
+      const headerEl = document.querySelector("header");
+      const topThreshold = (headerEl ? headerEl.offsetHeight : 58) + 6;
+      const rect = anchor.getBoundingClientRect();
+
+      if (rect.top > topThreshold + 4) {
+        // L'utilisateur est remonté au niveau du lecteur : on désépingle et on réarme
+        videoPinDismissed = false;
+        setVideoPinnedState(false);
+        return;
+      }
+
+      if (rect.top <= topThreshold) {
+        if (videoPinDismissed) {
+          setVideoPinnedState(false);
+        } else {
+          setVideoPinnedState(true);
+        }
+      }
+    }
+
+    function scheduleVideoStickyCheck() {
+      if (videoPinRafPending) return;
+      videoPinRafPending = true;
+      requestAnimationFrame(updateVideoStickyPin);
+    }
+
+    function unpinVideoPlayer() {
+      videoPinDismissed = true;
+      setVideoPinnedState(false);
+    }
+
+    function repinVideoPlayer() {
+      videoPinDismissed = false;
+      updateVideoStickyPin();
+    }
+
+    function scrollToVideoAnchor() {
+      const anchor = document.getElementById("video-sticky-anchor");
+      const headerEl = document.querySelector("header");
+      if (!anchor) return;
+      const topOffset = (headerEl ? headerEl.offsetHeight : 58) + 14;
+      const y = anchor.getBoundingClientRect().top + window.scrollY - topOffset;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    }
+
+    window.addEventListener("scroll", scheduleVideoStickyCheck, { passive: true });
+    window.addEventListener("resize", scheduleVideoStickyCheck, { passive: true });
 
     // =========================================================================
     // SUIVI DE LA CLASSE (PERMANENT À L'INFINI)
@@ -3495,28 +3900,84 @@
         weekStrip.appendChild(cell);
       });
 
-      // Mini classement flammes de la classe
+      // Classement des flammes & bouton de relance Push pour les camarades n'ayant pas validé aujourd'hui
       const boardEl = document.getElementById("streak-class-leaderboard");
+      const ratioEl = document.getElementById("streak-class-done-ratio");
       boardEl.innerHTML = "";
       const entries = classState.roster.map((name) => {
         const s = computeStreakStats(getStudentStreakDates(name));
-        return { name, streak: s.currentStreak, doneToday: s.doneToday };
-      }).sort((a, b) => b.streak - a.streak || a.name.localeCompare(b.name, "fr"));
+        return {
+          name,
+          streak: s.currentStreak,
+          doneToday: s.doneToday,
+          atRisk: s.atRisk
+        };
+      }).sort((a, b) => {
+        // Priorité : séries en danger d'abord (à relancer !), puis séries validées décroissantes, puis reste
+        const rank = (x) => (x.atRisk ? 0 : (x.doneToday ? 1 : 2));
+        return rank(a) - rank(b) || b.streak - a.streak || a.name.localeCompare(b.name, "fr");
+      });
 
-      const activeEntries = entries.filter((e) => e.streak > 0);
-      if (activeEntries.length === 0) {
-        boardEl.innerHTML = `<span class="text-[11px] text-slate-500 dm-text-secondary italic">Personne n'a encore allumé sa flamme — sois le premier ! 🔥</span>`;
+      const doneCount = entries.filter((e) => e.doneToday).length;
+      if (ratioEl) {
+        ratioEl.innerText = `${doneCount}/${entries.length} validé${doneCount > 1 ? "s" : ""} aujourd'hui`;
+      }
+
+      if (entries.length === 0) {
+        boardEl.innerHTML = `<span class="text-[11px] text-slate-500 dm-text-secondary italic">Aucun élève configuré.</span>`;
       } else {
-        activeEntries.forEach((e) => {
-          const chip = document.createElement("span");
+        entries.forEach((e) => {
           const isMe = e.name === currentStudent;
-          chip.className = `inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-bold border ${
+          const cooldownLeft = getNudgeCooldownRemainingSec(e.name);
+          const row = document.createElement("div");
+          row.className = `flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border text-[11px] transition ${
             isMe
-              ? "bg-orange-500 text-white border-orange-600 shadow-sm"
-              : "dm-surface bg-white text-slate-700 border-slate-200"
+              ? "bg-orange-500/15 border-orange-400/70"
+              : (e.atRisk
+                  ? "dm-surface bg-amber-50/70 border-orange-200"
+                  : "dm-surface bg-white border-slate-200")
           }`;
-          chip.innerHTML = `<span>🔥 ${e.streak}j</span><span>${escapeHtml(e.name)}</span>${e.doneToday ? "<span>✓</span>" : ""}`;
-          boardEl.appendChild(chip);
+
+          const left = document.createElement("div");
+          left.className = "flex items-center gap-2 min-w-0";
+          const flameTag = e.streak > 0
+            ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-lg text-[10px] font-black tabular-nums flex-shrink-0 ${
+                e.doneToday ? "bg-orange-500 text-white" : "bg-orange-100 text-orange-800 border border-orange-300"
+              }">🔥 ${e.streak}j</span>`
+            : `<span class="inline-flex items-center px-1.5 py-0.5 rounded-lg text-[10px] font-bold bg-slate-100 text-slate-400 tabular-nums flex-shrink-0">0j</span>`;
+          left.innerHTML = `
+            ${flameTag}
+            <span class="dm-text-primary font-bold text-slate-800 truncate">${escapeHtml(e.name)}${isMe ? ' <span class="text-[10px] font-semibold text-orange-600">(toi)</span>' : ""}</span>
+          `;
+          row.appendChild(left);
+
+          if (e.doneToday) {
+            const donePill = document.createElement("span");
+            donePill.className = "flex-shrink-0 px-2 py-0.5 rounded-lg text-[10px] font-bold bg-emerald-100 text-emerald-800";
+            donePill.innerText = "✓ Fait";
+            row.appendChild(donePill);
+          } else if (isMe) {
+            const todoPill = document.createElement("span");
+            todoPill.className = "flex-shrink-0 px-2 py-0.5 rounded-lg text-[10px] font-bold bg-orange-100 text-orange-800";
+            todoPill.innerText = "À faire";
+            row.appendChild(todoPill);
+          } else if (cooldownLeft > 0) {
+            const sentPill = document.createElement("span");
+            sentPill.className = "flex-shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold bg-emerald-100 text-emerald-800";
+            sentPill.title = `Déjà relancé(e) récemment (nouvelle relance possible dans ${Math.ceil(cooldownLeft / 60)} min)`;
+            sentPill.innerText = "✓ Notifié";
+            row.appendChild(sentPill);
+          } else {
+            const nudgeBtn = document.createElement("button");
+            nudgeBtn.type = "button";
+            nudgeBtn.className = "flex-shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-orange-500 hover:bg-orange-600 active:scale-95 text-white shadow-sm transition";
+            nudgeBtn.title = `Envoyer un rappel Push à ${e.name}`;
+            nudgeBtn.innerHTML = `<span>🔔</span><span>Relancer</span>`;
+            nudgeBtn.onclick = () => nudgeClassmateStreak(e.name, nudgeBtn);
+            row.appendChild(nudgeBtn);
+          }
+
+          boardEl.appendChild(row);
         });
       }
 
@@ -3599,6 +4060,138 @@
       });
     }
 
+    function getPublicPushSiteUrls() {
+      const fallbackUrl = "https://liampanozzolemer-dev.github.io/telediario-cpge/";
+      const baseSiteUrl = window.location.protocol.startsWith("http")
+        ? window.location.href.split("#")[0].split("?")[0]
+        : fallbackUrl;
+      const iconUrl = new URL("icon-192.png", baseSiteUrl).href;
+      return { baseSiteUrl, iconUrl };
+    }
+
+    function loadNudgeCooldowns() {
+      const obj = safeJsonParse(localStorage.getItem("telediario_nudge_cooldowns_v1") || "{}", {});
+      return obj && typeof obj === "object" ? obj : {};
+    }
+
+    function getNudgeCooldownRemainingSec(targetName) {
+      const key = slugifyStudentName(targetName);
+      const map = loadNudgeCooldowns();
+      const lastTs = Number(map[key] || 0);
+      const elapsed = nowUnixSec() - lastTs;
+      return elapsed < NUDGE_COOLDOWN_SEC ? (NUDGE_COOLDOWN_SEC - elapsed) : 0;
+    }
+
+    function markNudgeSentNow(targetName) {
+      const key = slugifyStudentName(targetName);
+      const map = loadNudgeCooldowns();
+      map[key] = nowUnixSec();
+      try {
+        localStorage.setItem("telediario_nudge_cooldowns_v1", JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function pickClassmateNudgeMessage(senderName, targetName, targetStreak) {
+      const pool = targetStreak > 0 ? CLASSMATE_NUDGE_ACTIVE_MESSAGES : CLASSMATE_NUDGE_ZERO_MESSAGES;
+      const lastKey = "telediario_last_nudge_msg_idx";
+      const lastIdx = Number(localStorage.getItem(lastKey) || "-1");
+      let idx = Math.floor(Math.random() * pool.length);
+      if (pool.length > 1 && idx === lastIdx) idx = (idx + 1) % pool.length;
+      try { localStorage.setItem(lastKey, String(idx)); } catch (e) {}
+
+      const cleanSender = String(senderName || "Un camarade").trim();
+      const cleanTarget = String(targetName || "").trim();
+      const jour = targetStreak > 1 ? "jours" : "jour";
+
+      const body = pool[idx]
+        .replace(/\{sender\}/g, cleanSender)
+        .replace(/\{target\}/g, cleanTarget)
+        .replace(/\{targetSuffix\}/g, cleanTarget ? `, ${cleanTarget}` : "")
+        .replace(/\{streak\}/g, String(targetStreak))
+        .replace(/\{next\}/g, String(targetStreak + 1))
+        .replace(/\{jour\}/g, jour);
+
+      const title = targetStreak > 0
+        ? `🔥 ${cleanSender} te relance — Série de ${targetStreak} ${jour} !`
+        : `🔔 ${cleanSender} te rappelle ta série !`;
+
+      return { title, body };
+    }
+
+    async function nudgeClassmateStreak(targetName, btnEl) {
+      if (!currentStudent) {
+        closeStreakModal();
+        openStudentProfileModal();
+        showToast("👤", "Choisis ton prénom", "Identifie-toi d'abord pour relancer un camarade !");
+        return;
+      }
+      const cleanTarget = String(targetName || "").trim();
+      if (!cleanTarget || cleanTarget === currentStudent) return;
+
+      const stats = computeStreakStats(getStudentStreakDates(cleanTarget));
+      if (stats.doneToday) {
+        renderStreakModalContent();
+        showToast("✓", "Déjà validé !", `${cleanTarget} a déjà fait sa série aujourd'hui.`);
+        return;
+      }
+
+      const cooldownLeft = getNudgeCooldownRemainingSec(cleanTarget);
+      if (cooldownLeft > 0) {
+        showToast("⏳", "Déjà relancé(e)", `Patiente encore ${Math.ceil(cooldownLeft / 60)} min avant de relancer ${cleanTarget}.`);
+        return;
+      }
+
+      const topic = `${REMINDER_TOPIC_PREFIX}${slugifyStudentName(cleanTarget)}`;
+      const { title, body } = pickClassmateNudgeMessage(currentStudent, cleanTarget, stats.currentStreak);
+      const { baseSiteUrl, iconUrl } = getPublicPushSiteUrls();
+
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.innerText = "Envoi…";
+      }
+
+      try {
+        const res = await fetch("https://ntfy.sh/", {
+          method: "POST",
+          headers: { "Content-Type": "application/json; charset=utf-8" },
+          body: JSON.stringify({
+            topic,
+            title,
+            message: body,
+            tags: ["es"],
+            priority: 4,
+            icon: iconUrl,
+            click: baseSiteUrl,
+            actions: [
+              {
+                action: "view",
+                label: "🎧 Ouvrir Telediario",
+                url: baseSiteUrl,
+                clear: true
+              }
+            ]
+          })
+        });
+        if (res.ok) {
+          markNudgeSentNow(cleanTarget);
+          renderStreakModalContent();
+          showToast("📲", `Rappel envoyé à ${cleanTarget} !`, body, 5500);
+        } else {
+          if (btnEl) {
+            btnEl.disabled = false;
+            btnEl.innerHTML = `<span>🔔</span><span>Relancer</span>`;
+          }
+          showToast("⚠️", "Envoi échoué", "Vérifie ta connexion Internet et réessaie.");
+        }
+      } catch (e) {
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.innerHTML = `<span>🔔</span><span>Relancer</span>`;
+        }
+        showToast("⚠️", "Erreur réseau", "Impossible d'envoyer le rappel pour le moment.");
+      }
+    }
+
     async function sendTestNtfyPush() {
       if (!currentStudent) {
         openStudentProfileModal();
@@ -3608,8 +4201,7 @@
       const stats = computeStreakStats(getStudentStreakDates(currentStudent));
       const { title, body } = pickRandomStreakMessage(stats.currentStreak);
       try {
-        const baseSiteUrl = window.location.href.split("#")[0];
-        const iconUrl = new URL("icon-192.png", baseSiteUrl).href;
+        const { baseSiteUrl, iconUrl } = getPublicPushSiteUrls();
         const res = await fetch("https://ntfy.sh/", {
           method: "POST",
           headers: { "Content-Type": "application/json; charset=utf-8" },
@@ -3876,6 +4468,9 @@
       queueUnarchivedLocalDataForCloud();
       flushPendingOps();
       refreshAllStudentDependentUI();
+      if (cloudSyncVerified) {
+        setTimeout(() => maybeShowStarterPackForCurrentStudent(), 350);
+      }
     }
 
     function updateStudentHeaderBadge() {
@@ -4090,18 +4685,83 @@
     }
 
     // =========================================================================
-    // DOSSIERS THÉMATIQUES D'ACTUALITÉ (ANCRÉS À L'INFINI)
+    // ACCÈS LECTURE SEULE AUX FAVORIS & DOSSIERS DES CAMARADES DE CLASSE
     // =========================================================================
-    function promptSaveToDossier(summaryText, epTitle, epDate) {
+    function getKnownClassStudents() {
+      const set = new Set();
+      (classState.roster || []).forEach((n) => {
+        const clean = String(n || "").trim();
+        if (clean) set.add(clean);
+      });
+      Object.keys(classState.students || {}).forEach((n) => {
+        const clean = String(n || "").trim();
+        if (clean) set.add(clean);
+      });
+      if (currentStudent) set.add(currentStudent);
+      return Array.from(set).sort((a, b) => a.localeCompare(b, "fr"));
+    }
+
+    function getStudentFavoritesList(studentName) {
+      if (!studentName || studentName === currentStudent) {
+        return Array.isArray(favorites) ? favorites : [];
+      }
+      const b = classState.students && classState.students[studentName];
+      return b && Array.isArray(b.favorites) ? b.favorites : [];
+    }
+
+    function getStudentDossiersMap(studentName) {
+      if (!studentName || studentName === currentStudent) {
+        return dossiers && typeof dossiers === "object" ? dossiers : {};
+      }
+      const b = classState.students && classState.students[studentName];
+      return b && b.dossiers && typeof b.dossiers === "object" ? b.dossiers : {};
+    }
+
+    function getDossiersMapTotalItems(dossiersMap) {
+      let total = 0;
+      Object.values(dossiersMap || {}).forEach((arr) => {
+        if (Array.isArray(arr)) total += arr.length;
+      });
+      return total;
+    }
+
+    function isViewingOwnFavorites() {
+      return !favViewingStudent || favViewingStudent === currentStudent;
+    }
+
+    function isViewingOwnDossiers() {
+      return !dossierViewingStudent || dossierViewingStudent === currentStudent;
+    }
+
+    function isNewsItemInMyDossiers(text) {
+      const clean = String(text || "").trim();
+      if (!clean) return false;
+      return Object.values(dossiers || {}).some(
+        (arr) => Array.isArray(arr) && arr.some((it) => String(it.text || "").trim() === clean)
+      );
+    }
+
+    // =========================================================================
+    // DOSSIERS THÉMATIQUES D'ACTUALITÉ (ANCRÉS À L'INFINI + PARTAGE CLASSE)
+    // =========================================================================
+    function promptSaveToDossier(summaryText, epTitle, epDate, suggestedDossierName = "") {
       itemToSave = { text: summaryText, source: epTitle, date: epDate };
       document.getElementById("save-item-preview").innerText = `« ${summaryText} »`;
 
       const existingGroup = document.getElementById("existing-dossier-group");
       const newLabel = document.getElementById("new-dossier-label");
       const select = document.getElementById("dossier-select");
+      const newInput = document.getElementById("new-dossier-input");
       select.innerHTML = "";
 
       const dossierKeys = Object.keys(dossiers);
+      let preselectedKey = "";
+      if (suggestedDossierName && dossierKeys.length > 0) {
+        const cleanSug = String(suggestedDossierName).trim().toLowerCase();
+        const exact = dossierKeys.find((k) => k.trim().toLowerCase() === cleanSug);
+        if (exact) preselectedKey = exact;
+      }
+
       if (dossierKeys.length === 0) {
         existingGroup.classList.add("hidden");
         newLabel.innerText = "Nommez votre premier dossier thématique :";
@@ -4118,15 +4778,19 @@
           const opt = document.createElement("option");
           opt.value = k;
           opt.innerText = `${k} (${dossiers[k].length} élément${dossiers[k].length > 1 ? "s" : ""})`;
+          if (k === preselectedKey) opt.selected = true;
           select.appendChild(opt);
         });
       }
 
-      document.getElementById("new-dossier-input").value = "";
+      newInput.value = (!preselectedKey && dossierKeys.length === 0 && suggestedDossierName) ? suggestedDossierName : "";
+      newInput.placeholder = suggestedDossierName
+        ? `Ex: ${suggestedDossierName}`
+        : "Ex: Crise du logement, Politique, etc.";
       document.getElementById("save-item-modal").classList.remove("hidden");
 
       if (dossierKeys.length === 0) {
-        setTimeout(() => document.getElementById("new-dossier-input").focus(), 100);
+        setTimeout(() => newInput.focus(), 100);
       }
     }
 
@@ -4168,17 +4832,24 @@
       }
 
       updateDossierBadge();
+      const thematicModal = document.getElementById("thematic-modal");
+      if (thematicModal && !thematicModal.classList.contains("hidden")) {
+        renderThematicModalContent();
+      }
       showToast("📁", "Ancré dans votre dossier !", `Enregistré de façon permanente dans « ${targetDossier} ».`);
       closeSaveItemModal();
     }
 
-    function openThematicModal() {
-      const keys = Object.keys(dossiers);
-      if (keys.length > 0 && (!activeDossierName || !dossiers[activeDossierName])) {
+    function openThematicModal(targetStudent = "") {
+      dossierViewingStudent = targetStudent || currentStudent || "";
+      const targetMap = getStudentDossiersMap(dossierViewingStudent);
+      const keys = Object.keys(targetMap);
+      if (keys.length > 0 && (!activeDossierName || !targetMap[activeDossierName])) {
         activeDossierName = keys[0];
+      } else if (keys.length === 0) {
+        activeDossierName = "";
       }
-      renderDossierTabs();
-      renderDossierItems();
+      renderThematicModalContent();
       document.getElementById("thematic-modal").classList.remove("hidden");
     }
 
@@ -4186,16 +4857,114 @@
       document.getElementById("thematic-modal").classList.add("hidden");
     }
 
+    function selectDossierStudent(studentName) {
+      dossierViewingStudent = studentName || "";
+      const targetMap = getStudentDossiersMap(dossierViewingStudent);
+      const keys = Object.keys(targetMap);
+      activeDossierName = keys.length > 0 ? keys[0] : "";
+      renderThematicModalContent();
+    }
+
+    function renderThematicModalContent() {
+      const isOwn = isViewingOwnDossiers();
+      const ownerLabel = isOwn ? (currentStudent || "Moi") : dossierViewingStudent;
+      const targetMap = getStudentDossiersMap(dossierViewingStudent);
+      const keys = Object.keys(targetMap);
+      if (keys.length > 0 && (!activeDossierName || !targetMap[activeDossierName])) {
+        activeDossierName = keys[0];
+      } else if (keys.length === 0) {
+        activeDossierName = "";
+      }
+
+      const titleEl = document.getElementById("thematic-modal-title");
+      const subEl = document.getElementById("thematic-modal-subtitle");
+      const copyLabel = document.getElementById("dossier-copy-label");
+      const delBtn = document.getElementById("dossier-delete-btn");
+
+      if (titleEl) {
+        titleEl.innerText = isOwn ? "Dossiers Thématiques d'Actualité" : `Dossiers de ${ownerLabel}`;
+      }
+      if (subEl) {
+        subEl.innerText = isOwn
+          ? "Classement permanent par sujets de khôlle"
+          : "Consultation en lecture seule • Clique sur « Classer » pour copier chez toi";
+      }
+      if (copyLabel) {
+        copyLabel.innerText = isOwn ? "Copier la fiche de ce thème" : `Copier cette fiche (${ownerLabel})`;
+      }
+      if (delBtn) {
+        delBtn.classList.toggle("hidden", !isOwn);
+      }
+
+      renderDossierStudentBar();
+      renderDossierTabs();
+      renderDossierItems();
+    }
+
+    function renderDossierStudentBar() {
+      const bar = document.getElementById("dossier-student-bar");
+      if (!bar) return;
+      bar.innerHTML = "";
+
+      const isOwnActive = isViewingOwnDossiers();
+      const myCount = getDossiersMapTotalItems(dossiers);
+
+      // Pastille "Mes dossiers" toujours en premier
+      const meBtn = document.createElement("button");
+      meBtn.type = "button";
+      meBtn.onclick = () => selectDossierStudent(currentStudent || "");
+      meBtn.className = `flex-shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-bold border transition flex items-center gap-1.5 ${
+        isOwnActive
+          ? "bg-slate-900 text-white border-slate-900 shadow-sm"
+          : "dm-subsurface bg-white text-slate-700 border-slate-200 hover:border-amber-400"
+      }`;
+      meBtn.innerHTML = `
+        <i class="ph-bold ph-user text-xs"></i>
+        <span>${currentStudent ? `Moi (${escapeHtml(currentStudent)})` : "Mes dossiers"}</span>
+        <span class="text-[10px] px-1.5 py-0.2 rounded-full ${isOwnActive ? "bg-amber-400 text-slate-950 font-black" : "bg-slate-100 text-slate-600 font-bold"}">${myCount}</span>
+      `;
+      bar.appendChild(meBtn);
+
+      // Camarades triés par nombre total d'actualités classées décroissant
+      const others = getKnownClassStudents()
+        .filter((name) => name !== currentStudent)
+        .map((name) => ({ name, count: getDossiersMapTotalItems(getStudentDossiersMap(name)) }))
+        .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "fr"));
+
+      others.forEach(({ name, count }) => {
+        const isActive = !isOwnActive && dossierViewingStudent === name;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.onclick = () => selectDossierStudent(name);
+        btn.className = `flex-shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-bold border transition flex items-center gap-1.5 ${
+          isActive
+            ? "bg-amber-500 text-amber-950 border-amber-600 shadow-sm"
+            : `dm-subsurface bg-white text-slate-700 border-slate-200 hover:border-amber-400 ${count === 0 ? "opacity-60" : ""}`
+        }`;
+        btn.innerHTML = `
+          <span>${escapeHtml(name)}</span>
+          <span class="text-[10px] px-1.5 py-0.2 rounded-full ${isActive ? "bg-white/80 text-amber-950 font-black" : "bg-slate-100 text-slate-600 font-bold"}">${count}</span>
+        `;
+        bar.appendChild(btn);
+      });
+    }
+
     function renderDossierTabs() {
       const container = document.getElementById("dossier-tabs-list");
       container.innerHTML = "";
-      const keys = Object.keys(dossiers);
+      const isOwn = isViewingOwnDossiers();
+      const targetMap = getStudentDossiersMap(dossierViewingStudent);
+      const keys = Object.keys(targetMap);
       if (keys.length === 0) {
-        container.innerHTML = `<span class="text-xs text-amber-900/80 italic px-2 py-1">Aucun dossier créé pour le moment.</span>`;
+        container.innerHTML = `<span class="text-xs text-amber-900/80 dm-text-secondary italic px-2 py-1">${
+          isOwn
+            ? "Aucun dossier créé pour le moment."
+            : `${escapeHtml(dossierViewingStudent)} n'a pas encore créé de dossier thématique.`
+        }</span>`;
         return;
       }
       keys.forEach((name) => {
-        const count = (dossiers[name] || []).length;
+        const count = (targetMap[name] || []).length;
         const btn = document.createElement("button");
         const isActive = name === activeDossierName;
         btn.onclick = () => {
@@ -4219,18 +4988,31 @@
     function renderDossierItems() {
       const container = document.getElementById("dossier-items-container");
       container.innerHTML = "";
-      const keys = Object.keys(dossiers);
+      const isOwn = isViewingOwnDossiers();
+      const targetMap = getStudentDossiersMap(dossierViewingStudent);
+      const keys = Object.keys(targetMap);
+
       if (keys.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-10 text-slate-500 space-y-2.5">
-            <i class="ph-bold ph-folder-dashed text-4xl text-amber-500/70"></i>
-            <p class="dm-text-primary text-xs font-bold text-slate-800">Vous n'avez pas encore créé de dossier thématique.</p>
-            <p class="text-[11px] text-slate-500 max-w-sm mx-auto leading-relaxed">Sur chaque fait marquant du Telediario, cliquez sur le bouton <strong>« Classer »</strong> pour créer vos dossiers sauvegardés à vie.</p>
-          </div>
-        `;
+        container.innerHTML = isOwn
+          ? `
+            <div class="text-center py-10 text-slate-500 space-y-2.5">
+              <i class="ph-bold ph-folder-dashed text-4xl text-amber-500/70"></i>
+              <p class="dm-text-primary text-xs font-bold text-slate-800">Vous n'avez pas encore créé de dossier thématique.</p>
+              <p class="text-[11px] text-slate-500 dm-text-secondary max-w-sm mx-auto leading-relaxed">Sur chaque fait marquant du Telediario, cliquez sur le bouton <strong>« Classer »</strong> pour créer vos dossiers sauvegardés à vie.</p>
+            </div>
+          `
+          : `
+            <div class="text-center py-10 text-slate-500 space-y-2">
+              <i class="ph-bold ph-folder-dashed text-4xl text-slate-400/70"></i>
+              <p class="dm-text-primary text-xs font-bold text-slate-700">${escapeHtml(dossierViewingStudent)} n'a encore aucun dossier partagé.</p>
+              <p class="text-[11px] text-slate-500 dm-text-secondary">Choisis un autre camarade dans la barre ci-dessus pour explorer ses fiches.</p>
+            </div>
+          `;
         return;
       }
-      if (!activeDossierName || !dossiers[activeDossierName] || dossiers[activeDossierName].length === 0) {
+
+      const itemsList = (activeDossierName && Array.isArray(targetMap[activeDossierName])) ? targetMap[activeDossierName] : [];
+      if (itemsList.length === 0) {
         container.innerHTML = `
           <div class="text-center py-8 text-slate-500 space-y-2">
             <i class="ph-bold ph-folder-open text-4xl text-amber-500/50"></i>
@@ -4240,28 +5022,52 @@
         return;
       }
 
-      dossiers[activeDossierName].forEach((it, idx) => {
+      itemsList.forEach((it, idx) => {
         const card = document.createElement("div");
         card.className = "dm-subsurface bg-white p-3 rounded-2xl border border-amber-200 shadow-sm flex items-start justify-between gap-3";
-        card.innerHTML = `
-          <div class="space-y-1">
-            <div class="flex items-center gap-1.5 text-[10px] text-amber-700 font-bold uppercase tracking-wider">
-              <i class="ph-bold ph-calendar"></i>
-              <span>${escapeHtml(it.date || "")}</span>
-              <span>•</span>
-              <span class="line-clamp-1">${escapeHtml(it.source || "")}</span>
-            </div>
-            <p class="dm-text-primary text-xs text-slate-800 leading-relaxed font-medium">${escapeHtml(it.text || "")}</p>
+
+        const left = document.createElement("div");
+        left.className = "space-y-1 min-w-0 flex-1";
+        left.innerHTML = `
+          <div class="flex items-center gap-1.5 text-[10px] text-amber-700 font-bold uppercase tracking-wider flex-wrap">
+            <i class="ph-bold ph-calendar"></i>
+            <span>${escapeHtml(it.date || "")}</span>
+            <span>•</span>
+            <span class="line-clamp-1">${escapeHtml(it.source || "")}</span>
           </div>
-          <button onclick="removeDossierItem(${idx})" class="text-slate-400 hover:text-red-600 p-1" title="Supprimer">
-            <i class="ph-bold ph-trash text-sm"></i>
-          </button>
+          <p class="dm-text-primary text-xs text-slate-800 leading-relaxed font-medium">${escapeHtml(it.text || "")}</p>
         `;
+        card.appendChild(left);
+
+        if (isOwn) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "text-slate-400 hover:text-red-600 p-1 flex-shrink-0";
+          delBtn.title = "Supprimer";
+          delBtn.innerHTML = `<i class="ph-bold ph-trash text-sm"></i>`;
+          delBtn.onclick = () => removeDossierItem(idx);
+          card.appendChild(delBtn);
+        } else {
+          const alreadyMine = isNewsItemInMyDossiers(it.text);
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = alreadyMine
+            ? "flex-shrink-0 inline-flex items-center gap-1 px-2 py-1.5 rounded-xl text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 transition"
+            : "dm-btn-neutral flex-shrink-0 inline-flex items-center gap-1 px-2 py-1.5 rounded-xl text-[10px] font-bold bg-amber-50 hover:bg-amber-100 active:scale-95 text-amber-900 border border-amber-300 transition";
+          copyBtn.title = alreadyMine ? "Déjà dans tes dossiers (cliquer pour classer ailleurs)" : "Copier cette actualité dans tes dossiers";
+          copyBtn.innerHTML = alreadyMine
+            ? `<i class="ph-bold ph-check text-xs"></i><span>Chez moi</span>`
+            : `<i class="ph-bold ph-folder-plus text-xs text-amber-700"></i><span>Classer</span>`;
+          copyBtn.onclick = () => promptSaveToDossier(it.text, it.source || "", it.date || "", activeDossierName);
+          card.appendChild(copyBtn);
+        }
+
         container.appendChild(card);
       });
     }
 
     function removeDossierItem(idx) {
+      if (!isViewingOwnDossiers()) return;
       if (!activeDossierName || !dossiers[activeDossierName]) return;
       const targetItem = dossiers[activeDossierName][idx];
       if (!targetItem) return;
@@ -4278,11 +5084,11 @@
         persistAllLocalBackups();
       }
       updateDossierBadge();
-      renderDossierTabs();
-      renderDossierItems();
+      renderThematicModalContent();
     }
 
     function deleteCurrentDossier() {
+      if (!isViewingOwnDossiers()) return;
       if (!activeDossierName) return;
       if (confirm(`Voulez-vous vraiment supprimer le dossier "${activeDossierName}" et tous ses éléments ?`)) {
         const nameToDelete = activeDossierName;
@@ -4294,17 +5100,19 @@
         }
         activeDossierName = Object.keys(dossiers)[0] || "";
         updateDossierBadge();
-        renderDossierTabs();
-        renderDossierItems();
+        renderThematicModalContent();
       }
     }
 
     function copyCurrentDossier() {
-      if (!activeDossierName || !dossiers[activeDossierName] || dossiers[activeDossierName].length === 0) return;
+      const targetMap = getStudentDossiersMap(dossierViewingStudent);
+      if (!activeDossierName || !targetMap[activeDossierName] || targetMap[activeDossierName].length === 0) return;
+      const isOwn = isViewingOwnDossiers();
+      const headerSuffix = isOwn ? "" : ` (Dossier de ${dossierViewingStudent})`;
       const lines = [
-        `FICHE D'ACTUALITÉ CPGE : ${activeDossierName.toUpperCase()}`,
+        `FICHE D'ACTUALITÉ CPGE : ${activeDossierName.toUpperCase()}${headerSuffix}`,
         "=".repeat(40),
-        ...dossiers[activeDossierName].map((it) => `• [${it.date}] : ${it.text}`)
+        ...targetMap[activeDossierName].map((it) => `• [${it.date}] : ${it.text}`)
       ];
       navigator.clipboard.writeText(lines.join("\n\n")).then(() => {
         showToast("📋", "Fiche copiée !", `Dossier « ${activeDossierName} » prêt à coller.`);
@@ -4319,7 +5127,7 @@
     }
 
     // =========================================================================
-    // FAVORIS VOCABULAIRE (ANCRÉS À L'INFINI)
+    // FAVORIS VOCABULAIRE (ANCRÉS À L'INFINI + PARTAGE CLASSE)
     // =========================================================================
     function isFavorite(term) {
       const k = String(term || "").trim().toLowerCase();
@@ -4360,6 +5168,17 @@
       renderFavoritesModal();
     }
 
+    function copyClassmateWordToMyFavorites(term, translation, context) {
+      const cleanTerm = String(term || "").trim();
+      if (!cleanTerm) return;
+      if (isFavorite(cleanTerm)) {
+        showToast("✓", "Déjà dans ton carnet", `« ${cleanTerm} » est déjà enregistré chez toi.`);
+        return;
+      }
+      toggleFavoriteWord(cleanTerm, translation, context);
+      showToast("★", "Mot ajouté !", `« ${cleanTerm} » a été copié dans ton carnet de vocabulaire.`);
+    }
+
     function updateFavoritesCounter() {
       const countEl = document.getElementById("fav-counter");
       if (countEl) countEl.innerText = String((favorites || []).length);
@@ -4368,6 +5187,7 @@
     function toggleFavoritesModal() {
       const modal = document.getElementById("fav-modal");
       if (modal.classList.contains("hidden")) {
+        favViewingStudent = currentStudent || "";
         modal.classList.remove("hidden");
         renderFavoritesModal();
       } else {
@@ -4375,41 +5195,150 @@
       }
     }
 
+    function selectFavStudent(studentName) {
+      favViewingStudent = studentName || "";
+      renderFavoritesModal();
+    }
+
+    function renderFavStudentBar() {
+      const bar = document.getElementById("fav-student-bar");
+      if (!bar) return;
+      bar.innerHTML = "";
+
+      const isOwnActive = isViewingOwnFavorites();
+      const myCount = (favorites || []).length;
+
+      const meBtn = document.createElement("button");
+      meBtn.type = "button";
+      meBtn.onclick = () => selectFavStudent(currentStudent || "");
+      meBtn.className = `flex-shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-bold border transition flex items-center gap-1.5 ${
+        isOwnActive
+          ? "bg-slate-900 text-white border-slate-900 shadow-sm"
+          : "dm-subsurface bg-white text-slate-700 border-slate-200 hover:border-red-400"
+      }`;
+      meBtn.innerHTML = `
+        <i class="ph-bold ph-user text-xs"></i>
+        <span>${currentStudent ? `Moi (${escapeHtml(currentStudent)})` : "Mon carnet"}</span>
+        <span class="text-[10px] px-1.5 py-0.2 rounded-full ${isOwnActive ? "bg-amber-400 text-slate-950 font-black" : "bg-slate-100 text-slate-600 font-bold"}">${myCount}</span>
+      `;
+      bar.appendChild(meBtn);
+
+      const others = getKnownClassStudents()
+        .filter((name) => name !== currentStudent)
+        .map((name) => ({ name, count: getStudentFavoritesList(name).length }))
+        .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "fr"));
+
+      others.forEach(({ name, count }) => {
+        const isActive = !isOwnActive && favViewingStudent === name;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.onclick = () => selectFavStudent(name);
+        btn.className = `flex-shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-bold border transition flex items-center gap-1.5 ${
+          isActive
+            ? "bg-red-600 text-white border-red-600 shadow-sm"
+            : `dm-subsurface bg-white text-slate-700 border-slate-200 hover:border-red-400 ${count === 0 ? "opacity-60" : ""}`
+        }`;
+        btn.innerHTML = `
+          <span>${escapeHtml(name)}</span>
+          <span class="text-[10px] px-1.5 py-0.2 rounded-full ${isActive ? "bg-amber-300 text-red-950 font-black" : "bg-slate-100 text-slate-600 font-bold"}">${count}</span>
+        `;
+        bar.appendChild(btn);
+      });
+    }
+
     function renderFavoritesModal() {
       const container = document.getElementById("favorites-container");
+      if (!container) return;
+      const isOwn = isViewingOwnFavorites();
+      const targetFavs = getStudentFavoritesList(favViewingStudent);
+
+      const titleEl = document.getElementById("fav-modal-title");
+      const subEl = document.getElementById("fav-modal-subtitle");
+      const copyLabel = document.getElementById("fav-copy-label");
+      const clearBtn = document.getElementById("fav-clear-all-btn");
+
+      if (titleEl) {
+        titleEl.innerText = isOwn ? "Mi Cuaderno de Léxico" : `Carnet de ${favViewingStudent}`;
+      }
+      if (subEl) {
+        subEl.innerText = isOwn
+          ? "Mots sauvegardés à l'infini pour vos khôlles"
+          : "Lecture seule • Clique sur ★ pour copier un mot dans ton carnet";
+      }
+      if (copyLabel) {
+        copyLabel.innerText = isOwn ? "Copier ma liste de vocabulaire" : `Copier la liste de ${favViewingStudent}`;
+      }
+      if (clearBtn) {
+        clearBtn.classList.toggle("hidden", !isOwn);
+      }
+
+      renderFavStudentBar();
       container.innerHTML = "";
-      if (!favorites || favorites.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-8 text-slate-500 space-y-2">
-            <i class="ph-bold ph-star text-3xl text-amber-400"></i>
-            <p class="text-xs font-medium">Aucun mot favori enregistré pour le moment.</p>
-            <p class="text-[11px] text-slate-400">Cliquez sur l'étoile à côté des termes du Telediario pour les sauvegarder à l'infini.</p>
-          </div>
-        `;
+
+      if (!targetFavs || targetFavs.length === 0) {
+        container.innerHTML = isOwn
+          ? `
+            <div class="text-center py-8 text-slate-500 space-y-2">
+              <i class="ph-bold ph-star text-3xl text-amber-400"></i>
+              <p class="text-xs font-medium">Aucun mot favori enregistré pour le moment.</p>
+              <p class="text-[11px] text-slate-400">Cliquez sur l'étoile à côté des termes du Telediario pour les sauvegarder à l'infini.</p>
+            </div>
+          `
+          : `
+            <div class="text-center py-8 text-slate-500 space-y-2">
+              <i class="ph-bold ph-star text-3xl text-slate-400/70"></i>
+              <p class="dm-text-primary text-xs font-bold text-slate-700">${escapeHtml(favViewingStudent)} n'a pas encore sauvegardé de mots favoris.</p>
+              <p class="text-[11px] text-slate-400">Sélectionne un autre élève dans la barre ci-dessus pour découvrir son vocabulaire.</p>
+            </div>
+          `;
         return;
       }
 
-      favorites.forEach((fav, i) => {
+      targetFavs.forEach((fav, i) => {
         const item = document.createElement("div");
         item.className = "dm-subsurface bg-amber-50/60 p-3 rounded-2xl border border-amber-200 flex items-start justify-between gap-2";
-        item.innerHTML = `
-          <div class="space-y-0.5">
-            <div class="flex items-center gap-1.5 text-xs flex-wrap">
-              <span class="dm-vocab-term font-black text-red-700 font-mono px-1.5 py-0.2 rounded">${escapeHtml(fav.term)}</span>
-              <span class="text-amber-700 font-bold">→</span>
-              <span class="dm-text-primary text-slate-900 font-bold">${escapeHtml(fav.translation)}</span>
-            </div>
-            ${fav.context ? `<p class="dm-text-secondary text-[10px] text-slate-600 italic">« ${escapeHtml(fav.context)} »</p>` : ""}
+
+        const left = document.createElement("div");
+        left.className = "space-y-0.5 min-w-0 flex-1";
+        left.innerHTML = `
+          <div class="flex items-center gap-1.5 text-xs flex-wrap">
+            <span class="dm-vocab-term font-black text-red-700 font-mono px-1.5 py-0.2 rounded">${escapeHtml(fav.term)}</span>
+            <span class="text-amber-700 font-bold">→</span>
+            <span class="dm-text-primary text-slate-900 font-bold">${escapeHtml(fav.translation)}</span>
           </div>
-          <button onclick="removeFavorite(${i})" class="text-slate-400 hover:text-red-600 p-1">
-            <i class="ph-bold ph-trash text-sm"></i>
-          </button>
+          ${fav.context ? `<p class="dm-text-secondary text-[10px] text-slate-600 italic">« ${escapeHtml(fav.context)} »</p>` : ""}
         `;
+        item.appendChild(left);
+
+        if (isOwn) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "text-slate-400 hover:text-red-600 p-1 flex-shrink-0";
+          delBtn.title = "Retirer de mes favoris";
+          delBtn.innerHTML = `<i class="ph-bold ph-trash text-sm"></i>`;
+          delBtn.onclick = () => removeFavorite(i);
+          item.appendChild(delBtn);
+        } else {
+          const alreadyMine = isFavorite(fav.term);
+          const addBtn = document.createElement("button");
+          addBtn.type = "button";
+          addBtn.className = alreadyMine
+            ? "flex-shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-xl text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300"
+            : "dm-btn-neutral flex-shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-xl text-[10px] font-bold bg-white hover:bg-amber-100 active:scale-95 text-amber-900 border border-amber-300 transition";
+          addBtn.title = alreadyMine ? "Déjà dans ton carnet" : "Ajouter à ton carnet de vocabulaire";
+          addBtn.innerHTML = alreadyMine
+            ? `<i class="ph-bold ph-check text-xs"></i><span>Ajouté</span>`
+            : `<i class="ph-fill ph-star text-amber-500 text-xs"></i><span>Ajouter</span>`;
+          addBtn.onclick = () => copyClassmateWordToMyFavorites(fav.term, fav.translation || "", fav.context || "");
+          item.appendChild(addBtn);
+        }
+
         container.appendChild(item);
       });
     }
 
     function removeFavorite(idx) {
+      if (!isViewingOwnFavorites()) return;
       const fav = favorites[idx];
       if (!fav) return;
       if (currentStudent) {
@@ -4426,6 +5355,7 @@
     }
 
     function clearAllFavorites() {
+      if (!isViewingOwnFavorites()) return;
       if (confirm("Supprimer tous vos mots favoris ?")) {
         if (currentStudent) {
           enqueueAndPushOp({ op: "fav_clear", s: currentStudent });
@@ -4442,11 +5372,913 @@
     }
 
     function copyAllFavorites() {
-      if (!favorites || favorites.length === 0) return;
-      const text = favorites.map((f) => `• ${f.term} : ${f.translation}${f.context ? ` ("${f.context}")` : ""}`).join("\n");
+      const targetFavs = getStudentFavoritesList(favViewingStudent);
+      if (!targetFavs || targetFavs.length === 0) return;
+      const text = targetFavs.map((f) => `• ${f.term} : ${f.translation}${f.context ? ` ("${f.context}")` : ""}`).join("\n");
       navigator.clipboard.writeText(text).then(() => {
-        showToast("📋", "Lexique copié !", `${favorites.length} terme(s) copié(s) dans le presse-papier.`);
+        const who = isViewingOwnFavorites() ? "" : ` de ${favViewingStudent}`;
+        showToast("📋", "Lexique copié !", `${targetFavs.length} terme(s)${who} copié(s) dans le presse-papier.`);
       });
+    }
+
+    // =========================================================================
+    // PACK ACTUALITÉ CPGE : PROPOSITION UNIQUE MULTI-APPAREILS (5 DOSSIERS & 15 MOTS)
+    // =========================================================================
+    const STARTER_PACK_DATA = {
+      id: STARTER_PACK_ID,
+      dossiers: [
+        {
+          id: "politique_espagne_2026",
+          name: "Politique espagnole & Transition 2026",
+          keywords: [
+            "politique", "politica", "espagne", "espagnol", "espagnole", "gouvernement", "gobierno",
+            "election", "elections", "elecciones", "sanchez", "feijoo", "psoe", "vox",
+            "amnistie", "amnistia", "puigdemont", "catalogne", "cataluna", "transition",
+            "investiture", "parlement", "congreso", "senat", "melilla", "droite", "gauche"
+          ],
+          items: [
+            {
+              date: "12.12.2026",
+              source: "Telediario matinal en 4'- 12/12/26",
+              text: "Carles Puigdemont regresa a Cataluña tras nueve años de estancia en Waterloo, Bélgica, acogiéndose a la ley de amnistía. Su retorno marca un hito en la política nacional, culminando con un recibimiento institucional en el Parlament tras haber huido para evitar el juicio por el 'procés'."
+            },
+            {
+              date: "11.12.2026",
+              source: "Telediario 2 en 4' - 11/12/26",
+              text: "La Junta Electoral Central ha ratificado los resultados de las elecciones en Melilla, rechazando las peticiones de repetición de los comicios presentadas por el PP y Vox. El organismo arbitral asegura que no existen indicios de irregularidades que alteren la victoria del PSOE en la ciudad autónoma, aunque la oposición ya ha anunciado que recurrirá a los tribunales."
+            },
+            {
+              date: "11.12.2026",
+              source: "Telediario matinal en 4' - 11/12/2026",
+              text: "En España, el Partido Popular y Vox avanzan en sus negociaciones para alcanzar un acuerdo de gobierno, centrando sus prioridades en la derogación de la Ley de Memoria Democrática y la Ley de Amnistía. Mientras tanto, la Junta Electoral Central analiza las impugnaciones presentadas por el voto exterior y los resultados en Melilla."
+            },
+            {
+              date: "10.12.2026",
+              source: "Telediario matinal en 4' - 10/12/2026",
+              text: "Pedro Sánchez y Alberto Núñez Feijóo iniciarán el próximo lunes las reuniones para el traspaso de poderes, en un contexto donde el líder del PP busca conformar una mayoría suficiente para la investidura."
+            },
+            {
+              date: "07.12.2026",
+              source: "Telediario 1 en 4' - 07/12/26",
+              text: "El líder del PP, Alberto Núñez Feijóo, ha remitido al Gobierno en funciones un pliego de 93 exigencias para la transición de poderes, una iniciativa que Moncloa ha desestimado apelando al marco legal vigente."
+            },
+            {
+              date: "05.12.2026",
+              source: "Telediario 2 en 4' - 05/12/26",
+              text: "El PSOE ha culminado su Comité Federal con la elección unánime de una gestora presidida por Francina Armengol, marcando una nueva etapa de reorganización interna tras la reciente crisis política."
+            },
+            {
+              date: "30.11.2026",
+              source: "Telediario 1 en 4' - 30/11/26",
+              text: "Tras una derrota electoral contundente, Pedro Sánchez ha anunciado su dimisión irrevocable, renunciando tanto a su acta de diputado como a liderar la oposición, lo que precipita una reconfiguración profunda del PSOE bajo una gestora."
+            }
+          ]
+        },
+        {
+          id: "urda_transports_koldo",
+          name: "Catastrophe d'Urda, Transports & Affaire Koldo",
+          keywords: [
+            "urda", "train", "trains", "ferroviaire", "transport", "transports", "accident",
+            "accidents", "catastrophe", "tragedie", "koldo", "corruption", "corrupcion",
+            "adif", "puente", "abalos", "scandale", "greve", "renfe", "securite", "tgv"
+          ],
+          items: [
+            {
+              date: "21.11.2026",
+              source: "Telediario matinal en 4' - 21/11/26",
+              text: "El sector ferroviario evita una huelga de maquinistas tras alcanzar un acuerdo entre el sindicato SEMAF y el Ministerio de Transportes, que incluye la implementación de nuevos protocolos de seguridad y ajustes en los tiempos de conducción."
+            },
+            {
+              date: "16.11.2026",
+              source: "Telediario 2 en 4' - 16/11/26",
+              text: "La Agencia Estatal de Seguridad Ferroviaria ha endurecido sus protocolos de actuación tras el reciente accidente en Urda, imponiendo medidas estrictas de velocidad y evacuación en caso de fallo de los sistemas informáticos."
+            },
+            {
+              date: "06.11.2026",
+              source: "Telediario 1 en 4' - 06/11/2026",
+              text: "La Fiscalía Europea ha incoado una investigación sobre presunta malversación de fondos comunitarios en los trabajos de mantenimiento de la línea de alta velocidad Madrid-Sevilla tras el siniestro de Urda, requiriendo documentación a ADIF y a la Agencia Estatal de Seguridad Ferroviaria."
+            },
+            {
+              date: "05.11.2026",
+              source: "Telediario 1 en 4' - 05/11/26",
+              text: "La Unidad Central Operativa (UCO) de la Guardia Civil despliega una nueva operación bajo secreto de sumario por el «caso Koldo», registrando el domicilio del exministro José Luis Ábalos y sedes de ADIF, además de practicar seis detenciones vinculadas al presunto cobro de comisiones mediante pagos a terceros y criptomonedas."
+            },
+            {
+              date: "04.11.2026",
+              source: "Telediario 1 en 4' - 04/11/26",
+              text: "La dimisión de Óscar Puente como ministro de Transportes, a raíz de la grave tragedia ferroviaria de Urda que costó la vida a 69 personas, ha obligado al presidente Pedro Sánchez a nombrar a Carlos Cuerpo. Este relevo de perfil eminentemente técnico busca devolver la confianza institucional en plena precampaña electoral."
+            },
+            {
+              date: "29.10.2026",
+              source: "Telediario 1 en 4' - 29/10/26",
+              text: "El balance del trágico accidente ferroviario de Urda asciende ya a 69 víctimas mortales —entre ellas la exministra de Empleo Fátima Báñez—, sumiendo a España en el luto con emotivos minutos de silencio en las estaciones de Atocha y Santa Justa así como en el Congreso de los Diputados."
+            }
+          ]
+        },
+        {
+          id: "societe_memoire_migrations",
+          name: "Société espagnole, Mémoire & Crise migratoire",
+          keywords: [
+            "societe", "sociedad", "memoire", "memoria", "franco", "franquisme", "dictature",
+            "migration", "migratoire", "migrants", "immigration", "canaries", "canarias",
+            "cayuco", "hierro", "femme", "femmes", "feminisme", "violence", "violences",
+            "culture", "rae", "social", "droits", "egalite", "logement"
+          ],
+          items: [
+            {
+              date: "11.12.2026",
+              source: "Telediario 2 en 4' - 11/12/26",
+              text: "La Audiencia Nacional ha dictado medidas cautelares que suspenden temporalmente la extinción de la Fundación Francisco Franco y la retirada de una estatua del dictador en Tenerife, frenando de momento la aplicación de la Ley de Memoria Democrática."
+            },
+            {
+              date: "10.12.2026",
+              source: "Telediario 2 en 4' - 10/12/26",
+              text: "La Real Academia Española vive un hito histórico con la elección de Inés Fernández-Ordóñez como su primera directora tras tres siglos de existencia, superando en la votación a Juan Luis Cebrián."
+            },
+            {
+              date: "28.11.2026",
+              source: "Telediario 1 en 4' - 28/11/26",
+              text: "La crisis migratoria en las Islas Canarias alcanza niveles críticos, con la UME interviniendo en El Hierro para instalar un hospital de campaña ante el flujo incesante de cayucos y el trágico balance de fallecidos registrado en las últimas semanas."
+            },
+            {
+              date: "27.11.2026",
+              source: "Telediario 2 en 4' - 27/11/26",
+              text: "Una nueva tragedia migratoria en las costas de El Hierro ha dejado al menos 14 fallecidos tras el rescate de un cayuco a la deriva, evidenciando la persistencia de la crisis humanitaria en la ruta atlántica hacia Canarias."
+            },
+            {
+              date: "25.11.2026",
+              source: "Telediario 2 en 4' - 25/11/26",
+              text: "La jornada del 25 de noviembre, Día Internacional contra la Violencia de Género, ha estado marcada por una movilización masiva en toda España, donde miles de ciudadanos han exigido medidas contundentes contra la violencia machista y la abolición de la prostitución."
+            }
+          ]
+        },
+        {
+          id: "europe_economie",
+          name: "Europe & Économie",
+          keywords: [
+            "europe", "europeen", "europeenne", "bruxelles", "economie", "economique", "economia",
+            "inflation", "salaire", "salaires", "smi", "smic", "retraite", "retraites", "pension",
+            "pensions", "bce", "banque", "euro", "budget", "impots", "emploi", "pouvoir",
+            "achat", "allemagne", "afd", "finance", "bourse"
+          ],
+          items: [
+            {
+              date: "11.12.2026",
+              source: "Telediario matinal en 4' - 11/12/2026",
+              text: "En el ámbito europeo, Bruselas ha aplazado el Consejo Europeo para la aprobación de los presupuestos comunitarios a petición de Pedro Sánchez, permitiendo que el próximo presidente del Gobierno represente a España en dicha reunión."
+            },
+            {
+              date: "10.12.2026",
+              source: "Telediario 2 en 4' - 10/12/26",
+              text: "La Unión Europea acelera los trámites para la creación del euro digital, buscando reducir la dependencia financiera de las infraestructuras de pago estadounidenses."
+            },
+            {
+              date: "08.12.2026",
+              source: "Telediario 1 en 4' – 08/12/26",
+              text: "La ultraderecha alemana (AfD) ha logrado un hito histórico al alcanzar el gobierno en la región de Sajonia-Anhalt, marcando un precedente inédito desde la Segunda Guerra Mundial."
+            },
+            {
+              date: "27.11.2026",
+              source: "Telediario matinal en 4' - 27/11/2026",
+              text: "Pablo Hernández de Cos ha sido designado por el Consejo Europeo para presidir el Banco Central Europeo, convirtiéndose en el primer español en ostentar este cargo de máxima relevancia monetaria."
+            },
+            {
+              date: "27.11.2026",
+              source: "Telediario 2 en 4' - 27/11/26",
+              text: "El Gobierno ha confirmado la revalorización de las pensiones contributivas en un 3,5 % para el próximo año, tras conocerse una moderación de la inflación en octubre hasta el 4,1 %."
+            },
+            {
+              date: "05.11.2026",
+              source: "Telediario 1 en 4' - 05/11/26",
+              text: "El Ejecutivo anuncia una subida del salario mínimo interprofesional (SMI) del 5,3 % para 2027 hasta situarlo en 1.286 euros mensuales (+65 euros)."
+            }
+          ]
+        },
+        {
+          id: "geopolitique_internationale",
+          name: "Géopolitique & Actualité internationale",
+          keywords: [
+            "geopolitique", "geopolitica", "international", "internationale", "monde", "mondial",
+            "etats", "unis", "usa", "trump", "ukraine", "russie", "poutine", "putin",
+            "israel", "gaza", "netanyahu", "moyen", "orient", "venezuela", "amerique",
+            "latine", "diplomatie", "guerre", "commerce", "douane", "aranceles", "midterms", "chine"
+          ],
+          items: [
+            {
+              date: "12.12.2026",
+              source: "Telediario matinal en 4'- 12/12/26",
+              text: "En el ámbito internacional, destaca el anuncio de Donald Trump sobre un alto el fuego navideño en Ucrania acordado con Vladímir Putin."
+            },
+            {
+              date: "11.12.2026",
+              source: "Telediario matinal en 4' - 11/12/2026",
+              text: "Gadi Eisenkot asume la jefatura del Gobierno en Israel, poniendo fin a casi dos décadas de mandato de Benjamín Netanyahu al frente de una coalición heterogénea de seis partidos."
+            },
+            {
+              date: "11.12.2026",
+              source: "Telediario 2 en 4' - 11/12/26",
+              text: "El Gobierno español ha solicitado a Bruselas un aplazamiento en la decisión sobre las sanciones a dirigentes venezolanos para esperar a la formación del nuevo ejecutivo, provocando duras críticas de la oposición."
+            },
+            {
+              date: "26.11.2026",
+              source: "Telediario matinal en 4' - 26/11/2026",
+              text: "La agenda económica global se ve tensionada por las nuevas amenazas arancelarias de Donald Trump, quien acusa a sus socios comerciales de generar desequilibrios en el mercado."
+            },
+            {
+              date: "04.11.2026",
+              source: "Telediario 1 en 4' - 04/11/26",
+              text: "Las elecciones de mitad de mandato (midterms) en Estados Unidos han supuesto una severa derrota para Donald Trump frente a una 'ola azul' demócrata que conquista ambas cámaras en el Capitolio."
+            }
+          ]
+        }
+      ],
+      words: [
+        {
+          term: "tumbar una ley",
+          translation: "abroger / faire tomber une loi",
+          context: "Plantean tumbar la ley de memoria democrática y la ley de amnistía."
+        },
+        {
+          term: "impugnar",
+          translation: "contester en justice / attaquer un résultat",
+          context: "Impugnarán el resultado en Melilla por presuntas irregularidades."
+        },
+        {
+          term: "la hoja de ruta",
+          translation: "la feuille de route / la stratégie politique",
+          context: "El partido se reúne mañana para diseñar su hoja de ruta."
+        },
+        {
+          term: "una gestora",
+          translation: "un comité de direction provisoire (d'un parti)",
+          context: "El Comité Federal ha elegido por unanimidad la gestora del PSOE."
+        },
+        {
+          term: "el traspaso de poderes",
+          translation: "la passation de pouvoirs",
+          context: "Sánchez y Feijóo inician las reuniones para el traspaso de poderes."
+        },
+        {
+          term: "medidas cautelares",
+          translation: "des mesures conservatoires / suspensives",
+          context: "La Audiencia Nacional ha dictado medidas cautelares que suspenden la extinción."
+        },
+        {
+          term: "el voto exterior",
+          translation: "le vote des expatriés / de l'étranger",
+          context: "La Junta Electoral Central analiza los recursos por el voto exterior."
+        },
+        {
+          term: "al frente de",
+          translation: "à la tête de",
+          context: "Inés Fernández-Ordóñez es la primera mujer al frente de la RAE en tres siglos."
+        },
+        {
+          term: "velar por",
+          translation: "veiller à / garantir",
+          context: "El nuevo presidente del BCE promete que velará por la estabilidad de precios."
+        },
+        {
+          term: "actuar con contundencia",
+          translation: "agir avec fermeté / détermination",
+          context: "Asegura que actuará con contundencia para controlar la inflación."
+        },
+        {
+          term: "pasar a disposición judicial",
+          translation: "être déféré devant la justice / le juge",
+          context: "Casi todos los detenidos han pasado ya a disposición judicial."
+        },
+        {
+          term: "poner en evidencia",
+          translation: "mettre en lumière / révéler au grand jour",
+          context: "Una nueva tragedia en alta mar pone en evidencia la peligrosidad de la ruta atlántica."
+        },
+        {
+          term: "a la deriva",
+          translation: "à la dérive",
+          context: "La embarcación a la deriva fue localizada frente a las costas de El Hierro."
+        },
+        {
+          term: "los aranceles",
+          translation: "les droits de douane",
+          context: "La agenda económica se tensiona ante las nuevas amenazas de aranceles de Trump."
+        },
+        {
+          term: "salir adelante",
+          translation: "aboutir / être adopté (loi, budget, projet)",
+          context: "Si los presupuestos no salen adelante, se producirá un cierre del Gobierno."
+        }
+      ]
+    };
+
+    const STARTER_STOP_WORDS = new Set([
+      "les", "des", "une", "pour", "dans", "avec", "sur", "aux", "par", "son", "ses",
+      "que", "qui", "est", "sont", "actualite", "actualites", "info", "infos", "dossier",
+      "dossiers", "fiche", "fiches", "thematique", "theme", "sujet", "2025", "2026", "2027"
+    ]);
+
+    function normalizeTopicForMatch(str) {
+      return String(str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
+    }
+
+    function tokenizeTopic(str) {
+      return normalizeTopicForMatch(str)
+        .split(/\s+/)
+        .filter((w) => w.length >= 3 && !STARTER_STOP_WORDS.has(w));
+    }
+
+    function tokensLooselyMatch(a, b) {
+      if (a === b) return true;
+      if (a.length >= 5 && b.length >= 5 && (a.startsWith(b.slice(0, 5)) || b.startsWith(a.slice(0, 5)))) {
+        return true;
+      }
+      return false;
+    }
+
+    function findSimilarExistingDossier(dossierDef, existingDossiersMap) {
+      const existingNames = Object.keys(existingDossiersMap || {});
+      if (existingNames.length === 0) return null;
+
+      const normProp = normalizeTopicForMatch(dossierDef.name);
+      const propTokens = tokenizeTopic(dossierDef.name);
+      const propKeywords = (dossierDef.keywords || []).map(normalizeTopicForMatch).filter(Boolean);
+
+      let bestName = null;
+      let bestScore = 0;
+
+      existingNames.forEach((existingName) => {
+        const normEx = normalizeTopicForMatch(existingName);
+        if (!normEx) return;
+        const exTokens = tokenizeTopic(existingName);
+        let score = 0;
+
+        if (normEx === normProp) {
+          score += 100;
+        } else if (normEx.length >= 4 && (normProp.includes(normEx) || normEx.includes(normProp))) {
+          score += 45;
+        }
+
+        exTokens.forEach((et) => {
+          if (propTokens.some((pt) => tokensLooselyMatch(et, pt))) {
+            score += 22;
+          } else if (propKeywords.some((kw) => tokensLooselyMatch(et, kw))) {
+            score += 15;
+          }
+        });
+
+        if (score > bestScore) {
+          bestScore = score;
+          bestName = existingName;
+        }
+      });
+
+      return bestScore >= 15 ? bestName : null;
+    }
+
+    function hasStudentSeenStarterPack(studentName) {
+      if (!studentName) return false;
+      const b = classState.students && classState.students[studentName];
+      return Boolean(b && Array.isArray(b.seen_packs) && b.seen_packs.includes(STARTER_PACK_ID));
+    }
+
+    function isItemInDossierName(dossierName, text) {
+      if (!dossierName || !dossiers || !Array.isArray(dossiers[dossierName])) return false;
+      const clean = String(text || "").trim();
+      return dossiers[dossierName].some((it) => String(it.text || "").trim() === clean);
+    }
+
+    function maybeShowStarterPackForCurrentStudent() {
+      if (!currentStudent || !cloudSyncVerified || starterPackDismissedThisSession) return;
+      if (hasStudentSeenStarterPack(currentStudent)) return;
+
+      // Ne pas couper un autre dialogue prioritaire déjà ouvert
+      const blockingIds = ["student-modal", "streak-celebration-overlay", "admin-modal", "starter-pack-modal"];
+      for (const id of blockingIds) {
+        const el = document.getElementById(id);
+        if (el && !el.classList.contains("hidden")) return;
+      }
+
+      openStarterPackModal();
+    }
+
+    function openStarterPackModal() {
+      const existingKeys = Object.keys(dossiers || {});
+      const dossierItemChecked = {};
+      const dossierTarget = {};
+
+      STARTER_PACK_DATA.dossiers.forEach((dDef) => {
+        const similar = findSimilarExistingDossier(dDef, dossiers);
+        const destName = similar || dDef.name;
+        dossierTarget[dDef.id] = {
+          mode: similar ? "merge" : "new",
+          targetName: destName,
+          detectedSimilar: similar
+        };
+        dossierItemChecked[dDef.id] = dDef.items.map((it) => {
+          if (similar && isItemInDossierName(similar, it.text)) return false;
+          return true;
+        });
+      });
+
+      const wordChecked = STARTER_PACK_DATA.words.map((w) => !isFavorite(w.term));
+
+      starterPackState = {
+        activeTab: "dossiers",
+        expandedDossierIds: new Set([STARTER_PACK_DATA.dossiers[0].id]),
+        existingDossierNames: existingKeys,
+        dossierItemChecked,
+        dossierTarget,
+        wordChecked
+      };
+
+      const titleEl = document.getElementById("starter-pack-title");
+      if (titleEl) {
+        titleEl.innerText = currentStudent
+          ? `Pack Actualité CPGE pour ${currentStudent}`
+          : "Pack Actualité CPGE";
+      }
+
+      renderStarterPackModal();
+      document.getElementById("starter-pack-modal").classList.remove("hidden");
+    }
+
+    function switchStarterPackTab(tab) {
+      if (!starterPackState) return;
+      starterPackState.activeTab = tab === "words" ? "words" : "dossiers";
+      renderStarterPackModal();
+    }
+
+    function toggleStarterDossierExpand(dossierId) {
+      if (!starterPackState) return;
+      if (starterPackState.expandedDossierIds.has(dossierId)) {
+        starterPackState.expandedDossierIds.delete(dossierId);
+      } else {
+        starterPackState.expandedDossierIds.add(dossierId);
+      }
+      renderStarterPackModal();
+    }
+
+    function toggleStarterDossierMaster(dossierId, checked) {
+      if (!starterPackState) return;
+      const dDef = STARTER_PACK_DATA.dossiers.find((d) => d.id === dossierId);
+      const target = starterPackState.dossierTarget[dossierId];
+      if (!dDef || !target) return;
+
+      starterPackState.dossierItemChecked[dossierId] = dDef.items.map((it) => {
+        if (!checked) return false;
+        if (target.mode === "merge" && isItemInDossierName(target.targetName, it.text)) return false;
+        return true;
+      });
+      renderStarterPackModal();
+    }
+
+    function toggleStarterDossierItem(dossierId, itemIdx, checked) {
+      if (!starterPackState || !starterPackState.dossierItemChecked[dossierId]) return;
+      starterPackState.dossierItemChecked[dossierId][itemIdx] = Boolean(checked);
+      renderStarterPackModal();
+    }
+
+    function setStarterDossierDestination(dossierId, mode, targetName) {
+      if (!starterPackState) return;
+      const dDef = STARTER_PACK_DATA.dossiers.find((d) => d.id === dossierId);
+      const prev = starterPackState.dossierTarget[dossierId];
+      if (!dDef || !prev) return;
+
+      const resolvedMode = mode === "merge" && targetName ? "merge" : "new";
+      const resolvedName = resolvedMode === "merge" ? targetName : dDef.name;
+      starterPackState.dossierTarget[dossierId] = {
+        mode: resolvedMode,
+        targetName: resolvedName,
+        detectedSimilar: prev.detectedSimilar
+      };
+
+      // Décocher automatiquement les infos déjà présentes dans le dossier de destination choisi
+      const curChecks = starterPackState.dossierItemChecked[dossierId] || [];
+      starterPackState.dossierItemChecked[dossierId] = dDef.items.map((it, idx) => {
+        if (resolvedMode === "merge" && isItemInDossierName(resolvedName, it.text)) return false;
+        return Boolean(curChecks[idx]);
+      });
+
+      renderStarterPackModal();
+    }
+
+    function onStarterDossierSelectChange(dossierId, selectVal) {
+      if (!selectVal || selectVal === "__NEW__") {
+        setStarterDossierDestination(dossierId, "new", "");
+      } else {
+        setStarterDossierDestination(dossierId, "merge", selectVal);
+      }
+    }
+
+    function toggleStarterWord(wordIdx, checked) {
+      if (!starterPackState) return;
+      starterPackState.wordChecked[wordIdx] = Boolean(checked);
+      renderStarterPackModal();
+    }
+
+    function starterPackSelectAllCurrentTab(selectAll) {
+      if (!starterPackState) return;
+      if (starterPackState.activeTab === "dossiers") {
+        STARTER_PACK_DATA.dossiers.forEach((dDef) => {
+          const target = starterPackState.dossierTarget[dDef.id];
+          starterPackState.dossierItemChecked[dDef.id] = dDef.items.map((it) => {
+            if (!selectAll) return false;
+            if (target && target.mode === "merge" && isItemInDossierName(target.targetName, it.text)) return false;
+            return true;
+          });
+        });
+      } else {
+        starterPackState.wordChecked = STARTER_PACK_DATA.words.map((w) => {
+          if (!selectAll) return false;
+          return !isFavorite(w.term);
+        });
+      }
+      renderStarterPackModal();
+    }
+
+    function computeStarterPackSelectionCounts() {
+      let selectedInfos = 0;
+      let selectedDossiers = 0;
+      let selectedWords = 0;
+      if (!starterPackState) return { selectedInfos, selectedDossiers, selectedWords };
+
+      STARTER_PACK_DATA.dossiers.forEach((dDef) => {
+        const arr = starterPackState.dossierItemChecked[dDef.id] || [];
+        const cnt = arr.filter(Boolean).length;
+        if (cnt > 0) selectedDossiers++;
+        selectedInfos += cnt;
+      });
+      selectedWords = (starterPackState.wordChecked || []).filter(Boolean).length;
+      return { selectedInfos, selectedDossiers, selectedWords };
+    }
+
+    function renderStarterPackModal() {
+      if (!starterPackState) return;
+      const body = document.getElementById("starter-pack-body");
+      const tabDossiers = document.getElementById("starter-tab-dossiers");
+      const tabWords = document.getElementById("starter-tab-words");
+      const dossiersPill = document.getElementById("starter-dossiers-count-pill");
+      const wordsPill = document.getElementById("starter-words-count-pill");
+      const hintEl = document.getElementById("starter-toolbar-hint");
+      const confirmLabel = document.getElementById("starter-pack-confirm-label");
+
+      const { selectedInfos, selectedDossiers, selectedWords } = computeStarterPackSelectionCounts();
+      const isDossiersTab = starterPackState.activeTab === "dossiers";
+
+      if (tabDossiers && tabWords) {
+        tabDossiers.className = isDossiersTab
+          ? "py-2 px-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-white text-red-700 shadow-sm"
+          : "py-2 px-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 text-white/90 hover:bg-white/10";
+        tabWords.className = !isDossiersTab
+          ? "py-2 px-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-white text-red-700 shadow-sm"
+          : "py-2 px-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 text-white/90 hover:bg-white/10";
+      }
+      if (dossiersPill) {
+        dossiersPill.innerText = `${selectedInfos}`;
+        dossiersPill.className = isDossiersTab
+          ? "text-[10px] px-1.5 py-0.2 rounded-full bg-amber-100 text-amber-900 font-black"
+          : "text-[10px] px-1.5 py-0.2 rounded-full bg-white/20 text-white font-black";
+      }
+      if (wordsPill) {
+        wordsPill.innerText = `${selectedWords}`;
+        wordsPill.className = !isDossiersTab
+          ? "text-[10px] px-1.5 py-0.2 rounded-full bg-amber-100 text-amber-900 font-black"
+          : "text-[10px] px-1.5 py-0.2 rounded-full bg-white/20 text-white font-black";
+      }
+      if (hintEl) {
+        hintEl.innerText = isDossiersTab
+          ? "Coche les dossiers ou déplie-les pour choisir info par info"
+          : "Sélectionne les expressions d'actualité à ajouter à ton carnet";
+      }
+      if (confirmLabel) {
+        const total = selectedInfos + selectedWords;
+        if (total === 0) {
+          confirmLabel.innerText = "Ne rien ajouter et fermer";
+        } else {
+          const parts = [];
+          if (selectedInfos > 0) parts.push(`${selectedInfos} info${selectedInfos > 1 ? "s" : ""} (${selectedDossiers} doss.)`);
+          if (selectedWords > 0) parts.push(`${selectedWords} mot${selectedWords > 1 ? "s" : ""}`);
+          confirmLabel.innerText = `Ajouter (${parts.join(" • ")})`;
+        }
+      }
+
+      body.innerHTML = "";
+
+      if (isDossiersTab) {
+        const existingKeys = starterPackState.existingDossierNames || [];
+
+        STARTER_PACK_DATA.dossiers.forEach((dDef) => {
+          const checks = starterPackState.dossierItemChecked[dDef.id] || [];
+          const target = starterPackState.dossierTarget[dDef.id];
+          const checkedCount = checks.filter(Boolean).length;
+          const totalCount = dDef.items.length;
+          const isExpanded = starterPackState.expandedDossierIds.has(dDef.id);
+
+          const card = document.createElement("div");
+          card.className = `dm-subsurface rounded-2xl border-2 transition overflow-hidden ${
+            checkedCount > 0 ? "bg-amber-50/40 border-amber-300" : "bg-slate-50/60 border-slate-200 opacity-85"
+          }`;
+
+          // En-tête de la carte dossier
+          const head = document.createElement("div");
+          head.className = "p-3 flex items-start justify-between gap-2.5";
+
+          const leftWrap = document.createElement("div");
+          leftWrap.className = "flex items-start gap-2.5 min-w-0 flex-1";
+
+          const masterCb = document.createElement("input");
+          masterCb.type = "checkbox";
+          masterCb.checked = checkedCount > 0;
+          masterCb.indeterminate = checkedCount > 0 && checkedCount < totalCount;
+          masterCb.className = "mt-0.5 w-4 h-4 accent-red-600 rounded cursor-pointer flex-shrink-0";
+          masterCb.onchange = () => toggleStarterDossierMaster(dDef.id, masterCb.checked);
+
+          const titleWrap = document.createElement("div");
+          titleWrap.className = "min-w-0 flex-1 space-y-1";
+          titleWrap.innerHTML = `
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="dm-text-primary text-xs font-black text-slate-900">${escapeHtml(dDef.name)}</span>
+              <span class="text-[10px] font-bold px-1.5 py-0.2 rounded-full ${
+                checkedCount > 0 ? "bg-red-100 text-red-700" : "bg-slate-200 text-slate-600"
+              }">${checkedCount}/${totalCount} infos</span>
+            </div>
+          `;
+
+          leftWrap.appendChild(masterCb);
+          leftWrap.appendChild(titleWrap);
+
+          const expandBtn = document.createElement("button");
+          expandBtn.type = "button";
+          expandBtn.onclick = () => toggleStarterDossierExpand(dDef.id);
+          expandBtn.className = "dm-btn-neutral px-2 py-1 rounded-lg bg-white border border-amber-200 hover:bg-amber-100 text-[10px] font-bold text-amber-950 flex items-center gap-1 flex-shrink-0 transition";
+          expandBtn.innerHTML = `
+            <span>${isExpanded ? "Masquer" : "Voir infos"}</span>
+            <i class="ph-bold ${isExpanded ? "ph-caret-up" : "ph-caret-down"} text-xs"></i>
+          `;
+
+          head.appendChild(leftWrap);
+          head.appendChild(expandBtn);
+          card.appendChild(head);
+
+          // Proposition intelligente de complétion si un dossier similaire (ou existant) est présent
+          if (existingKeys.length > 0 && checkedCount > 0) {
+            const mergeBox = document.createElement("div");
+            if (target.detectedSimilar) {
+              const simName = target.detectedSimilar;
+              const simCount = (dossiers[simName] || []).length;
+              const isMergingSim = target.mode === "merge" && target.targetName === simName;
+              const isNewMode = target.mode === "new";
+              mergeBox.className = "dm-merge-box mx-3 mb-2.5 p-2.5 rounded-xl bg-emerald-50/90 border border-emerald-300 space-y-2";
+
+              const headerRow = document.createElement("div");
+              headerRow.className = "dm-merge-title flex items-center gap-1.5 text-[11px] font-bold text-emerald-900";
+              headerRow.innerHTML = `
+                <i class="ph-bold ph-git-merge text-emerald-600 text-sm flex-shrink-0"></i>
+                <span>Dossier similaire déjà existant : <strong>« ${escapeHtml(simName)} »</strong> (${simCount} info${simCount > 1 ? "s" : ""})</span>
+              `;
+              mergeBox.appendChild(headerRow);
+
+              const btnRow = document.createElement("div");
+              btnRow.className = "flex flex-wrap gap-1.5";
+
+              const mergeBtn = document.createElement("button");
+              mergeBtn.type = "button";
+              mergeBtn.className = `px-2.5 py-1 rounded-lg text-[10px] font-extrabold border transition ${
+                isMergingSim
+                  ? "bg-emerald-600 text-white border-emerald-700 shadow-sm"
+                  : "dm-btn-neutral bg-white text-emerald-900 border-emerald-300 hover:bg-emerald-100"
+              }`;
+              mergeBtn.innerText = `✓ Compléter « ${simName} »`;
+              mergeBtn.onclick = () => setStarterDossierDestination(dDef.id, "merge", simName);
+
+              const newBtn = document.createElement("button");
+              newBtn.type = "button";
+              newBtn.className = `px-2.5 py-1 rounded-lg text-[10px] font-extrabold border transition ${
+                isNewMode
+                  ? "bg-slate-800 text-white border-slate-900 shadow-sm"
+                  : "dm-btn-neutral bg-white text-slate-700 border-slate-300 hover:bg-slate-100"
+              }`;
+              newBtn.innerText = "+ Créer un nouveau dossier";
+              newBtn.onclick = () => setStarterDossierDestination(dDef.id, "new", "");
+
+              btnRow.appendChild(mergeBtn);
+              btnRow.appendChild(newBtn);
+              mergeBox.appendChild(btnRow);
+
+              if (existingKeys.length > 1) {
+                const otherSelect = document.createElement("select");
+                otherSelect.className = "dm-input w-full text-[10px] font-semibold px-2 py-1 rounded-lg border border-emerald-300/80 bg-white/90 outline-none";
+                const phOpt = document.createElement("option");
+                phOpt.value = "";
+                phOpt.innerText = "Ou choisir un autre de mes dossiers existants…";
+                otherSelect.appendChild(phOpt);
+                existingKeys.forEach((k) => {
+                  if (k === simName) return;
+                  const opt = document.createElement("option");
+                  opt.value = k;
+                  opt.innerText = `Compléter « ${k} »`;
+                  if (target.mode === "merge" && target.targetName === k) opt.selected = true;
+                  otherSelect.appendChild(opt);
+                });
+                otherSelect.onchange = () => {
+                  if (otherSelect.value) setStarterDossierDestination(dDef.id, "merge", otherSelect.value);
+                };
+                mergeBox.appendChild(otherSelect);
+              }
+            } else {
+              mergeBox.className = "mx-3 mb-2.5 px-2.5 py-2 rounded-xl bg-white/80 dm-surface border border-slate-200 flex items-center justify-between gap-2";
+              const lbl = document.createElement("span");
+              lbl.className = "dm-text-secondary text-[10px] font-bold text-slate-500 flex-shrink-0";
+              lbl.innerText = "Destination :";
+
+              const sel = document.createElement("select");
+              sel.className = "dm-input flex-1 text-[11px] font-semibold px-2 py-1 rounded-lg border border-slate-300 bg-slate-50 outline-none truncate";
+
+              const newOpt = document.createElement("option");
+              newOpt.value = "__NEW__";
+              newOpt.innerText = `Créer « ${dDef.name} »`;
+              if (target.mode === "new") newOpt.selected = true;
+              sel.appendChild(newOpt);
+
+              existingKeys.forEach((k) => {
+                const opt = document.createElement("option");
+                opt.value = k;
+                opt.innerText = `Compléter mon dossier « ${k} »`;
+                if (target.mode === "merge" && target.targetName === k) opt.selected = true;
+                sel.appendChild(opt);
+              });
+              sel.onchange = () => onStarterDossierSelectChange(dDef.id, sel.value);
+
+              mergeBox.appendChild(lbl);
+              mergeBox.appendChild(sel);
+            }
+            card.appendChild(mergeBox);
+          }
+
+          // Liste individuelle des infos du dossier (dépliable)
+          if (isExpanded) {
+            const listWrap = document.createElement("div");
+            listWrap.className = "px-3 pb-3 pt-1 space-y-1.5 border-t border-amber-200/70";
+            dDef.items.forEach((it, idx) => {
+              const alreadyInDest = target.mode === "merge" && isItemInDossierName(target.targetName, it.text);
+              const isChecked = Boolean(checks[idx]);
+              const row = document.createElement("label");
+              row.className = `flex items-start gap-2 p-2 rounded-xl border text-xs cursor-pointer transition ${
+                alreadyInDest
+                  ? "bg-emerald-50/70 border-emerald-200 opacity-75"
+                  : (isChecked ? "dm-surface bg-white border-amber-200 shadow-sm" : "bg-slate-50/60 border-slate-200 opacity-65")
+              }`;
+
+              const cb = document.createElement("input");
+              cb.type = "checkbox";
+              cb.checked = isChecked;
+              cb.disabled = alreadyInDest;
+              cb.className = "mt-0.5 w-3.5 h-3.5 accent-red-600 rounded flex-shrink-0";
+              cb.onchange = () => toggleStarterDossierItem(dDef.id, idx, cb.checked);
+
+              const content = document.createElement("div");
+              content.className = "min-w-0 flex-1 space-y-0.5";
+              content.innerHTML = `
+                <div class="flex items-center gap-1.5 flex-wrap text-[10px] font-bold text-amber-700">
+                  <span>${escapeHtml(it.date)}</span>
+                  ${alreadyInDest ? `<span class="px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-800">✓ Déjà présent</span>` : ""}
+                </div>
+                <p class="dm-text-primary text-[11px] text-slate-800 leading-snug font-medium">${escapeHtml(it.text)}</p>
+              `;
+
+              row.appendChild(cb);
+              row.appendChild(content);
+              listWrap.appendChild(row);
+            });
+            card.appendChild(listWrap);
+          }
+
+          body.appendChild(card);
+        });
+      } else {
+        // Onglet 15 Mots clés
+        STARTER_PACK_DATA.words.forEach((w, idx) => {
+          const alreadyOwned = isFavorite(w.term);
+          const isChecked = Boolean(starterPackState.wordChecked[idx]);
+
+          const row = document.createElement("label");
+          row.className = `dm-subsurface flex items-start gap-2.5 p-3 rounded-2xl border cursor-pointer transition ${
+            alreadyOwned
+              ? "bg-emerald-50/70 border-emerald-200 opacity-80"
+              : (isChecked ? "bg-amber-50/60 border-amber-300 shadow-sm" : "bg-slate-50/60 border-slate-200 opacity-65")
+          }`;
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = isChecked;
+          cb.disabled = alreadyOwned;
+          cb.className = "mt-0.5 w-4 h-4 accent-red-600 rounded flex-shrink-0";
+          cb.onchange = () => toggleStarterWord(idx, cb.checked);
+
+          const textWrap = document.createElement("div");
+          textWrap.className = "min-w-0 flex-1 space-y-0.5";
+          textWrap.innerHTML = `
+            <div class="flex items-center gap-1.5 text-xs flex-wrap">
+              <span class="dm-vocab-term font-black text-red-700 font-mono px-1.5 py-0.2 rounded">${escapeHtml(w.term)}</span>
+              <span class="text-amber-700 font-bold">→</span>
+              <span class="dm-text-primary text-slate-900 font-bold">${escapeHtml(w.translation)}</span>
+              ${alreadyOwned ? `<span class="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-800">✓ Déjà dans ton carnet</span>` : ""}
+            </div>
+            <p class="dm-text-secondary text-[10px] text-slate-600 italic">« ${escapeHtml(w.context)} »</p>
+          `;
+
+          row.appendChild(cb);
+          row.appendChild(textWrap);
+          body.appendChild(row);
+        });
+      }
+    }
+
+    function dismissStarterPackModal() {
+      starterPackDismissedThisSession = true;
+      const modal = document.getElementById("starter-pack-modal");
+      if (modal) modal.classList.add("hidden");
+      if (currentStudent) {
+        enqueueAndPushOp({
+          op: "pack_seen",
+          s: currentStudent,
+          pack_id: STARTER_PACK_ID
+        });
+      }
+    }
+
+    function confirmStarterPackSelection() {
+      if (!starterPackState || !currentStudent) {
+        dismissStarterPackModal();
+        return;
+      }
+
+      let addedInfos = 0;
+      let touchedDossiers = new Set();
+      let addedWords = 0;
+      const todayLabel = new Date().toLocaleDateString("fr-FR");
+
+      // 1. Marquer immédiatement le pack comme vu en tête de file (part dans le 1er paquet cloud pour bloquer tout 2e appareil)
+      enqueueAndPushOp({
+        op: "pack_seen",
+        s: currentStudent,
+        pack_id: STARTER_PACK_ID
+      }, true);
+
+      // 2. Enregistrer les actualités sélectionnées dans leurs dossiers (complétion ou création)
+      STARTER_PACK_DATA.dossiers.forEach((dDef) => {
+        const checks = starterPackState.dossierItemChecked[dDef.id] || [];
+        const target = starterPackState.dossierTarget[dDef.id];
+        if (!target) return;
+        const destName = target.mode === "merge" ? target.targetName : dDef.name;
+
+        dDef.items.forEach((it, idx) => {
+          if (!checks[idx]) return;
+          if (isItemInDossierName(destName, it.text)) return;
+          enqueueAndPushOp({
+            op: "dos_add",
+            s: currentStudent,
+            name: destName,
+            item: { text: it.text, source: it.source, date: it.date }
+          }, true);
+          addedInfos++;
+          touchedDossiers.add(destName);
+        });
+      });
+
+      // 3. Enregistrer les mots clés sélectionnés
+      STARTER_PACK_DATA.words.forEach((w, idx) => {
+        if (!starterPackState.wordChecked[idx]) return;
+        if (isFavorite(w.term)) return;
+        enqueueAndPushOp({
+          op: "fav_add",
+          s: currentStudent,
+          item: { term: w.term, translation: w.translation, context: w.context, date: todayLabel }
+        }, true);
+        addedWords++;
+      });
+
+      starterPackDismissedThisSession = true;
+      document.getElementById("starter-pack-modal").classList.add("hidden");
+
+      // Synchroniser immédiatement tout le lot vers ntfy.sh (découpé proprement en paquets <= 2,2 Ko)
+      savePendingOpsLocal();
+      flushPendingOps();
+      refreshAllStudentDependentUI();
+
+      if (addedInfos > 0 || addedWords > 0) {
+        const parts = [];
+        if (addedInfos > 0) parts.push(`${addedInfos} info${addedInfos > 1 ? "s" : ""} (${touchedDossiers.size} dossier${touchedDossiers.size > 1 ? "s" : ""})`);
+        if (addedWords > 0) parts.push(`${addedWords} mot${addedWords > 1 ? "s" : ""}`);
+        showToast("🎁", "Pack Actualité ajouté !", `${parts.join(" et ")} ancré(s) à l'infini sur ton profil.`, 5500);
+      } else {
+        showToast("👌", "C'est noté !", "Tes dossiers et ton lexique restent inchangés.");
+      }
     }
 
     // =========================================================================
@@ -4466,6 +6298,9 @@
 
     window.addEventListener("online", () => {
       flushPendingOps();
+      if (window.location.protocol.startsWith("http")) {
+        loadPermanentArchiveAndLiveSync();
+      }
     });
 
     window.addEventListener("DOMContentLoaded", initApp);

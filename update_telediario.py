@@ -770,6 +770,7 @@ def ensure_student_bucket(state, student_name):
     bucket.setdefault("dossiers_deleted", {})
     bucket.setdefault("dossier_items_deleted", {})
     bucket.setdefault("streak_dates", [])
+    bucket.setdefault("seen_packs", [])
     bucket.setdefault("push_reminders", False)
     bucket.setdefault("reminder_hour", "19:00")
     bucket.setdefault("prefs_ts", 0)
@@ -1003,6 +1004,19 @@ def apply_single_op(state, payload, fallback_student="", msg_time=0):
             if changed:
                 bucket["streak_dates"].sort()
                 bucket["updated_at"] = max(int(bucket.get("updated_at", 0)), ts)
+        record_op_id(state, op_id)
+        return changed
+
+    # --- Format v2 : pack_seen (proposition unique multi-appareils) ---
+    if op == "pack_seen" and student:
+        pack_id = str(payload.get("pack_id") or "").strip()
+        if pack_id:
+            bucket = ensure_student_bucket(state, student)
+            seen_packs = bucket.setdefault("seen_packs", [])
+            if pack_id not in seen_packs:
+                seen_packs.append(pack_id)
+                bucket["updated_at"] = max(int(bucket.get("updated_at", 0)), ts)
+                changed = True
         record_op_id(state, op_id)
         return changed
 
