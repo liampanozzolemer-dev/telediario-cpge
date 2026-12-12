@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1797109348,
+  "last_archived_ts": 1797112722,
   "roster": [
     "Ambre",
     "Cédric",
@@ -105,8 +105,8 @@
     "17352643": {
       "Ambre": {
         "seen": true,
-        "ts": 1796968590,
-        "date": "2026-12-11"
+        "ts": 1797110488,
+        "date": "2026-12-12"
       },
       "Liam": {
         "seen": false,
@@ -169,18 +169,22 @@
       "streak_dates": [
         "2026-12-08",
         "2026-12-10",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-12"
       ],
       "push_reminders": true,
       "reminder_hour": "19:15",
       "prefs_ts": 1796882739,
-      "updated_at": 1796968590,
+      "updated_at": 1797110488,
       "sent_push_slots": [
         "2026-12-12:07h55",
         "2026-12-12:22h00"
       ],
       "last_push_date": "2026-12-12",
-      "last_push_msg_text": "👻 N'oublie pas l'espagnol ou le fantôme de Mme Madrid viendra te hanter… Ta série de {streak} {jour} est en jeu !"
+      "last_push_msg_text": "👻 N'oublie pas l'espagnol ou le fantôme de Mme Madrid viendra te hanter… Ta série de {streak} {jour} est en jeu !",
+      "seen_packs": [
+        "starter_pack_dec_2026_v1"
+      ]
     },
     "Liam": {
       "favorites": [
@@ -844,6 +848,10 @@
     "mxkhl937-r07rag",
     "mxkhouvn-u78uoj",
     "mxkl0tip-zhpnpr",
-    "mxkl0xf0-7i1bzr"
-  ]
+    "mxkl0xf0-7i1bzr",
+    "mxkx676q-j0fc7g",
+    "mxkx6my6-5kk8sd",
+    "mxkx6ntn-5djch8"
+  ],
+  "notified_monthly_packs": []
 }
