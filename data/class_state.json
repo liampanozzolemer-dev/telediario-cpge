@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1797095798,
+  "last_archived_ts": 1797107894,
   "roster": [
     "Ambre",
     "Cédric",
@@ -176,10 +176,11 @@
       "prefs_ts": 1796882739,
       "updated_at": 1796968590,
       "sent_push_slots": [
-        "2026-12-12:07h55"
+        "2026-12-12:07h55",
+        "2026-12-12:22h00"
       ],
       "last_push_date": "2026-12-12",
-      "last_push_msg_text": "🕵️‍♀️ Mme Madrid a un sixième sens pour savoir qui a raté son Telediario… Ne brise pas ta série de {streak} {jour}, {name} !"
+      "last_push_msg_text": "👻 N'oublie pas l'espagnol ou le fantôme de Mme Madrid viendra te hanter… Ta série de {streak} {jour} est en jeu !"
     },
     "Liam": {
       "favorites": [
