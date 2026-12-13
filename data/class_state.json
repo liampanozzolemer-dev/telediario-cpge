@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1797196848,
+  "last_archived_ts": 1797200337,
   "roster": [
     "Ambre",
     "Cédric",
@@ -31,42 +31,42 @@
       "Liam": {
         "seen": true,
         "ts": 10,
-        "date": ""
+        "date": "2026-12-09"
       }
     },
     "17320883": {
       "Liam": {
         "seen": true,
         "ts": 10,
-        "date": ""
+        "date": "2026-12-09"
       }
     },
     "17327515": {
       "Liam": {
         "seen": true,
         "ts": 10,
-        "date": ""
+        "date": "2026-12-09"
       }
     },
     "17329658": {
       "Liam": {
         "seen": true,
         "ts": 10,
-        "date": ""
+        "date": "2026-12-09"
       }
     },
     "17331342": {
       "Liam": {
         "seen": true,
         "ts": 10,
-        "date": ""
+        "date": "2026-12-09"
       }
     },
     "17338395": {
       "Liam": {
         "seen": true,
         "ts": 10,
-        "date": ""
+        "date": "2026-12-09"
       }
     },
     "17348987": {
@@ -875,7 +875,109 @@
     "mxlpmwyd-o847j3",
     "mxlprchu-jjdjee",
     "mxlpu57h-q4pdpn",
-    "mxlpu8cv-xc9vyo"
+    "mxlpu8cv-xc9vyo",
+    "mxm2sg33-7ez5fw",
+    "mxm2sg33-poymph",
+    "mxm2sg33-gv1ei5",
+    "mxm2sg33-ayt8oa",
+    "mxm2sg33-p02vz2",
+    "mxm2sg33-3qs10d",
+    "mxm2sg33-uu91gb",
+    "mxm2sg33-p0rpv3",
+    "mxm2sg34-k8cb8s",
+    "mxm2sg34-pba4ve",
+    "mxm2sg34-3zbgvj",
+    "mxm2sg34-k3mu8n",
+    "mxm2sg34-cwqg8i",
+    "mxm2sg34-cv3zow",
+    "mxm2sg34-malg82",
+    "mxm2sg34-i3tpus",
+    "mxm2sg34-bzvvyw",
+    "mxm2sg34-emty24",
+    "mxmed6j4-npeb62",
+    "mxm2sg34-srttfk",
+    "mxm2sg34-0tsj2f",
+    "mxm2sg34-kpkd5a",
+    "mxm2sg34-7ikbf5",
+    "mxm2sg34-aevbkm",
+    "mxm2sg34-sgwspc",
+    "mxm2sg34-n99880",
+    "mxm2sg34-1l7mxi",
+    "mxmed71m-8hzcon",
+    "mxm2sg34-k4p7xr",
+    "mxm2sg34-15rawy",
+    "mxm2sg34-cz446w",
+    "mxm2sg34-8d8r2e",
+    "mxm2sg34-g81m8g",
+    "mxm2sg34-lail24",
+    "mxm2sg34-qqkpe1",
+    "mxm2sg34-0h3bko",
+    "mxmed7c3-egrdck",
+    "mxm2sg34-dl8k87",
+    "mxm2sg34-ekagd1",
+    "mxm2sg34-hglosg",
+    "mxm2sg34-4svduz",
+    "mxm2sg34-x11wgg",
+    "mxm2sg34-mkjm85",
+    "mxm2sg34-s471w5",
+    "mxmed7ot-alm2db",
+    "mxm2sg34-op356e",
+    "mxm2sg34-lavfu3",
+    "mxm2sg34-17e4ws",
+    "mxm2sg34-2j0ij1",
+    "mxm2sg34-hys1wf",
+    "mxm2sg34-z84slg",
+    "mxm2sg34-3apeab",
+    "mxmed7zx-648nnn",
+    "mxm2sg34-rveqpn",
+    "mxm2sg34-aeqjll",
+    "mxm2sg34-ifzuyx",
+    "mxm2sg34-5apptd",
+    "mxm2sg34-p36y0p",
+    "mxm2sg34-bwhgxp",
+    "mxm2sg34-obh1rz",
+    "mxmed8br-1khhna",
+    "mxm2sg34-hnthfh",
+    "mxm2sg34-gx90t8",
+    "mxm2sg35-suz0zm",
+    "mxm2sg35-3fstsw",
+    "mxm2sg35-rvob72",
+    "mxmed8nx-8wznoq",
+    "mxm2sg35-vk2ew7",
+    "mxm2sg35-mjjfvi",
+    "mxm2sg35-mswi46",
+    "mxm2sg35-4tnhe5",
+    "mxmed994-b0kj1m",
+    "mxm2sg35-v4s0o7",
+    "mxm2sg35-kfv8g7",
+    "mxm2sg35-dzcfga",
+    "mxm2sg35-n1p7ed",
+    "mxmeda3k-ukoxsi",
+    "mxm2sg35-rdyq7e",
+    "mxm2sg35-3q15jr",
+    "mxm2sg35-9ryhxl",
+    "mxm2sg35-knrbh9",
+    "mxmedaei-hfvwx6",
+    "mxm2sg35-3mm66t",
+    "mxm2sg35-251q1i",
+    "mxm2sg35-j3ve97",
+    "mxm2sg35-bco50z",
+    "mxmedaov-iw0s76",
+    "mxm2sg35-njis8i",
+    "mxm2sg35-we689q",
+    "mxm2sg35-85wqe8",
+    "mxm2sg35-jdp6s4",
+    "mxmedb0p-fhzc62",
+    "mxm2sg35-7mzo81",
+    "mxm2sg35-holckx",
+    "mxm2sg35-ylrsx6",
+    "mxm2sg35-r7dj2s",
+    "mxm2sg35-laoqvr",
+    "mxmedbcd-xio5n8",
+    "mxm2sg35-be6g37",
+    "mxm2sg35-mqk2op",
+    "mxm2sg35-nx97px",
+    "mxmedbpr-qcnktk"
   ],
   "notified_monthly_packs": []
 }
