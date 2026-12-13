@@ -1,5 +1,56 @@
 [
   {
+    "id": "17355253",
+    "title": "Telediario 2 en 4' - 12/12/26",
+    "date": "2026-12-12",
+    "date_label": "12.12.2026",
+    "duration": "01.00 min",
+    "url": "https://www.rtve.es/play/videos/telediario-fin-de-semana/2-cuatro-minutos-12-12-26/17355253/",
+    "image": "https://img.rtve.es/v/17355253?w=800&amp;preview=01797106004474.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17355253.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17355253",
+    "transcript": "Carles Puigdemont pide reactivar la vía independentista en sus primeras palabras en España. Hoy ha regresado amparado por la ley de amnistía tras nueve años huido a Países Bajos. Esta mañana ha sido recibido en el Parlament y se ha dirigido a los miles de independentistas en el Parc de la Ciutadella.\n\"Avui és un dia per celebrar...\"\n\nPendientes del estado de salud de Pasqual Maragall. Su familia ha emitido un comunicado en el que califica de grave la situación del expresidente de la Generalitat.\n\nY en Serbia hay al menos 11 fallecidos, cerca de 1.800 heridos y miles de evacuados tras una serie de detonaciones en una fábrica de explosivos para uso militar. Parte del material que produce habría terminado en Ucrania, según algunos medios. Las autoridades no descartan el sabotaje. Buena parte de la localidad está devastada.",
+    "summary": [
+      "Carles Puigdemont ha regresado a España tras nueve años de ausencia, acogiéndose a los beneficios de la recién aplicada Ley de Amnistía. En su intervención ante miles de simpatizantes en Barcelona, el expresidente catalán ha instado a retomar la vía independentista, marcando un hito en la política nacional.",
+      "La familia de Pasqual Maragall, figura clave de la política catalana y exalcalde de Barcelona, ha comunicado que su estado de salud ha empeorado significativamente. La situación ha sido calificada de grave, lo que ha generado una profunda conmoción en el espectro político y social de Cataluña.",
+      "Una tragedia de grandes dimensiones ha sacudido Serbia tras una serie de explosiones en una fábrica de armamento, dejando un balance provisional de once fallecidos y centenares de heridos. Las autoridades investigan un posible sabotaje, mientras se especula sobre el destino del material bélico hacia el conflicto en Ucrania."
+    ],
+    "vocabulary": [
+      {
+        "term": "amparado por",
+        "translation": "protégé par / sous le couvert de",
+        "context": "Hoy ha regresado amparado por la ley de amnistía tras nueve años huido."
+      },
+      {
+        "term": "huido",
+        "translation": "en fuite / fugitif",
+        "context": "Hoy ha regresado amparado por la ley de amnistía tras nueve años huido a Países Bajos."
+      },
+      {
+        "term": "vía independentista",
+        "translation": "voie indépendantiste",
+        "context": "Carles Puigdemont pide reactivar la vía independentista en sus primeras palabras en España."
+      },
+      {
+        "term": "detonaciones",
+        "translation": "détonations / explosions",
+        "context": "En Serbia hay al menos 11 fallecidos tras una serie de detonaciones en una fábrica de explosivos."
+      },
+      {
+        "term": "no descartar",
+        "translation": "ne pas exclure",
+        "context": "Las autoridades no descartan el sabotaje tras la explosión en la fábrica."
+      },
+      {
+        "term": "devastada",
+        "translation": "dévastée / ravagée",
+        "context": "Buena parte de la localidad está devastada tras las explosiones en la fábrica militar."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17355037",
     "title": "Telediario 1 en 4' - 12/12/26",
     "date": "2026-12-12",
