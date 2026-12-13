@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1797140691,
+  "last_archived_ts": 1797143991,
   "roster": [
     "Ambre",
     "Cédric",
@@ -177,11 +177,10 @@
       "prefs_ts": 1796882739,
       "updated_at": 1797110488,
       "sent_push_slots": [
-        "2026-12-12:07h55",
-        "2026-12-12:22h00"
+        "2026-12-13:07h30"
       ],
-      "last_push_date": "2026-12-12",
-      "last_push_msg_text": "👻 N'oublie pas l'espagnol ou le fantôme de Mme Madrid viendra te hanter… Ta série de {streak} {jour} est en jeu !",
+      "last_push_date": "2026-12-13",
+      "last_push_msg_text": "☕ Un café, 4 minutes d'actu espagnole, et ta flamme de {streak} {jour} est sécurisée pour toute la journée !",
       "seen_packs": [
         "starter_pack_dec_2026_v1"
       ]
@@ -694,10 +693,10 @@
       "prefs_ts": 1796850240,
       "updated_at": 1797084295,
       "sent_push_slots": [
-        "2026-12-12:07h55"
+        "2026-12-13:07h30"
       ],
-      "last_push_date": "2026-12-12",
-      "last_push_msg_text": "🎒 7h55 ! Juste le temps d'un Telediario en 4' avant la sonnerie pour sécuriser tes {streak} {jour} de série !",
+      "last_push_date": "2026-12-13",
+      "last_push_msg_text": "😱 Tu n'es quand même pas en train de laisser tomber Mme Madrid… Si ? Sauve ta série de {streak} {jour} en 4 minutes !",
       "seen_packs": [
         "starter_pack_dec_2026_v1"
       ]
