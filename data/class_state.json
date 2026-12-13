@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1797143991,
+  "last_archived_ts": 1797145325,
   "roster": [
     "Ambre",
     "Cédric",
@@ -177,10 +177,11 @@
       "prefs_ts": 1796882739,
       "updated_at": 1797110488,
       "sent_push_slots": [
-        "2026-12-13:07h30"
+        "2026-12-13:07h30",
+        "2026-12-13:07h55"
       ],
       "last_push_date": "2026-12-13",
-      "last_push_msg_text": "☕ Un café, 4 minutes d'actu espagnole, et ta flamme de {streak} {jour} est sécurisée pour toute la journée !",
+      "last_push_msg_text": "🚶‍♂️ Sur le chemin de la prépa, {name} ? Enfile tes écouteurs 4 minutes et passe à {next_streak} jours de série !",
       "seen_packs": [
         "starter_pack_dec_2026_v1"
       ]
@@ -693,10 +694,11 @@
       "prefs_ts": 1796850240,
       "updated_at": 1797084295,
       "sent_push_slots": [
-        "2026-12-13:07h30"
+        "2026-12-13:07h30",
+        "2026-12-13:07h55"
       ],
       "last_push_date": "2026-12-13",
-      "last_push_msg_text": "😱 Tu n'es quand même pas en train de laisser tomber Mme Madrid… Si ? Sauve ta série de {streak} {jour} en 4 minutes !",
+      "last_push_msg_text": "🕵️‍♀️ Mme Madrid a un sixième sens pour savoir qui a raté son Telediario… Ne brise pas ta série de {streak} {jour}, {name} !",
       "seen_packs": [
         "starter_pack_dec_2026_v1"
       ]

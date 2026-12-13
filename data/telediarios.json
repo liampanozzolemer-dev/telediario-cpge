@@ -1,5 +1,57 @@
 [
   {
+    "id": "17355334",
+    "title": "Telediario matinal en 4'- 13/12/26",
+    "date": "2026-12-13",
+    "date_label": "13.12.2026",
+    "duration": "02.21 min",
+    "url": "https://www.rtve.es/play/videos/telediario-matinal/telediario-matinal-cuatro-minutos-13-12-26/17355334/",
+    "image": "https://img.rtve.es/v/17355334?w=800&amp;preview=01797142714495.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17355334.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17355334",
+    "transcript": "Son las siete de la mañana, las seis en las Islas Canarias. Muy buenos días. Hoy, domingo 13 de diciembre, se cumplen dos semanas de las elecciones generales y Alberto Núñez Feijóo asegura que nuestro país tendrá un nuevo gobierno en las próximas semanas.\n\nLos españoles han votado cambio y en las próximas semanas España tendrá un gobierno de centro derecha reformista, valiente, decente, europeísta y fiable.\n\nEl líder del Partido Popular ha intervenido por videoconferencia en el Consejo Nacional de Forza Italia, es el partido de Antonio Tajani y socio de Meloni en el gobierno italiano. Feijóo ha dicho que nuestro país volverá a ser un socio leal, son palabras textuales, de Italia.\n\nTambién desde Roma, pero en otro foro político, hemos escuchado a Santiago Abascal. El líder de Vox ha participado en el encuentro anual del partido de Giorgia Meloni. Allí, Marine Le Pen ha propuesto una alianza entre Francia, Italia y España para cambiar el rumbo de la Unión Europea.\n\nAlgunos creen que Europa está condenada a vivir en la ruina mientras vemos cómo en otros lugares del mundo crecen y prosperan. Nosotros no. Algunos creen que Europa puede ahogarse en regulaciones absurdas y perder el tren del futuro. Nosotros no. Nos han dejado al borde del abismo. Hay demasiado por hacer y mucha ruina por reconstruir, pero creo que nadie sabe más de ruinas que Roma.\n\nBueno, aquí en nuestro país, la Junta Electoral Central finalmente ha rechazado todos los recursos de Vox contra el voto de los españoles que residen en el extranjero. La formación de Abascal considera desproporcionado el aumento de votos al PSOE. Ahora las juntas provinciales ya pueden proclamar a todos los diputados electos. Podrán acreditarse hasta el 22 de este mes de diciembre. Al día siguiente ya se constituye el Congreso.\n\nBueno, en Cataluña, Carles Puigdemont ha pasado ya su primera noche en nuestro país tras nueve años fuera. El expresidente de la Generalitat ha cerrado su primera jornada por la tarde. Lo hacía en su pueblo natal, en Amer, en Girona. Allí le han recibido cientos de vecinos. En sus primeros discursos ha defendido el procés y también llama a reactivar el independentismo.",
+    "summary": [
+      "Alberto Núñez Feijóo ha reafirmado en Roma su compromiso de formar un gobierno de centro-derecha reformista y europeísta tras las elecciones generales. El líder del Partido Popular busca consolidar la imagen de España como un socio fiable y leal ante sus aliados internacionales.",
+      "Santiago Abascal y Marine Le Pen han coincidido en un foro político en Italia para proponer una alianza que cambie el rumbo de la Unión Europea. Ambos líderes critican la burocracia de Bruselas y abogan por una reconstrucción de la soberanía nacional frente a las regulaciones actuales.",
+      "La Junta Electoral Central ha desestimado los recursos de Vox contra el voto exterior, permitiendo que las juntas provinciales proclamen a los diputados electos. El proceso institucional avanza hacia la constitución del Congreso, prevista para el próximo 23 de diciembre.",
+      "Carles Puigdemont ha regresado a España tras nueve años de ausencia, pronunciando sus primeros discursos en su localidad natal de Amer. El expresidente de la Generalitat ha hecho un llamamiento a reactivar el movimiento independentista y a recuperar la iniciativa política en Cataluña."
+    ],
+    "vocabulary": [
+      {
+        "term": "socio leal",
+        "translation": "partenaire loyal",
+        "context": "Feijóo ha dicho que nuestro país volverá a ser un socio leal de Italia."
+      },
+      {
+        "term": "cambiar el rumbo",
+        "translation": "changer de cap / changer de direction",
+        "context": "Marine Le Pen ha propuesto una alianza para cambiar el rumbo de la Unión Europea."
+      },
+      {
+        "term": "al borde del abismo",
+        "translation": "au bord du gouffre",
+        "context": "Nos han dejado al borde del abismo."
+      },
+      {
+        "term": "recurso",
+        "translation": "recours (juridique)",
+        "context": "La Junta Electoral Central finalmente ha rechazado todos los recursos de Vox."
+      },
+      {
+        "term": "diputado electo",
+        "translation": "député élu",
+        "context": "Ahora las juntas provinciales ya pueden proclamar a todos los diputados electos."
+      },
+      {
+        "term": "pueblo natal",
+        "translation": "village natal",
+        "context": "Lo hacía en su pueblo natal, en Amer, en Girona."
+      }
+    ],
+    "importance": "important",
+    "importance_label": "Retour de Puigdemont en Espagne"
+  },
+  {
     "id": "17355253",
     "title": "Telediario 2 en 4' - 12/12/26",
     "date": "2026-12-12",
