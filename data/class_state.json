@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1797179711,
+  "last_archived_ts": 1797191492,
   "roster": [
     "Ambre",
     "Cédric",
@@ -190,10 +190,11 @@
       "updated_at": 1797110488,
       "sent_push_slots": [
         "2026-12-13:07h30",
-        "2026-12-13:07h55"
+        "2026-12-13:07h55",
+        "2026-12-13:19h15"
       ],
       "last_push_date": "2026-12-13",
-      "last_push_msg_text": "🚶‍♂️ Sur le chemin de la prépa, {name} ? Enfile tes écouteurs 4 minutes et passe à {next_streak} jours de série !",
+      "last_push_msg_text": "🏆 Série de {streak} {jour} en cours ! La classe va être jalouse si tu passes à {next_streak} aujourd'hui.",
       "seen_packs": [
         "starter_pack_dec_2026_v1"
       ]
