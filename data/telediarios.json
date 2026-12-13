@@ -1,5 +1,56 @@
 [
   {
+    "id": "17355822",
+    "title": "Telediario 2 en 4' - 13/12/26",
+    "date": "2026-12-13",
+    "date_label": "13.12.2026",
+    "duration": "03.05 min",
+    "url": "https://www.rtve.es/play/videos/telediario-fin-de-semana/2-cuatro-minutos-13-12-26/17355822/",
+    "image": "https://img.rtve.es/v/17355822?w=800&amp;preview=01797192202518.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17355822.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17355822",
+    "transcript": "Estamos en las horas previas. Pedro Sánchez y Alberto Núñez Feijóo se reúnen mañana con un asunto primordial sobre la mesa: agilizar el traspaso de poderes dos semanas después de las elecciones. El líder de los populares solicitará la designación formal de un equipo negociador. Moncloa habla de máxima normalidad.\n\nMuy buenas noches. La cita es este lunes a las diez de la mañana en el Palacio de la Moncloa. Es la séptima reunión formal que mantienen ambos, Claudia Cid.\n\nSánchez y Feijóo llegan a esta cita después de una legislatura de mucha tensión entre ambos. El líder del Partido Popular ya ha avanzado que solicitará la designación formal de un equipo negociador para gestionar el traspaso de poderes. Desde Moncloa responden que esa idea ya la habían planteado ellos y hablan de máxima normalidad.\n\nIsrael volverá a tener embajador en España. El nuevo ministro de Exteriores ha anunciado que cierra así la crisis abierta por la posición de nuestro país sobre Gaza y por el reconocimiento del Estado palestino. España retiró en marzo de este año a su embajadora en Tel Aviv.\n\nSon ya catorce los fallecidos y más de mil setecientos los heridos en Serbia tras las potentes detonaciones en una fábrica de explosivos. Así se ve desde el aire la zona afectada. Una población devastada de siete mil habitantes. Todos han sido evacuados. Las iniciativas solidarias para los desalojados se extienden por todo el país. Un equipo de Televisión Española está muy cerca de la zona cero.\n\nSerbia vive su primer día de luto oficial de los tres que ha decretado. Nos encontramos a las puertas de la localidad de Barič. Aquí ha instalado la policía el control y no deja pasar más allá. Dicen que la zona no es segura porque no descartan que puedan producirse nuevas detonaciones aisladas.\n\nY todo listo en Miami para la cumbre del G20 que empieza mañana. Se celebra bajo enormes medidas de seguridad y con la presencia de los principales líderes del planeta. Comercio, energía, inteligencia artificial o el futuro de Naciones Unidas serán los asuntos centrales del encuentro.\n\nLos profesores de la pública vuelven a las calles de Madrid. ¡Manos arriba, por la educación! Han sido treinta mil asistentes según Delegación del Gobierno en una nueva movilización del sector que lleva dos meses en huelga. Piden más recursos y mejoras laborales.\n\nY hoy toca celebrar el matrimonio artístico entre Pedro Almodóvar y Juan Gatti. El estilo almodovariano es como un hijo que tuvimos juntos. Ambos crearon parte del universo estético que rodea las películas del director manchego. Un libro repasa ahora esa colaboración colorista e intensa que ha marcado época.",
+    "summary": [
+      "Pedro Sánchez y Alberto Núñez Feijóo se reúnen en el Palacio de la Moncloa para agilizar el traspaso de poderes tras las elecciones. El líder del Partido Popular ha anunciado que solicitará la designación formal de un equipo negociador, mientras que el Ejecutivo aboga por la máxima normalidad institucional.",
+      "En el plano internacional, Israel restablecerá sus relaciones diplomáticas con España mediante el nombramiento de un nuevo embajador, poniendo fin a la crisis abierta por la guerra de Gaza y el reconocimiento del Estado palestino. Paralelamente, la cumbre del G20 en Miami se prepara para abordar cuestiones clave como el comercio, la energía y la inteligencia artificial.",
+      "A nivel social, miles de personas se han manifestado en Madrid en apoyo a los profesores de la escuela pública, que llevan dos meses en huelga exigiendo más recursos y mejores condiciones laborales. Asimismo, la actualidad cultural destaca la estrecha colaboración artística entre el cineasta Pedro Almodóvar y el diseñador Juan Gatti."
+    ],
+    "vocabulary": [
+      {
+        "term": "traspaso de poderes",
+        "translation": "transition politique / transfert des pouvoirs",
+        "context": "agilizar el traspaso de poderes dos semanas después de las elecciones."
+      },
+      {
+        "term": "equipo negociador",
+        "translation": "équipe de négociation",
+        "context": "solicitará la designación formal de un equipo negociador."
+      },
+      {
+        "term": "crisis diplomática",
+        "translation": "crise diplomatique",
+        "context": "tras cerrar la crisis diplomática abierta por la guerra de Gaza."
+      },
+      {
+        "term": "luto oficial",
+        "translation": "deuil officiel",
+        "context": "Serbia vive seu primer día de luto oficial de los tres que ha decretado."
+      },
+      {
+        "term": "matrimonio artístico",
+        "translation": "mariage artistique / union artistique",
+        "context": "Y hoy toca celebrar el matrimonio artístico entre Pedro Almodóvar y Juan Gatti."
+      },
+      {
+        "term": "marcar época",
+        "translation": "marquer son époque / marquer les esprits",
+        "context": "una colaboración colorista e intensa que ha marcado época."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17355603",
     "title": "Telediario 1 en 4' - 13/12/26",
     "date": "2026-12-13",
