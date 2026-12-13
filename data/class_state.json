@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1797191492,
+  "last_archived_ts": 1797196848,
   "roster": [
     "Ambre",
     "Cédric",
@@ -191,10 +191,11 @@
       "sent_push_slots": [
         "2026-12-13:07h30",
         "2026-12-13:07h55",
-        "2026-12-13:19h15"
+        "2026-12-13:19h15",
+        "2026-12-13:22h30"
       ],
       "last_push_date": "2026-12-13",
-      "last_push_msg_text": "🏆 Série de {streak} {jour} en cours ! La classe va être jalouse si tu passes à {next_streak} aujourd'hui.",
+      "last_push_msg_text": "👻 DERNIÈRE CHANCE ! À minuit ta flamme de {streak} {jour} s'éteint et le fantôme de Mme Madrid débarque !",
       "seen_packs": [
         "starter_pack_dec_2026_v1"
       ]
