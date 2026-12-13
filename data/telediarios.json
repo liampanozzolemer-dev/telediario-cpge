@@ -1,5 +1,57 @@
 [
   {
+    "id": "17355603",
+    "title": "Telediario 1 en 4' - 13/12/26",
+    "date": "2026-12-13",
+    "date_label": "13.12.2026",
+    "duration": "03.25 min",
+    "url": "https://www.rtve.es/play/videos/telediario-fin-de-semana/1-cuatro-minutos-13-12-26/17355603/",
+    "image": "https://img.rtve.es/v/17355603?w=800&amp;preview=01797170561817.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17355603.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17355603",
+    "transcript": "Es la zona cero del desastre que está viviendo Serbia. Así se ve un día después de las potentes detonaciones en una fábrica de explosivos para uso militar y que ha devastado una población entera. Las iniciativas solidarias para los evacuados se extienden por todo el país.\n\n¿Qué tal? Muy buenas tardes. Suben a 13 los fallecidos, más de 1.700 los heridos. Los miles de evacuados de momento no pueden volver por el riesgo de nuevas explosiones. Un equipo de Radio Televisión Española acaba de llegar a Belgrado, donde han sido trasladados los heridos. Ana Vaquerizo, enviada especial.\n\nSerbia se intenta recomponer. Aquí se vive una especie de estado de shock ante la magnitud de esta tragedia. El ministro de Sanidad en funciones ha dicho que durante el día de ayer los hospitales serbios recibieron un herido cada 26 segundos. Las cifras oficiales hablan a esta hora de 13 fallecidos y de 1.700 heridos.\n\nEn menos de 24 horas Pedro Sánchez y Alberto Núñez Feijóo se reúnen en Moncloa. Será su séptimo encuentro formal y servirá para avanzar en el traspaso de poderes. El líder del PP va con peticiones muy concretas. Claudia Cid.\n\nFeijóo pide la designación formal de un equipo negociador que se encargue de gestionar y agilizar el traspaso de poderes y el intercambio de documentación. Desde Moncloa explican que en un primer contacto con el Partido Popular ya le ofrecieron formar ese equipo. Ahora agradecen que se acepte su propuesta y hablan de máxima normalidad.\n\nIsrael devolverá a su embajadora a España. Lo ha anunciado el nuevo ministro de Exteriores israelí. Es un giro tras la crisis diplomática entre ambos países por la guerra de Gaza y el reconocimiento por parte de nuestro país del Estado palestino. España retiró en mayo de este año su embajadora en Tel Aviv.\n\nLos profesores madrileños han vuelto hoy a defender en las calles la educación pública. ¡Manos arriba por la educación! 30.000 asistentes, según Delegación del Gobierno, piden mejoras laborales, reducción de ratios y más recursos para los centros educativos cuando está a punto de cumplirse dos meses de huelga en el sector. ¡El alumno no se ahorra!\n\nPreocupa que España sea uno de los países donde más tranquilizantes se consumen. Más del 13 % de la población de entre 15 y 65 años ha tenido que recurrir a ellos en el último año y más de un 8 % de las mujeres lo hace a diario. Los expertos avisan: el estilo de vida es lo que nos está enfermando.\n\nEl cochinillo está este año de media en las carnicerías a 20 euros el kilo. Es un 30 % menos que hace 12 meses y lo están notando en los encargos. Hoy en el Telediario explicamos a qué se debe esta bajada de precios y cómo lo está viviendo el sector.\n\nY hoy vamos a conocer a Germán. Como nosotros, trabaja los domingos, pero yo creo que él mucho más porque oficia tres o cuatro misas cada día. Este cura tiene a su cargo 63 parroquias de Navarra. Se pasa media vida en la carretera haciendo kilómetros para llegar a todos sus feligreses. Hoy le acompañamos en su peregrinaje rural.",
+    "summary": [
+      "Una grave explosión en una fábrica militar en Serbia ha provocado una catástrofe humanitaria con 13 fallecidos y más de 1.700 heridos, sumiendo al país en un estado de conmoción mientras se mantiene el riesgo de nuevas detonaciones.",
+      "En la política nacional, Pedro Sánchez y Alberto Núñez Feijóo mantienen un encuentro clave en la Moncloa para gestionar el traspaso de poderes, con el Partido Popular exigiendo la creación de un equipo negociador formal para agilizar la transición institucional.",
+      "Israel anuncia el regreso de su embajadora a España, marcando un giro diplomático tras meses de tensiones derivadas del conflicto en Gaza y el reconocimiento oficial del Estado palestino por parte del Gobierno español.",
+      "El sector educativo madrileño intensifica sus protestas con una manifestación de 30.000 docentes que reclaman una reducción de las ratios y mayores recursos para la enseñanza pública tras dos meses de huelga ininterrumpida."
+    ],
+    "vocabulary": [
+      {
+        "term": "Estado de shock",
+        "translation": "État de choc",
+        "context": "Aquí se vive una especie de estado de shock ante la magnitud de esta tragedia."
+      },
+      {
+        "term": "Traspaso de poderes",
+        "translation": "Passation de pouvoir / Transfert de compétences",
+        "context": "Será su séptimo encuentro formal y servirá para avanzar en el traspaso de poderes."
+      },
+      {
+        "term": "Giro",
+        "translation": "Virage / Tournant (diplomatique)",
+        "context": "Es un giro tras la crisis diplomática entre ambos países por la guerra de Gaza."
+      },
+      {
+        "term": "Reducción de ratios",
+        "translation": "Baisse du nombre d'élèves par classe",
+        "context": "Piden mejoras laborales, reducción de ratios y más recursos para los centros educativos."
+      },
+      {
+        "term": "Recurrir a",
+        "translation": "Avoir recours à",
+        "context": "Más del 13 % de la población de entre 15 y 65 años ha tenido que recurrir a ellos."
+      },
+      {
+        "term": "Feligreses",
+        "translation": "Paroissiens",
+        "context": "Se pasa media vida en la carretera haciendo kilómetros para llegar a todos sus feligreses."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17355334",
     "title": "Telediario matinal en 4'- 13/12/26",
     "date": "2026-12-13",

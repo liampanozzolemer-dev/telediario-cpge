@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1797153547,
+  "last_archived_ts": 1797179711,
   "roster": [
     "Ambre",
     "Cédric",
@@ -133,6 +133,11 @@
         "seen": true,
         "ts": 1797031542,
         "date": "2026-12-12"
+      },
+      "Liam": {
+        "seen": true,
+        "ts": 1797158483,
+        "date": "2026-12-13"
       }
     },
     "17354688": {
@@ -140,6 +145,13 @@
         "seen": true,
         "ts": 1797084295,
         "date": "2026-12-12"
+      }
+    },
+    "17355334": {
+      "Liam": {
+        "seen": true,
+        "ts": 1797158239,
+        "date": "2026-12-13"
       }
     }
   },
@@ -189,23 +201,16 @@
     "Liam": {
       "favorites": [
         {
+          "term": "socio leal",
+          "translation": "partenaire loyal",
+          "context": "Feijóo ha dicho que nuestro país volverá a ser un socio leal de Italia.",
+          "date": "13/12/2026",
+          "ts": 1797158168
+        },
+        {
           "term": "los aranceles",
           "translation": "les droits de douane",
           "context": "La agenda económica se tensiona ante las nuevas amenazas de aranceles de Trump.",
-          "date": "12/12/2026",
-          "ts": 1797084028
-        },
-        {
-          "term": "a la deriva",
-          "translation": "à la dérive",
-          "context": "La embarcación a la deriva fue localizada frente a las costas de El Hierro.",
-          "date": "12/12/2026",
-          "ts": 1797084028
-        },
-        {
-          "term": "poner en evidencia",
-          "translation": "mettre en lumière / révéler au grand jour",
-          "context": "Una nueva tragedia en alta mar pone en evidencia la peligrosidad de la ruta atlántica.",
           "date": "12/12/2026",
           "ts": 1797084028
         },
@@ -485,7 +490,9 @@
       ],
       "favorites_deleted": {
         "cordón sanitario": 1796853428,
-        "salir adelante": 1797084036
+        "salir adelante": 1797084036,
+        "a la deriva": 1797158613,
+        "poner en evidencia": 1797158617
       },
       "favorites_cleared_ts": 0,
       "dossiers": {
@@ -540,6 +547,12 @@
           }
         ],
         "Subida de la extrema deracha": [
+          {
+            "text": "Santiago Abascal y Marine Le Pen han coincidido en un foro político en Italia para proponer una alianza que cambie el rumbo de la Unión Europea. Ambos líderes critican la burocracia de Bruselas y abogan por una reconstrucción de la soberanía nacional frente a las regulaciones actuales.",
+            "source": "Telediario matinal en 4'- 13/12/26",
+            "date": "13.12.2026",
+            "ts": 1797158276
+          },
           {
             "text": "La Audiencia Nacional ha dictado medidas cautelares que suspenden temporalmente la extinción de la Fundación Francisco Franco y la retirada de una estatua del dictador en Tenerife. Esta decisión judicial atiende el recurso de la organización contra la resolución del Ministerio de Cultura, frenando de momento la aplicación de la Ley de Memoria Democrática.",
             "source": "Telediario 2 en 4' - 11/12/26",
@@ -687,12 +700,13 @@
         "2026-12-09",
         "2026-12-10",
         "2026-12-11",
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-13"
       ],
       "push_reminders": true,
       "reminder_hour": "19:00",
       "prefs_ts": 1796850240,
-      "updated_at": 1797084295,
+      "updated_at": 1797158617,
       "sent_push_slots": [
         "2026-12-13:07h30",
         "2026-12-13:07h55"
@@ -852,7 +866,14 @@
     "mxkl0xf0-7i1bzr",
     "mxkx676q-j0fc7g",
     "mxkx6my6-5kk8sd",
-    "mxkx6ntn-5djch8"
+    "mxkx6ntn-5djch8",
+    "mxlpklft-lsq5pv",
+    "mxlpm4ct-b5bxgk",
+    "mxlpmp10-lz9o7b",
+    "mxlpmwyd-o847j3",
+    "mxlprchu-jjdjee",
+    "mxlpu57h-q4pdpn",
+    "mxlpu8cv-xc9vyo"
   ],
   "notified_monthly_packs": []
 }
