@@ -1,5 +1,56 @@
 [
   {
+    "id": "17356948",
+    "title": "Telediario 1 en 4' - 14/12/26",
+    "date": "2026-12-14",
+    "date_label": "14.12.2026",
+    "duration": "04.21 min",
+    "url": "https://www.rtve.es/play/videos/telediario-1/1-4-minutos-14-12-26/17356948/",
+    "image": "https://img.rtve.es/v/17356948?w=800&amp;preview=1797256875613.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17356948.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17356948",
+    "transcript": "Es la primera imagen del traspaso de poderes. Sánchez y Feijóo se han reunido durante dos horas en Moncloa, después de 3 años marcados por la tensión y sin apenas interlocución entre ambos. La última vez que se reunieron cara a cara fue en marzo de 2025.\n\nHola, ¿qué tal? Muy buenas tardes. A la reunión de hoy llegaban en un clima de desconfianza mutua y han salido hablando de cordialidad institucional y de respeto y con un pacto. Los equipos que van a dirigir esa transición, Feijóo, que después ha comparecido en la sede del PP, ha anunciado que Vox va a participar en ese traspaso, ¡ojalá la alie...!.\n\nSí, ha sido a propuesta de Alberto Núñez Feijóo, le ha ofrecido a Santiago Abascal designar a una persona para que forme parte de ese reducido equipo que va a coordinar el traspaso de poderes. El líder del Partido Popular sale de esta reunión con Pedro Sánchez satisfecho, un encuentro, dicen aquí, cordial que ha durado dos horas.\n\npropuesto a Vox eh si quiere participar en el traspaso de poderes, me ha dicho que sí. La propuesta ha sido mía porque entiendo que me corresponde cumplir ese deber y Vox me ha trasladado su aceptación.\n\nBruselas aplaza la votación sobre el levantamiento de las sanciones a la presidenta encargada de Venezuela, Delcy Rodríguez. Lo había pedido el Gobierno en funciones después de que el PP le exigiera votar en contra.\n\nY ha muerto Pascual Maragall, el hombre que transformó por completo Barcelona. Los Juegos Olímpicos del 92 fueron el momento álgido de su carrera, alcalde durante 15 años, dio el salto a la Generalitat tras desbancar a Jordi Pujol. Se retiró de la política tras anunciar que padecía Alzheimer. Es ahora un referente en la investigación esta enfermedad.\n\nArranca hoy en Miami la reunión del G20 en el club de Golf del anfitrión de Donald Trump, que no ha invitado al presidente Zelenski. Sí asiste el de Rusia, Putin. Intervendrá por videollamada Cristina Olea.\n\nSí, Putin ha declinado la intervención la invitación de Donald Trump para intervenir en persona, pero promete hacerlo por videoconferencia para consternación de los líderes europeos, preocupados por los gestos de cercanía de Estados Unidos con el país que ha invadido Ucrania. Trump es el anfitrión de esta cumbre y va a ser el gran protagonista, él ha decidido la lista de invitados, los temas de la agenda y el lugar. Estamos en su propio hotel en Doral, en el club de Golf que Donald Trump tiene en Miami.\n\nEn Israel, el nuevo gobierno pone en marcha una comisión para investigar los ataques del 7 de octubre de Hamás. Eisenkot cumple así con una de sus grandes promesas electorales. Netanyahu se opuso a investigar los atentados durante su gobierno.\n\nY se cumplen dos meses de la huelga de profesores no universitarios en Madrid. El Gobierno regional no se ha sentado a negociar con el comité de huelga. Los docentes piden, entre otras cosas, menos alumnos por aula y subidas salariales.\n\nY en esta época, plena época de comidas y cenas prenavideñas, Tráfico pone en marcha una campaña para controlar que nadie se ponga al volante tras consumir alcohol o drogas. Los controles serán a cualquier hora y en cualquier carretera.\n\nHay que ser correcto y no hay que beber, hay que hay que ir bien al volante. Que a esta hora poca gente habrá bebido alcohol. Con las cenas de Navidad, las comidas, pues mejor, trabajo en la carretera y esto todo toda la protección que tengamos mejor.\n\nY después de semanas de rumores, se ha confirmado la gira \"Lux\" de Rosalía se podrá ver en televisión.\n\nEl 24 de diciembre se estrenará esta película concierto que recoge el cierre mundial del tour grabado en Miami.",
+    "summary": [
+      "Pedro Sánchez y Alberto Núñez Feijóo han iniciado formalmente el traspaso de poderes en una reunión en Moncloa marcada por la cordialidad institucional tras años de distanciamiento. El líder del Partido Popular ha confirmado que Vox participará en el equipo encargado de coordinar la transición gubernamental, buscando una interlocución fluida entre las fuerzas entrantes.",
+      "La cumbre del G20 en Miami, organizada por Donald Trump, evidencia un cambio en los equilibrios geopolíticos al excluir al presidente Zelenski y permitir la intervención telemática de Vladímir Putin. Los mandatarios europeos expresan su profunda preocupación por el acercamiento de la nueva administración estadounidense hacia el Kremlin y el futuro del apoyo a Ucrania.",
+      "En el plano nacional, España despide a Pasqual Maragall, figura histórica clave en la transformación de Barcelona y referente en la lucha contra el Alzheimer. Mientras tanto, la actualidad social está marcada por la persistencia de la huelga de docentes en Madrid y el inicio de una campaña especial de la DGT para prevenir el consumo de alcohol y drogas durante las festividades navideñas."
+    ],
+    "vocabulary": [
+      {
+        "term": "traspaso de poderes",
+        "translation": "passation de pouvoir / transfert de compétences",
+        "context": "Es la primera imagen del traspaso de poderes."
+      },
+      {
+        "term": "interlocución",
+        "translation": "dialogue / échange / interlocution",
+        "context": "Sánchez y Feijóo se han reunido después de 3 años marcados por la tensión y sin apenas interlocución entre ambos."
+      },
+      {
+        "term": "desbancar",
+        "translation": "évincer / détrôner / supplanter",
+        "context": "Dio el salto a la Generalitat tras desbancar a Jordi Pujol."
+      },
+      {
+        "term": "consternación",
+        "translation": "consternation / désarroi",
+        "context": "Putin promete hacerlo por videoconferencia para consternación de los líderes europeos."
+      },
+      {
+        "term": "comité de huelga",
+        "translation": "comité de grève",
+        "context": "El Gobierno regional no se ha sentado a negociar con el comité de huelga."
+      },
+      {
+        "term": "ponerse al volante",
+        "translation": "prendre le volant",
+        "context": "Tráfico pone en marcha una campaña para controlar que nadie se ponga al volante tras consumir alcohol o drogas."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17355935",
     "title": "Telediario matinal en 4' - 14/12/2026",
     "date": "2026-12-14",
