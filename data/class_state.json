@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1797271115,
+  "last_archived_ts": 1797286887,
   "roster": [
     "Ambre",
     "Cédric",
@@ -153,6 +153,13 @@
         "ts": 1797158239,
         "date": "2026-12-13"
       }
+    },
+    "17356948": {
+      "Liam": {
+        "seen": true,
+        "ts": 1797273830,
+        "date": "2026-12-14"
+      }
     }
   },
   "students": {
@@ -190,16 +197,24 @@
       "updated_at": 1797110488,
       "sent_push_slots": [
         "2026-12-14:07h55",
-        "2026-12-14:19h15"
+        "2026-12-14:19h15",
+        "2026-12-14:22h30"
       ],
       "last_push_date": "2026-12-14",
-      "last_push_msg_text": "💡 Un seul journal de 4 minutes pour relancer la machine. ¡Vamos a por ello!",
+      "last_push_msg_text": "🎯 Objectif du jour : 1 Telediario, 5 mots de vocabulaire, 1 flamme allumée !",
       "seen_packs": [
         "starter_pack_dec_2026_v1"
       ]
     },
     "Liam": {
       "favorites": [
+        {
+          "term": "desbancar",
+          "translation": "évincer / détrôner / supplanter",
+          "context": "Dio el salto a la Generalitat tras desbancar a Jordi Pujol.",
+          "date": "14/12/2026",
+          "ts": 1797273974
+        },
         {
           "term": "socio leal",
           "translation": "partenaire loyal",
@@ -576,6 +591,12 @@
         ],
         "Ee.uu": [
           {
+            "text": "La cumbre del G20 en Miami, organizada por Donald Trump, evidencia un cambio en los equilibrios geopolíticos al excluir al presidente Zelenski y permitir la intervención telemática de Vladímir Putin. Los mandatarios europeos expresan su profunda preocupación por el acercamiento de la nueva administración estadounidense hacia el Kremlin y el futuro del apoyo a Ucrania.",
+            "source": "Telediario 1 en 4' - 14/12/26",
+            "date": "14.12.2026",
+            "ts": 1797273807
+          },
+          {
             "text": "En el ámbito internacional, destaca el anuncio de Donald Trump sobre un alto el fuego navideño en Ucrania acordado con Vladímir Putin. Asimismo, el nuevo Gobierno israelí de Gadi Eisenkot comienza a revertir políticas de Netanyahu, enfocándose en frenar la violencia de los colonos en Cisjordania.",
             "source": "Telediario matinal en 4'- 12/12/26",
             "date": "12.12.2026",
@@ -701,12 +722,13 @@
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
-        "2026-12-13"
+        "2026-12-13",
+        "2026-12-14"
       ],
       "push_reminders": true,
       "reminder_hour": "19:00",
       "prefs_ts": 1796850240,
-      "updated_at": 1797158617,
+      "updated_at": 1797273974,
       "sent_push_slots": [
         "2026-12-14:07h55",
         "2026-12-14:19h15"
@@ -1063,7 +1085,38 @@
     "mxnhdayt-nj1098",
     "mxnhdayt-355afz",
     "mxnjbp14-t2gr7f",
-    "mxnjbp11-hsm1br"
+    "mxnjbp11-hsm1br",
+    "mxnhdayt-14pdoi",
+    "mxnhdayt-qsnsnh",
+    "mxnhdayt-syzuno",
+    "mxnhdayt-587mge",
+    "mxnmbr5g-4epgsr",
+    "mxnhdayt-qwsnn1",
+    "mxnhdayt-dy7xrx",
+    "mxnhdayt-8mk1mm",
+    "mxnhdayt-0ubjam",
+    "mxnmbrog-87jwu6",
+    "mxnhdayt-5026eh",
+    "mxnhdayt-7s6pji",
+    "mxnhdayt-2j1ypk",
+    "mxnhdayt-rr3xse",
+    "mxnmbrzn-5z9qdn",
+    "mxnhdayt-4vst8y",
+    "mxnhdayt-asn1ca",
+    "mxnhdayt-ltp4qz",
+    "mxnhdayt-s5pay0",
+    "mxnhdayt-9210ma",
+    "mxnmbsb0-5tfv1a",
+    "mxnhdayt-1inni1",
+    "mxnhdayt-2bxc5h",
+    "mxnhdayt-zcm4my",
+    "mxnhdayt-jl3r3w",
+    "mxnhdayu-fk69zk",
+    "mxnmbsm4-oi2j3m",
+    "mxnmf5e0-6d738p",
+    "mxnmfn05-xv7at3",
+    "mxnmipzo-7dn8bi",
+    "mxnmjq0v-0805tj"
   ],
   "notified_monthly_packs": []
 }
