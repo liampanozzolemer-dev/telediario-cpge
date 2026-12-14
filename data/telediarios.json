@@ -1,5 +1,57 @@
 [
   {
+    "id": "17355935",
+    "title": "Telediario matinal en 4' - 14/12/2026",
+    "date": "2026-12-14",
+    "date_label": "14.12.2026",
+    "duration": "03.41 min",
+    "url": "https://www.rtve.es/play/videos/telediario-matinal/telediario-matinal-4-minutos-14-12-2026/17355935/",
+    "image": "https://img.rtve.es/v/17355935?w=800&amp;preview=01797216439739.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17355935.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17355935",
+    "transcript": "Ha muerto Pasqual Maragall, el alcalde de la Barcelona olímpica, el primer president socialista de la Generalitat en el primer govern tripartito y el promotor también de la reforma del Estatut de Cataluña. El alzhéimer le obligó a retirarse de la vida pública hace casi dos décadas.\n\nSeis de la mañana, cinco en Canarias. ¿Qué tal? Muy buenos días. Los mensajes de pésame se suceden. El Ayuntamiento de Barcelona ha decretado cuatro días de luto oficial y ha suspendido su agenda. También lo ha hecho la Generalitat, donde se abrirá la capilla ardiente este miércoles.\n\nY hoy a las diez se reúnen en el Palacio de la Moncloa Pedro Sánchez y Alberto Núñez Feijóo para avanzar en el traspaso de poderes en un clima complejo. El PP quiere detalles, quiere saber quién va a formar parte del equipo negociador del Gobierno en funciones.\n\nY sin detalles, la negociación entre PP y Vox sigue discreta. Los populares prometen menos ministerios y más gestión. Los de Abascal no quieren a Sánchez ni un minuto más en la Moncloa. El PSOE advierte que será un gobierno de retroceso y recortes.\n\nY en cuanto al tiempo, Lluís, ¿cómo arrancamos la semana? Pues todavía con anticiclón, pero con cambios a la vista a partir del martes y el miércoles. La llegada de un frente, descenso de las temperaturas y precipitaciones que irán avanzando de oeste a este. De momento esta mañana, pues nieblas, temperaturas bajas y lluvias que siguen cayendo en el archipiélago canario, especialmente en La Palma, donde se han registrado ya más de quince litros por metro cuadrado en el aeropuerto. Esas nieblas serán persistentes de nuevo en Castilla y León, entre Lleida y también Huesca. En el resto se irán levantando y esas temperaturas que, de nuevo, muy frías a primera hora, pero allí donde salga el sol superaremos ampliamente los quince grados.\n\nIsrael anuncia que volverá a tener embajador en España. Lo ha confirmado Jair Lapid, el ministro de Exteriores del ejecutivo de Isaac Herzog. La crisis diplomática comenzó en mayo de 2024 después de que el Gobierno, ahora en funciones, reconociese al Estado palestino.\n\nEn el club de golf que Trump tiene en Miami hoy comienza la cumbre del G20, una reunión de líderes de la que no se espera que salgan grandes acuerdos, a pesar, eso sí, de que los retos globales son relevantes en inteligencia artificial, también lo son las tensiones comerciales. La delegación española la encabeza Carlos Cuerpo. En los márgenes de esta cumbre se verán Trump y el presidente chino, Xi Jinping. Será su cuarta reunión este año.\n\nY en deportes hablamos del Real Madrid, que sigue en racha, Joaquín, y goleando. Así es, cinco a cero del Madrid a Osasuna. Una nueva victoria para seguir peleando por la Liga. Abrió la lata Mbappé de penalti, se sumaron Güler, Espi, Bernardo y Vinícius a la fiesta. Para el brasileño hubo aplausos en la grada. Quien se descuelga de la lucha es el Atlético, que empató a dos con el Valencia y está a trece puntos del Barcelona.\n\nMartín Landaluce es ya el nuevo joven maestro del tenis mundial. El tenista madrileño de veinte años ha vencido a Darwin Blanch en cuatro sets y se lleva el título de la Next Gen ATP Finals.",
+    "summary": [
+      "España despide a Pasqual Maragall, figura histórica del socialismo catalán y artífice de la transformación de la Barcelona olímpica. Su fallecimiento marca el fin de una era política definida por el primer gobierno tripartito y el impulso de la reforma del Estatut de Cataluña.",
+      "Se inicia el complejo proceso de traspaso de poderes entre Pedro Sánchez y Alberto Núñez Feijóo en el Palacio de la Moncloa. Mientras el Partido Popular exige concreción sobre los equipos negociadores, las conversaciones con Vox avanzan con discreción bajo la promesa de una estructura ministerial más reducida.",
+      "En el plano internacional, Israel normaliza sus relaciones diplomáticas con España mediante el regreso de su embajador, tras la crisis originada por el reconocimiento del Estado palestino. Simultáneamente, la cumbre del G20 en Miami analiza los desafíos de la inteligencia artificial y las tensiones comerciales entre Estados Unidos y China.",
+      "La actualidad deportiva destaca la contundente victoria del Real Madrid frente a Osasuna y el éxito del joven tenista Martín Landaluce en las Next Gen ATP Finals. En contraste, el Atlético de Madrid se distancia de la lucha por el liderato liguero tras su empate contra el Valencia."
+    ],
+    "vocabulary": [
+      {
+        "term": "capilla ardiente",
+        "translation": "chapelle ardente",
+        "context": "Se abrirá la capilla ardiente este miércoles."
+      },
+      {
+        "term": "traspaso de poderes",
+        "translation": "passation de pouvoir",
+        "context": "Se reúnen para avanzar en el traspaso de poderes en un clima complejo."
+      },
+      {
+        "term": "gobierno en funciones",
+        "translation": "gouvernement chargé des affaires courantes",
+        "context": "El PP quiere saber quién va a formar parte del equipo negociador del Gobierno en funciones."
+      },
+      {
+        "term": "en los márgenes de",
+        "translation": "en marge de",
+        "context": "En los márgenes de esta cumbre se verán Trump y el presidente chino."
+      },
+      {
+        "term": "abrir la lata",
+        "translation": "ouvrir le score (débloquer la situation)",
+        "context": "Abrió la lata Mbappé de penalti."
+      },
+      {
+        "term": "descolgarse",
+        "translation": "se faire distancer / perdre du terrain",
+        "context": "Quien se descuelga de la lucha es el Atlético, que empató a dos."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17355822",
     "title": "Telediario 2 en 4' - 13/12/26",
     "date": "2026-12-13",
