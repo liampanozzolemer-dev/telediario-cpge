@@ -1,5 +1,56 @@
 [
   {
+    "id": "17357822",
+    "title": "Telediario matinal en 4' - 15/12/2026",
+    "date": "2026-12-15",
+    "date_label": "15.12.2026",
+    "duration": "03.50 min",
+    "url": "https://www.rtve.es/play/videos/telediario-matinal/telediario-matinal-4-minutos-15-12-2026/17357822/",
+    "image": "https://img.rtve.es/v/17357822?w=800&amp;preview=01797258472806.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17357822.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17357822",
+    "transcript": "Seis de la mañana, cinco en Canarias. Muy buenos días. El traspaso de poderes se pone formalmente en marcha. El Partido Popular ofrece a Vox participar en ese proceso y Vox acepta.\n\nSí, Feijóo ve voluntad de acuerdo en ellos para negociar un gobierno de coalición, pero los de Abascal matizan: que entren en las conversaciones no significa necesariamente su entrada en el gobierno.\n\nEste que van a ver fue el saludo antes de comenzar la reunión en Moncloa. Cordial y dentro de la normalidad institucional, han dicho. Sánchez y Feijóo han pactado crear un equipo negociador entre tres y cinco personas por cada parte. El líder de los populares quiere documentación concreta de Marruecos, el acuerdo sobre Gibraltar y el Consejo Europeo que Bruselas ha aplazado a petición de Sánchez.\n\nSobre las conversaciones con Vox, Feijóo habla de seriedad, discreción y voluntad de acuerdo, y Vox advierte que no van a gobernar juntos si el PP europeo es quien marca el paso de la política en España. El PP quiere tener avanzado un pacto de programa antes de la constitución de las Cortes, eso es antes del próximo jueves. En ese acuerdo hay que encajar la remigración que exige Vox.\n\nEl Tribunal Supremo revisa hoy la sentencia a Luis Rubiales por el beso no consentido a Jenni Hermoso en la entrega de medallas del Mundial de 2023. La Sala de lo Penal deliberará sobre el recurso presentado a la decisión de la Audiencia Nacional que confirmó la condena al expresidente de la Federación de Fútbol.\n\nÚltimo día, Lluís, buenos días, de sol, de nieblas. Los cambios llegan a partir de mañana.\nSí, y atención porque serán cambios importantes. Llegarán varios frentes que nos dejarán lluvia, un descenso de la temperatura y nieve que, en principio, empezará en cotas altas pero que irá bajando a lo largo de la semana. Pero hoy, de momento, una situación muy parecida a la de ayer con cielos despejados, con esas nieblas, con temperaturas bajas, bajo cero en muchas zonas del interior peninsular, con avisos por nieblas de nuevo en Castilla y León, puntos de Lleida, de Huesca. En esas zonas no se disiparán y con un día de sol, aunque irán entrando nubes por el sur a última hora del día, también nubes por el oeste. Las temperaturas muy parecidas a las de ayer, de nuevo bajísimas en zonas donde persista la niebla.\n\nEl G20 se ha vestido de gala. Una cena en la que Donald Trump ha actuado de gran anfitrión porque se ha celebrado en su residencia de Mar-a-Lago y ha invitado a magnates tecnológicos bastante cercanos a él, como Musk o Altman. El día venía ya marcado por la polémica intervención de Vladimir Putin en la cumbre a través de videoconferencia y las próximas horas el foco va a estar puesto en otra reunión: la que van a mantener Donald Trump y Xi Jinping.\n\nY en deportes, esta noche vamos a vivir el mejor fútbol aquí en La 1. Joaquín, buenos días.\nBuenos días, Mireia, Álex. Efectivamente, a partir de las nueve viviremos el encuentro de Copa del Rey entre Real Zaragoza y Fútbol Club Barcelona.\n\nA pesar de jugar en diferentes categorías, ambos vienen de rachas positivas. Los locales lideran su grupo en Primera Federación y el Barcelona encadena diez victorias consecutivas.\n\nY anoche en Cornellà, en la Liga, empate a uno entre Espanyol y Celta con goles de Javi Hernández e Ilaix Moriba. Un encuentro que pudieron ganar los locales en el añadido con un penalti que se falló dos veces en el noventa.",
+    "summary": [
+      "Se ha iniciado formalmente el traspaso de poderes en España tras la reunión en la Moncloa entre Pedro Sánchez y Alberto Núñez Feijóo. Ambos líderes han pactado la creación de equipos negociadores específicos para coordinar la transición institucional, mientras el Partido Popular busca integrar a Vox en las conversaciones programáticas.",
+      "En el ámbito internacional, Donald Trump ha ejercido de anfitrión en una cena de gala del G20 en Mar-a-Lago, reuniendo a destacados magnates tecnológicos. La cumbre internacional se desarrolla bajo un clima de tensión por la intervención de Vladímir Putin y la expectación ante el próximo encuentro bilateral entre los presidentes de Estados Unidos y China.",
+      "El Tribunal Supremo revisa hoy la condena impuesta a Luis Rubiales por el beso no consentido a la jugadora Jenni Hermoso en 2023. La Sala de lo Penal deberá decidir sobre los recursos presentados tras la sentencia de la Audiencia Nacional, en un caso que marcó un punto de inflexión en el fútbol español."
+    ],
+    "vocabulary": [
+      {
+        "term": "traspaso de poderes",
+        "translation": "passation de pouvoirs",
+        "context": "El traspaso de poderes se pone formalmente en marcha."
+      },
+      {
+        "term": "voluntad de acuerdo",
+        "translation": "volonté d'entente / de compromis",
+        "context": "Feijóo ve voluntad de acuerdo en ellos para negociar un gobierno de coalición."
+      },
+      {
+        "term": "marcar el paso",
+        "translation": "donner le ton / mener la danse",
+        "context": "Vox advierte que no van a gobernar juntos si el PP europeo es quien marca el paso de la política en España."
+      },
+      {
+        "term": "encajar",
+        "translation": "faire concorder / intégrer",
+        "context": "En ese acuerdo hay que encajar la remigración que exige Vox."
+      },
+      {
+        "term": "beso no consentido",
+        "translation": "baiser non consenti",
+        "context": "El Tribunal Supremo revisa hoy la sentencia a Luis Rubiales por el beso no consentido."
+      },
+      {
+        "term": "magnates tecnológicos",
+        "translation": "magnats de la technologie",
+        "context": "Ha invitado a magnates tecnológicos bastante cercanos a él, como Musk o Altman."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17357644",
     "title": "Telediario 2 en 4' - 14/12/26",
     "date": "2026-12-14",

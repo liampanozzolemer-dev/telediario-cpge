@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1797303004,
+  "last_archived_ts": 1797317912,
   "roster": [
     "Ambre",
     "Cédric",
@@ -196,12 +196,10 @@
       "prefs_ts": 1796882739,
       "updated_at": 1797110488,
       "sent_push_slots": [
-        "2026-12-14:07h55",
-        "2026-12-14:19h15",
-        "2026-12-14:22h30"
+        "2026-12-15:07h55"
       ],
-      "last_push_date": "2026-12-14",
-      "last_push_msg_text": "🎯 Objectif du jour : 1 Telediario, 5 mots de vocabulaire, 1 flamme allumée !",
+      "last_push_date": "2026-12-15",
+      "last_push_msg_text": "👻 N'oublie pas l'espagnol ou le fantôme de Mme Madrid viendra te hanter… Lance ta série dès aujourd'hui !",
       "seen_packs": [
         "starter_pack_dec_2026_v1"
       ]
@@ -730,11 +728,10 @@
       "prefs_ts": 1796850240,
       "updated_at": 1797273974,
       "sent_push_slots": [
-        "2026-12-14:07h55",
-        "2026-12-14:19h15"
+        "2026-12-15:07h55"
       ],
-      "last_push_date": "2026-12-14",
-      "last_push_msg_text": "⏰ Tic-tac, {name} ! Ta série de {streak} {jour} attend son Telediario quotidien. ¡No te rindas!",
+      "last_push_date": "2026-12-15",
+      "last_push_msg_text": "💀 « ¿No viste el Telediario ayer? » — Ne laisse pas Mme Madrid te poser cette question en khôlle ! Sauve tes {streak} {jour}.",
       "seen_packs": [
         "starter_pack_dec_2026_v1"
       ]
