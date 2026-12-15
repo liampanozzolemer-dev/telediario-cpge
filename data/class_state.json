@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1797349841,
+  "last_archived_ts": 1797372163,
   "roster": [
     "Ambre",
     "Cédric",
@@ -160,6 +160,13 @@
         "ts": 1797273830,
         "date": "2026-12-14"
       }
+    },
+    "17358726": {
+      "Liam": {
+        "seen": true,
+        "ts": 1797370268,
+        "date": "2026-12-15"
+      }
     }
   },
   "students": {
@@ -196,16 +203,24 @@
       "prefs_ts": 1796882739,
       "updated_at": 1797110488,
       "sent_push_slots": [
-        "2026-12-15:07h55"
+        "2026-12-15:07h55",
+        "2026-12-15:22h30"
       ],
       "last_push_date": "2026-12-15",
-      "last_push_msg_text": "👻 N'oublie pas l'espagnol ou le fantôme de Mme Madrid viendra te hanter… Lance ta série dès aujourd'hui !",
+      "last_push_msg_text": "📰 Les titres du jour en Espagne sont en ligne, {name} ! Viens allumer ta première flamme 🔥",
       "seen_packs": [
         "starter_pack_dec_2026_v1"
       ]
     },
     "Liam": {
       "favorites": [
+        {
+          "term": "décimo",
+          "translation": "dixième (fraction d'un billet de loterie espagnole)",
+          "context": "la ilusión por hacerse con un décimo no se pierde",
+          "date": "15/12/2026",
+          "ts": 1797370386
+        },
         {
           "term": "desbancar",
           "translation": "évincer / détrôner / supplanter",
@@ -511,6 +526,12 @@
       "dossiers": {
         "Transicion democratica españa": [
           {
+            "text": "La Audiencia Nacional ha condenado a 12 años de prisión al exministro del Interior Jorge Fernández Díaz por la 'Operación Kitchen', un operativo parapolicial diseñado para sustraer pruebas de corrupción que afectaban al Partido Popular.",
+            "source": "Telediario 1 en 4' - 15/12/26",
+            "date": "15.12.2026",
+            "ts": 1797370145
+          },
+          {
             "text": "Tras una derrota electoral contundente, Pedro Sánchez ha anunciado su dimisión irrevocable, renunciando tanto a su acta de diputado como a liderar la oposición, lo que precipita una reconfiguración profunda del PSOE bajo una gestora.",
             "source": "Telediario 1 en 4' - 30/11/26",
             "date": "30.11.2026",
@@ -710,6 +731,14 @@
             "date": "11.12.2026",
             "ts": 1797084028
           }
+        ],
+        "G20": [
+          {
+            "text": "La cumbre del G20 en Miami evidencia una profunda fractura geopolítica tras la intervención de Vladímir Putin, quien contó con el respaldo de Donald Trump frente a las exigencias de los líderes europeos para poner fin a la guerra.",
+            "source": "Telediario 1 en 4' - 15/12/26",
+            "date": "15.12.2026",
+            "ts": 1797370236
+          }
         ]
       },
       "dossiers_deleted": {},
@@ -721,12 +750,13 @@
         "2026-12-11",
         "2026-12-12",
         "2026-12-13",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-15"
       ],
       "push_reminders": true,
       "reminder_hour": "19:00",
       "prefs_ts": 1796850240,
-      "updated_at": 1797273974,
+      "updated_at": 1797370386,
       "sent_push_slots": [
         "2026-12-15:07h55"
       ],
@@ -1113,7 +1143,12 @@
     "mxnmf5e0-6d738p",
     "mxnmfn05-xv7at3",
     "mxnmipzo-7dn8bi",
-    "mxnmjq0v-0805tj"
+    "mxnmjq0v-0805tj",
+    "mxp7rzz4-o6j1v6",
+    "mxp7tyor-p5fx1u",
+    "mxp7umty-ruagj7",
+    "mxp7wp8n-x2mfrk",
+    "mxp7x6gk-ow8iep"
   ],
   "notified_monthly_packs": []
 }
