@@ -1,5 +1,57 @@
 [
   {
+    "id": "17358726",
+    "title": "Telediario 1 en 4' - 15/12/26",
+    "date": "2026-12-15",
+    "date_label": "15.12.2026",
+    "duration": "04.23 min",
+    "url": "https://www.rtve.es/play/videos/telediario-1/1-4-minutos-15-12-26/17358726/",
+    "image": "https://img.rtve.es/v/17358726?w=800&amp;preview=01797343701487.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17358726.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17358726",
+    "transcript": "Hola, ¿qué tal? Muy buenas tardes, noticia de última hora, la Audiencia Nacional acaba de condenar al ex ministro del Interior del Gobierno de Mariano Rajoy, a Jorge Fernández Díaz, y al que fuera su número dos, a 12 años de cárcel por la operación Kitchen, ese operativo parapolicial puesto en marcha para robar las pruebas que tenía Bárcenas contra el Partido Popular. Enseguida ampliamos esta información desde la Audiencia Nacional, pero mientras, primera reunión de Feijóo con parte del equipo del PP que trabaja en el traspaso de poder, su jefa de gabinete, Marta Varela, y la vicesecretaria del partido, Elma Escurra. Los populares quieren un traspaso rápido y una investidura cuanto antes, apuntan a la semana del 11 de enero.\n\nEl PP dice que está volcado en sus negociaciones con Vox y critican que Sánchez no respondiera a Feijóo cuando le pidió no indultar al ex fiscal general. Moncloa responde que no van a hacer nada fuera de la ley y exigen al líder popular transparencia en sus negociaciones con Abascal.\n\nToca cumplir con ese mandato ciudadano del cambio y el Partido Popular y Alberto Núñez Feijóo está volcado en ello.\n\nComo ciudadana exijo es transparencia y es saber qué es lo que se está negociando, cuáles son los acuerdos porque afectan a los derechos de millones de ciudadanos.\n\nEl Gobierno en funciones ha aprobado hoy la subida de las pensiones de un 3,5% para 2027, 55 euros más de media al mes. Las mínimas y las no contributivas, incluido el ingreso mínimo vital, subirán entre el 8,8 y el 14,2. La revalorización se calcula con el dato del IPC publicado hoy, los precios subieron un 4% en noviembre, un poco menos de lo esperado.\n\nLa cumbre del G20 en Miami ha girado en torno a la intervención de Putin. Ha dicho que su ejército no ha invadido Ucrania y los europeos le han exigido que ponga fin ya a la guerra. Trump, de hecho, ha sido el único que ha salido al paso de las críticas a su invitado, Cristina Olea.\n\nBuenas tardes, Trump no secundó las críticas a Putin, dejó claro que para él la guerra es cosa de dos, también de Ucrania. Esa intervención de Putin defendiendo su guerra delante de los aliados europeos fue el momento más tenso de la jornada. Y si ayer Rusia eclipsó la cumbre, hoy lo va a hacer China y el encuentro que van a mantener Trump y Xi Jinping, el cuarto este año.\n\nLos bancos españoles están bloqueando operaciones sospechosas con tarjetas después del ciberataque a la plataforma de pagos Redsys. Los delincuentes han robado los datos bancarios de medio millón de clientes. La línea de alta velocidad Madrid-Sevilla reabrirá este jueves, lleva cerrada desde el 28 de octubre, desde el accidente de Urda en el que murieron 69 pasajeros. La recuperación del servicio será progresiva, empezará con el 60%.\n\nY queda solo una semana para el sorteo de la lotería de Navidad, que este año va a repartir 2870 millones de euros, muchos todavía no han comprado su número y las colas en las administraciones van a más.\n\nA solo una semana del sorteo de Navidad, la fiebre por el desborda el centro de Madrid con gente de todos los sitios de España. Aquí en Doña Manolita lleva la gente esperando más de 3 horas, pero la ilusión por hacerse con un décimo no se pierde.\n\nLa bola negra sigue haciendo historia, la película de los Javis ha logrado 20 nominaciones a los Goya igualando el récord histórico que logró El buen patrón en 2022.\n\nNo es fácil que Goya toque a tu puerta, 232 películas lo han intentado, pero la que tiene más posibilidades es La bola negra, aspira a 20 nominaciones.\n\nConsigue su plaza en todas las categorías por las que luchaba, seguida muy de cerca por el ser pedido de Rodrigo Sorogoyen y Amarga Navidad, de Pedro Almodóvar, con 9.",
+    "summary": [
+      "La Audiencia Nacional ha condenado a 12 años de prisión al exministro del Interior Jorge Fernández Díaz por la 'Operación Kitchen', un operativo parapolicial diseñado para sustraer pruebas de corrupción que afectaban al Partido Popular.",
+      "En el ámbito político, Alberto Núñez Feijóo ha iniciado las reuniones para el traspaso de poderes con su equipo de confianza, mientras el Gobierno en funciones aprueba una subida de las pensiones del 3,5% para el próximo año.",
+      "La cumbre del G20 en Miami evidencia una profunda fractura geopolítica tras la intervención de Vladímir Putin, quien contó con el respaldo de Donald Trump frente a las exigencias de los líderes europeos para poner fin a la guerra.",
+      "La actualidad nacional queda marcada por la alerta bancaria tras un ciberataque masivo a la plataforma Redsys y el anuncio de la reapertura de la línea de alta velocidad Madrid-Sevilla tras el grave accidente ferroviario de Urda."
+    ],
+    "vocabulary": [
+      {
+        "term": "traspaso de poder",
+        "translation": "passation de pouvoir",
+        "context": "primera reunión de Feijóo con parte del equipo del PP que trabaja en el traspaso de poder"
+      },
+      {
+        "term": "gobierno en funciones",
+        "translation": "gouvernement chargé des affaires courantes / gouvernement intérimaire",
+        "context": "El Gobierno en funciones ha aprobado hoy la subida de las pensiones de un 3,5% para 2027"
+      },
+      {
+        "term": "salir al paso de",
+        "translation": "réagir à / s'opposer à / couper court à",
+        "context": "Trump, de hecho, ha sido el único que ha salido al paso de las críticas a su invitado"
+      },
+      {
+        "term": "revalorización",
+        "translation": "revalorisation / indexation",
+        "context": "La revalorización se calcula con el dato del IPC publicado hoy"
+      },
+      {
+        "term": "eclipsar",
+        "translation": "éclipser / faire de l'ombre",
+        "context": "Y si ayer Rusia eclipsó la cumbre, hoy lo va a hacer China"
+      },
+      {
+        "term": "décimo",
+        "translation": "dixième (fraction d'un billet de loterie espagnole)",
+        "context": "la ilusión por hacerse con un décimo no se pierde"
+      }
+    ],
+    "importance": "important",
+    "importance_label": "Condamnation de Jorge Fernández Díaz"
+  },
+  {
     "id": "17357822",
     "title": "Telediario matinal en 4' - 15/12/2026",
     "date": "2026-12-15",
