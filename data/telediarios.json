@@ -1,5 +1,56 @@
 [
   {
+    "id": "17357644",
+    "title": "Telediario 2 en 4' - 14/12/26",
+    "date": "2026-12-14",
+    "date_label": "14.12.2026",
+    "duration": "03.51 min",
+    "url": "https://www.rtve.es/play/videos/telediario-2/cuatro-minutos-14-12-26/17357644/",
+    "image": "https://img.rtve.es/v/17357644?w=800&amp;preview=01797278824019.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17357644.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17357644",
+    "transcript": "¿Qué tal? Muy buenas noches. El PP quiere que Vox participe en el equipo del traspaso de poderes con el Gobierno saliente. Y Vox acepta la invitación pero subraya que eso no anticipa si entrarán en el Gobierno o no.\n\nEs la principal noticia de la que es, sin duda, la imagen del día: Pedro Sánchez recibiendo en la Moncloa a Núñez Feijóo y mostrándole dependencias como la sala del Consejo de Ministros. Después, el líder popular confirmaba su invitación a Vox.\n\nYo le he propuesto a Vox si quiere participar en el traspaso de poderes, me ha dicho que sí y, por tanto, le he propuesto que designe a una persona y cuando la designe, pues conocerán ustedes cuál es la persona designada por Vox.\n\nY ya sabemos cómo serán los futuros billetes del euro. Había dos opciones: personajes de la cultura europea o especies de aves. ¿Y qué ha elegido el Banco Central? Pues la cigüeña o el alcatraz aparecerán en los nuevos billetes, que mantendrán su color actual aunque en tonos más vivos. Se espera que estén en circulación en torno a 2030.\n\nLa distancia entre Estados Unidos y Europa la escenifica bien la agenda del día. En Bruselas, los ministros de Exteriores han renovado las sanciones a Rusia por la guerra en Ucrania. Y en Miami comienza el G20 organizado por Trump, pero Zelenski no está invitado ni siquiera en vídeo. Cristina Olea.\n\nAsí es. Donald Trump, anfitrión y protagonista de este G20, sí que ha invitado al presidente ruso para consternación de los países europeos, y ese ha sido el momento más destacado y más tenso en lo que llevamos de cumbre: Vladímir Putin por videoconferencia negando ser el invasor en una sala llena de aliados de Ucrania.\n\nEn Bruselas, los ministros de Exteriores han acordado nuevas sanciones a Rusia para mantener la presión mientras no haya un alto el fuego. Ucrania estará en la agenda de la reunión de líderes de esta semana y el presidente del Consejo, Antonio Costa, y Ursula von der Leyen van a recibir el jueves a Zelenski.\n\nSe cumplen hoy dos meses de la huelga de docentes en Madrid sin negociación con el Gobierno de Ayuso.\n\nCreo que la gente sigue movilizada, que se sigue estando en la calle, que sigue habiendo manifestaciones que son masivas. Sí, o sea, sigues teniendo la esperanza de que en algún momento se dignen a aparecer.\n\nLo último: la detención de dos profesores que se acercaron a pedir negociación a la presidenta cuando firmaba ejemplares de su libro. Están en libertad pero acusados de atentado y resistencia a la autoridad.\n\nLos desahucios cayeron un 34 % en el tercer trimestre del año en España. La inmensa mayoría, dos de cada tres, siguen siendo por impago de alquiler. Y a la cabeza: Cataluña, Valencia, Madrid y Andalucía.\n\n¿Qué estamos dispuestos a hacer por dinero o por un coche? En Culleredo, en Galicia, tres personas han estado casi 53 horas de pie con la mano pegada a un vehículo.\n\nPérdida de conocimiento, pero bueno, cuando estaba en el coche estaba estupenda. Noto ahí los músculos un poco tensos, pero bien. ¡Quiero gastar los cuartos que nos den, ¿sabes?!\n\nPodían comer y beber pero no ir al baño. 35 personas comenzaron la prueba cuyo premio era el coche y solo han quedado ellas, tres mujeres que han pactado vender el vehículo y compartir el premio.",
+    "summary": [
+      "El Partido Popular ha invitado formalmente a Vox a integrarse en el equipo encargado del traspaso de poderes con el Gobierno saliente. Este movimiento institucional, escenificado tras el encuentro entre Pedro Sánchez y Núñez Feijóo en la Moncloa, se produce sin que la formación de Abascal confirme todavía su entrada definitiva en el futuro gabinete.",
+      "La geopolítica global evidencia una fractura en el G20 de Miami, donde Donald Trump ha facilitado la intervención por videoconferencia de Vladímir Putin mientras excluía al presidente ucraniano. En contraste, la Unión Europea mantiene su firmeza diplomática renovando las sanciones contra Moscú y reafirmando su apoyo presencial a Zelenski en Bruselas.",
+      "En el plano social, la huelga de docentes en Madrid alcanza los dos meses de duración en un clima de creciente tensión tras la detención de dos profesores. Por otro lado, los indicadores de vivienda muestran un descenso del 34 % en los desahucios a nivel nacional, aunque el impago de los alquileres sigue siendo el principal detonante de los lanzamientos."
+    ],
+    "vocabulary": [
+      {
+        "term": "traspaso de poderes",
+        "translation": "passation de pouvoir",
+        "context": "El PP quiere que Vox participe en el equipo del traspaso de poderes con el Gobierno saliente."
+      },
+      {
+        "term": "consternación",
+        "translation": "consternation / stupeur",
+        "context": "Donald Trump ha invitado al presidente ruso para consternación de los países europeos."
+      },
+      {
+        "term": "alto el fuego",
+        "translation": "cessez-le-feu",
+        "context": "Han acordado nuevas sanciones a Rusia para mantener la presión mientras no haya un alto el fuego."
+      },
+      {
+        "term": "docentes",
+        "translation": "enseignants",
+        "context": "Se cumplen hoy dos meses de la huelga de docentes en Madrid sin negociación."
+      },
+      {
+        "term": "libertad con cargos",
+        "translation": "liberté provisoire sous contrôle judiciaire",
+        "context": "Están en libertad pero acusados de atentado y resistencia a la autoridad."
+      },
+      {
+        "term": "impago de alquiler",
+        "translation": "impayé de loyer",
+        "context": "Dos de cada tres desahucios siguen motivados por impago de alquiler."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17356948",
     "title": "Telediario 1 en 4' - 14/12/26",
     "date": "2026-12-14",
