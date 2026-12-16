@@ -1,5 +1,56 @@
 [
   {
+    "id": "17359551",
+    "title": "Telediario matinal en 4' - 16/12/2026",
+    "date": "2026-12-16",
+    "date_label": "16.12.2026",
+    "duration": "03.27 min",
+    "url": "https://www.rtve.es/play/videos/telediario-matinal/telediario-matinal-4-minutos-16-12-2026/17359551/",
+    "image": "https://img.rtve.es/v/17359551?w=800&amp;preview=01797356886743.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17359551.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17359551",
+    "transcript": "¿Qué tal? Están, muy buenos días. 12 años de cárcel para el exministro del Interior Jorge Fernández Díaz por el caso Kitchen. También para su número dos, Francisco Martínez. Ambos recurrirán una sentencia que les condena por una operación parapolicial para robar a Luis Bárcenas información sensible para el PP.\n\nLas sentencias se acatan. No hay lawfare, no hay persecución judicial.\n\nEra la reacción del actual líder popular, Alberto Núñez Feijóo, a esa sentencia de la Audiencia Nacional. Dice Feijóo que ellos no dudan de la independencia judicial. Desde el PSOE, le exigían que pida perdón.\n\nLa polémica sobre la remigración sigue marcando el debate sobre las negociaciones de un futuro gobierno PP-Vox. En la cena de Navidad del PP madrileño, ante la cúpula popular, Feijóo ha marcado su línea: inmigración legal, ordenada y con integración. También lo ha hecho Ayuso, habla de prioridad humana. Para el PP, en cualquier caso, este punto no va a impedir un acuerdo con los de Abascal.\n\nY ese eventual gobierno podría tener ya su primer choque internacional. La presidenta encargada de Venezuela, Delcy Rodríguez, pide a Feijóo que se centre en representar los intereses de quien le ha elegido y no ponga en riesgo a las empresas españolas en Venezuela. Lo dice, horas antes de firmar un acuerdo con Repsol. El PP le responde exigiéndole elecciones libres.\n\nY en cuanto al tiempo, Lluís, muy buenos días. Hoy estamos pendientes de esas lluvias que nos entran por el oeste.\n\nYa está lloviendo en algunos puntos de la costa atlántica gallega, no solo de las lluvias, estamos pendientes también del viento, rachas que superan los 100 km/h en la cordillera cantábrica, de las nieblas que se irán levantando y de las temperaturas bajas en el entorno del sistema Ibérico. Ahora mismo, temperaturas de 7 a 8 grados bajo cero, precipitaciones que, sobre todo, se intensificarán a partir de mediodía, entrando por Galicia, llegando a Extremadura, el oeste de Castilla y León y Andalucía occidental. Cielos despejados en el este y esta es la evolución de las precipitaciones durante la jornada de hoy, un frente que mañana acabará de cruzar la península.\n\nDe madrugada y tras horas de intensa negociación llegaba el acuerdo europeo sobre las cuotas pesqueras para 2027. Sabor agridulce para España, que respalda lo pactado en el Mediterráneo, pero no en el Atlántico. Luis Planas valorará esta mañana esos acuerdos.\n\nY en deportes, la eliminatoria de dieciseisavos de Copa nos deja nuevas sorpresas, Joaquín.\n\nY tanto, Mireia, porque son otros dos equipos de Primera, el Málaga y el Villarreal, que se unen a la lista de caídos en el torneo del KO.\n\nEl Antequera, de Primera Federación, apea al Villarreal en los penaltis y el Europa se impone al Málaga por 1 a 0 en esta ronda de dieciseisavos.\n\nSiguiendo con la Copa, el Sevilla sufrió para estar en octavos ante el Cartagena y se impuso en los penaltis. Menos apuros tuvieron el Betis, que ganó 0-3 en Zamora, y el Barça, que se llevó la victoria por idéntico resultado en Zaragoza.",
+    "summary": [
+      "La Audiencia Nacional ha condenado a doce años de prisión al exministro del Interior Jorge Fernández Díaz y a su número dos por el caso Kitchen, una trama parapolicial para sustraer información sensible al extesorero Luis Bárcenas. Alberto Núñez Feijóo ha manifestado su respeto por la independencia judicial, mientras que el PSOE exige una petición de perdón formal por parte de la dirección popular.",
+      "El debate sobre la política migratoria y el concepto de remigración marca las negociaciones para un eventual gobierno de coalición entre el PP y Vox. Feijóo aboga por una inmigración legal y ordenada con enfoque en la integración, asegurando que las diferencias programáticas en esta materia no supondrán un obstáculo insalvable para alcanzar un acuerdo con la formación de Santiago Abascal.",
+      "En el ámbito internacional, la vicepresidenta de Venezuela, Delcy Rodríguez, ha advertido al líder del PP sobre la seguridad de las inversiones españolas en el país caribeño antes de la firma de un acuerdo con Repsol. Por otro lado, España ha mostrado un sabor agridulce tras el acuerdo europeo sobre cuotas pesqueras para 2027, respaldando el pacto en el Mediterráneo pero rechazando el del Atlántico."
+    ],
+    "vocabulary": [
+      {
+        "term": "acatar",
+        "translation": "se plier à / respecter (une décision, une loi)",
+        "context": "Las sentencias se acatan. No hay lawfare."
+      },
+      {
+        "term": "cúpula",
+        "translation": "les dirigeants / le sommet (d'une organisation)",
+        "context": "En la cena de Navidad del PP madrileño, ante la cúpula popular."
+      },
+      {
+        "term": "choque",
+        "translation": "affrontement / conflit / heurtoir",
+        "context": "Ese eventual gobierno podría tener ya su primer choque internacional."
+      },
+      {
+        "term": "cuotas pesqueras",
+        "translation": "quotas de pêche",
+        "context": "Llegaba el acuerdo europeo sobre las cuotas pesqueras para 2027."
+      },
+      {
+        "term": "torneo del KO",
+        "translation": "tournoi à élimination directe",
+        "context": "Se unen a la lista de caídos en el torneo del KO."
+      },
+      {
+        "term": "apear",
+        "translation": "évincer / éliminer (dans un contexte sportif)",
+        "context": "El Antequera, de Primera Federación, apea al Villarreal en los penaltis."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17358726",
     "title": "Telediario 1 en 4' - 15/12/26",
     "date": "2026-12-15",
