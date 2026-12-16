@@ -1,5 +1,57 @@
 [
   {
+    "id": "17360588",
+    "title": "Telediario 1 en 4' - 16/12/26",
+    "date": "2026-12-16",
+    "date_label": "16.12.2026",
+    "duration": "04.12 min",
+    "url": "https://www.rtve.es/play/videos/telediario-1/1-4-minutos-16-12-26/17360588/",
+    "image": "https://img.rtve.es/v/17360588?w=800&amp;preview=1797429947180.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17360588.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17360588",
+    "transcript": "Yo respeto las decisiones de los tribunales, me parezcan bien o me parezcan o me parezcan mal.\n\nSon las primeras palabras del expresidente Rajoy tras la condena a 12 años de cárcel a su ministro del Interior por la operación Kitchen. Mantiene que no sabía nada del caso y se remite a lo que declaró como testigo en el juicio, que esa operación era legal.\n\nHola, ¿qué tal? Muy buenas tardes, el PP defiende al expresidente, dice los populares que si Rajoy hubiera sido consciente de la Kitchen, no nos habríamos enterado todos. El PSOE cree que la sentencia es demoledora para el Partido Popular y exige a Feijóo que pida perdón en nombre de su partido.\n\nÉl, que nos ha estado dando permanentemente lecciones a los demás, él que nos está acusando, incluso sin sentencias y sin pruebas a los demás, ahora qué tiene que decir, mandarnos callar? Pues no nos callamos.\n\nBarcelona se ha volcado hoy en la despedida de Pasqual Maragall, miles de personas han hecho hasta dos horas de cola para visitar la capilla ardiente del exalcalde y expresidente para darle el último adiós. La sala estará abierta hasta que todos puedan despedirse.\n\nÉl es muy próximo, muy humilde, muy sencillo. Es una figura clave en los Juegos Olímpicos de Barcelona. Para mí es el presidente del Estatuto. Entendía muy bien lo que ahora falta, es servicio público.\n\nClaro que sí que estamos muy afectados, pero muchísimo. Esta enfermedad en mi familia también como la hay en mucha gente, ha hecho estragos.\n\nLas víctimas de la intoxicación por la carne mechada de Magrudis recibirán entre todos una indemnización de 5 millones de euros. Es el acuerdo al que han llegado las partes 7 años después del mayor brote de listeriosis en Europa. Bruselas acuerda prorrogar hasta el 31 de enero las sanciones a la presidenta de Venezuela y a otros cargos chavistas.\n\nLos 27 tenían previsto levantar esas sanciones por unanimidad hace 2 días, pero el PSOE pidió aplazar la votación después de que el PP le exigiera votar en contra. Y Trump cierra la cumbre del G20 en Miami con una cena privada con el chino Xi Jinping.\n\nLa cumbre ha estado marcada por la intervención de Putin, en la que negó que haya invadido Ucrania. Trump acusa ahora a Zelensky de ser él quien no quiere acabar con la guerra, Cristina Olea.\n\nSí, anoche Trump volvía a desmarcarse de Europa en su rueda de prensa final. Dijo que Putin sí quiere la paz y que y que quien no quiere parar esta guerra es Zelensky. En el documento final Trump no ha querido mencionar a Ucrania y esta cumbre del del G20 acaba sin apenas acuerdos y exponiendo profundas divisiones sobre las guerras, comercio, inteligencia artificial o cambio climático.\n\nYa a seis días del sorteo de la lotería de Navidad, los bombos de la suerte ya están custodiados en el Teatro Real, junto con las bolas, las bolas con los números y los premios. La novedad de este año es que cambian las bolas, tanto la de los números como la de los premios. Mirad, este es el gordo, los 4 millones.\n\nLas características que tienen las bolas, pues que son de madera de boj y que pesan 3 g, hacía 21 años que no se cambiaban. Como saben, este año ha recaído sobre Y he decidido hacer algo.\n\nEl resumen del año será uno de los platos fuertes de nuestra programación para esta Navidad, donde no faltarán los clásicos como Televisión, la gala Inocente, el show de José Mota o el concierto de Año Nuevo y un especial con Raphael.\n\nY seguro que recuerdan dónde estaban el 19 de julio, el día que España ganó el mundial. La fotógrafa Cristina García Rodero estaba en un bar. El centro muy pasado buscando a Nico, Nico de cabeza, el remate.\n\nY allí inmortalizó los nervios, la emoción, los abrazos y los besos de una noche inolvidable. Ahora muestra sus instantáneas en ese mismo bar en el corazón de Malasaña en Madrid. campeón del mundo España, Rodri levanta la copa.",
+    "summary": [
+      "El expresidente Mariano Rajoy ha reaccionado a la condena de doce años de prisión impuesta a su exministro del Interior por la operación Kitchen, manteniendo su desconocimiento sobre la trama. Mientras el Partido Popular defiende la integridad del antiguo líder, el PSOE califica la sentencia de demoledora y exige responsabilidades políticas a la actual dirección de Feijóo.",
+      "Barcelona rinde un multitudinario último adiós a Pasqual Maragall, figura emblemática de los Juegos Olímpicos de 1992 y expresidente de la Generalitat. Miles de ciudadanos han acudido a la capilla ardiente para destacar su legado en el servicio público y su papel fundamental en la modernización de la capital catalana y el desarrollo del Estatuto.",
+      "En el ámbito internacional, la cumbre del G20 en Miami finaliza sin acuerdos significativos y evidenciando una fractura geopolítica profunda, especialmente respecto a la guerra en Ucrania. Por otra parte, tras siete años de litigio, se ha alcanzado un acuerdo de indemnización de cinco millones de euros para las víctimas del brote de listeriosis de la empresa Magrudis.",
+      "Los preparativos para el sorteo de la Lotería de Navidad avanzan con la llegada de los bombos al Teatro Real, que este año presentan la novedad de la renovación total de las bolas de madera de boj. Asimismo, RTVE presenta su programación navideña, destacando el tradicional resumen del año y especiales musicales de figuras icónicas como Raphael."
+    ],
+    "vocabulary": [
+      {
+        "term": "remitirse a",
+        "translation": "se référer à / s'en tenir à",
+        "context": "Mantiene que no sabía nada del caso y se remite a lo que declaró como testigo en el juicio."
+      },
+      {
+        "term": "capilla ardiente",
+        "translation": "chapelle ardente",
+        "context": "Miles de personas han hecho hasta dos horas de cola para visitar la capilla ardiente del exalcalde."
+      },
+      {
+        "term": "hacer estragos",
+        "translation": "faire des ravages / causer de grands dommages",
+        "context": "Esta enfermedad en mi familia también, como la hay en mucha gente, ha hecho estragos."
+      },
+      {
+        "term": "desmarcarse",
+        "translation": "se démarquer / se distancier",
+        "context": "Anoche Trump volvía a desmarcarse de Europa en su rueda de prensa final."
+      },
+      {
+        "term": "custodiado",
+        "translation": "gardé / placé sous surveillance",
+        "context": "Los bombos de la suerte ya están custodiados en el Teatro Real."
+      },
+      {
+        "term": "madera de boj",
+        "translation": "bois de buis",
+        "context": "Las características que tienen las bolas, pues que son de madera de boj."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17359551",
     "title": "Telediario matinal en 4' - 16/12/2026",
     "date": "2026-12-16",
