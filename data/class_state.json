@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1797449754,
+  "last_archived_ts": 1797459958,
   "roster": [
     "Ambre",
     "Cédric",
@@ -203,10 +203,11 @@
       "prefs_ts": 1796882739,
       "updated_at": 1797110488,
       "sent_push_slots": [
-        "2026-12-16:07h55"
+        "2026-12-16:07h55",
+        "2026-12-16:22h30"
       ],
       "last_push_date": "2026-12-16",
-      "last_push_msg_text": "🎯 Objectif du jour : 1 Telediario, 5 mots de vocabulaire, 1 flamme allumée !",
+      "last_push_msg_text": "🎧 {name}, 4 minutes d'espagnol aujourd'hui = des points en plus en khôlle demain. On démarre une série ?",
       "seen_packs": [
         "starter_pack_dec_2026_v1"
       ]
@@ -757,10 +758,11 @@
       "prefs_ts": 1796850240,
       "updated_at": 1797370386,
       "sent_push_slots": [
-        "2026-12-16:07h55"
+        "2026-12-16:07h55",
+        "2026-12-16:22h30"
       ],
       "last_push_date": "2026-12-16",
-      "last_push_msg_text": "⏰ Petit rappel avant les cours : 4 minutes d'audio maintenant = zéro stress ce soir pour ta série de {streak} {jour} !",
+      "last_push_msg_text": "🚨 DERNIER RAPPEL (22h30) ! Dans 1h30 ta série de {streak} {jour} disparaît à jamais, {name} ! 4 minutes chrono !",
       "seen_packs": [
         "starter_pack_dec_2026_v1"
       ]

@@ -1,5 +1,62 @@
 [
   {
+    "id": "17361336",
+    "title": "Telediario 2 en 4' - 16/12/26",
+    "date": "2026-12-16",
+    "date_label": "16.12.2026",
+    "duration": "04.25 min",
+    "url": "https://www.rtve.es/play/videos/telediario-2/2-4-minutos-16-12-26/17361336/",
+    "image": "https://img.rtve.es/v/17361336?w=800&amp;preview=1797451620088.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17361336.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17361336",
+    "transcript": "¿Qué tal? Muy buenas noches. La ultraderecha española pisará mañana por primera vez el Palacio de la Moncloa. Vox ha designado a Montserrat Lluís, secretaria general adjunta del partido, como su representante en la primera reunión presencial para el traspaso de poderes, reunión a la que le invitó Feijóo.\n\nHoy también, la Fiscalía Europea contra el Fraude ha pedido al Europarlamento que levante la inmunidad a Jorge Buxadé, de Vox, para poder investigarlo por presuntas irregularidades en la contratación de dos asistentes en la delegación del partido en Bruselas.\n\nRajoy asegura que desconocía los delitos que cometió su cúpula de Interior para intentar destruir pruebas de corrupción de su partido. Palabras del expresidente tras la condena a cárcel de su ministro y el resto de los mandos.\n\nYo respeto las decisiones de los tribunales, me parezcan bien o me parezcan mal.\n\nY el PSOE critica que Feijóo mandara ayer callar a los socialistas en este tema.\n\nPues no nos callamos. Que venga él y diga qué piensa hacer con esta sentencia encima de la mesa.\n\nUna no deja de preguntarse si las elecciones habrían tenido resultados diferentes si esta sentencia se hubiera conocido semanas antes.\n\nLe pediría que se comprometiera a no indultarlos cuando sean condenados de manera definitiva.\n\nDemuestra una situación de la política española que durante muchos años se ha ido produciendo, una corrupción sistemática.\n\nBarcelona despide a Pasqual Maragall con colas inmensas ante su capilla ardiente.\n\nMuy próximo, muy humilde, muy sencillo, muy cariñoso.\n\nEn la vida pensaba yo que haría una cola para ver a alguien excepto a él.\n\nMucha gente, pero encantada.\n\nA esta hora estaba previsto el cierre de la capilla ardiente, pero el Gobierno catalán ha ampliado el horario porque mucha gente sigue esperando en la calle.\n\nY hasta allí se ha desplazado el presidente del Gobierno en funciones, Pedro Sánchez. Prácticamente retirado de la vida pública desde su dimisión tras las elecciones, ha querido rendir homenaje al president fallecido.\n\nY de Barcelona a Bruselas, Almudena Guerrero, para despedirse allí de los mandatarios con los que ha negociado y compartido tiempos convulsos para Europa.\n\nEs uno de los líderes europeos más veteranos después de más de ocho años y medio en el Gobierno como presidente, como jefe del Ejecutivo. Siguiendo la tradición, esta noche aquí habrá un momento para la despedida. El presidente del Consejo Europeo, Antonio Costa, pronunciará unas palabras, se proyectará un vídeo sobre la trayectoria de Sánchez en estas cumbres y recibirá un pequeño obsequio. Están todos menos Austria, y Zelenski se ha unido a la reunión.\n\nEn Alemania, el primer gobierno de ultraderecha desde la derrota nazi ha dado hoy el primer paso para cerrar la televisión pública regional.\n\nYa hemos argumentado que tenemos un alto grado de...\n\nLa medida ha sido apoyada por el partido de izquierda nacionalista y antiinmigración BSW.\n\nDespués de todos los años que llevo aquí, que es una vida, pues no me había pasado esto nunca.\n\nRegina es lotera en Santillana del Mar y este año está deseando que pasen las Navidades. Una asociación había pagado más de 400 décimos para venderlos en participaciones, pero la administración ha cometido el error de vender la mitad de esos décimos a otros clientes. El caso ya está en manos de la justicia.\n\nY hoy vamos a ver en este Telediario un discurso inédito de Adolfo Suárez, grabado en una de las noches decisivas de la Transición.\n\nLos resultados provisionales del referéndum celebrado en el día de ayer pienso que son un triunfo para toda España.\n\nAcababa de ganar el sí en el referéndum de la reforma política y quiso dirigirse al país para agradecerlo. Televisión Española grabó aquellas palabras que nadie llegó a escuchar en sus casas. Esta noche les contamos por qué.",
+    "summary": [
+      "Vox entrará por primera vez en el Palacio de la Moncloa para participar en el traspaso de poderes tras la invitación de Feijóo. Montserrat Lluís representará al partido en esta reunión presencial, mientras la Fiscalía Europea solicita retirar la inmunidad a Jorge Buxadé por presuntas irregularidades en Bruselas.",
+      "El expresidente Mariano Rajoy se desvincula de las actividades ilícitas de la cúpula de Interior destinadas a ocultar pruebas de corrupción del Partido Popular. Estas declaraciones surgen tras la condena de cárcel impuesta a su exministro, lo que ha provocado duras críticas del PSOE sobre la corrupción sistemática de aquella etapa.",
+      "Barcelona rinde un multitudinario homenaje a Pasqual Maragall en su capilla ardiente, acto al que asistió Pedro Sánchez en una de sus últimas apariciones públicas como presidente en funciones. Sánchez se despide también de los líderes europeos en Bruselas tras más de ocho años al frente del Ejecutivo español.",
+      "En el ámbito internacional, el nuevo gobierno de ultraderecha en Alemania inicia el desmantelamiento de la televisión pública regional con el apoyo de la izquierda nacionalista. Por otro lado, se recupera un discurso inédito de Adolfo Suárez grabado tras el histórico referéndum de la reforma política de 1976."
+    ],
+    "vocabulary": [
+      {
+        "term": "traspaso de poderes",
+        "translation": "passation de pouvoirs",
+        "context": "Vox ha designado a Montserrat Lluís como su representante en la primera reunión presencial para el traspaso de poderes."
+      },
+      {
+        "term": "levantar la inmunidad",
+        "translation": "lever l'immunité",
+        "context": "La Fiscalía Europea contra el Fraude ha pedido al Europarlamento que levante la inmunidad a Jorge Buxadé."
+      },
+      {
+        "term": "cúpula de Interior",
+        "translation": "les hauts responsables du ministère de l'Intérieur",
+        "context": "Rajoy asegura que desconocía los delitos que cometió su cúpula de Interior para intentar destruir pruebas."
+      },
+      {
+        "term": "capilla ardiente",
+        "translation": "chapelle ardente",
+        "context": "Barcelona despide a Pasqual Maragall con colas inmensas ante su capilla ardiente."
+      },
+      {
+        "term": "presidente en funciones",
+        "translation": "président par intérim (ou sortant)",
+        "context": "Hasta allí se ha desplazado el presidente del Gobierno en funciones, Pedro Sánchez."
+      },
+      {
+        "term": "tiempos convulsos",
+        "translation": "temps troublés / périodes de turbulences",
+        "context": "Se despide allí de los mandatarios con los que ha negociado y compartido tiempos convulsos para Europa."
+      },
+      {
+        "term": "décimos",
+        "translation": "dixièmes de tickets de loterie",
+        "context": "Una asociación había pagado más de 400 décimos para venderlos en participaciones."
+      }
+    ],
+    "importance": "important",
+    "importance_label": "Transition politique et affaire Kitchen"
+  },
+  {
     "id": "17360588",
     "title": "Telediario 1 en 4' - 16/12/26",
     "date": "2026-12-16",
