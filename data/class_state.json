@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1797535389,
+  "last_archived_ts": 1797540585,
   "roster": [
     "Ambre",
     "Cédric",
@@ -205,10 +205,11 @@
       "prefs_ts": 1796882739,
       "updated_at": 1797515386,
       "sent_push_slots": [
-        "2026-12-17:19h15"
+        "2026-12-17:19h15",
+        "2026-12-17:22h00"
       ],
       "last_push_date": "2026-12-17",
-      "last_push_msg_text": "❄️ Bonus : tu as déjà {freezes} gel(s) de série en réserve ! Allume ton Jour 1 dès aujourd'hui, {name} !",
+      "last_push_msg_text": "🇪🇸 L'actualité espagnole du jour t'attend ! Lance ton Jour 1 dès maintenant.",
       "seen_packs": [
         "starter_pack_dec_2026_v1"
       ],
@@ -768,10 +769,11 @@
       "prefs_ts": 1796850240,
       "updated_at": 1797515386,
       "sent_push_slots": [
-        "2026-12-17:19h15"
+        "2026-12-17:19h15",
+        "2026-12-17:22h00"
       ],
       "last_push_date": "2026-12-17",
-      "last_push_msg_text": "🧤 Sors les moufles, {name} ! Ton gel ❄️ a bloqué ta série à {streak} {jour} — regarde un Telediario aujourd'hui pour la faire repartir !",
+      "last_push_msg_text": "🔥❄️ Opération dégivrage, {name} ! Transforme ton glaçon ❄️ en vraie flamme 🔥 et passe à {next_streak} jours de série !",
       "seen_packs": [
         "starter_pack_dec_2026_v1"
       ],
