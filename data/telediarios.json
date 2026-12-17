@@ -1,5 +1,57 @@
 [
   {
+    "id": "17361535",
+    "title": "Telediario matinal en 4' - 17/12/2026",
+    "date": "2026-12-17",
+    "date_label": "17.12.2026",
+    "duration": "03.51 min",
+    "url": "https://www.rtve.es/play/videos/telediario-matinal/telediario-matinal-4-minutos-17-12-2026/17361535/",
+    "image": "https://img.rtve.es/v/17361535?w=800&amp;preview=01793797470178.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17361535.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17361535",
+    "transcript": "En solo cinco minutos desde esta estación de Santa Justa, en Sevilla, va a partir el primer tren de alta velocidad hacia Madrid. La línea ha estado cerrada 50 días desde el trágico accidente de Urda. Tras las reparaciones y revisiones, y con solo el 60% de los trenes por el momento, el corredor sur vuelve a estar operativo.\n\n¿Qué tal? Muy buenos días. Hoy, además, pendientes de la primera reunión de trabajo para el traspaso de poderes en el Palacio de la Moncloa. Así lo pactaron Sánchez y Feijóo en su reunión del lunes. Además, será la primera vez que la ultraderecha de Vox pise la sede del Gobierno.\n\nSerá Montserrat Lluís, secretaria general de Vox, quien acuda. Y lo hará invitada por Feijóo en el marco de las negociaciones para formar Gobierno. Unas conversaciones que siguen sin desvelar, pero cuyo punto de fricción sigue siendo la interpretación del término remigración.\n\nYo respeto las decisiones de los tribunales, me parezcan bien o me parezcan mal. Por tanto, pues... El expresidente Rajoy habla de respeto a la sentencia que condena a 12 años a quien fue su ministro del Interior, Jorge Fernández Díaz. El PP cierra filas y da por zanjadas las responsabilidades políticas. El PSOE reclama que Fernández Díaz entre en prisión.\n\nCon aplausos han despedido los líderes europeos a Pedro Sánchez. Era su última cumbre como presidente con los 27. Hemos visto abrazos y se ha proyectado un vídeo resumen de sus ocho años y medio en Bruselas. Además, en esa reunión se ha aprobado definitivamente el nombramiento de Hernández de Cos para dirigir el Banco Central Europeo.\n\nY en cuanto al tiempo, Lluís, hoy nos levantamos con menos frío, aunque eso sí, hay que coger el paraguas en muchos puntos. Sí, lluvias que avanzan hacia el este. Es un frente que está descargando en zonas del centro peninsular, pero que tiene tendencia a desplazarse hacia el este de la península. De momento, donde más ha llovido, en la provincia de Sevilla, prácticamente 40 litros por metro cuadrado. Por lo tanto, un día con precipitaciones, sobre todo en el Mediterráneo, Cataluña, Islas Baleares, y por la tarde vuelven a llegar nuevas precipitaciones por el oeste. Tenemos, por lo tanto, una tregua en la zona centro cuando dejará de llover. Las temperaturas ahora mismo son más altas que en días anteriores, las máximas bajan.\n\nBloqueo histórico en Naciones Unidas. Las grandes potencias vuelven a fracasar en el intento de ponerse de acuerdo en el Consejo de Seguridad para abordar un sucesor a António Guterres. Llevan 11 sondeos informales. Tienen dos semanas hasta el 31 de diciembre.\n\nY en deportes, ya son 10 las primeras que han caído, los primeros que han caído en la Copa, Joaquín. Así es, Mireia, porque anoche el Rayo Majadahonda eliminó a Osasuna. Un gol en propia puerta de los rojillos a la salida de un córner y luego el tanto de Rubén Quintanilla sentenciaron a los navarros. También se jugó este miércoles el Atlético de Madrid, que goleó a L'Arrosa por 0 a 5 en un triunfo con cuatro goles de Arnau.\n\nConsiguen también su billete a octavos de la Copa el Valencia, que se impuso 1 a 2 al Sant Andreu; la Real Sociedad, que ganó por idéntico resultado al Reus; el Alavés, que goleó al Girona por 0 a 3; y el Deportivo, que también sacó un resultado de 1 a 2 en el campo del Mirandés.",
+    "summary": [
+      "Tras cincuenta días de interrupción por el trágico accidente de Urda, se restablece la conexión ferroviaria de alta velocidad entre Sevilla y Madrid. La línea recupera su operatividad de forma gradual, funcionando inicialmente al 60% de su capacidad tras completarse las labores de reparación y revisión de la infraestructura.",
+      "El Palacio de la Moncloa inicia el proceso de traspaso de poderes con una reunión histórica que marca la entrada de Vox en la sede del Ejecutivo. Las negociaciones entre el bloque conservador enfrentan tensiones ideológicas significativas, especialmente en lo relativo a la interpretación del concepto de remigración propuesto por la formación de ultraderecha.",
+      "En el ámbito internacional, Pedro Sánchez se despide de la Unión Europea tras ocho años de mandato, coincidiendo con la ratificación de Hernández de Cos para presidir el Banco Central Europeo. Simultáneamente, las Naciones Unidas atraviesan una crisis institucional ante la incapacidad del Consejo de Seguridad para consensuar un sucesor para António Guterres.",
+      "La actualidad judicial española se centra en la condena a doce años de prisión del exministro Jorge Fernández Díaz por el caso Kitchen. Mientras el Partido Popular opta por cerrar filas y dar por depuradas las responsabilidades políticas, el PSOE exige el ingreso inmediato en prisión del antiguo titular de Interior."
+    ],
+    "vocabulary": [
+      {
+        "term": "Corredor",
+        "translation": "Axe ou couloir de transport (ferroviaire ou routier)",
+        "context": "el corredor sur vuelve a estar operativo"
+      },
+      {
+        "term": "Traspaso de poderes",
+        "translation": "Passation de pouvoirs / transition gouvernementale",
+        "context": "primera reunión de trabajo para el traspaso de poderes en el Palacio de la Moncloa"
+      },
+      {
+        "term": "Punto de fricción",
+        "translation": "Point d'achoppement / sujet de discorde",
+        "context": "cuyo punto de fricción sigue siendo la interpretación del término remigración"
+      },
+      {
+        "term": "Cerrar filas",
+        "translation": "Serrer les rangs",
+        "context": "El PP cierra filas y da por zanjadas las responsabilidades políticas"
+      },
+      {
+        "term": "Dar por zanjado",
+        "translation": "Considérer comme clos / définitivement réglé",
+        "context": "da por zanjadas las responsabilidades políticas"
+      },
+      {
+        "term": "Sondeo",
+        "translation": "Sondage / tour de scrutin (dans un contexte de vote)",
+        "context": "Llevan 11 sondeos informales"
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17361336",
     "title": "Telediario 2 en 4' - 16/12/26",
     "date": "2026-12-16",
