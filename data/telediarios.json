@@ -1,5 +1,57 @@
 [
   {
+    "id": "17365197",
+    "title": "Telediario 2 en 4' - 17/12/26",
+    "date": "2026-12-17",
+    "date_label": "17.12.2026",
+    "duration": "03.19 min",
+    "url": "https://www.rtve.es/play/videos/telediario-2/2-4-minutos-17-12-26/17365197/",
+    "image": "https://img.rtve.es/v/17365197?w=800&amp;preview=1797538408743.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17365197.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17365197",
+    "transcript": "¿Qué tal? Muy buenas noches. Todavía no ha dicho Vox si gobernará con el PP, pero ya ha estado hoy recibiendo información en una reunión de traspaso de poderes para el futuro gobierno.\n\nVan a ver las imágenes distribuidas por Moncloa y el PP de ese encuentro, cordial según todas las partes. Dos representantes del Gobierno en funciones, dos del Partido Popular y, a invitación de los populares, una de Vox.\n\nVox que empezaba el día con la UDEF, la policía económica, llamando a la puerta de su sede. Requerimiento de información para la investigación por presunto fraude que le ha abierto a Jorge Buxadé la Fiscalía Europea. Mario Adel, la policía ha estado ahí casi once horas.\n\nSí, desde las nueve de la mañana hasta las siete y media de la tarde. La UDEF colabora con la Fiscalía Europea, que investiga si Vox habría utilizado a tres trabajadores pagados por la Eurocámara para funciones orgánicas del partido. En Vox lo niegan, dicen que esos contratos son perfectamente legales y muestran máxima colaboración.\n\nMáxima disposición de nuestro partido para que se recabe toda la información que necesiten.\n\nNo sé si la segunda comisión de investigación, después de la de los resultados electorales, es la comisión de investigación sobre la corrupción de Vox.\n\nNo es una conspiración ni es una casualidad. Vox tiene que dar explicaciones a la ciudadanía.\n\nY desde hoy Madrid y Andalucía vuelven a estar conectadas por alta velocidad, cincuenta días después del accidente de Utrera.\n\nEspero que el tren sea un medio seguro.\n\nSe me saltan las lágrimas, sí, sí.\n\nEl servicio ferroviario ha arrancado con algún retraso y el sesenta por ciento de las frecuencias habituales. La recuperación total será gradual hasta febrero.\n\nEl Banco Central Europeo despide el año con una nueva subida del precio del dinero, la tercera en dos mil veintiséis. El organismo que va a dirigir desde febrero el español Hernández de Cos calcula una inflación más alta de lo previsto, sobre todo por el precio de los combustibles.\n\nEl primer ministro británico quiere abolir la Cámara de los Lores, integrada por aristócratas, obispos y arzobispos no elegidos en las urnas. Burnham propone sustituirla por un Senado electo que represente a las regiones y naciones del Reino Unido.\n\nYa ha llegado el día: los Vengadores Unidos de nuevo en la gran pantalla.\n\nAños esperando y la espera yo creo que va a valer la pena.\n\nNervios, ilusión y alguna que otra decepción en el estreno de la quinta edición de la saga, que antes de su estreno ya había vendido más de setecientas mil entradas.\n\n¿Cómo es posible?\n\nEso me han dicho.\n\nSí, ¿no?\n\nHasta hoy solo conocíamos unos segundos de cada canción, pero Retubé acaba de estrenar los dieciocho temas completos que competirán en el próximo Benidorm Fest.",
+    "summary": [
+      "El proceso de traspaso de poderes entre el Partido Popular y Vox se ve condicionado por la intervención de la UDEF en la sede de la formación de derecha. La Fiscalía Europea investiga un presunto uso irregular de fondos de la Eurocámara para financiar estructuras internas del partido.",
+      "En el ámbito económico, el Banco Central Europeo ha decretado la tercera subida de los tipos de interés en 2026 para combatir una inflación persistente. Esta decisión coincide con la próxima llegada del español Hernández de Cos a la presidencia de la institución financiera en febrero.",
+      "La normalidad ferroviaria regresa parcialmente al corredor sur con la reapertura de la línea de alta velocidad entre Madrid y Andalucía tras el accidente de Utrera. El servicio se reanuda con el sesenta por ciento de las frecuencias habituales y una recuperación total prevista para el próximo año.",
+      "En el plano internacional, el primer ministro británico propone una reforma institucional histórica para suprimir la Cámara de los Lores. El plan busca democratizar el sistema mediante la creación de un Senado electo que represente a las distintas naciones y regiones del Reino Unido."
+    ],
+    "vocabulary": [
+      {
+        "term": "traspaso de poderes",
+        "translation": "passation de pouvoir",
+        "context": "Ya ha estado hoy recibiendo información en una reunión de traspaso de poderes para el futuro gobierno."
+      },
+      {
+        "term": "en funciones",
+        "translation": "chargé des affaires courantes / démissionnaire",
+        "context": "Dos representantes del Gobierno en funciones, dos del Partido Popular y una de Vox."
+      },
+      {
+        "term": "recabar",
+        "translation": "recueillir / collecter",
+        "context": "Máxima disposición de nuestro partido para que se recabe toda la información que necesiten."
+      },
+      {
+        "term": "precio del dinero",
+        "translation": "taux d'intérêt",
+        "context": "El Banco Central Europeo despide el año con una nueva subida del precio del dinero."
+      },
+      {
+        "term": "urnas",
+        "translation": "urnes / scrutin",
+        "context": "Burnham propone sustituirla por un Senado electo que represente a las regiones y naciones del Reino Unido."
+      },
+      {
+        "term": "estreno",
+        "translation": "première / sortie (cinéma)",
+        "context": "Nervios, ilusión y alguna que otra decepción en el estreno de la quinta edición de la saga."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17364482",
     "title": "Telediario 1 en 4' - 17/12/26",
     "date": "2026-12-17",
