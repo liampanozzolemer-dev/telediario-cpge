@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1797523189,
+  "last_archived_ts": 1797535389,
   "roster": [
     "Ambre",
     "Cédric",
@@ -205,11 +205,10 @@
       "prefs_ts": 1796882739,
       "updated_at": 1797515386,
       "sent_push_slots": [
-        "2026-12-16:07h55",
-        "2026-12-16:22h30"
+        "2026-12-17:19h15"
       ],
-      "last_push_date": "2026-12-16",
-      "last_push_msg_text": "🎧 {name}, 4 minutes d'espagnol aujourd'hui = des points en plus en khôlle demain. On démarre une série ?",
+      "last_push_date": "2026-12-17",
+      "last_push_msg_text": "❄️ Bonus : tu as déjà {freezes} gel(s) de série en réserve ! Allume ton Jour 1 dès aujourd'hui, {name} !",
       "seen_packs": [
         "starter_pack_dec_2026_v1"
       ],
@@ -769,11 +768,10 @@
       "prefs_ts": 1796850240,
       "updated_at": 1797515386,
       "sent_push_slots": [
-        "2026-12-16:07h55",
-        "2026-12-16:22h30"
+        "2026-12-17:19h15"
       ],
-      "last_push_date": "2026-12-16",
-      "last_push_msg_text": "🚨 DERNIER RAPPEL (22h30) ! Dans 1h30 ta série de {streak} {jour} disparaît à jamais, {name} ! 4 minutes chrono !",
+      "last_push_date": "2026-12-17",
+      "last_push_msg_text": "🧤 Sors les moufles, {name} ! Ton gel ❄️ a bloqué ta série à {streak} {jour} — regarde un Telediario aujourd'hui pour la faire repartir !",
       "seen_packs": [
         "starter_pack_dec_2026_v1"
       ],

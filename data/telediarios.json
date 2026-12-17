@@ -1,5 +1,57 @@
 [
   {
+    "id": "17364482",
+    "title": "Telediario 1 en 4' - 17/12/26",
+    "date": "2026-12-17",
+    "date_label": "17.12.2026",
+    "duration": "04.15 min",
+    "url": "https://www.rtve.es/play/videos/telediario-1/1-4-minutos-17-12-26/17364482/",
+    "image": "https://img.rtve.es/v/17364482?w=800&amp;preview=1797516358542.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17364482.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17364482",
+    "transcript": "Es que hay casco, la verdad. Y La Policía lleva toda la mañana en la sede nacional de Vox Investigan un presunto fraude Hola, buenas tardes. y critican el dispositivo policial desplegado, Les sorprende un dispositivo de Azteca lo dicen, justo el día de la primera reunión en Moncloa, para el traspaso de poderes. Define que los contratos son legales y poner en duda la imparcialidad de la Fiscalía europeo, y asegura que forma parte, de los últimos coletazos del Sanchismo. El PP dice que respeta la investigación abierta contra Vox y recuerdan que el partido de Abascal ya ha dicho que va a colaborar. El PSOE carga contra Feijóo. la persona elegida por Abascal tras la invitación de Feijóo. Eso es. Insiste en que el traspaso sea riguroso y ordenado. Sobre esa presencia de Vox fuentes socialistas, apuntan a que es una anomalía que Vox venga que reunise a la Moncloa, cuando no anunciados si entraran o no en el futuro ejecutivo. con el tradicional video en tono distendido sobre su trayectoria en el Consejo Europeo el mismo que le han hecho con otros líderes que abandonan el cargo. La negociación del presupuesto se aplazó para que sea ya Feijóo el que represente a España. Hoy ha reabierto la alta velocidad entre Madrid y Andalucía casi dos meses después del accidente de Urda en el que murieron 69 pasajeros. Verónica Chumillas Puntuales han salido los criollos, que 50 días después han vuelto a conectar Sevilla con Madrid. Cierto desasosiego en algunos de los pasajeros. Hoy menos pasajeros y más silencio en esos vagones. \"Te acuerdas un poco de la familia que te dice, ¿como vas a coger el primero o segundo tren?. Hay que seguir\". \"Tiro de incertidumbre, pero quiero pensar que voy a ser positiva. Al ser el primer tren me imagino que estará super vigilado\". El BCE sube los tipos de interés hasta el 2,75% a pesar de que inflación se moderó en noviembre. La pregunta ahora es si habrá más subidas en 2027, ya con Hernández de Cos al frente. Bruselas multa a TikTok con 1.910 millones de euros por ignorar este 2026 en su cita más importante del año.",
+    "summary": [
+      "La Fiscalía Europea ha ordenado el registro de la sede nacional de Vox por un presunto fraude, lo que ha generado una fuerte reacción política. Mientras el Partido Popular manifiesta su respeto por la investigación, la formación de Abascal denuncia una persecución política en pleno proceso de traspaso de poderes.",
+      "El Palacio de la Moncloa acoge las primeras reuniones para la transición gubernamental con la presencia de Vox, un hecho que el PSOE califica de anomalía institucional. La negociación de los presupuestos se ha pospuesto para que sea Alberto Núñez Feijóo quien asuma la representación de España ante las instituciones europeas.",
+      "Se restablece el servicio de alta velocidad entre Madrid y Andalucía tras casi dos meses de interrupción por el grave accidente ferroviario de Urda. La reapertura está marcada por el recuerdo de las 69 víctimas y un clima de desasosiego entre los pasajeros que vuelven a utilizar la línea.",
+      "En el plano económico y regulatorio, el Banco Central Europeo incrementa los tipos de interés hasta el 2,75% para consolidar la moderación de la inflación. Simultáneamente, Bruselas impone una multa de 1.910 millones de euros a TikTok por el diseño adictivo de su interfaz y su impacto negativo en los menores."
+    ],
+    "vocabulary": [
+      {
+        "term": "recabar documentación",
+        "translation": "collecter des documents / recueillir des preuves",
+        "context": "La Policía lleva toda la mañana en la sede nacional de Vox recabando documentación por orden de la Fiscalía Europea."
+      },
+      {
+        "term": "coletazos",
+        "translation": "derniers sursauts / derniers souffles",
+        "context": "asegura que forma parte de los últimos coletazos del Sanchismo."
+      },
+      {
+        "term": "traspaso de poderes",
+        "translation": "passation de pouvoir / transfert de compétences",
+        "context": "justo el día de la primera reunión en Moncloa para el traspaso de poderes."
+      },
+      {
+        "term": "desasosiego",
+        "translation": "inquiétude / malaise / désarroi",
+        "context": "Cierto desasosiego en algunos de los pasajeros."
+      },
+      {
+        "term": "tiro de",
+        "translation": "faire preuve de / puiser dans",
+        "context": "Tiro de incertidumbre, pero quiero pensar que voy a ser positiva."
+      },
+      {
+        "term": "moderarse",
+        "translation": "se modérer / ralentir (en parlant de l'inflation)",
+        "context": "el BCE sube los tipos de interés hasta el 2,75% a pesar de que inflación se moderó en noviembre."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17361535",
     "title": "Telediario matinal en 4' - 17/12/2026",
     "date": "2026-12-17",
