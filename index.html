@@ -302,6 +302,19 @@
       background: linear-gradient(135deg, rgba(154, 52, 18, 0.35), rgba(120, 53, 15, 0.35)) !important;
       border-color: rgba(249, 115, 22, 0.45) !important;
     }
+    body[data-theme="dark"] .dm-freeze-banner {
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.38), rgba(30, 58, 138, 0.38)) !important;
+      border-color: rgba(56, 189, 248, 0.5) !important;
+    }
+    body[data-theme="dark"] .dm-freeze-box {
+      background: rgba(12, 74, 110, 0.34) !important;
+      border-color: rgba(56, 189, 248, 0.4) !important;
+    }
+    body[data-theme="dark"] .dm-note-error {
+      background: rgba(127, 29, 29, 0.45) !important;
+      border-color: rgba(248, 113, 113, 0.5) !important;
+      color: #fecaca !important;
+    }
     body[data-theme="dark"] .dm-merge-box {
       background: rgba(6, 78, 59, 0.38) !important;
       border-color: rgba(16, 185, 129, 0.45) !important;
@@ -672,6 +685,53 @@
       </div>
     </section>
 
+    <!-- SECTION 4 : Notas compartidas de la clase (100 % en español) -->
+    <section class="dm-surface bg-white rounded-3xl border-2 border-indigo-200/80 shadow-md shadow-indigo-500/5 overflow-hidden transition">
+      <button type="button" onclick="toggleSection('notes-content', 'notes-chevron')" class="dm-section-head w-full px-5 py-3.5 flex items-center justify-between text-left bg-gradient-to-r from-indigo-50/80 to-sky-50/50 hover:bg-indigo-100/50 transition">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-600/20 text-lg flex-shrink-0">
+            <i class="ph-bold ph-notebook"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h2 class="dm-text-primary text-sm font-extrabold text-slate-900 tracking-tight truncate">Notas compartidas de la clase</h2>
+              <span id="notes-count-badge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 tabular-nums flex-shrink-0">0</span>
+            </div>
+            <p class="dm-text-secondary text-xs text-indigo-700 font-medium truncate">Apuntes, argumentos y dudas sobre esta edición (¡solo en español!)</p>
+          </div>
+        </div>
+        <i id="notes-chevron" class="ph-bold ph-caret-up text-indigo-700 text-lg transition-transform flex-shrink-0"></i>
+      </button>
+
+      <div id="notes-content" class="p-4 space-y-3">
+        <div class="dm-subsurface bg-indigo-50/70 border border-indigo-200/80 rounded-2xl px-3 py-2 flex items-center gap-2 text-[11px] font-bold text-indigo-900">
+          <span class="text-sm flex-shrink-0">🇪🇸</span>
+          <span class="dm-text-primary leading-snug">Espacio común para toda la clase — ¡escribe únicamente en español, prohibido el francés!</span>
+        </div>
+
+        <div class="space-y-2">
+          <textarea
+            id="episode-note-input"
+            rows="2"
+            maxlength="900"
+            oninput="clearEpisodeNoteError()"
+            placeholder="Añade un apunte, dato clave, argumento o comentario sobre esta edición… (¡en español!)"
+            class="dm-input w-full px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 focus:border-indigo-400 bg-slate-50/70 text-xs text-slate-900 leading-relaxed outline-none resize-y transition"
+          ></textarea>
+          <p id="episode-note-lang-error" class="dm-note-error hidden text-[11px] font-bold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2 leading-snug"></p>
+          <div class="flex items-center justify-between gap-2">
+            <span class="dm-text-secondary text-[10px] text-slate-500 font-semibold">Visible para toda la clase • Guardado permanente</span>
+            <button type="button" onclick="submitEpisodeNote()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-extrabold shadow-sm shadow-indigo-600/25 transition flex-shrink-0">
+              <i class="ph-bold ph-paper-plane-tilt text-sm"></i>
+              <span>Publicar nota</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="episode-notes-list" class="space-y-2 pt-1"></div>
+      </div>
+    </section>
+
     </main>
   </div>
 
@@ -749,6 +809,76 @@
 
       <button onclick="closeBigStreakCelebration()" class="mt-5 w-full py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 via-amber-500 to-orange-500 hover:from-orange-400 hover:to-amber-400 active:scale-95 text-slate-950 font-black text-sm tracking-wide shadow-lg shadow-orange-500/40 transition">
         ¡Vamos! Continuer
+      </button>
+    </div>
+  </div>
+
+  <!-- OVERLAY PLEIN ÉCRAN : GEL DE SÉRIE UTILISÉ (MÊME DA DUOLINGO, ÉDITION GIVRE ❄️) -->
+  <div id="freeze-used-overlay" onclick="if(event.target===this) closeFreezeUsedOverlay()" class="modal-backdrop hidden fixed inset-0 z-[80] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-5">
+    <div id="freeze-used-card" class="celebration-card-in relative max-w-sm w-full rounded-[2rem] bg-gradient-to-b from-slate-900 via-sky-950 to-blue-950 border-2 border-sky-400/70 p-6 text-center text-white shadow-2xl shadow-sky-500/30 overflow-hidden">
+      <div class="absolute -top-16 left-1/2 -translate-x-1/2 w-64 h-64 bg-gradient-to-b from-sky-400/40 via-cyan-300/20 to-transparent rounded-full blur-3xl pointer-events-none"></div>
+      <div id="freeze-used-sparks" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+      <div class="relative mx-auto w-28 h-28 flex items-center justify-center mt-1">
+        <div class="flame-halo-ring absolute inset-3 rounded-full border-4 border-sky-400/70"></div>
+        <div class="flame-halo-ring absolute inset-3 rounded-full border-4 border-cyan-300/60" style="animation-delay: 0.65s;"></div>
+        <div class="giant-flame-pop relative z-10 w-24 h-24 rounded-3xl bg-gradient-to-tr from-blue-600 via-sky-500 to-cyan-300 flex items-center justify-center text-6xl shadow-xl shadow-sky-500/50 border-2 border-cyan-100/80">
+          ❄️
+        </div>
+      </div>
+
+      <div class="mt-4 space-y-1">
+        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sky-400/20 border border-sky-300/40 text-cyan-200 text-[10px] font-black uppercase tracking-wider">
+          Bouclier glacé activé
+        </span>
+        <h3 class="text-xl font-black tracking-tight text-white">Gel de série utilisé !</h3>
+        <p id="freeze-used-streak-line" class="text-sm font-extrabold text-cyan-300">Ta série de 0 jour a été sauvée !</p>
+        <p id="freeze-used-detail" class="text-xs text-sky-100/90 leading-relaxed px-1 pt-0.5"></p>
+      </div>
+
+      <div id="freeze-used-week-strip" class="grid grid-cols-7 gap-1.5 mt-4 bg-white/5 border border-sky-300/20 rounded-2xl p-3"></div>
+
+      <button type="button" onclick="closeFreezeUsedOverlay()" class="mt-5 w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-400 via-cyan-300 to-sky-400 hover:from-sky-300 hover:to-cyan-200 active:scale-95 text-slate-950 font-black text-sm tracking-wide shadow-lg shadow-sky-500/40 transition">
+        J'ai compris — Je rallume ma flamme 🔥
+      </button>
+    </div>
+  </div>
+
+  <!-- POPUP EXPLICATION UNIQUE : FONCTIONNEMENT DES GELS DE SÉRIE (1 FOIS PAR COMPTE, DA FLAMMES/GIVRE ❄️) -->
+  <div id="freeze-intro-modal" class="modal-backdrop hidden fixed inset-0 z-[78] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="celebration-card-in relative max-w-sm w-full rounded-[2rem] bg-gradient-to-b from-slate-900 via-slate-900 to-sky-950 border-2 border-sky-400/65 p-5 text-white shadow-2xl shadow-sky-500/30 overflow-hidden space-y-4">
+      <div class="absolute -top-14 left-1/2 -translate-x-1/2 w-60 h-60 bg-gradient-to-b from-sky-400/35 via-cyan-300/15 to-transparent rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative text-center space-y-2 pt-1">
+        <div class="relative mx-auto w-20 h-20 flex items-center justify-center">
+          <div class="flame-halo-ring absolute inset-1.5 rounded-full border-2 border-sky-400/60"></div>
+          <div class="relative z-10 w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-600 via-sky-500 to-cyan-300 flex items-center justify-center text-4xl shadow-lg shadow-sky-500/40 border-2 border-cyan-100/80">
+            ❄️
+          </div>
+        </div>
+        <h3 class="text-lg font-black tracking-tight text-white">Nouveau : les Gels de série !</h3>
+        <p class="text-[11px] text-sky-200/90 leading-snug">
+          Protège ta flamme 🔥 les jours où tu ne peux pas regarder le Telediario.
+        </p>
+      </div>
+
+      <div class="relative space-y-2 text-left text-xs">
+        <div class="bg-white/10 border border-sky-300/25 rounded-2xl p-2.5 flex items-start gap-2.5">
+          <span class="text-lg leading-none mt-0.5">🎁</span>
+          <p class="text-sky-50 leading-snug"><strong>1 gel offert dès aujourd'hui</strong> à toute la classe ! Tu peux aussi <strong>offrir 1 gel gratuit / semaine</strong> à un camarade.</p>
+        </div>
+        <div class="bg-white/10 border border-sky-300/25 rounded-2xl p-2.5 flex items-start gap-2.5">
+          <span class="text-lg leading-none mt-0.5">❄️</span>
+          <p class="text-sky-50 leading-snug"><strong>+1 gel en réserve</strong> pour chaque Telediario regardé <strong>en plus</strong> après avoir augmenté ta flamme du jour <em>(max 3 gels)</em>.</p>
+        </div>
+        <div class="bg-white/10 border border-sky-300/25 rounded-2xl p-2.5 flex items-start gap-2.5">
+          <span class="text-lg leading-none mt-0.5">🛡️</span>
+          <p class="text-sky-50 leading-snug"><strong>Série bloquée, pas augmentée</strong> : si tu manques un jour, le gel s'active tout seul (affiché en <strong>❄️</strong> à la place de la flamme) sans casser ton compteur.</p>
+        </div>
+      </div>
+
+      <button type="button" onclick="dismissFreezeIntroModal()" class="relative w-full py-3 rounded-2xl bg-gradient-to-r from-sky-400 via-cyan-300 to-sky-400 hover:from-sky-300 hover:to-cyan-200 active:scale-95 text-slate-950 font-black text-sm tracking-wide shadow-lg shadow-sky-500/40 transition">
+        J'ai compris
       </button>
     </div>
   </div>
@@ -841,11 +971,11 @@
     </div>
   </div>
 
-  <!-- MODAL SÉRIE QUOTIDIENNE (DUOLINGO 🔥) & RAPPELS -->
+  <!-- MODAL SÉRIE QUOTIDIENNE (DUOLINGO 🔥 & GELS ❄️) & RAPPELS -->
   <div id="streak-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="modal-sheet-card dm-surface bg-white rounded-t-3xl sm:rounded-3xl max-w-md w-full flex flex-col shadow-2xl border-2 border-b-0 sm:border-b-2 border-orange-300 overflow-hidden">
-      <!-- En-tête flamme -->
-      <div class="flex-shrink-0 p-4 bg-gradient-to-br from-orange-500 via-red-500 to-amber-500 text-white relative">
+    <div id="streak-modal-card" class="modal-sheet-card dm-surface bg-white rounded-t-3xl sm:rounded-3xl max-w-md w-full flex flex-col shadow-2xl border-2 border-b-0 sm:border-b-2 border-orange-300 overflow-hidden">
+      <!-- En-tête flamme / givre adaptatif -->
+      <div id="streak-modal-header" class="flex-shrink-0 p-4 bg-gradient-to-br from-orange-500 via-red-500 to-amber-500 text-white relative">
         <button onclick="closeStreakModal()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition">
           <i class="ph-bold ph-x text-base"></i>
         </button>
@@ -881,7 +1011,27 @@
       </div>
 
       <div class="p-4 modal-footer-safe overflow-y-auto flex-1 modal-scroll-area space-y-4 custom-scrollbar">
-        <!-- Calendrier 7 derniers jours (style Duolingo) -->
+        <!-- Réserve de Gels de série (DA Givre ❄️ — max 3) -->
+        <div class="dm-freeze-box bg-sky-50/80 border border-sky-200 rounded-2xl p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="text-base leading-none">❄️</span>
+              <span class="dm-text-primary text-xs font-extrabold text-sky-950 truncate">Réserve de gels de série</span>
+              <span id="streak-freezes-count-pill" class="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-sky-500 text-white tabular-nums">1 / 3</span>
+            </div>
+            <button type="button" onclick="openFreezeIntroModal()" class="text-[10px] font-bold text-sky-600 hover:underline flex-shrink-0">
+              Comment ça marche ?
+            </button>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <div id="streak-freeze-slots" class="flex items-center gap-1.5"></div>
+            <p class="dm-text-secondary text-[10px] text-sky-900/80 text-right leading-tight">
+              +1 gel par Telediario<br>bonus dans la journée
+            </p>
+          </div>
+        </div>
+
+        <!-- Calendrier 7 derniers jours (style Duolingo : 🔥 actif / ❄️ gelé) -->
         <div class="dm-subsurface bg-orange-50/60 border border-orange-200 rounded-2xl p-3 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <span class="dm-text-primary text-xs font-extrabold text-slate-800">Les 7 derniers jours</span>
@@ -893,7 +1043,7 @@
           <div id="streak-week-strip" class="grid grid-cols-7 gap-1.5 pt-1"></div>
         </div>
 
-        <!-- Classement des flammes & relances entre camarades -->
+        <!-- Classement des flammes, relances & don hebdo de gel -->
         <div class="dm-subsurface bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <span class="dm-text-primary text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
@@ -902,8 +1052,9 @@
             </span>
             <span id="streak-class-done-ratio" class="text-[10px] text-slate-500 dm-text-secondary font-semibold">En direct</span>
           </div>
+          <div id="streak-weekly-gift-banner" class="dm-freeze-box text-[10px] font-bold text-sky-900 bg-sky-50 border border-sky-200 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2"></div>
           <p class="dm-text-secondary text-[10px] text-slate-500 leading-snug">
-            Clique sur <strong>🔔 Relancer</strong> pour envoyer un rappel Push à un camarade qui n'a pas encore fait sa série aujourd'hui.
+            Clique sur <strong>🔔 Relancer</strong> (ou <strong>❄️ Dégivrer</strong>) pour envoyer un rappel, ou sur <strong>+❄️</strong> pour offrir 1 gel cette semaine.
           </p>
           <div id="streak-class-leaderboard" class="space-y-1.5"></div>
         </div>
@@ -1266,6 +1417,10 @@
     const CLASS_SYNC_TOPIC = "telediario_cpge_2026_class_tracker_v1";
     const REMINDER_TOPIC_PREFIX = "telediario_cpge_rappel_";
     const STARTER_PACK_ID = "starter_pack_dec_2026_v1";
+    const FREEZE_INTRO_PACK_ID = "freeze_intro_v1";
+    const MAX_STREAK_FREEZES = 3;
+    const FREEZE_SYSTEM_START_DATE = "2026-12-15";
+    const INITIAL_FREEZE_GIFT_TS = 1797330000;
     const ADMIN_SECRET_CODE = "PCSI2";
     const IDB_NAME = "TelediarioPermanentDB";
     const IDB_STORE = "kv";
@@ -1312,7 +1467,18 @@
       "🌟 {streak} {jour} de suite{nameSuffix} ! Les meilleurs en espagnol ne ratent jamais leurs 4 minutes quotidiennes.",
       "😎 Déjà {streak} {jour} d'affilée ! Un dernier petit effort aujourd'hui pour garder la flamme allumée.",
       "⏰ Tic-tac{nameSuffix} ! Ta série de {streak} {jour} attend son Telediario quotidien. ¡No te rindas!",
-      "🔥 Pas question de tout perdre à {streak} {jour}{nameSuffix} ! Reviens 4 minutes sur le Telediario CPGE."
+      "🔥 Pas question de tout perdre à {streak} {jour}{nameSuffix} ! Reviens 4 minutes sur le Telediario CPGE.",
+      "❄️ Astuce : regarde 2 Telediarios aujourd'hui pour sauver tes {streak} {jour} ET gagner un gel de série en réserve !",
+      "🎙️ 4 minutes d'espagnol authentique = des points gagnés à l'oral ! Protège tes {streak} {jour}{nameSuffix}."
+    ];
+
+    const DUOLINGO_FROZEN_MESSAGES = [
+      "🥶 Brrr… Ta série de {streak} {jour} grelotte sous la glace{nameSuffix} ! 4 minutes de Telediario pour la dégivrer 🔥",
+      "❄️ Ton gel de série t'a sauvé la mise, mais la banquise fond à minuit ! Viens réchauffer tes {streak} {jour} aujourd'hui.",
+      "🧊 Alerte grand froid ! Ta flamme de {streak} {jour} est enfermée dans un glaçon — un Telediario en 4' pour briser la glace !",
+      "⛄ Il fait -15°C sur ton profil CPGE{nameSuffix} ! Ne laisse pas Mme Madrid te trouver congelé(e) en khôlle 🔥",
+      "🔥❄️ Opération dégivrage ! Transforme ton glaçon ❄️ en vraie flamme 🔥 et passe à {next} jours de série !",
+      "☕ Un chocolat chaud + 4 minutes de Telediario = ta série gelée de {streak} {jour} repart de plus belle !"
     ];
 
     const DUOLINGO_ZERO_MESSAGES = [
@@ -1323,7 +1489,8 @@
       "🚀 Le meilleur moment pour commencer une série, c'était hier. Le deuxième meilleur, c'est maintenant !",
       "📰 Les titres du jour en Espagne sont en ligne{nameSuffix} ! Viens allumer ta première flamme 🔥",
       "💡 Un seul journal de 4 minutes pour relancer la machine. ¡Vamos a por ello!",
-      "🎯 Objectif du jour : 1 Telediario, 5 mots de vocabulaire, 1 flamme allumée !"
+      "🎯 Objectif du jour : 1 Telediario, 5 mots de vocabulaire, 1 flamme allumée !",
+      "❄️ Bonus : tu as des gels de série disponibles pour te protéger ! Lance ton Jour 1 dès maintenant 🔥"
     ];
 
     // Messages de relance entre camarades de classe (notifications Push sociales)
@@ -1338,7 +1505,20 @@
       "⏰ Rappel VIP de {sender} : il est encore temps de sécuriser tes {streak} {jour} de série avant minuit !",
       "👻 {sender} te prévient : sans ton Telediario du jour, ta flamme de {streak} {jour} gèle et le fantôme de Mme Madrid arrive…",
       "🎧 {sender} pense à ta prochaine khôlle d'espagnol ! 4 petites minutes de Telediario pour prolonger tes {streak} {jour}.",
-      "💪 {sender} compte sur toi{targetSuffix} ! Ne lâche pas tes {streak} {jour} d'efforts maintenant, ¡vamos!"
+      "💪 {sender} compte sur toi{targetSuffix} ! Ne lâche pas tes {streak} {jour} d'efforts maintenant, ¡vamos!",
+      "❄️ Conseil de {sender} : garde tes gels de série pour les vraies urgences et valide tes {streak} {jour} en 4 minutes chrono !"
+    ];
+
+    // Messages spéciaux « grand froid » quand on relance un camarade dont la série est actuellement GELÉE ❄️
+    const CLASSMATE_NUDGE_FROZEN_MESSAGES = [
+      "🥶 {sender} t'envoie un chocolat chaud ! Ta série de {streak} {jour} est sous la glace ❄️ — viens la dégivrer avec 4 minutes de Telediario !",
+      "🧊 Brise la glace ! {sender} a vu que ta série de {streak} {jour} est congelée ❄️… Un Telediario aujourd'hui pour rallumer le feu 🔥 !",
+      "❄️ Alerte banquise de la part de {sender} ! Ta flamme de {streak} {jour} grelotte — ne laisse pas Mme Madrid te retrouver congelé(e) en khôlle !",
+      "⛄ {sender} te rappelle que ton gel de série t'a sauvé la mise, mais la glace fond à minuit ! Réchauffe vite tes {streak} {jour} 🔥",
+      "🌬️ Il fait -15°C sur ta série de {streak} {jour} ! {sender} t'attend pour faire fondre le glaçon en 4 minutes de Telediario.",
+      "🔥❄️ {sender} souffle sur les braises : ta série de {streak} {jour} survit grâce au gel ❄️, viens passer à {next} jours aujourd'hui !",
+      "🛷 {sender} te sort du congélateur{targetSuffix} ! 4 minutes d'espagnol pour transformer ton glaçon ❄️ en flamme 🔥 !",
+      "👻❄️ {sender} et le fantôme de Mme Madrid ont sorti les doudounes ! Viens dégivrer ta série de {streak} {jour} avant minuit !"
     ];
 
     const CLASSMATE_NUDGE_ZERO_MESSAGES = [
@@ -1348,7 +1528,8 @@
       "😱 {sender} t'a à l'œil ! Fais ton Telediario du jour avant que Mme Madrid ne s'en aperçoive…",
       "🎧 Petit rappel de {sender} : le Telediario en 4' est prêt avec son lexique CPGE. Tu viens allumer ta flamme ?",
       "🚀 {sender} te lance un défi{targetSuffix} : un seul Telediario aujourd'hui pour démarrer une nouvelle série 🔥",
-      "🇪🇸 {sender} révise son actu espagnole et t'attend sur le Telediario ! 4 minutes pour prendre de l'avance en khôlle."
+      "🇪🇸 {sender} révise son actu espagnole et t'attend sur le Telediario ! 4 minutes pour prendre de l'avance en khôlle.",
+      "❄️ {sender} te rappelle qu'un gel de série t'attend déjà en réserve — lance ta flamme du Jour 1 aujourd'hui !"
     ];
 
     // =========================================================================
@@ -1605,8 +1786,11 @@
         roster_ts: 0,
         views: {},
         students: {},
+        notes: {},
+        notes_deleted: {},
         applied_op_ids: [],
-        notified_monthly_packs: []
+        notified_monthly_packs: [],
+        migrations_applied: []
       };
     }
 
@@ -1615,9 +1799,11 @@
       if (!name) return null;
       if (!state.students || typeof state.students !== "object") state.students = {};
       let b = state.students[name];
+      let isNew = false;
       if (!b || typeof b !== "object") {
         b = {};
         state.students[name] = b;
+        isNew = true;
       }
       if (!Array.isArray(b.favorites)) b.favorites = [];
       if (!b.favorites_deleted || typeof b.favorites_deleted !== "object") b.favorites_deleted = {};
@@ -1626,6 +1812,19 @@
       if (!b.dossiers_deleted || typeof b.dossiers_deleted !== "object") b.dossiers_deleted = {};
       if (!b.dossier_items_deleted || typeof b.dossier_items_deleted !== "object") b.dossier_items_deleted = {};
       if (!Array.isArray(b.streak_dates)) b.streak_dates = [];
+      if (!Array.isArray(b.frozen_dates)) b.frozen_dates = [];
+      if (isNew) {
+        b.freezes = 1;
+        b.freeze_initialized = true;
+        b.freezes_ts = INITIAL_FREEZE_GIFT_TS;
+      } else {
+        if (typeof b.freeze_initialized !== "boolean") b.freeze_initialized = false;
+        if (typeof b.freezes !== "number" || !isFinite(b.freezes)) b.freezes = b.freeze_initialized ? 0 : 1;
+        if (typeof b.freezes_ts !== "number") b.freezes_ts = 0;
+      }
+      if (!Array.isArray(b.freeze_earned_eps)) b.freeze_earned_eps = [];
+      if (!Array.isArray(b.freeze_gifts_received)) b.freeze_gifts_received = [];
+      if (!b.freeze_gift_weeks || typeof b.freeze_gift_weeks !== "object") b.freeze_gift_weeks = {};
       if (!Array.isArray(b.seen_packs)) b.seen_packs = [];
       if (typeof b.push_reminders !== "boolean") b.push_reminders = false;
       if (typeof b.reminder_hour !== "string") b.reminder_hour = "19:00";
@@ -1903,6 +2102,141 @@
         return changed;
       }
 
+      if (op === "freeze_earn" && student && payload.ep) {
+        const epId = String(payload.ep).trim();
+        if (epId) {
+          const b = ensureStudentBucket(state, student);
+          if (!b.freeze_earned_eps.includes(epId)) {
+            b.freeze_earned_eps.push(epId);
+            let curF = Math.max(0, Number(b.freezes || 0));
+            if (!b.freeze_initialized) curF = Math.max(1, curF);
+            b.freezes = Math.min(MAX_STREAK_FREEZES, curF + 1);
+            b.freeze_initialized = true;
+            b.freezes_ts = Math.max(Number(b.freezes_ts || 0), ts);
+            b.updated_at = Math.max(b.updated_at, ts);
+            changed = true;
+          }
+        }
+        recordAppliedOpId(state, opId);
+        return changed;
+      }
+
+      if (op === "freeze_consume" && student && payload.date) {
+        const fDate = String(payload.date).trim();
+        if (isValidIsoDate(fDate)) {
+          const b = ensureStudentBucket(state, student);
+          const activeSet = new Set(b.streak_dates || []);
+          if (!b.frozen_dates.includes(fDate) && !activeSet.has(fDate)) {
+            b.frozen_dates.push(fDate);
+            b.frozen_dates.sort();
+            let curF = Math.max(0, Number(b.freezes || 0));
+            if (!b.freeze_initialized) curF = Math.max(1, curF);
+            b.freezes = Math.max(0, curF - 1);
+            b.freeze_initialized = true;
+            b.freezes_ts = Math.max(Number(b.freezes_ts || 0), ts);
+            b.updated_at = Math.max(b.updated_at, ts);
+            changed = true;
+          }
+        }
+        recordAppliedOpId(state, opId);
+        return changed;
+      }
+
+      if (op === "freeze_gift" && student && payload.to && payload.week) {
+        const recipient = String(payload.to).trim();
+        const weekKey = String(payload.week).trim();
+        if (recipient && weekKey && recipient !== student) {
+          const senderB = ensureStudentBucket(state, student);
+          if (!senderB.freeze_gift_weeks[weekKey]) {
+            senderB.freeze_gift_weeks[weekKey] = recipient;
+            senderB.updated_at = Math.max(senderB.updated_at, ts);
+            changed = true;
+          }
+          const recipB = ensureStudentBucket(state, recipient);
+          const giftId = `${weekKey}::${student}`;
+          if (!recipB.freeze_gifts_received.includes(giftId)) {
+            recipB.freeze_gifts_received.push(giftId);
+            let curF = Math.max(0, Number(recipB.freezes || 0));
+            if (!recipB.freeze_initialized) curF = Math.max(1, curF);
+            recipB.freezes = Math.min(MAX_STREAK_FREEZES, curF + 1);
+            recipB.freeze_initialized = true;
+            recipB.freezes_ts = Math.max(Number(recipB.freezes_ts || 0), ts);
+            recipB.updated_at = Math.max(recipB.updated_at, ts);
+            changed = true;
+          }
+        }
+        recordAppliedOpId(state, opId);
+        return changed;
+      }
+
+      if (op === "note_add" && payload.ep && payload.note && payload.note.id && payload.note.text) {
+        const epId = String(payload.ep).trim();
+        const noteId = String(payload.note.id).trim();
+        const text = String(payload.note.text).trim();
+        const author = String(payload.note.author || student || "").trim();
+        if (epId && noteId && text && author) {
+          if (!state.notes || typeof state.notes !== "object") state.notes = {};
+          if (!state.notes_deleted || typeof state.notes_deleted !== "object") state.notes_deleted = {};
+          if (ts >= Number(state.notes_deleted[noteId] || 0)) {
+            if (!Array.isArray(state.notes[epId])) state.notes[epId] = [];
+            const arr = state.notes[epId];
+            const idx = arr.findIndex((x) => String(x.id || "") === noteId);
+            const entry = { id: noteId, author, text, date: String(payload.note.date || "").trim(), ts };
+            if (idx === -1) {
+              arr.unshift(entry);
+              changed = true;
+            } else if (ts > Number(arr[idx].ts || 0)) {
+              arr[idx] = entry;
+              changed = true;
+            }
+          }
+        }
+        recordAppliedOpId(state, opId);
+        return changed;
+      }
+
+      if (op === "note_edit" && payload.ep && payload.id && payload.text) {
+        const epId = String(payload.ep).trim();
+        const noteId = String(payload.id).trim();
+        const newText = String(payload.text).trim();
+        if (epId && noteId && newText) {
+          if (!state.notes_deleted || typeof state.notes_deleted !== "object") state.notes_deleted = {};
+          if (ts >= Number(state.notes_deleted[noteId] || 0) && state.notes && Array.isArray(state.notes[epId])) {
+            const targetNote = state.notes[epId].find((x) => String(x.id || "") === noteId);
+            if (targetNote && ts >= Number(targetNote.ts || 0)) {
+              targetNote.text = newText;
+              targetNote.ts = ts;
+              changed = true;
+            }
+          }
+        }
+        recordAppliedOpId(state, opId);
+        return changed;
+      }
+
+      if (op === "note_del" && payload.id) {
+        const epId = String(payload.ep || "").trim();
+        const noteId = String(payload.id).trim();
+        if (noteId) {
+          if (!state.notes || typeof state.notes !== "object") state.notes = {};
+          if (!state.notes_deleted || typeof state.notes_deleted !== "object") state.notes_deleted = {};
+          const prevDel = Number(state.notes_deleted[noteId] || 0);
+          if (ts >= prevDel) {
+            state.notes_deleted[noteId] = ts;
+            const targetEps = (epId && Array.isArray(state.notes[epId])) ? [epId] : Object.keys(state.notes);
+            targetEps.forEach((eid) => {
+              const arr = state.notes[eid];
+              if (!Array.isArray(arr)) return;
+              const before = arr.length;
+              state.notes[eid] = arr.filter((x) => !(String(x.id || "") === noteId && Number(x.ts || 0) <= ts));
+              if (state.notes[eid].length !== before || ts > prevDel) changed = true;
+            });
+          }
+        }
+        recordAppliedOpId(state, opId);
+        return changed;
+      }
+
       if (op === "prefs" && student) {
         const b = ensureStudentBucket(state, student);
         if (ts >= Number(b.prefs_ts || 0)) {
@@ -2138,6 +2472,55 @@
             b.streak_dates.sort();
           }
 
+          // Fusion jours gelés & événements de gel de série (idempotents)
+          if (Array.isArray(incB.frozen_dates)) {
+            incB.frozen_dates.forEach((d) => {
+              if (isValidIsoDate(d) && !b.frozen_dates.includes(d)) {
+                b.frozen_dates.push(d);
+                changed = true;
+              }
+            });
+            b.frozen_dates.sort();
+          }
+          if (Array.isArray(incB.freeze_earned_eps)) {
+            incB.freeze_earned_eps.forEach((epId) => {
+              const sId = String(epId || "").trim();
+              if (sId && !b.freeze_earned_eps.includes(sId)) {
+                b.freeze_earned_eps.push(sId);
+                changed = true;
+              }
+            });
+          }
+          if (Array.isArray(incB.freeze_gifts_received)) {
+            incB.freeze_gifts_received.forEach((gid) => {
+              const sId = String(gid || "").trim();
+              if (sId && !b.freeze_gifts_received.includes(sId)) {
+                b.freeze_gifts_received.push(sId);
+                changed = true;
+              }
+            });
+          }
+          if (incB.freeze_gift_weeks && typeof incB.freeze_gift_weeks === "object") {
+            Object.entries(incB.freeze_gift_weeks).forEach(([wk, recip]) => {
+              if (wk && recip && !b.freeze_gift_weeks[wk]) {
+                b.freeze_gift_weeks[wk] = String(recip);
+                changed = true;
+              }
+            });
+          }
+          const incFreezeTs = Number(incB.freezes_ts || 0);
+          if (
+            (incB.freeze_initialized && !b.freeze_initialized) ||
+            (incFreezeTs > Number(b.freezes_ts || 0))
+          ) {
+            if (typeof incB.freezes === "number" && isFinite(incB.freezes)) {
+              b.freezes = Math.max(0, Math.min(MAX_STREAK_FREEZES, Math.floor(incB.freezes)));
+            }
+            if (incB.freeze_initialized) b.freeze_initialized = true;
+            b.freezes_ts = Math.max(Number(b.freezes_ts || 0), incFreezeTs);
+            changed = true;
+          }
+
           // Fusion packs déjà proposés (union monotone : proposé 1 seule fois sur tous les appareils !)
           if (Array.isArray(incB.seen_packs)) {
             incB.seen_packs.forEach((pid) => {
@@ -2156,6 +2539,54 @@
             changed = true;
           }
           b.updated_at = Math.max(Number(b.updated_at || 0), Number(incB.updated_at || 0));
+        });
+      }
+
+      // Fusion des notes partagées par édition (CRDT + tombstones)
+      if (!target.notes || typeof target.notes !== "object") target.notes = {};
+      if (!target.notes_deleted || typeof target.notes_deleted !== "object") target.notes_deleted = {};
+      if (incoming.notes_deleted && typeof incoming.notes_deleted === "object") {
+        Object.entries(incoming.notes_deleted).forEach(([nid, delTs]) => {
+          if (Number(delTs || 0) > Number(target.notes_deleted[nid] || 0)) {
+            target.notes_deleted[nid] = Number(delTs);
+            changed = true;
+          }
+        });
+      }
+      if (incoming.notes && typeof incoming.notes === "object") {
+        Object.entries(incoming.notes).forEach(([epId, arr]) => {
+          if (!Array.isArray(arr)) return;
+          if (!Array.isArray(target.notes[epId])) target.notes[epId] = [];
+          arr.forEach((n) => {
+            if (!n || !n.id || !n.text) return;
+            const nid = String(n.id).trim();
+            const nTs = Number(n.ts || 0);
+            if (nTs < Number(target.notes_deleted[nid] || 0)) return;
+            const idx = target.notes[epId].findIndex((x) => String(x.id || "") === nid);
+            if (idx === -1) {
+              target.notes[epId].push(Object.assign({}, n, { id: nid, ts: nTs }));
+              changed = true;
+            } else if (nTs > Number(target.notes[epId][idx].ts || 0)) {
+              target.notes[epId][idx] = Object.assign({}, n, { id: nid, ts: nTs });
+              changed = true;
+            }
+          });
+        });
+      }
+      Object.keys(target.notes).forEach((epId) => {
+        if (!Array.isArray(target.notes[epId])) return;
+        target.notes[epId] = target.notes[epId].filter((n) => {
+          const nid = String(n.id || "").trim();
+          return Number(n.ts || 0) >= Number(target.notes_deleted[nid] || 0);
+        });
+        target.notes[epId].sort((a, c) => Number(c.ts || 0) - Number(a.ts || 0));
+      });
+
+      if (Array.isArray(incoming.migrations_applied)) {
+        if (!Array.isArray(target.migrations_applied)) target.migrations_applied = [];
+        incoming.migrations_applied.forEach((mid) => {
+          const sMid = String(mid || "").trim();
+          if (sMid && !target.migrations_applied.includes(sMid)) target.migrations_applied.push(sMid);
         });
       }
 
@@ -2203,6 +2634,146 @@
     // =========================================================================
     // RÉCUPÉRATION AUTOMATIQUE DES ANCIENNES DONNÉES LOCALES + FILE DE SYNCHRO
     // =========================================================================
+    function getCurrentIsoWeekKey(dateObj = new Date()) {
+      const dt = new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()));
+      const dayNum = dt.getUTCDay() || 7;
+      dt.setUTCDate(dt.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(dt.getUTCFullYear(), 0, 1));
+      const weekNo = Math.ceil((((dt - yearStart) / 86400000) + 1) / 7);
+      return `${dt.getUTCFullYear()}-W${String(weekNo).padStart(2, "0")}`;
+    }
+
+    function applyOneTimeMigrations(state) {
+      if (!state || typeof state !== "object") return false;
+      let changed = false;
+      if (!Array.isArray(state.migrations_applied)) state.migrations_applied = [];
+      const allNames = Array.from(new Set(
+        (state.roster || []).concat(Object.keys(state.students || {}))
+      ));
+
+      // 1. Cadeau de lancement : 1 gel de série offert à toute la classe
+      allNames.forEach((sName) => {
+        const b = ensureStudentBucket(state, sName);
+        if (b && !b.freeze_initialized) {
+          b.freezes = Math.min(MAX_STREAK_FREEZES, Math.max(1, Number(b.freezes || 0)));
+          b.freeze_initialized = true;
+          b.freezes_ts = Math.max(Number(b.freezes_ts || 0), INITIAL_FREEZE_GIFT_TS);
+          changed = true;
+        }
+      });
+      if (!state.migrations_applied.includes("initial_freeze_gift_v1")) {
+        state.migrations_applied.push("initial_freeze_gift_v1");
+        changed = true;
+      }
+
+      // 2. Restauration de la série de 5 jours d'Ambre (10..14 décembre 2026)
+      if (!state.migrations_applied.includes("ambre_5d_restore_2026_12_15")) {
+        const ambreB = ensureStudentBucket(state, "Ambre");
+        if (ambreB) {
+          ["2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14"].forEach((d) => {
+            if (!ambreB.streak_dates.includes(d)) {
+              ambreB.streak_dates.push(d);
+            }
+          });
+          ambreB.streak_dates.sort();
+          ambreB.updated_at = Math.max(Number(ambreB.updated_at || 0), INITIAL_FREEZE_GIFT_TS);
+        }
+        state.migrations_applied.push("ambre_5d_restore_2026_12_15");
+        changed = true;
+      }
+      return changed;
+    }
+
+    function getStudentFreezesCount(studentName) {
+      if (!studentName) return 0;
+      const b = classState.students && classState.students[studentName];
+      if (!b) return 1;
+      if (!b.freeze_initialized) return Math.min(MAX_STREAK_FREEZES, Math.max(1, Number(b.freezes || 0)));
+      return Math.max(0, Math.min(MAX_STREAK_FREEZES, Math.floor(Number(b.freezes || 0))));
+    }
+
+    function getStudentFrozenDates(studentName) {
+      if (!studentName) return [];
+      const b = classState.students && classState.students[studentName];
+      const activeSet = new Set(getStudentStreakDates(studentName));
+      return Array.from(new Set(
+        ((b && Array.isArray(b.frozen_dates)) ? b.frozen_dates : [])
+          .filter((d) => isValidIsoDate(d) && !activeSet.has(d))
+      )).sort();
+    }
+
+    function getStudentWeeklyGiftRecipient(studentName, weekKey = getCurrentIsoWeekKey()) {
+      if (!studentName) return "";
+      const b = classState.students && classState.students[studentName];
+      return (b && b.freeze_gift_weeks && b.freeze_gift_weeks[weekKey]) ? String(b.freeze_gift_weeks[weekKey]) : "";
+    }
+
+    function resolveAutoFreezesForStudent(studentName, pushToCloud = false) {
+      if (!studentName) return [];
+      const b = ensureStudentBucket(classState, studentName);
+      if (!b) return [];
+      const freezes = getStudentFreezesCount(studentName);
+      if (freezes <= 0) return [];
+
+      const now = new Date();
+      const todayDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const yestDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+      const todayStr = localIsoDate(todayDate);
+      const yestStr = localIsoDate(yestDate);
+
+      const activeSet = new Set(getStudentStreakDates(studentName));
+      const frozenSet = new Set(getStudentFrozenDates(studentName));
+      const protectedSet = new Set([...activeSet, ...frozenSet]);
+
+      if (activeSet.size === 0 || protectedSet.has(todayStr) || protectedSet.has(yestStr)) {
+        return [];
+      }
+
+      const pastProtected = Array.from(protectedSet).filter((d) => d < yestStr).sort();
+      if (pastProtected.length === 0) return [];
+      const lastProtStr = pastProtected[pastProtected.length - 1];
+
+      // Vérifier qu'une vraie série active était en cours
+      const [ly, lm, ld] = lastProtStr.split("-").map(Number);
+      let cursor = new Date(ly, lm - 1, ld);
+      let activeChain = 0;
+      while (protectedSet.has(localIsoDate(cursor))) {
+        if (activeSet.has(localIsoDate(cursor))) activeChain++;
+        cursor = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() - 1);
+      }
+      if (activeChain <= 0) return [];
+
+      // Lister tous les jours manqués entre lastProt + 1 et yesterday inclus
+      const gapDays = [];
+      let dCur = new Date(ly, lm - 1, ld + 1);
+      while (dCur <= yestDate) {
+        gapDays.push(localIsoDate(dCur));
+        dCur = new Date(dCur.getFullYear(), dCur.getMonth(), dCur.getDate() + 1);
+      }
+
+      if (gapDays.length === 0 || gapDays.some((d) => d < FREEZE_SYSTEM_START_DATE)) {
+        return [];
+      }
+
+      const toFreeze = gapDays.slice(0, freezes);
+      const consumed = [];
+      toFreeze.forEach((dFreeze) => {
+        if (pushToCloud && studentName === currentStudent) {
+          enqueueAndPushOp({ op: "freeze_consume", s: studentName, date: dFreeze }, true);
+          consumed.push(dFreeze);
+        } else {
+          if (applyOpToState(classState, { op: "freeze_consume", s: studentName, date: dFreeze, ts: nowUnixSec() }, studentName, nowUnixSec())) {
+            consumed.push(dFreeze);
+          }
+        }
+      });
+      if (consumed.length > 0 && pushToCloud && studentName === currentStudent) {
+        savePendingOpsLocal();
+        flushPendingOps();
+      }
+      return consumed;
+    }
+
     function extractLegacyLocalStorageIntoState() {
       const legacyClass = safeJsonParse(localStorage.getItem("telediario_class_state") || "null", null);
       const legacyFavs = safeJsonParse(localStorage.getItem("telediario_favs") || "[]", []);
@@ -2286,6 +2857,7 @@
       }
 
       classState.roster.sort((a, b) => a.localeCompare(b, "fr"));
+      applyOneTimeMigrations(classState);
     }
 
     // Détecte toutes les données locales pas encore présentes dans data/class_state.json et les pousse vers l'archive infinie !
@@ -2393,6 +2965,52 @@
         }
       });
 
+      // 6. Gels de série gagnés / consommés / offerts non encore archivés
+      const remoteEarned = new Set(remoteB.freeze_earned_eps || []);
+      (localB.freeze_earned_eps || []).forEach((epId) => {
+        const cleanEp = String(epId || "").trim();
+        if (cleanEp && !remoteEarned.has(cleanEp)) {
+          opsToQueue.push({ op: "freeze_earn", opId: generateOpId(), s: currentStudent, ep: cleanEp, ts: now });
+        }
+      });
+      const remoteFrozen = new Set(remoteB.frozen_dates || []);
+      (localB.frozen_dates || []).forEach((fd) => {
+        if (isValidIsoDate(fd) && !remoteFrozen.has(fd)) {
+          opsToQueue.push({ op: "freeze_consume", opId: generateOpId(), s: currentStudent, date: fd, ts: now });
+        }
+      });
+      const remoteGiftWeeks = remoteB.freeze_gift_weeks || {};
+      Object.entries(localB.freeze_gift_weeks || {}).forEach(([wk, recip]) => {
+        if (wk && recip && !remoteGiftWeeks[wk]) {
+          opsToQueue.push({ op: "freeze_gift", opId: generateOpId(), s: currentStudent, to: recip, week: wk, ts: now });
+        }
+      });
+
+      // 7. Notes partagées en espagnol rédigées par cet élève non encore archivées
+      const remoteNotes = remote.notes || {};
+      const remoteNotesDel = remote.notes_deleted || {};
+      Object.entries(classState.notes || {}).forEach(([epId, arr]) => {
+        if (!Array.isArray(arr)) return;
+        const remoteById = new Map((remoteNotes[epId] || []).map((rn) => [String(rn.id || ""), rn]));
+        arr.forEach((n) => {
+          if (!n || !n.id || !n.text || n.author !== currentStudent) return;
+          const nid = String(n.id).trim();
+          const nTs = Number(n.ts || now);
+          if (nTs < Number(remoteNotesDel[nid] || 0)) return;
+          const rem = remoteById.get(nid);
+          if (!rem || nTs > Number(rem.ts || 0)) {
+            opsToQueue.push({
+              op: "note_add",
+              opId: generateOpId(),
+              s: currentStudent,
+              ep: epId,
+              note: { id: nid, author: n.author, text: n.text, date: n.date || "" },
+              ts: nTs > 1 ? nTs : now
+            });
+          }
+        });
+      });
+
       if (opsToQueue.length > 0) {
         // Déduplication par signature complète par rapport aux ops déjà en attente
         const makeOpSig = (pl) => JSON.stringify([
@@ -2405,7 +3023,11 @@
           pl.new_name || "",
           pl.text || (pl.item && pl.item.text) || "",
           Array.isArray(pl.dates) ? pl.dates.join(",") : "",
-          pl.pack_id || ""
+          pl.pack_id || "",
+          pl.date || "",
+          pl.to || "",
+          pl.week || "",
+          pl.id || (pl.note && pl.note.id) || ""
         ]);
         const existingSigs = new Set(pendingOps.map((p) => makeOpSig(p.payload)));
         let added = 0;
@@ -2561,6 +3183,8 @@
         pruneConfirmedPendingOps(archiveData);
       }
 
+      if (applyOneTimeMigrations(classState)) changed = true;
+
       if (ntfyRaw) {
         const lines = ntfyRaw.trim().split("\n").filter(Boolean);
         lines.forEach((line) => {
@@ -2582,11 +3206,23 @@
         }
       });
 
-      // Garantir présence de toute la classe de base
+      // Garantir présence de toute la classe de base + migrations gels/Ambre
       DEFAULT_CLASS_ROSTER.forEach((n) => {
         if (!classState.roster.includes(n)) classState.roster.push(n);
       });
       classState.roster.sort((a, b) => a.localeCompare(b, "fr"));
+      if (applyOneTimeMigrations(classState)) changed = true;
+
+      // Résoudre les gels automatiques éventuels sur les jours passés manqués (>= 2026-12-15)
+      if (currentStudent) {
+        const autoConsumed = resolveAutoFreezesForStudent(currentStudent, true);
+        if (autoConsumed.length > 0) changed = true;
+      }
+      classState.roster.forEach((name) => {
+        if (name !== currentStudent) {
+          if (resolveAutoFreezesForStudent(name, false).length > 0) changed = true;
+        }
+      });
 
       syncActiveStudentBindings();
       queueUnarchivedLocalDataForCloud();
@@ -2603,13 +3239,22 @@
         cloudSyncVerified = true;
       }
 
-      // Si un autre appareil de cet élève vient de traiter le pack actif, fermer la fenêtre si elle était ouverte
+      // Si un autre appareil de cet élève vient de traiter le pack actif ou un popup gel, fermer la fenêtre si elle était ouverte
       const spModal = document.getElementById("starter-pack-modal");
       const activePackId = activeRecommendationPack ? activeRecommendationPack.id : (getActivePackToOffer() ? getActivePackToOffer().id : STARTER_PACK_ID);
       if (currentStudent && activePackId && hasStudentSeenPack(currentStudent, activePackId) && spModal && !spModal.classList.contains("hidden")) {
         spModal.classList.add("hidden");
-      } else if (cloudSyncVerified && monthlyPackFetchDone && currentStudent) {
-        setTimeout(() => maybeShowStarterPackForCurrentStudent(), 450);
+      }
+      const freezeIntroModal = document.getElementById("freeze-intro-modal");
+      if (currentStudent && hasStudentSeenPack(currentStudent, FREEZE_INTRO_PACK_ID) && freezeIntroModal && !freezeIntroModal.classList.contains("hidden")) {
+        freezeIntroModal.classList.add("hidden");
+      }
+      const freezeUsedOverlay = document.getElementById("freeze-used-overlay");
+      if (currentStudent && currentFreezeUsedAckDate && hasStudentSeenPack(currentStudent, `freeze_used_${currentFreezeUsedAckDate}`) && freezeUsedOverlay && !freezeUsedOverlay.classList.contains("hidden")) {
+        freezeUsedOverlay.classList.add("hidden");
+      }
+      if (cloudSyncVerified && monthlyPackFetchDone && currentStudent) {
+        setTimeout(() => runPostSyncPopupsForCurrentStudent(), 450);
       }
     }
 
@@ -2843,7 +3488,7 @@
           refreshAllStudentDependentUI();
         }
         cloudSyncVerified = true;
-        setTimeout(() => maybeShowStarterPackForCurrentStudent(), 450);
+        setTimeout(() => runPostSyncPopupsForCurrentStudent(), 450);
         if (Array.isArray(window.TELEDIARIO_DATA) && window.TELEDIARIO_DATA.length > 0) {
           ingestLegacyFullArray(window.TELEDIARIO_DATA);
           renderEpisodePills();
@@ -2869,6 +3514,9 @@
       renderStudentModalList();
       if (currentEpisodeId && fullEpisodesById[currentEpisodeId]) {
         renderVocabulary(fullEpisodesById[currentEpisodeId].vocabulary);
+      }
+      if (currentEpisodeId) {
+        renderEpisodeNotes(currentEpisodeId);
       }
       const favModal = document.getElementById("fav-modal");
       if (favModal && !favModal.classList.contains("hidden")) {
@@ -3075,6 +3723,7 @@
       // Réinitialisation propre du lecteur sans précharger le flux HLS tant que l'élève ne clique pas Play
       resetPlayerForEpisode(`https://ztnr.rtve.es/ztnr/${currentEpisodeId}.m3u8`);
       renderClassChecklist();
+      renderEpisodeNotes(currentEpisodeId);
 
       let fullEp = fullEpisodesById[currentEpisodeId];
       if (!fullEp) {
@@ -3609,6 +4258,8 @@
       "rename-dossier-modal",
       "edit-dossier-item-modal",
       "starter-pack-modal",
+      "freeze-intro-modal",
+      "freeze-used-overlay",
       "streak-celebration-overlay"
     ];
     let isBodyScrollLocked = false;
@@ -3678,9 +4329,22 @@
       if (!studentName || !epId) return;
       const key = String(epId);
       const today = localIsoDate();
-      const beforeStats = computeStreakStats(getStudentStreakDates(studentName));
+      const beforeStats = computeStreakStats(
+        getStudentStreakDates(studentName),
+        getStudentFrozenDates(studentName)
+      );
       const hadDoneTodayBefore = beforeStats.doneToday;
       const prevStreak = beforeStats.currentStreak;
+      const beforeBucket = ensureStudentBucket(classState, studentName);
+      const alreadyEarnedForEp = Boolean(beforeBucket && (beforeBucket.freeze_earned_eps || []).includes(key));
+      const prevViewEntry = classState.views && classState.views[key] ? normalizeViewEntry(classState.views[key][studentName]) : { seen: false, date: "" };
+      const wasAlreadySeenBefore = prevViewEntry.seen;
+      const wasFlameEpisodeToday = (localStorage.getItem(`telediario_flame_ep_${today}`) === key) || (prevViewEntry.date === today);
+      const freezesBefore = getStudentFreezesCount(studentName);
+
+      if (seenValue && !hadDoneTodayBefore && studentName === currentStudent) {
+        try { localStorage.setItem(`telediario_flame_ep_${today}`, key); } catch (e) {}
+      }
 
       enqueueAndPushOp({
         op: "view",
@@ -3690,6 +4354,31 @@
         d: seenValue ? today : ""
       });
 
+      // Bonus Gel de série ❄️ : chaque Telediario vu EN PLUS après avoir augmenté la flamme du jour ajoute +1 gel (max 3)
+      if (seenValue && hadDoneTodayBefore && !wasAlreadySeenBefore && !wasFlameEpisodeToday && studentName === currentStudent && !alreadyEarnedForEp) {
+        if (freezesBefore < MAX_STREAK_FREEZES) {
+          enqueueAndPushOp({
+            op: "freeze_earn",
+            s: studentName,
+            ep: key
+          });
+          const newCount = getStudentFreezesCount(studentName);
+          showToast(
+            "❄️",
+            "+1 gel de série gagné !",
+            `Telediario bonus du jour : tu as maintenant ${newCount}/${MAX_STREAK_FREEZES} gel${newCount > 1 ? "s" : ""} en réserve !`,
+            5000
+          );
+        } else {
+          showToast(
+            "❄️",
+            `Réserve de gels pleine (${MAX_STREAK_FREEZES}/${MAX_STREAK_FREEZES})`,
+            "Bravo pour ce Telediario supplémentaire ! Ta réserve de gels est déjà au maximum.",
+            4000
+          );
+        }
+      }
+
       renderClassChecklist();
       renderEpisodePills();
       updateStreakUI();
@@ -3698,7 +4387,10 @@
       // - Si la vidéo/audio est en cours de lecture (au 2/3) -> bandeau flottant discret (zéro gêne !) + grande animation dès la fin !
       // - Sinon (clic manuel en pause ou fin de lecture) -> grande animation plein écran immédiate !
       if (seenValue && !hadDoneTodayBefore && studentName === currentStudent) {
-        const afterStats = computeStreakStats(getStudentStreakDates(studentName));
+        const afterStats = computeStreakStats(
+          getStudentStreakDates(studentName),
+          getStudentFrozenDates(studentName)
+        );
         const isActivelyWatching = Boolean(opts.fromPlayback) || !mediaPlayer.paused || (mediaMode === "video" && useExternalIframe);
         if (isActivelyWatching) {
           pendingBigCelebration = {
@@ -3821,20 +4513,31 @@
       unitEl.innerText = safeFrom > 1 ? "jours de série…" : "jour de série…";
       subEl.innerText = milestones[safeTo] || `Bravo${namePart} ! Ta flamme est sécurisée pour aujourd'hui. ¡Sigue así!`;
 
-      // Préparer la bande des 7 jours (avec aujourd'hui encore éteint avant l'incrémentation)
-      const last7 = (statsObj && statsObj.last7) ? statsObj.last7 : computeStreakStats(getStudentStreakDates(currentStudent)).last7;
+      // Préparer la bande des 7 jours (avec aujourd'hui encore éteint avant l'incrémentation, et ❄️ sur les jours gelés)
+      const last7 = (statsObj && statsObj.last7)
+        ? statsObj.last7
+        : computeStreakStats(getStudentStreakDates(currentStudent), getStudentFrozenDates(currentStudent)).last7;
       weekEl.innerHTML = "";
       last7.forEach((day) => {
         const cell = document.createElement("div");
         cell.className = "flex flex-col items-center gap-1";
         const isLitInitially = day.done && !day.isToday;
+        const isFrozenDay = Boolean(day.frozen) && !day.done;
+        let dotCls = "bg-white/5 border-white/15 text-slate-500";
+        let dotTxt = "—";
+        if (isLitInitially) {
+          dotCls = "bg-gradient-to-tr from-orange-500 to-amber-400 border-orange-400 text-white";
+          dotTxt = "🔥";
+        } else if (isFrozenDay) {
+          dotCls = "bg-gradient-to-tr from-sky-500 to-cyan-300 border-cyan-200 text-white shadow-sm shadow-sky-500/40";
+          dotTxt = "❄️";
+        } else if (day.isToday) {
+          dotCls = "bg-orange-500/20 border-dashed border-amber-300 text-amber-200";
+          dotTxt = "•";
+        }
         cell.innerHTML = `
-          <span class="text-[10px] font-bold ${day.isToday ? "text-amber-300" : "text-slate-400"}">${day.label}</span>
-          <div data-cel-today="${day.isToday ? "1" : "0"}" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-black border-2 transition-all duration-300 ${
-            isLitInitially
-              ? "bg-gradient-to-tr from-orange-500 to-amber-400 border-orange-400 text-white"
-              : (day.isToday ? "bg-orange-500/20 border-dashed border-amber-300 text-amber-200" : "bg-white/5 border-white/15 text-slate-500")
-          }">${isLitInitially ? "🔥" : (day.isToday ? "•" : "—")}</div>
+          <span class="text-[10px] font-bold ${day.isToday ? "text-amber-300" : (isFrozenDay ? "text-cyan-300" : "text-slate-400")}">${day.label}</span>
+          <div data-cel-today="${day.isToday ? "1" : "0"}" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-black border-2 transition-all duration-300 ${dotCls}">${dotTxt}</div>
         `;
         weekEl.appendChild(cell);
       });
@@ -3895,7 +4598,10 @@
 
     function previewBigStreakCelebration() {
       closeStreakModal();
-      const stats = computeStreakStats(currentStudent ? getStudentStreakDates(currentStudent) : []);
+      const stats = computeStreakStats(
+        currentStudent ? getStudentStreakDates(currentStudent) : [],
+        currentStudent ? getStudentFrozenDates(currentStudent) : []
+      );
       const target = Math.max(1, stats.currentStreak);
       launchBigStreakCelebration(Math.max(0, target - 1), target, stats);
     }
@@ -3970,38 +4676,52 @@
       return Array.from(set).sort();
     }
 
-    function computeStreakStats(datesList) {
+    function computeStreakStats(datesList, frozenList = []) {
       const valid = Array.from(new Set((datesList || []).filter(isValidIsoDate))).sort();
-      const set = new Set(valid);
+      const activeSet = new Set(valid);
+      const validFrozen = Array.from(new Set(
+        (frozenList || []).filter((d) => isValidIsoDate(d) && !activeSet.has(d))
+      )).sort();
+      const frozenSet = new Set(validFrozen);
+      const protectedSet = new Set([...activeSet, ...frozenSet]);
+
       const now = new Date();
       const todayStr = localIsoDate(now);
       const yestDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
       const yestStr = localIsoDate(yestDate);
 
-      const doneToday = set.has(todayStr);
+      const doneToday = activeSet.has(todayStr);
 
+      // Un jour gelé bloque et protège la série SANS incrémenter le compteur !
       let currentStreak = 0;
-      if (doneToday || set.has(yestStr)) {
+      if (doneToday || protectedSet.has(yestStr)) {
         let cursor = doneToday
           ? new Date(now.getFullYear(), now.getMonth(), now.getDate())
           : new Date(yestDate.getFullYear(), yestDate.getMonth(), yestDate.getDate());
-        while (set.has(localIsoDate(cursor))) {
-          currentStreak++;
+        while (protectedSet.has(localIsoDate(cursor))) {
+          if (activeSet.has(localIsoDate(cursor))) {
+            currentStreak++;
+          }
           cursor = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() - 1);
         }
       }
 
-      // Meilleur record historique
+      const isFrozen = !doneToday && currentStreak > 0 && frozenSet.has(yestStr);
+      const lastFrozenDate = validFrozen.length > 0 ? validFrozen[validFrozen.length - 1] : "";
+
+      // Meilleur record historique (un gel relie la chaîne sans ajouter +1)
       let bestStreak = 0;
       let run = 0;
       let prevTime = null;
-      valid.forEach((dStr) => {
+      const allProtectedSorted = Array.from(protectedSet).sort();
+      allProtectedSorted.forEach((dStr) => {
         const [y, m, d] = dStr.split("-").map(Number);
         const curTime = Date.UTC(y, m - 1, d);
+        const isActive = activeSet.has(dStr);
         if (prevTime !== null && (curTime - prevTime) === 86400000) {
-          run++;
+          if (isActive) run++;
         } else {
-          run = 1;
+          run = isActive ? 1 : 0;
         }
         if (run > bestStreak) bestStreak = run;
         prevTime = curTime;
@@ -4013,10 +4733,12 @@
       for (let offset = 6; offset >= 0; offset--) {
         const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() - offset);
         const iso = localIsoDate(dt);
+        const isDone = activeSet.has(iso);
         last7.push({
           iso,
           label: dayLetters[dt.getDay()],
-          done: set.has(iso),
+          done: isDone,
+          frozen: !isDone && frozenSet.has(iso),
           isToday: offset === 0
         });
       }
@@ -4026,6 +4748,8 @@
         bestStreak,
         totalDays: valid.length,
         doneToday,
+        isFrozen,
+        lastFrozenDate,
         atRisk: !doneToday && currentStreak > 0,
         last7
       };
@@ -4048,8 +4772,10 @@
       return msg;
     }
 
-    function pickRandomStreakMessage(streak) {
-      const pool = streak > 0 ? DUOLINGO_ACTIVE_MESSAGES : DUOLINGO_ZERO_MESSAGES;
+    function pickRandomStreakMessage(streak, isFrozen = false) {
+      const pool = (isFrozen && streak > 0)
+        ? DUOLINGO_FROZEN_MESSAGES
+        : (streak > 0 ? DUOLINGO_ACTIVE_MESSAGES : DUOLINGO_ZERO_MESSAGES);
       const lastIdx = typeof reminderPrefsLocal.lastMsgIdx === "number" ? reminderPrefsLocal.lastMsgIdx : -1;
       let idx = Math.floor(Math.random() * pool.length);
       if (pool.length > 1 && idx === lastIdx) idx = (idx + 1) % pool.length;
@@ -4060,42 +4786,63 @@
       const cleanName = String(currentStudent || "").trim();
       const jour = streak > 1 ? "jours" : "jour";
 
-      const title = streak > 0
-        ? (cleanName ? `🔥 ${cleanName} — Série de ${streak} ${jour} !` : `🔥 Série de ${streak} ${jour} — Telediario CPGE`)
-        : (cleanName ? `🔥 ${cleanName} — Allume ta flamme Telediario !` : "🔥 Allume ta flamme — Telediario CPGE");
+      let title;
+      if (isFrozen && streak > 0) {
+        title = cleanName
+          ? `❄️ ${cleanName} — Dégivre ta série de ${streak} ${jour} !`
+          : `❄️ Série gelée (${streak} ${jour}) — Telediario CPGE`;
+      } else if (streak > 0) {
+        title = cleanName
+          ? `🔥 ${cleanName} — Série de ${streak} ${jour} !`
+          : `🔥 Série de ${streak} ${jour} — Telediario CPGE`;
+      } else {
+        title = cleanName
+          ? `🔥 ${cleanName} — Allume ta flamme Telediario !`
+          : "🔥 Allume ta flamme — Telediario CPGE";
+      }
 
       return { title, body };
     }
 
     function updateStreakUI() {
       const dates = currentStudent ? getStudentStreakDates(currentStudent) : [];
-      const stats = computeStreakStats(dates);
+      const frozen = currentStudent ? getStudentFrozenDates(currentStudent) : [];
+      const stats = computeStreakStats(dates, frozen);
 
-      // 1. Bouton flamme dans l'en-tête
+      // 1. Bouton flamme / givre dans l'en-tête
       const btn = document.getElementById("streak-header-btn");
       const countEl = document.getElementById("streak-header-count");
       const flameEl = document.getElementById("streak-header-flame");
       const riskDot = document.getElementById("streak-risk-dot");
 
       if (countEl) countEl.innerText = String(stats.currentStreak);
-      if (btn) {
+      if (btn && flameEl && riskDot) {
         if (stats.doneToday && stats.currentStreak > 0) {
           btn.className = "relative flex items-center gap-1 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 active:scale-95 text-white px-2 py-1.5 rounded-xl text-xs font-black border border-orange-400 shadow-sm shadow-orange-500/25 transition";
+          flameEl.innerText = "🔥";
           flameEl.className = "text-sm leading-none";
           riskDot.classList.add("hidden");
+        } else if (stats.isFrozen) {
+          btn.className = "relative flex items-center gap-1 bg-gradient-to-r from-sky-500 to-cyan-400 hover:from-sky-600 hover:to-cyan-500 active:scale-95 text-white px-2 py-1.5 rounded-xl text-xs font-black border border-sky-300 shadow-sm shadow-sky-500/25 transition";
+          flameEl.innerText = "❄️";
+          flameEl.className = "text-sm leading-none flame-pulse";
+          riskDot.className = "absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-sky-300 ring-2 ring-white animate-pulse";
         } else if (stats.atRisk) {
           btn.className = "relative flex items-center gap-1 bg-orange-100 hover:bg-orange-200 active:scale-95 text-orange-800 px-2 py-1.5 rounded-xl text-xs font-black border border-orange-300 shadow-sm transition";
+          flameEl.innerText = "🔥";
           flameEl.className = "text-sm leading-none flame-pulse";
-          riskDot.classList.remove("hidden");
+          riskDot.className = "absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-orange-500 ring-2 ring-white animate-pulse";
         } else {
           btn.className = "dm-btn-neutral relative flex items-center gap-1 bg-slate-100 hover:bg-orange-100 active:scale-95 text-slate-600 px-2 py-1.5 rounded-xl text-xs font-black border border-slate-200 shadow-sm transition";
+          flameEl.innerText = "🔥";
           flameEl.className = "text-sm leading-none opacity-60";
           riskDot.classList.add("hidden");
         }
       }
 
-      // 2. Bannière discrète de rappel in-app
+      // 2. Bannière discrète de rappel in-app (version givre ❄️ si un gel a été utilisé !)
       const banner = document.getElementById("streak-inline-banner");
+      const bannerIcon = document.getElementById("streak-banner-icon");
       const dismissedDate = localStorage.getItem("telediario_streak_banner_dismissed") || "";
       const today = localIsoDate();
       if (banner) {
@@ -4103,12 +4850,21 @@
           banner.classList.remove("hidden");
           const titleEl = document.getElementById("streak-banner-title");
           const msgEl = document.getElementById("streak-banner-msg");
-          if (stats.atRisk) {
-            titleEl.innerText = `Série de ${stats.currentStreak} jour${stats.currentStreak > 1 ? "s" : ""} à sécuriser aujourd'hui !`;
-            msgEl.innerText = `Écoute ou marque vu un Telediario avant minuit pour passer à ${stats.currentStreak + 1} jours 🔥`;
+          if (stats.isFrozen) {
+            banner.className = "dm-freeze-banner bg-gradient-to-r from-sky-50 via-cyan-50 to-blue-50 border-2 border-sky-300 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 shadow-sm";
+            if (bannerIcon) bannerIcon.innerText = "❄️";
+            titleEl.innerText = `Gel utilisé ! Série bloquée à ${stats.currentStreak} jour${stats.currentStreak > 1 ? "s" : ""}`;
+            msgEl.innerText = `Un gel ❄️ a protégé ta série ! Regarde un Telediario aujourd'hui pour rallumer ta flamme 🔥`;
           } else {
-            titleEl.innerText = "Allume ta flamme du jour !";
-            msgEl.innerText = "4 minutes de Telediario suffisent pour lancer ta série quotidienne.";
+            banner.className = "dm-streak-banner bg-gradient-to-r from-orange-50 via-amber-50 to-red-50 border-2 border-orange-200 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 shadow-sm";
+            if (bannerIcon) bannerIcon.innerText = "🔥";
+            if (stats.atRisk) {
+              titleEl.innerText = `Série de ${stats.currentStreak} jour${stats.currentStreak > 1 ? "s" : ""} à sécuriser aujourd'hui !`;
+              msgEl.innerText = `Écoute ou marque vu un Telediario avant minuit pour passer à ${stats.currentStreak + 1} jours 🔥`;
+            } else {
+              titleEl.innerText = "Allume ta flamme du jour !";
+              msgEl.innerText = "4 minutes de Telediario suffisent pour lancer ta série quotidienne.";
+            }
           }
         } else {
           banner.classList.add("hidden");
@@ -4139,8 +4895,28 @@
 
     function renderStreakModalContent() {
       const dates = currentStudent ? getStudentStreakDates(currentStudent) : [];
-      const stats = computeStreakStats(dates);
+      const frozen = currentStudent ? getStudentFrozenDates(currentStudent) : [];
+      const stats = computeStreakStats(dates, frozen);
       const totalViews = currentStudent ? getStudentTotalSeenCount(currentStudent) : 0;
+      const myFreezes = currentStudent ? getStudentFreezesCount(currentStudent) : 0;
+
+      // Adaptation visuelle de l'en-tête (Flamme 🔥 vs Givre ❄️ si la série est gelée)
+      const modalCard = document.getElementById("streak-modal-card");
+      const modalHeader = document.getElementById("streak-modal-header");
+      const modalFlame = document.getElementById("streak-modal-flame");
+      if (modalHeader) {
+        modalHeader.className = stats.isFrozen
+          ? "flex-shrink-0 p-4 bg-gradient-to-br from-sky-600 via-cyan-500 to-blue-600 text-white relative"
+          : "flex-shrink-0 p-4 bg-gradient-to-br from-orange-500 via-red-500 to-amber-500 text-white relative";
+      }
+      if (modalCard) {
+        modalCard.className = stats.isFrozen
+          ? "modal-sheet-card dm-surface bg-white rounded-t-3xl sm:rounded-3xl max-w-md w-full flex flex-col shadow-2xl border-2 border-b-0 sm:border-b-2 border-sky-400 overflow-hidden"
+          : "modal-sheet-card dm-surface bg-white rounded-t-3xl sm:rounded-3xl max-w-md w-full flex flex-col shadow-2xl border-2 border-b-0 sm:border-b-2 border-orange-300 overflow-hidden";
+      }
+      if (modalFlame) {
+        modalFlame.innerText = stats.isFrozen ? "❄️" : "🔥";
+      }
 
       document.getElementById("streak-modal-count").innerText = String(stats.currentStreak);
       document.getElementById("streak-modal-unit").innerText = stats.currentStreak > 1 ? "jours de série" : "jour de série";
@@ -4148,12 +4924,39 @@
       document.getElementById("streak-total-days-val").innerText = String(stats.totalDays);
       document.getElementById("streak-total-eps-val").innerText = String(totalViews);
 
+      // Réserve de gels de série (3 cristaux visuels)
+      const freezesPill = document.getElementById("streak-freezes-count-pill");
+      const freezeSlotsEl = document.getElementById("streak-freeze-slots");
+      if (freezesPill) {
+        freezesPill.innerText = `${myFreezes} / ${MAX_STREAK_FREEZES}`;
+        freezesPill.className = myFreezes > 0
+          ? "text-[10px] font-black px-1.5 py-0.5 rounded-full bg-sky-500 text-white tabular-nums"
+          : "text-[10px] font-black px-1.5 py-0.5 rounded-full bg-slate-300 text-slate-600 tabular-nums";
+      }
+      if (freezeSlotsEl) {
+        freezeSlotsEl.innerHTML = "";
+        for (let i = 0; i < MAX_STREAK_FREEZES; i++) {
+          const filled = i < myFreezes;
+          const slot = document.createElement("div");
+          slot.className = filled
+            ? "w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 via-sky-500 to-cyan-300 border-2 border-cyan-200 flex items-center justify-center text-base shadow-sm shadow-sky-500/30"
+            : "dm-surface w-9 h-9 rounded-xl bg-white/80 border-2 border-dashed border-sky-200 flex items-center justify-center text-xs text-sky-300";
+          slot.title = filled ? "Gel de série disponible" : "Emplacement libre (regarde un Telediario bonus)";
+          slot.innerText = filled ? "❄️" : "○";
+          freezeSlotsEl.appendChild(slot);
+        }
+      }
+
       const statusEl = document.getElementById("streak-modal-status");
       const todayBadge = document.getElementById("streak-today-badge");
       if (stats.doneToday) {
         statusEl.innerText = "Flamme validée aujourd'hui — ¡Excelente!";
         todayBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
         todayBadge.innerText = "Validé aujourd'hui ✓";
+      } else if (stats.isFrozen) {
+        statusEl.innerText = `Gel utilisé ❄️ ! Ta série est bloquée à ${stats.currentStreak} j — dégivre-la aujourd'hui !`;
+        todayBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-200 text-sky-950 animate-pulse";
+        todayBadge.innerText = "Série gelée ❄️";
       } else if (stats.atRisk) {
         statusEl.innerText = `Attention : valide un Telediario avant minuit pour sauver tes ${stats.currentStreak} jours !`;
         todayBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-200 text-orange-900 animate-pulse";
@@ -4166,7 +4969,7 @@
         todayBadge.innerText = "Prêt à démarrer";
       }
 
-      // Bandeau 7 jours
+      // Bandeau 7 jours (🔥 actif, ❄️ jour gelé à la place de la flamme)
       const weekStrip = document.getElementById("streak-week-strip");
       weekStrip.innerHTML = "";
       stats.last7.forEach((day) => {
@@ -4174,38 +4977,71 @@
         cell.className = "flex flex-col items-center gap-1";
         let circleClass = "w-8 h-8 rounded-full flex items-center justify-center text-xs font-black border-2 transition ";
         let inner = "";
+        let labelColor = "text-slate-500 dm-text-secondary";
+        let tip = day.iso;
         if (day.done) {
           circleClass += "bg-gradient-to-tr from-orange-500 to-amber-400 border-orange-500 text-white shadow-sm";
           inner = "🔥";
+          tip = `${day.iso} — Flamme validée`;
+        } else if (day.frozen) {
+          circleClass += "bg-gradient-to-tr from-blue-600 via-sky-500 to-cyan-300 border-sky-400 text-white shadow-sm shadow-sky-500/30";
+          inner = "❄️";
+          labelColor = "text-sky-600";
+          tip = `${day.iso} — Gel de série utilisé (série bloquée)`;
         } else if (day.isToday) {
-          circleClass += "bg-orange-50 border-dashed border-orange-400 text-orange-500";
+          circleClass += stats.isFrozen
+            ? "bg-sky-50 border-dashed border-sky-400 text-sky-500"
+            : "bg-orange-50 border-dashed border-orange-400 text-orange-500";
           inner = "•";
+          labelColor = stats.isFrozen ? "text-sky-600" : "text-orange-600";
         } else {
           circleClass += "dm-surface bg-white border-slate-200 text-slate-300";
           inner = "—";
         }
         cell.innerHTML = `
-          <span class="text-[10px] font-bold ${day.isToday ? "text-orange-600" : "text-slate-500 dm-text-secondary"}">${day.label}</span>
-          <div class="${circleClass}" title="${day.iso}">${inner}</div>
+          <span class="text-[10px] font-bold ${labelColor}">${day.label}</span>
+          <div class="${circleClass}" title="${tip}">${inner}</div>
         `;
         weekStrip.appendChild(cell);
       });
 
-      // Classement des flammes & bouton de relance Push pour les camarades n'ayant pas validé aujourd'hui
+      // Bannière don hebdomadaire d'un gel de série
+      const giftBanner = document.getElementById("streak-weekly-gift-banner");
+      const currentWeek = getCurrentIsoWeekKey();
+      const myWeeklyRecipient = currentStudent ? getStudentWeeklyGiftRecipient(currentStudent, currentWeek) : "";
+      if (giftBanner) {
+        if (!currentStudent) {
+          giftBanner.innerHTML = `<span>🎁 Identifie-toi pour offrir 1 gel ❄️ par semaine à un camarade.</span>`;
+        } else if (myWeeklyRecipient) {
+          giftBanner.innerHTML = `
+            <span class="dm-text-primary">✓ Gel hebdo offert à <strong>${escapeHtml(myWeeklyRecipient)}</strong> cette semaine ❄️</span>
+            <span class="text-[9px] opacity-75 flex-shrink-0">Dispo lundi</span>
+          `;
+        } else {
+          giftBanner.innerHTML = `
+            <span class="dm-text-primary">🎁 <strong>1 gel ❄️ à offrir</strong> cette semaine !</span>
+            <span class="px-1.5 py-0.5 rounded-md bg-sky-500 text-white text-[9px] font-black flex-shrink-0">Clique sur +❄️</span>
+          `;
+        }
+      }
+
+      // Classement des flammes, statut gelé ❄️, relance Push & don hebdo de gel
       const boardEl = document.getElementById("streak-class-leaderboard");
       const ratioEl = document.getElementById("streak-class-done-ratio");
       boardEl.innerHTML = "";
       const entries = classState.roster.map((name) => {
-        const s = computeStreakStats(getStudentStreakDates(name));
+        const s = computeStreakStats(getStudentStreakDates(name), getStudentFrozenDates(name));
         return {
           name,
           streak: s.currentStreak,
           doneToday: s.doneToday,
-          atRisk: s.atRisk
+          isFrozen: s.isFrozen,
+          atRisk: s.atRisk,
+          freezes: getStudentFreezesCount(name)
         };
       }).sort((a, b) => {
-        // Priorité : séries en danger d'abord (à relancer !), puis séries validées décroissantes, puis reste
-        const rank = (x) => (x.atRisk ? 0 : (x.doneToday ? 1 : 2));
+        // Priorité : séries gelées & en danger d'abord, puis séries validées décroissantes, puis reste
+        const rank = (x) => (x.isFrozen ? 0 : (x.atRisk ? 1 : (x.doneToday ? 2 : 3)));
         return rank(a) - rank(b) || b.streak - a.streak || a.name.localeCompare(b.name, "fr");
       });
 
@@ -4221,53 +5057,85 @@
           const isMe = e.name === currentStudent;
           const cooldownLeft = getNudgeCooldownRemainingSec(e.name);
           const row = document.createElement("div");
-          row.className = `flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border text-[11px] transition ${
+          row.className = `flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-xl border text-[11px] transition ${
             isMe
-              ? "bg-orange-500/15 border-orange-400/70"
-              : (e.atRisk
-                  ? "dm-surface bg-amber-50/70 border-orange-200"
-                  : "dm-surface bg-white border-slate-200")
+              ? (e.isFrozen ? "bg-sky-500/15 border-sky-400/70" : "bg-orange-500/15 border-orange-400/70")
+              : (e.isFrozen
+                  ? "dm-freeze-box bg-sky-50/80 border-sky-300"
+                  : (e.atRisk
+                      ? "dm-surface bg-amber-50/70 border-orange-200"
+                      : "dm-surface bg-white border-slate-200"))
           }`;
 
           const left = document.createElement("div");
-          left.className = "flex items-center gap-2 min-w-0";
-          const flameTag = e.streak > 0
-            ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-lg text-[10px] font-black tabular-nums flex-shrink-0 ${
-                e.doneToday ? "bg-orange-500 text-white" : "bg-orange-100 text-orange-800 border border-orange-300"
-              }">🔥 ${e.streak}j</span>`
-            : `<span class="inline-flex items-center px-1.5 py-0.5 rounded-lg text-[10px] font-bold bg-slate-100 text-slate-400 tabular-nums flex-shrink-0">0j</span>`;
+          left.className = "flex items-center gap-1.5 min-w-0";
+          let flameTag;
+          if (e.isFrozen) {
+            flameTag = `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-lg text-[10px] font-black tabular-nums flex-shrink-0 bg-gradient-to-r from-sky-500 to-cyan-400 text-white shadow-sm" title="Série protégée par un gel ❄️">❄️ ${e.streak}j</span>`;
+          } else if (e.streak > 0) {
+            flameTag = `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-lg text-[10px] font-black tabular-nums flex-shrink-0 ${
+              e.doneToday ? "bg-orange-500 text-white" : "bg-orange-100 text-orange-800 border border-orange-300"
+            }">🔥 ${e.streak}j</span>`;
+          } else {
+            flameTag = `<span class="inline-flex items-center px-1.5 py-0.5 rounded-lg text-[10px] font-bold bg-slate-100 text-slate-400 tabular-nums flex-shrink-0">0j</span>`;
+          }
+          const reserveTag = `<span class="text-[9px] font-bold px-1 py-0.2 rounded bg-sky-100/80 text-sky-800 flex-shrink-0" title="${e.freezes}/${MAX_STREAK_FREEZES} gel(s) en réserve">❄️${e.freezes}</span>`;
           left.innerHTML = `
             ${flameTag}
             <span class="dm-text-primary font-bold text-slate-800 truncate">${escapeHtml(e.name)}${isMe ? ' <span class="text-[10px] font-semibold text-orange-600">(toi)</span>' : ""}</span>
+            ${reserveTag}
           `;
           row.appendChild(left);
 
+          const rightWrap = document.createElement("div");
+          rightWrap.className = "flex items-center gap-1 flex-shrink-0";
+
+          // Bouton don hebdomadaire d'un gel de série (+❄️) si dispo cette semaine et destinataire < 3 gels
+          if (!isMe && currentStudent && !myWeeklyRecipient && e.freezes < MAX_STREAK_FREEZES) {
+            const giftBtn = document.createElement("button");
+            giftBtn.type = "button";
+            giftBtn.className = "inline-flex items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-extrabold bg-sky-500 hover:bg-sky-600 active:scale-95 text-white shadow-sm transition";
+            giftBtn.title = `Offrir 1 gel de série gratuit à ${e.name} (1 don par semaine)`;
+            giftBtn.innerText = "+❄️";
+            giftBtn.onclick = () => giftFreezeToClassmate(e.name, giftBtn);
+            rightWrap.appendChild(giftBtn);
+          }
+
           if (e.doneToday) {
             const donePill = document.createElement("span");
-            donePill.className = "flex-shrink-0 px-2 py-0.5 rounded-lg text-[10px] font-bold bg-emerald-100 text-emerald-800";
+            donePill.className = "px-2 py-0.5 rounded-lg text-[10px] font-bold bg-emerald-100 text-emerald-800";
             donePill.innerText = "✓ Fait";
-            row.appendChild(donePill);
+            rightWrap.appendChild(donePill);
           } else if (isMe) {
             const todoPill = document.createElement("span");
-            todoPill.className = "flex-shrink-0 px-2 py-0.5 rounded-lg text-[10px] font-bold bg-orange-100 text-orange-800";
-            todoPill.innerText = "À faire";
-            row.appendChild(todoPill);
+            todoPill.className = e.isFrozen
+              ? "px-2 py-0.5 rounded-lg text-[10px] font-bold bg-sky-100 text-sky-900"
+              : "px-2 py-0.5 rounded-lg text-[10px] font-bold bg-orange-100 text-orange-800";
+            todoPill.innerText = e.isFrozen ? "Gelée ❄️" : "À faire";
+            rightWrap.appendChild(todoPill);
           } else if (cooldownLeft > 0) {
             const sentPill = document.createElement("span");
-            sentPill.className = "flex-shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold bg-emerald-100 text-emerald-800";
+            sentPill.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold bg-emerald-100 text-emerald-800";
             sentPill.title = `Déjà relancé(e) récemment (nouvelle relance possible dans ${Math.ceil(cooldownLeft / 60)} min)`;
             sentPill.innerText = "✓ Notifié";
-            row.appendChild(sentPill);
+            rightWrap.appendChild(sentPill);
           } else {
             const nudgeBtn = document.createElement("button");
             nudgeBtn.type = "button";
-            nudgeBtn.className = "flex-shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-orange-500 hover:bg-orange-600 active:scale-95 text-white shadow-sm transition";
-            nudgeBtn.title = `Envoyer un rappel Push à ${e.name}`;
-            nudgeBtn.innerHTML = `<span>🔔</span><span>Relancer</span>`;
+            nudgeBtn.className = e.isFrozen
+              ? "inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-gradient-to-r from-sky-500 to-cyan-500 hover:from-sky-600 hover:to-cyan-600 active:scale-95 text-white shadow-sm transition"
+              : "inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-orange-500 hover:bg-orange-600 active:scale-95 text-white shadow-sm transition";
+            nudgeBtn.title = e.isFrozen
+              ? `Envoyer un rappel glacé à ${e.name} pour dégivrer sa série !`
+              : `Envoyer un rappel Push à ${e.name}`;
+            nudgeBtn.innerHTML = e.isFrozen
+              ? `<span>❄️</span><span>Dégivrer</span>`
+              : `<span>🔔</span><span>Relancer</span>`;
             nudgeBtn.onclick = () => nudgeClassmateStreak(e.name, nudgeBtn);
-            row.appendChild(nudgeBtn);
+            rightWrap.appendChild(nudgeBtn);
           }
 
+          row.appendChild(rightWrap);
           boardEl.appendChild(row);
         });
       }
@@ -4382,9 +5250,11 @@
       } catch (e) {}
     }
 
-    function pickClassmateNudgeMessage(senderName, targetName, targetStreak) {
-      const pool = targetStreak > 0 ? CLASSMATE_NUDGE_ACTIVE_MESSAGES : CLASSMATE_NUDGE_ZERO_MESSAGES;
-      const lastKey = "telediario_last_nudge_msg_idx";
+    function pickClassmateNudgeMessage(senderName, targetName, targetStreak, isFrozen = false) {
+      const pool = (isFrozen && targetStreak > 0)
+        ? CLASSMATE_NUDGE_FROZEN_MESSAGES
+        : (targetStreak > 0 ? CLASSMATE_NUDGE_ACTIVE_MESSAGES : CLASSMATE_NUDGE_ZERO_MESSAGES);
+      const lastKey = isFrozen ? "telediario_last_nudge_frozen_msg_idx" : "telediario_last_nudge_msg_idx";
       const lastIdx = Number(localStorage.getItem(lastKey) || "-1");
       let idx = Math.floor(Math.random() * pool.length);
       if (pool.length > 1 && idx === lastIdx) idx = (idx + 1) % pool.length;
@@ -4402,9 +5272,14 @@
         .replace(/\{next\}/g, String(targetStreak + 1))
         .replace(/\{jour\}/g, jour);
 
-      const title = targetStreak > 0
-        ? `🔥 ${cleanSender} te relance — Série de ${targetStreak} ${jour} !`
-        : `🔔 ${cleanSender} te rappelle ta série !`;
+      let title;
+      if (isFrozen && targetStreak > 0) {
+        title = `❄️ ${cleanSender} veut dégivrer ta série (${targetStreak} ${jour}) !`;
+      } else if (targetStreak > 0) {
+        title = `🔥 ${cleanSender} te relance — Série de ${targetStreak} ${jour} !`;
+      } else {
+        title = `🔔 ${cleanSender} te rappelle ta série !`;
+      }
 
       return { title, body };
     }
@@ -4419,7 +5294,7 @@
       const cleanTarget = String(targetName || "").trim();
       if (!cleanTarget || cleanTarget === currentStudent) return;
 
-      const stats = computeStreakStats(getStudentStreakDates(cleanTarget));
+      const stats = computeStreakStats(getStudentStreakDates(cleanTarget), getStudentFrozenDates(cleanTarget));
       if (stats.doneToday) {
         renderStreakModalContent();
         showToast("✓", "Déjà validé !", `${cleanTarget} a déjà fait sa série aujourd'hui.`);
@@ -4433,8 +5308,9 @@
       }
 
       const topic = `${REMINDER_TOPIC_PREFIX}${slugifyStudentName(cleanTarget)}`;
-      const { title, body } = pickClassmateNudgeMessage(currentStudent, cleanTarget, stats.currentStreak);
+      const { title, body } = pickClassmateNudgeMessage(currentStudent, cleanTarget, stats.currentStreak, stats.isFrozen);
       const { baseSiteUrl, iconUrl } = getPublicPushSiteUrls();
+      const restoreHtml = stats.isFrozen ? `<span>❄️</span><span>Dégivrer</span>` : `<span>🔔</span><span>Relancer</span>`;
 
       if (btnEl) {
         btnEl.disabled = true;
@@ -4449,7 +5325,7 @@
             topic,
             title,
             message: body,
-            tags: ["es"],
+            tags: stats.isFrozen ? ["es", "snowflake"] : ["es"],
             priority: 4,
             icon: iconUrl,
             click: baseSiteUrl,
@@ -4466,21 +5342,109 @@
         if (res.ok) {
           markNudgeSentNow(cleanTarget);
           renderStreakModalContent();
-          showToast("📲", `Rappel envoyé à ${cleanTarget} !`, body, 5500);
+          showToast(
+            stats.isFrozen ? "❄️" : "📲",
+            stats.isFrozen ? `Rappel glacé envoyé à ${cleanTarget} !` : `Rappel envoyé à ${cleanTarget} !`,
+            body,
+            5500
+          );
         } else {
           if (btnEl) {
             btnEl.disabled = false;
-            btnEl.innerHTML = `<span>🔔</span><span>Relancer</span>`;
+            btnEl.innerHTML = restoreHtml;
           }
           showToast("⚠️", "Envoi échoué", "Vérifie ta connexion Internet et réessaie.");
         }
       } catch (e) {
         if (btnEl) {
           btnEl.disabled = false;
-          btnEl.innerHTML = `<span>🔔</span><span>Relancer</span>`;
+          btnEl.innerHTML = restoreHtml;
         }
         showToast("⚠️", "Erreur réseau", "Impossible d'envoyer le rappel pour le moment.");
       }
+    }
+
+    async function giftFreezeToClassmate(targetName, btnEl) {
+      if (!currentStudent) {
+        closeStreakModal();
+        openStudentProfileModal();
+        showToast("👤", "Choisis ton prénom", "Identifie-toi d'abord pour offrir un gel de série !");
+        return;
+      }
+      const cleanTarget = String(targetName || "").trim();
+      if (!cleanTarget || cleanTarget === currentStudent) return;
+
+      const weekKey = getCurrentIsoWeekKey();
+      const alreadyRecipient = getStudentWeeklyGiftRecipient(currentStudent, weekKey);
+      if (alreadyRecipient) {
+        renderStreakModalContent();
+        showToast("🎁", "Déjà offert cette semaine", `Tu as déjà offert ton gel hebdo à ${alreadyRecipient}. Nouveau don dispo lundi !`);
+        return;
+      }
+
+      const curTargetFreezes = getStudentFreezesCount(cleanTarget);
+      if (curTargetFreezes >= MAX_STREAK_FREEZES) {
+        renderStreakModalContent();
+        showToast("❄️", "Réserve pleine !", `${cleanTarget} a déjà le maximum de ${MAX_STREAK_FREEZES} gels de série.`);
+        return;
+      }
+
+      const ok = confirm(
+        `Offrir 1 gel de série ❄️ gratuit à ${cleanTarget} ?\n\n` +
+        `• Tu disposes d'1 don gratuit par semaine (renouvelé chaque lundi).\n` +
+        `• Cela ne retire aucun gel de ta propre réserve !\n` +
+        `• ${cleanTarget} recevra une notification Push ❄️.`
+      );
+      if (!ok) return;
+
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.innerText = "…";
+      }
+
+      enqueueAndPushOp({
+        op: "freeze_gift",
+        s: currentStudent,
+        to: cleanTarget,
+        week: weekKey
+      });
+
+      const newTargetFreezes = getStudentFreezesCount(cleanTarget);
+      renderStreakModalContent();
+
+      // Notification Push glacée au destinataire
+      try {
+        const topic = `${REMINDER_TOPIC_PREFIX}${slugifyStudentName(cleanTarget)}`;
+        const { baseSiteUrl, iconUrl } = getPublicPushSiteUrls();
+        await fetch("https://ntfy.sh/", {
+          method: "POST",
+          headers: { "Content-Type": "application/json; charset=utf-8" },
+          body: JSON.stringify({
+            topic,
+            title: `❄️ ${currentStudent} t'a offert un gel de série !`,
+            message: `🎁 Cadeau glacé de ${currentStudent} : tu viens de recevoir +1 gel de série ❄️ (${newTargetFreezes}/${MAX_STREAK_FREEZES}) pour protéger ta flamme !`,
+            tags: ["es", "snowflake"],
+            priority: 4,
+            icon: iconUrl,
+            click: baseSiteUrl,
+            actions: [
+              {
+                action: "view",
+                label: "🎧 Ouvrir Telediario",
+                url: baseSiteUrl,
+                clear: true
+              }
+            ]
+          })
+        });
+      } catch (e) {}
+
+      showToast(
+        "❄️",
+        `Gel offert à ${cleanTarget} !`,
+        `${cleanTarget} a maintenant ${newTargetFreezes}/${MAX_STREAK_FREEZES} gel(s) en réserve !`,
+        5500
+      );
     }
 
     async function sendTestNtfyPush() {
@@ -4489,8 +5453,8 @@
         return;
       }
       const topic = `${REMINDER_TOPIC_PREFIX}${slugifyStudentName(currentStudent)}`;
-      const stats = computeStreakStats(getStudentStreakDates(currentStudent));
-      const { title, body } = pickRandomStreakMessage(stats.currentStreak);
+      const stats = computeStreakStats(getStudentStreakDates(currentStudent), getStudentFrozenDates(currentStudent));
+      const { title, body } = pickRandomStreakMessage(stats.currentStreak, stats.isFrozen);
       try {
         const { baseSiteUrl, iconUrl } = getPublicPushSiteUrls();
         const res = await fetch("https://ntfy.sh/", {
@@ -4500,7 +5464,7 @@
             topic,
             title,
             message: body,
-            tags: ["es"],
+            tags: stats.isFrozen ? ["es", "snowflake"] : ["es"],
             priority: 4,
             icon: iconUrl,
             click: baseSiteUrl,
@@ -4540,7 +5504,13 @@
         }
       });
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeBigStreakCelebration();
+        if (e.key === "Escape") {
+          closeBigStreakCelebration();
+          const fOverlay = document.getElementById("freeze-used-overlay");
+          if (fOverlay && !fOverlay.classList.contains("hidden")) {
+            closeFreezeUsedOverlay();
+          }
+        }
       });
     }
 
@@ -4570,14 +5540,16 @@
       if (!nameEl || !currentStudent) return;
       nameEl.innerText = currentStudent;
 
-      const streakStats = computeStreakStats(getStudentStreakDates(currentStudent));
+      const streakStats = computeStreakStats(getStudentStreakDates(currentStudent), getStudentFrozenDates(currentStudent));
       const viewsCount = getStudentTotalSeenCount(currentStudent);
       let dossiersCount = 0;
       Object.values(dossiers || {}).forEach((arr) => { dossiersCount += (arr || []).length; });
       const favsCount = (favorites || []).length;
 
       const streakEl = document.getElementById("profile-stat-streak");
-      if (streakEl) streakEl.innerText = `${streakStats.currentStreak} 🔥`;
+      if (streakEl) {
+        streakEl.innerText = `${streakStats.currentStreak} ${streakStats.isFrozen ? "❄️" : "🔥"}`;
+      }
       document.getElementById("profile-stat-views").innerText = String(viewsCount);
       document.getElementById("profile-stat-dossiers").innerText = String(dossiersCount);
       document.getElementById("profile-stat-favs").innerText = String(favsCount);
@@ -4760,7 +5732,7 @@
       flushPendingOps();
       refreshAllStudentDependentUI();
       if (cloudSyncVerified) {
-        setTimeout(() => maybeShowStarterPackForCurrentStudent(), 350);
+        setTimeout(() => runPostSyncPopupsForCurrentStudent(), 350);
       }
     }
 
@@ -4973,6 +5945,301 @@
       navigator.clipboard.writeText(text).then(() => {
         showToast("📋", "Copié !", "Transcription complète copiée dans le presse-papier.");
       });
+    }
+
+    // =========================================================================
+    // NOTAS COMPARTIDAS DE LA CLASE (100 % EN ESPAÑOL, SINCRONIZACIÓN PERMANENTE)
+    // =========================================================================
+    let editingEpisodeNoteId = "";
+    let lastRenderedNotesEpId = "";
+
+    const NOTE_FR_STRICT_ACCENTS_RE = /[àâçèêëîïôùûœæÀÂÇÈÊËÎÏÔÙÛŒÆ]/;
+    const NOTE_FR_ELISION_RE = /(?:^|[\s(«"'])(?:c|d|j|l|m|n|qu|s|t)['’][a-záéíóúñh]/i;
+    const NOTE_FR_STRICT_WORDS_RE = /\b(?:bonjour|salut|merci|beaucoup|avec|dans|pour|mais|donc|aussi|toujours|jamais|chez|depuis|pendant|contre|sous|tout|tous|toute|toutes|rien|quelque|quelques|chaque|autre|autres|cette|cet|ces|notre|votre|leur|leurs|nous|vous|ils|elles|je|est|sont|suis|sommes|avoir|fait|faire|faut|peut|peuvent|doit|doivent|veut|pense|crois|trouve|retenir|savoir|voir|aller|prendre|donner|parler|vraiment|surtout|encore|maintenant|demain|hier|alors|comme|quand|pourquoi|comment|combien|oui|pas|bonne|petit|petite|nouveau|nouvelle|gouvernement|politique|espagne|espagnol|espagnole|sujet|exemple|truc|chose|choses|gens|temps|jour|jours|semaine|mois|qui|quoi|dont|ici|voici|peu|trop|aucun|aucune|parce|puis|ensuite|enfin|cependant|toutefois|notamment|selon|tandis|bref|interessant|interessante|probleme|reponse|au|aux|du)\b/gi;
+    const NOTE_ES_SIGNAL_WORDS_RE = /\b(?:el|los|las|una|unos|unas|del|al|por|para|con|sin|pero|porque|aunque|como|sobre|hacia|desde|hasta|ante|tras|muy|más|mas|también|tambien|además|ademas|está|esta|están|estan|fue|fueron|ser|hay|han|sido|tiene|tienen|puede|pueden|debe|deben|hace|hacer|esto|este|estos|estas|eso|todo|todos|toda|todas|nada|algo|siempre|nunca|aquí|aqui|ahora|hoy|ayer|mañana|manana|españa|espana|español|espanol|gobierno|país|pais|buen|bueno|buena|importante|clave|dato|datos|tema|noticia|noticias|edición|edicion|interesante|ejemplo|problema|pregunta|duda|apunte|resumen|yo|tú|nosotros|vosotros|ellos|ellas|quien|quienes|donde|cuando|qué|cómo|cuál)\b/gi;
+
+    function detectFrenchInNote(rawText) {
+      const cleaned = String(rawText || "")
+        .replace(/https?:\/\/\S+/gi, " ")
+        .replace(/\bkhôlles?\b/gi, " ")
+        .trim();
+      if (!cleaned) return false;
+
+      if (NOTE_FR_STRICT_ACCENTS_RE.test(cleaned)) return true;
+      if (NOTE_FR_ELISION_RE.test(cleaned)) return true;
+
+      const frMatches = cleaned.match(NOTE_FR_STRICT_WORDS_RE) || [];
+      const esWordMatches = cleaned.match(NOTE_ES_SIGNAL_WORDS_RE) || [];
+      const esCharMatches = cleaned.match(/[ñÑ¿¡áíóúÁÍÓÚ]/g) || [];
+      const frHits = frMatches.length;
+      const esHits = esWordMatches.length + esCharMatches.length;
+
+      if (frHits >= 2 && frHits >= esHits) return true;
+      if (frHits === 1 && esHits === 0) return true;
+      return false;
+    }
+
+    function clearEpisodeNoteError() {
+      const errEl = document.getElementById("episode-note-lang-error");
+      if (errEl) {
+        errEl.classList.add("hidden");
+        errEl.innerText = "";
+      }
+    }
+
+    function showEpisodeNoteError(msg) {
+      const errEl = document.getElementById("episode-note-lang-error");
+      if (errEl) {
+        errEl.innerText = msg;
+        errEl.classList.remove("hidden");
+      }
+    }
+
+    function getEpisodeNotes(epId) {
+      const idStr = String(epId || "").trim();
+      if (!idStr || !classState.notes || !Array.isArray(classState.notes[idStr])) return [];
+      const deleted = classState.notes_deleted || {};
+      return classState.notes[idStr]
+        .filter((n) => n && n.id && n.text && Number(n.ts || 0) >= Number(deleted[String(n.id)] || 0))
+        .slice()
+        .sort((a, b) => Number(b.ts || 0) - Number(a.ts || 0));
+    }
+
+    function formatNoteTimestampEs(note) {
+      if (note && note.ts && Number(note.ts) > 1000000000) {
+        try {
+          const dt = new Date(Number(note.ts) * 1000);
+          return dt.toLocaleDateString("es-ES", { day: "2-digit", month: "2-digit" }) +
+            " · " +
+            dt.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+        } catch (e) {}
+      }
+      return (note && note.date) ? String(note.date) : "";
+    }
+
+    function renderEpisodeNotes(epId) {
+      const targetEp = String(epId || currentEpisodeId || "").trim();
+      const listEl = document.getElementById("episode-notes-list");
+      const badgeEl = document.getElementById("notes-count-badge");
+      if (!listEl) return;
+
+      if (targetEp !== lastRenderedNotesEpId) {
+        editingEpisodeNoteId = "";
+        lastRenderedNotesEpId = targetEp;
+        clearEpisodeNoteError();
+      }
+
+      const notes = getEpisodeNotes(targetEp);
+      if (badgeEl) {
+        badgeEl.innerText = String(notes.length);
+      }
+
+      listEl.innerHTML = "";
+      if (notes.length === 0) {
+        listEl.innerHTML = `
+          <div class="dm-subsurface bg-slate-50/80 border border-dashed border-slate-200 rounded-2xl p-4 text-center space-y-1">
+            <p class="dm-text-primary text-xs font-bold text-slate-600">Todavía no hay notas para esta edición.</p>
+            <p class="dm-text-secondary text-[11px] text-slate-400">¡Sé el primero en compartir un apunte, dato clave o idea en español!</p>
+          </div>
+        `;
+        return;
+      }
+
+      notes.forEach((note) => {
+        const isAuthor = Boolean(currentStudent && note.author === currentStudent);
+        const isEditing = isAuthor && editingEpisodeNoteId === String(note.id);
+        const card = document.createElement("div");
+        card.className = `dm-subsurface rounded-2xl border p-3 space-y-2 transition ${
+          isAuthor
+            ? "bg-indigo-50/50 border-indigo-200"
+            : "bg-slate-50/70 border-slate-200"
+        }`;
+
+        // En-tête auteur + date + actions (si auteur)
+        const head = document.createElement("div");
+        head.className = "flex items-center justify-between gap-2";
+
+        const authorWrap = document.createElement("div");
+        authorWrap.className = "flex items-center gap-1.5 min-w-0";
+        const initial = escapeHtml(String(note.author || "?").charAt(0).toUpperCase());
+        const timeStr = formatNoteTimestampEs(note);
+        authorWrap.innerHTML = `
+          <span class="w-5 h-5 rounded-full ${isAuthor ? "bg-indigo-600 text-white" : "bg-slate-700 text-white"} flex items-center justify-center text-[10px] font-black flex-shrink-0">${initial}</span>
+          <span class="dm-text-primary text-xs font-extrabold text-slate-800 truncate">${escapeHtml(note.author || "")}${isAuthor ? ' <span class="text-[10px] font-bold text-indigo-600">(tú)</span>' : ""}</span>
+          ${timeStr ? `<span class="dm-text-secondary text-[10px] text-slate-400 font-medium flex-shrink-0">• ${escapeHtml(timeStr)}</span>` : ""}
+        `;
+        head.appendChild(authorWrap);
+
+        if (isAuthor && !isEditing) {
+          const actions = document.createElement("div");
+          actions.className = "flex items-center gap-1 flex-shrink-0";
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "p-1 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition";
+          editBtn.title = "Editar mi nota";
+          editBtn.innerHTML = `<i class="ph-bold ph-pencil-simple text-xs"></i>`;
+          editBtn.onclick = () => startEditEpisodeNote(note.id);
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "p-1 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition";
+          delBtn.title = "Eliminar mi nota";
+          delBtn.innerHTML = `<i class="ph-bold ph-trash text-xs"></i>`;
+          delBtn.onclick = () => deleteEpisodeNote(note.id);
+
+          actions.appendChild(editBtn);
+          actions.appendChild(delBtn);
+          head.appendChild(actions);
+        }
+
+        card.appendChild(head);
+
+        if (isEditing) {
+          const editBox = document.createElement("div");
+          editBox.className = "space-y-2";
+
+          const ta = document.createElement("textarea");
+          ta.id = `episode-note-edit-ta-${note.id}`;
+          ta.rows = 3;
+          ta.maxLength = 900;
+          ta.value = note.text;
+          ta.className = "dm-input w-full px-3 py-2 rounded-xl border-2 border-indigo-300 bg-white text-xs text-slate-900 leading-relaxed outline-none resize-y";
+
+          const editErr = document.createElement("p");
+          editErr.id = `episode-note-edit-err-${note.id}`;
+          editErr.className = "dm-note-error hidden text-[11px] font-bold text-red-700 bg-red-50 border border-red-200 rounded-xl px-2.5 py-1.5 leading-snug";
+
+          ta.oninput = () => {
+            editErr.classList.add("hidden");
+            editErr.innerText = "";
+          };
+
+          const btnRow = document.createElement("div");
+          btnRow.className = "flex items-center justify-end gap-1.5";
+
+          const cancelBtn = document.createElement("button");
+          cancelBtn.type = "button";
+          cancelBtn.className = "dm-btn-neutral px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-bold text-slate-600 hover:bg-slate-100 transition";
+          cancelBtn.innerText = "Cancelar";
+          cancelBtn.onclick = () => {
+            editingEpisodeNoteId = "";
+            renderEpisodeNotes(targetEp);
+          };
+
+          const saveBtn = document.createElement("button");
+          saveBtn.type = "button";
+          saveBtn.className = "px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold shadow-sm transition";
+          saveBtn.innerText = "Guardar cambios";
+          saveBtn.onclick = () => saveEditedEpisodeNote(note.id, ta.value, editErr);
+
+          btnRow.appendChild(cancelBtn);
+          btnRow.appendChild(saveBtn);
+          editBox.appendChild(ta);
+          editBox.appendChild(editErr);
+          editBox.appendChild(btnRow);
+          card.appendChild(editBox);
+        } else {
+          const bodyP = document.createElement("p");
+          bodyP.className = "dm-text-primary text-xs text-slate-800 leading-relaxed whitespace-pre-line break-words font-medium";
+          bodyP.textContent = note.text;
+          card.appendChild(bodyP);
+        }
+
+        listEl.appendChild(card);
+      });
+    }
+
+    function submitEpisodeNote() {
+      if (!currentStudent) {
+        openStudentProfileModal();
+        showToast("🇪🇸", "¡Identifícate primero!", "Elige tu nombre para publicar una nota en español.");
+        return;
+      }
+      if (!currentEpisodeId) return;
+
+      const inputEl = document.getElementById("episode-note-input");
+      const rawText = inputEl ? String(inputEl.value || "").trim() : "";
+      if (!rawText) {
+        showEpisodeNoteError("🇪🇸 Escribe algo en español antes de publicar tu nota.");
+        return;
+      }
+      if (detectFrenchInNote(rawText)) {
+        showEpisodeNoteError("🇪🇸 ¡Alto ahí! Parece que hay francés en tu nota. Aquí solo se escribe en español (¡Mme Madrid nos vigila! 👀).");
+        return;
+      }
+
+      clearEpisodeNoteError();
+      const noteId = `n_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+      const dateStr = new Date().toLocaleDateString("es-ES");
+      enqueueAndPushOp({
+        op: "note_add",
+        s: currentStudent,
+        ep: String(currentEpisodeId),
+        note: {
+          id: noteId,
+          author: currentStudent,
+          text: rawText,
+          date: dateStr
+        }
+      });
+
+      if (inputEl) inputEl.value = "";
+      renderEpisodeNotes(currentEpisodeId);
+      showToast("🇪🇸", "¡Nota publicada!", "Tu apunte ya es visible para toda la clase.");
+    }
+
+    function startEditEpisodeNote(noteId) {
+      editingEpisodeNoteId = String(noteId || "");
+      renderEpisodeNotes(currentEpisodeId);
+      const ta = document.getElementById(`episode-note-edit-ta-${editingEpisodeNoteId}`);
+      if (ta) {
+        ta.focus();
+        ta.setSelectionRange(ta.value.length, ta.value.length);
+      }
+    }
+
+    function saveEditedEpisodeNote(noteId, rawNewText, errEl) {
+      if (!currentStudent || !currentEpisodeId) return;
+      const cleaned = String(rawNewText || "").trim();
+      if (!cleaned) {
+        if (errEl) {
+          errEl.innerText = "🇪🇸 La nota no puede estar vacía.";
+          errEl.classList.remove("hidden");
+        }
+        return;
+      }
+      if (detectFrenchInNote(cleaned)) {
+        if (errEl) {
+          errEl.innerText = "🇪🇸 ¡Ojo! Solo se permite escribir en español (nada de francés).";
+          errEl.classList.remove("hidden");
+        }
+        return;
+      }
+      enqueueAndPushOp({
+        op: "note_edit",
+        s: currentStudent,
+        ep: String(currentEpisodeId),
+        id: String(noteId),
+        text: cleaned
+      });
+      editingEpisodeNoteId = "";
+      renderEpisodeNotes(currentEpisodeId);
+      showToast("✏️", "¡Nota actualizada!", "Cambios guardados para toda la clase.");
+    }
+
+    function deleteEpisodeNote(noteId) {
+      if (!currentStudent || !currentEpisodeId || !noteId) return;
+      if (!confirm("¿Seguro que quieres eliminar esta nota compartida?")) return;
+      enqueueAndPushOp({
+        op: "note_del",
+        s: currentStudent,
+        ep: String(currentEpisodeId),
+        id: String(noteId)
+      });
+      if (editingEpisodeNoteId === String(noteId)) editingEpisodeNoteId = "";
+      renderEpisodeNotes(currentEpisodeId);
+      showToast("🗑️", "Nota eliminada", "Tu nota ha sido borrada.");
     }
 
     // =========================================================================
@@ -6798,6 +8065,7 @@
           pack_id: packId
         });
       }
+      setTimeout(() => runPostSyncPopupsForCurrentStudent(), 350);
     }
 
     function confirmStarterPackSelection() {
@@ -6881,6 +8149,172 @@
         );
       } else {
         showToast("👌", "C'est noté !", "Tes dossiers et ton lexique restent inchangés.");
+      }
+      setTimeout(() => runPostSyncPopupsForCurrentStudent(), 450);
+    }
+
+    // =========================================================================
+    // POPUPS GELS DE SÉRIE (EXPLICATION UNIQUE + RETOUR APRÈS GEL UTILISÉ)
+    // =========================================================================
+    let freezeIntroDismissedThisSession = false;
+    let currentFreezeUsedAckDate = "";
+
+    function openFreezeIntroModal() {
+      const modal = document.getElementById("freeze-intro-modal");
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    function dismissFreezeIntroModal() {
+      freezeIntroDismissedThisSession = true;
+      const modal = document.getElementById("freeze-intro-modal");
+      if (modal) modal.classList.add("hidden");
+      if (currentStudent && !hasStudentSeenPack(currentStudent, FREEZE_INTRO_PACK_ID)) {
+        enqueueAndPushOp({
+          op: "pack_seen",
+          s: currentStudent,
+          pack_id: FREEZE_INTRO_PACK_ID
+        });
+      }
+      setTimeout(() => runPostSyncPopupsForCurrentStudent(), 350);
+    }
+
+    function formatIsoDateFrShort(isoStr) {
+      if (!isValidIsoDate(isoStr)) return isoStr || "";
+      const [y, m, d] = isoStr.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function launchFreezeUsedOverlay(stats) {
+      const overlay = document.getElementById("freeze-used-overlay");
+      const streakLineEl = document.getElementById("freeze-used-streak-line");
+      const detailEl = document.getElementById("freeze-used-detail");
+      const weekStrip = document.getElementById("freeze-used-week-strip");
+      const sparksEl = document.getElementById("freeze-used-sparks");
+      if (!overlay || !stats || !stats.lastFrozenDate) return;
+
+      currentFreezeUsedAckDate = stats.lastFrozenDate;
+      const remFreezes = currentStudent ? getStudentFreezesCount(currentStudent) : 0;
+      const jourWord = stats.currentStreak > 1 ? "jours" : "jour";
+
+      if (streakLineEl) {
+        streakLineEl.innerText = stats.currentStreak > 0
+          ? `Ta série de ${stats.currentStreak} ${jourWord} a été protégée !`
+          : "Ton gel de série s'est activé !";
+      }
+      if (detailEl) {
+        const dateFr = formatIsoDateFrShort(stats.lastFrozenDate);
+        detailEl.innerText = `Un gel ❄️ a bloqué ta série le ${dateFr} sans casser ton compteur (reste ${remFreezes}/${MAX_STREAK_FREEZES} gel${remFreezes > 1 ? "s" : ""}). Regarde un Telediario pour rallumer ta flamme 🔥 !`;
+      }
+
+      if (weekStrip) {
+        weekStrip.innerHTML = "";
+        (stats.last7 || []).forEach((day) => {
+          const cell = document.createElement("div");
+          cell.className = "flex flex-col items-center gap-1";
+          let circleClass = "w-8 h-8 rounded-full flex items-center justify-center text-xs font-black border-2 transition ";
+          let inner = "—";
+          if (day.done) {
+            circleClass += "bg-gradient-to-tr from-orange-500 to-amber-400 border-amber-300 text-white shadow";
+            inner = "🔥";
+          } else if (day.frozen) {
+            circleClass += "bg-gradient-to-tr from-blue-600 via-sky-500 to-cyan-300 border-cyan-100 text-white shadow-lg shadow-sky-400/50 day-ignite";
+            inner = "❄️";
+          } else if (day.isToday) {
+            circleClass += "bg-sky-500/20 border-dashed border-sky-300 text-sky-200";
+            inner = "•";
+          } else {
+            circleClass += "bg-white/5 border-white/15 text-white/30";
+          }
+          cell.innerHTML = `
+            <span class="text-[10px] font-bold ${day.frozen ? "text-cyan-200" : (day.isToday ? "text-sky-200" : "text-white/50")}">${day.label}</span>
+            <div class="${circleClass}">${inner}</div>
+          `;
+          weekStrip.appendChild(cell);
+        });
+      }
+
+      if (sparksEl) {
+        sparksEl.innerHTML = "";
+        const icons = ["❄️", "✨", "💎", "🧊", "❄️"];
+        for (let i = 0; i < 16; i++) {
+          const sp = document.createElement("span");
+          const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.35;
+          const dist = 75 + Math.random() * 90;
+          sp.className = "ember-spark text-lg";
+          sp.innerText = icons[i % icons.length];
+          sp.style.setProperty("--tx", `${Math.round(Math.cos(angle) * dist)}px`);
+          sp.style.setProperty("--ty", `${Math.round(Math.sin(angle) * dist - 20)}px`);
+          sp.style.setProperty("--rot", `${Math.round((Math.random() - 0.5) * 320)}deg`);
+          sp.style.animationDelay = `${(Math.random() * 0.25).toFixed(2)}s`;
+          sparksEl.appendChild(sp);
+        }
+      }
+
+      overlay.classList.remove("hidden");
+    }
+
+    function closeFreezeUsedOverlay() {
+      const overlay = document.getElementById("freeze-used-overlay");
+      if (overlay) overlay.classList.add("hidden");
+      const ackDate = currentFreezeUsedAckDate;
+      currentFreezeUsedAckDate = "";
+      if (currentStudent && ackDate) {
+        const packId = `freeze_used_${ackDate}`;
+        if (!hasStudentSeenPack(currentStudent, packId)) {
+          enqueueAndPushOp({
+            op: "pack_seen",
+            s: currentStudent,
+            pack_id: packId
+          });
+        }
+      }
+      setTimeout(() => runPostSyncPopupsForCurrentStudent(), 350);
+    }
+
+    function runPostSyncPopupsForCurrentStudent() {
+      if (!currentStudent || !cloudSyncVerified || !monthlyPackFetchDone) return;
+
+      // Ne jamais empiler 2 fenêtres prioritaires simultanément
+      const blockingIds = [
+        "student-modal",
+        "streak-celebration-overlay",
+        "admin-modal",
+        "starter-pack-modal",
+        "freeze-intro-modal",
+        "freeze-used-overlay"
+      ];
+      for (const id of blockingIds) {
+        const el = document.getElementById(id);
+        if (el && !el.classList.contains("hidden")) return;
+      }
+
+      // 1. Pack actualité (Cadeau de Noël ou bilan mensuel « Au cas où vous l'auriez manqué… »)
+      const pack = getActivePackToOffer();
+      if (pack && pack.id && !starterPackDismissedThisSession && !hasStudentSeenPack(currentStudent, pack.id)) {
+        openStarterPackModal(pack);
+        return;
+      }
+
+      // 2. Explication unique du système de gels de série (1 seule fois par compte)
+      if (!freezeIntroDismissedThisSession && !hasStudentSeenPack(currentStudent, FREEZE_INTRO_PACK_ID)) {
+        openFreezeIntroModal();
+        return;
+      }
+
+      // 3. Notification au retour lorsqu'un gel de série a protégé la série récemment (<= 7 jours)
+      const stats = computeStreakStats(getStudentStreakDates(currentStudent), getStudentFrozenDates(currentStudent));
+      if (stats.lastFrozenDate && isValidIsoDate(stats.lastFrozenDate)) {
+        const ackKey = `freeze_used_${stats.lastFrozenDate}`;
+        if (!hasStudentSeenPack(currentStudent, ackKey)) {
+          const [fy, fm, fd] = stats.lastFrozenDate.split("-").map(Number);
+          const now = new Date();
+          const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+          const frozenUtc = Date.UTC(fy, fm - 1, fd);
+          const diffDays = Math.round((todayUtc - frozenUtc) / 86400000);
+          if (diffDays >= 0 && diffDays <= 7) {
+            launchFreezeUsedOverlay(stats);
+          }
+        }
       }
     }
 

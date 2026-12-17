@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
 
 # Clé API Gemini (récupérée de manière sécurisée depuis les variables d'environnement / GitHub Secrets)
@@ -30,6 +30,9 @@ MONTHLY_PACKS_ARCHIVE_FILE = os.path.join(DATA_DIR, "monthly_packs.json")
 
 PARIS_TZ = ZoneInfo("Europe/Paris")
 FIRST_AUTO_MONTHLY_PACK = "2026-12"  # 1er bilan auto généré dès le 1er janvier 2027 (bilan décembre 2026)
+MAX_STREAK_FREEZES = 3
+FREEZE_SYSTEM_START_DATE = "2026-12-15"  # Les gels ne consomment jamais de jours antérieurs à la mise en place
+INITIAL_FREEZE_GIFT_TS = 1797330000      # Repère 15/12/2026 pour le gel offert à toute la classe
 
 FRENCH_MONTH_NAMES = {
     1: "Janvier", 2: "Février", 3: "Mars", 4: "Avril",
@@ -766,8 +769,11 @@ def default_class_state():
         "roster_ts": 0,
         "views": {},
         "students": {},
+        "notes": {},
+        "notes_deleted": {},
         "applied_op_ids": [],
         "notified_monthly_packs": [],
+        "migrations_applied": [],
     }
 
 
@@ -787,11 +793,19 @@ def load_class_state():
                     state["views"] = raw["views"]
                 if isinstance(raw.get("students"), dict):
                     state["students"] = raw["students"]
+                if isinstance(raw.get("notes"), dict):
+                    state["notes"] = raw["notes"]
+                if isinstance(raw.get("notes_deleted"), dict):
+                    state["notes_deleted"] = raw["notes_deleted"]
                 if isinstance(raw.get("applied_op_ids"), list):
                     state["applied_op_ids"] = [str(x) for x in raw["applied_op_ids"]][-MAX_APPLIED_OP_IDS:]
                 if isinstance(raw.get("notified_monthly_packs"), list):
                     state["notified_monthly_packs"] = list(dict.fromkeys(
                         str(x).strip() for x in raw["notified_monthly_packs"] if str(x).strip()
+                    ))
+                if isinstance(raw.get("migrations_applied"), list):
+                    state["migrations_applied"] = list(dict.fromkeys(
+                        str(x).strip() for x in raw["migrations_applied"] if str(x).strip()
                     ))
         except Exception as e:
             print(f"[!] Erreur lecture {CLASS_STATE_FILE} : {e}")
@@ -804,9 +818,11 @@ def ensure_student_bucket(state, student_name):
         return None
     students = state.setdefault("students", {})
     bucket = students.get(name)
+    is_new = False
     if not isinstance(bucket, dict):
         bucket = {}
         students[name] = bucket
+        is_new = True
     bucket.setdefault("favorites", [])
     bucket.setdefault("favorites_deleted", {})
     bucket.setdefault("favorites_cleared_ts", 0)
@@ -814,6 +830,18 @@ def ensure_student_bucket(state, student_name):
     bucket.setdefault("dossiers_deleted", {})
     bucket.setdefault("dossier_items_deleted", {})
     bucket.setdefault("streak_dates", [])
+    bucket.setdefault("frozen_dates", [])
+    if is_new:
+        bucket.setdefault("freezes", 1)
+        bucket.setdefault("freeze_initialized", True)
+        bucket.setdefault("freezes_ts", INITIAL_FREEZE_GIFT_TS)
+    else:
+        bucket.setdefault("freezes", 1 if not bucket.get("freeze_initialized") else 0)
+        bucket.setdefault("freeze_initialized", False)
+        bucket.setdefault("freezes_ts", 0)
+    bucket.setdefault("freeze_earned_eps", [])
+    bucket.setdefault("freeze_gifts_received", [])
+    bucket.setdefault("freeze_gift_weeks", {})
     bucket.setdefault("seen_packs", [])
     bucket.setdefault("push_reminders", False)
     bucket.setdefault("reminder_hour", "19:00")
@@ -1098,6 +1126,141 @@ def apply_single_op(state, payload, fallback_student="", msg_time=0):
         record_op_id(state, op_id)
         return changed
 
+    # --- Format v2 : freeze_earn (+1 gel de série en regardant un Telediario supplémentaire, max 3) ---
+    if op == "freeze_earn" and student:
+        ep_id = str(payload.get("ep") or "").strip()
+        if ep_id:
+            bucket = ensure_student_bucket(state, student)
+            earned = bucket.setdefault("freeze_earned_eps", [])
+            if ep_id not in earned:
+                earned.append(ep_id)
+                cur_f = int(bucket.get("freezes", 0) or 0)
+                if not bucket.get("freeze_initialized"):
+                    cur_f = max(1, cur_f)
+                bucket["freezes"] = min(MAX_STREAK_FREEZES, max(0, cur_f) + 1)
+                bucket["freeze_initialized"] = True
+                bucket["freezes_ts"] = max(int(bucket.get("freezes_ts", 0) or 0), ts)
+                bucket["updated_at"] = max(int(bucket.get("updated_at", 0)), ts)
+                changed = True
+        record_op_id(state, op_id)
+        return changed
+
+    # --- Format v2 : freeze_consume (gel consommé automatiquement sur un jour manqué) ---
+    if op == "freeze_consume" and student:
+        f_date = str(payload.get("date") or "").strip()
+        if is_valid_iso_date(f_date):
+            bucket = ensure_student_bucket(state, student)
+            frozen = bucket.setdefault("frozen_dates", [])
+            active = set(bucket.get("streak_dates") or [])
+            if f_date not in frozen and f_date not in active:
+                frozen.append(f_date)
+                frozen.sort()
+                cur_f = int(bucket.get("freezes", 0) or 0)
+                if not bucket.get("freeze_initialized"):
+                    cur_f = max(1, cur_f)
+                bucket["freezes"] = max(0, cur_f - 1)
+                bucket["freeze_initialized"] = True
+                bucket["freezes_ts"] = max(int(bucket.get("freezes_ts", 0) or 0), ts)
+                bucket["updated_at"] = max(int(bucket.get("updated_at", 0)), ts)
+                changed = True
+        record_op_id(state, op_id)
+        return changed
+
+    # --- Format v2 : freeze_gift (don hebdomadaire d'un gel de série à un camarade) ---
+    if op == "freeze_gift" and student:
+        recipient = str(payload.get("to") or "").strip()
+        week_key = str(payload.get("week") or "").strip()
+        if recipient and week_key and recipient != student:
+            sender_b = ensure_student_bucket(state, student)
+            gift_weeks = sender_b.setdefault("freeze_gift_weeks", {})
+            if week_key not in gift_weeks:
+                gift_weeks[week_key] = recipient
+                sender_b["updated_at"] = max(int(sender_b.get("updated_at", 0)), ts)
+                changed = True
+            recip_b = ensure_student_bucket(state, recipient)
+            received = recip_b.setdefault("freeze_gifts_received", [])
+            gift_id = f"{week_key}::{student}"
+            if gift_id not in received:
+                received.append(gift_id)
+                cur_f = int(recip_b.get("freezes", 0) or 0)
+                if not recip_b.get("freeze_initialized"):
+                    cur_f = max(1, cur_f)
+                recip_b["freezes"] = min(MAX_STREAK_FREEZES, max(0, cur_f) + 1)
+                recip_b["freeze_initialized"] = True
+                recip_b["freezes_ts"] = max(int(recip_b.get("freezes_ts", 0) or 0), ts)
+                recip_b["updated_at"] = max(int(recip_b.get("updated_at", 0)), ts)
+                changed = True
+        record_op_id(state, op_id)
+        return changed
+
+    # --- Format v2 : note_add / note_edit / note_del (notes communes en espagnol par édition) ---
+    if op == "note_add":
+        ep_id = str(payload.get("ep") or "").strip()
+        note = payload.get("note")
+        if ep_id and isinstance(note, dict):
+            note_id = str(note.get("id") or "").strip()
+            text = str(note.get("text") or "").strip()
+            author = str(note.get("author") or student or "").strip()
+            if note_id and text and author:
+                notes_del = state.setdefault("notes_deleted", {})
+                if ts >= int(notes_del.get(note_id, 0) or 0):
+                    ep_notes = state.setdefault("notes", {}).setdefault(ep_id, [])
+                    idx = next((i for i, x in enumerate(ep_notes) if str(x.get("id", "")) == note_id), -1)
+                    entry = {
+                        "id": note_id,
+                        "author": author,
+                        "text": text,
+                        "date": str(note.get("date") or "").strip(),
+                        "ts": ts,
+                    }
+                    if idx == -1:
+                        ep_notes.insert(0, entry)
+                        changed = True
+                    elif ts > int(ep_notes[idx].get("ts", 0) or 0):
+                        ep_notes[idx] = entry
+                        changed = True
+        record_op_id(state, op_id)
+        return changed
+
+    if op == "note_edit":
+        ep_id = str(payload.get("ep") or "").strip()
+        note_id = str(payload.get("id") or "").strip()
+        new_text = str(payload.get("text") or "").strip()
+        if ep_id and note_id and new_text:
+            notes_del = state.setdefault("notes_deleted", {})
+            if ts >= int(notes_del.get(note_id, 0) or 0):
+                ep_notes = state.setdefault("notes", {}).get(ep_id) or []
+                for entry in ep_notes:
+                    if str(entry.get("id", "")) == note_id and ts >= int(entry.get("ts", 0) or 0):
+                        entry["text"] = new_text
+                        entry["ts"] = ts
+                        changed = True
+                        break
+        record_op_id(state, op_id)
+        return changed
+
+    if op == "note_del":
+        ep_id = str(payload.get("ep") or "").strip()
+        note_id = str(payload.get("id") or "").strip()
+        if note_id:
+            notes_del = state.setdefault("notes_deleted", {})
+            prev_del = int(notes_del.get(note_id, 0) or 0)
+            if ts >= prev_del:
+                notes_del[note_id] = ts
+                notes_map = state.setdefault("notes", {})
+                target_eps = [ep_id] if ep_id and ep_id in notes_map else list(notes_map.keys())
+                for eid in target_eps:
+                    arr = notes_map.get(eid) or []
+                    before = len(arr)
+                    notes_map[eid] = [
+                        n for n in arr
+                        if not (str(n.get("id", "")) == note_id and int(n.get("ts", 0) or 0) <= ts)
+                    ]
+                    if len(notes_map[eid]) != before or ts > prev_del:
+                        changed = True
+        record_op_id(state, op_id)
+        return changed
+
     # --- Format v2 : prefs ---
     if op == "prefs" and student:
         bucket = ensure_student_bucket(state, student)
@@ -1178,6 +1341,122 @@ def apply_single_op(state, payload, fallback_student="", msg_time=0):
     return changed
 
 
+def apply_one_time_migrations(state):
+    """
+    Migrations idempotentes appliquées une seule fois sur l'état de la classe :
+      1. Cadeau de lancement : 1 gel de série offert à toute la classe
+      2. Restauration de la série de 5 jours d'Ambre (10..14 décembre 2026)
+    """
+    changed = False
+    applied = state.setdefault("migrations_applied", [])
+    all_names = list(dict.fromkeys(
+        list(state.get("roster") or []) + list((state.get("students") or {}).keys())
+    ))
+
+    # 1. Garantir à tous les élèves de la classe au moins 1 gel de série au démarrage
+    for s_name in all_names:
+        b = ensure_student_bucket(state, s_name)
+        if b is not None and not b.get("freeze_initialized"):
+            b["freezes"] = min(MAX_STREAK_FREEZES, max(1, int(b.get("freezes", 0) or 0)))
+            b["freeze_initialized"] = True
+            b["freezes_ts"] = max(int(b.get("freezes_ts", 0) or 0), INITIAL_FREEZE_GIFT_TS)
+            changed = True
+    if "initial_freeze_gift_v1" not in applied:
+        applied.append("initial_freeze_gift_v1")
+        changed = True
+
+    # 2. Remettre la série de 5 jours d'Ambre (10, 11, 12 + 13, 14 déc. 2026 = 5j actifs au 15/12/2026)
+    if "ambre_5d_restore_2026_12_15" not in applied:
+        ambre_b = ensure_student_bucket(state, "Ambre")
+        if ambre_b is not None:
+            for d in ("2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14"):
+                if d not in ambre_b["streak_dates"]:
+                    ambre_b["streak_dates"].append(d)
+            ambre_b["streak_dates"].sort()
+            ambre_b["updated_at"] = max(int(ambre_b.get("updated_at", 0) or 0), INITIAL_FREEZE_GIFT_TS)
+        applied.append("ambre_5d_restore_2026_12_15")
+        changed = True
+
+    return changed
+
+
+def collect_student_active_dates(state, student_name, bucket):
+    dates = {d for d in (bucket.get("streak_dates") or []) if is_valid_iso_date(d)}
+    for viewers in (state.get("views") or {}).values():
+        if not isinstance(viewers, dict):
+            continue
+        entry = viewers.get(student_name)
+        if isinstance(entry, dict) and entry.get("seen") and is_valid_iso_date(entry.get("date", "")):
+            dates.add(entry["date"].strip())
+    return sorted(dates)
+
+
+def resolve_auto_freezes_all_students(state, now_paris=None):
+    """
+    Consomme automatiquement 1 gel de série par jour passé manqué (>= FREEZE_SYSTEM_START_DATE)
+    pour protéger la série des élèves disposant d'un gel en réserve.
+    """
+    dt = now_paris or datetime.now(PARIS_TZ)
+    today_date = dt.date()
+    yesterday_date = today_date - timedelta(days=1)
+    today_str = today_date.strftime("%Y-%m-%d")
+    yesterday_str = yesterday_date.strftime("%Y-%m-%d")
+    now_ts = int(dt.timestamp())
+    changed = False
+
+    for student_name, bucket in list((state.get("students") or {}).items()):
+        if not isinstance(bucket, dict):
+            continue
+        bucket = ensure_student_bucket(state, student_name)
+        freezes = int(bucket.get("freezes", 0) or 0)
+        if freezes <= 0:
+            continue
+
+        active_set = set(collect_student_active_dates(state, student_name, bucket))
+        frozen_set = {d for d in (bucket.get("frozen_dates") or []) if is_valid_iso_date(d) and d not in active_set}
+        protected_set = active_set | frozen_set
+
+        if not active_set or today_str in protected_set or yesterday_str in protected_set:
+            continue
+
+        past_protected = [d for d in protected_set if d < yesterday_str]
+        if not past_protected:
+            continue
+        last_prot_str = max(past_protected)
+
+        # Vérifier qu'une vraie série (> 0 jour actif) était en cours à last_prot_str
+        cursor = datetime.strptime(last_prot_str, "%Y-%m-%d").date()
+        active_chain = 0
+        while cursor.strftime("%Y-%m-%d") in protected_set:
+            if cursor.strftime("%Y-%m-%d") in active_set:
+                active_chain += 1
+            cursor -= timedelta(days=1)
+        if active_chain <= 0:
+            continue
+
+        # Lister les jours manqués entre last_prot + 1 et yesterday inclus
+        gap_days = []
+        d_cur = datetime.strptime(last_prot_str, "%Y-%m-%d").date() + timedelta(days=1)
+        while d_cur <= yesterday_date:
+            gap_days.append(d_cur.strftime("%Y-%m-%d"))
+            d_cur += timedelta(days=1)
+
+        # Ne jamais consommer de gel pour un trou antérieur à la mise en place du système de gel
+        if not gap_days or any(d < FREEZE_SYSTEM_START_DATE for d in gap_days):
+            continue
+
+        for d_freeze in gap_days[:freezes]:
+            if apply_single_op(
+                state,
+                {"op": "freeze_consume", "s": student_name, "date": d_freeze, "ts": now_ts},
+                msg_time=now_ts,
+            ):
+                changed = True
+                print(f"  [FREEZE AUTO] Gel utilisé pour {student_name} le {d_freeze} (reste {bucket['freezes']}/{MAX_STREAK_FREEZES}).")
+
+    return changed
+
+
 def save_class_state(state):
     os.makedirs(DATA_DIR, exist_ok=True)
     with open(CLASS_STATE_FILE, "w", encoding="utf-8") as f:
@@ -1192,6 +1471,8 @@ def sync_permanent_class_state():
     dans data/class_state.json (conservé à l'infini dans Git).
     """
     state = load_class_state()
+    if apply_one_time_migrations(state):
+        pass
     url = f"https://ntfy.sh/{CLASS_SYNC_TOPIC}/json?poll=1&since=all"
     msg_count = 0
     applied_changes = 0
@@ -1216,6 +1497,11 @@ def sync_permanent_class_state():
                 applied_changes += 1
     except Exception as e:
         print(f"[!] Avertissement synchro ntfy.sh : {e}")
+
+    if apply_one_time_migrations(state):
+        applied_changes += 1
+    if resolve_auto_freezes_all_students(state):
+        applied_changes += 1
 
     state["last_archived_ts"] = int(time.time())
     save_class_state(state)

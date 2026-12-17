@@ -74,6 +74,23 @@ STREAK_MESSAGES_ACTIVE = [
     "😎 Déjà {streak} {jour} d'affilée ! Un dernier petit effort aujourd'hui pour garder la flamme allumée.",
     "⏰ Tic-tac, {name} ! Ta série de {streak} {jour} attend son Telediario quotidien. ¡No te rindas!",
     "🔥 Pas question de tout perdre à {streak} {jour}, {name} ! Reviens 4 minutes sur le Telediario CPGE.",
+    "❄️ Astuce du jour, {name} : regarde 2 Telediarios aujourd'hui pour prolonger tes {streak} {jour} ET gagner un gel de série en réserve !",
+    "🎙️ 4 minutes d'espagnol authentique = 1 point de plus à l'oral ! Protège tes {streak} {jour} dès maintenant.",
+    "🇪🇸 ¡No dejes para mañana el Telediario de hoy! Ta série de {streak} {jour} compte sur toi, {name}.",
+]
+
+# Messages spéciaux « grand froid » lorsqu'un élève a une série actuellement GELÉE ❄️
+STREAK_MESSAGES_FROZEN = [
+    "🥶 Brrr… Ta série de {streak} {jour} grelotte sous la glace, {name} ! 4 minutes de Telediario pour la dégivrer et rallumer ta flamme 🔥 !",
+    "❄️ Ton gel de série t'a sauvé la mise hier, {name}, mais la banquise fond à minuit ! Viens réchauffer tes {streak} {jour} aujourd'hui.",
+    "🧊 Alerte grand froid ! Ta flamme de {streak} {jour} est enfermée dans un glaçon — un seul Telediario en 4' pour briser la glace !",
+    "⛄ Il fait -15°C sur ton profil CPGE, {name} ! Ne laisse pas Mme Madrid te retrouver congelé(e) en khôlle : dégivre tes {streak} {jour} 🔥",
+    "🌬️ Vent glacial sur ta série de {streak} {jour} ! Un gel t'a protégé hier (il t'en reste {freezes}/3), rallume vite le feu aujourd'hui !",
+    "🔥❄️ Opération dégivrage, {name} ! Transforme ton glaçon ❄️ en vraie flamme 🔥 et passe à {next_streak} jours de série !",
+    "🏔️ Ta série de {streak} {jour} survit en haute montagne grâce au gel ❄️… Un petit Telediario chaud de 4 minutes pour redescendre au soleil d'Espagne 🇪🇸 !",
+    "👻❄️ Même le fantôme de Mme Madrid a sorti son écharpe ! Dégivre vite ta série de {streak} {jour} avant minuit, {name} !",
+    "☕ Un chocolat chaud + 4 minutes de Telediario = ta série gelée de {streak} {jour} repart à toute allure vers {next_streak} jours !",
+    "🧤 Sors les moufles, {name} ! Ton gel ❄️ a bloqué ta série à {streak} {jour} — regarde un Telediario aujourd'hui pour la faire repartir !",
 ]
 
 LATE_2200_ACTIVE = [
@@ -81,6 +98,7 @@ LATE_2200_ACTIVE = [
     "👻 Il est 22h et le fantôme de Mme Madrid commence à rôder… 4 minutes de Telediario pour sauver tes {streak} {jour} !",
     "🕯️ Alerte 22h ! Ta flamme de {streak} {jour} vacille dangereusement — 4 minutes avant d'aller dormir et c'est gagné !",
     "😱 Tu n'es quand même pas en train de laisser tomber Mme Madrid à 22h… Si ? Sauve ta série de {streak} {jour} !",
+    "🛌 Avant de poser ton téléphone, {name} : 4 minutes de Telediario pour garder tes {streak} {jour} (et garder tes gels ❄️ intactes) !",
 ]
 
 FINAL_2230_ACTIVE = [
@@ -88,6 +106,7 @@ FINAL_2230_ACTIVE = [
     "👻 DERNIÈRE CHANCE ! À minuit ta flamme de {streak} {jour} s'éteint et le fantôme de Mme Madrid débarque !",
     "🔥 URGENCE FLAMME (22h30) : {streak} {jour} d'efforts en jeu ! Écoute 4 petites minutes avant de dormir, ¡vamos!",
     "⏰ 22h30 — Ultime rappel, {name} ! Ne gâche pas tes {streak} {jour} d'affilée maintenant !",
+    "🧊 22h30 : ne gaspille pas un gel de série ❄️ alors qu'il te suffit de 4 minutes pour sauver tes {streak} {jour}, {name} !",
 ]
 
 STREAK_MESSAGES_ZERO = [
@@ -100,6 +119,7 @@ STREAK_MESSAGES_ZERO = [
     "💡 Un seul journal de 4 minutes pour relancer la machine. ¡Vamos a por ello!",
     "🎯 Objectif du jour : 1 Telediario, 5 mots de vocabulaire, 1 flamme allumée !",
     "👻 N'oublie pas l'espagnol ou le fantôme de Mme Madrid viendra te hanter… Lance ta série dès aujourd'hui !",
+    "❄️ Bonus : tu as déjà {freezes} gel(s) de série en réserve ! Allume ton Jour 1 dès aujourd'hui, {name} !",
 ]
 
 
@@ -121,25 +141,32 @@ def collect_student_streak_dates(state, student_name, bucket):
     return sorted(dates)
 
 
-def compute_streak(dates_list, today_dt):
-    valid = sorted({d for d in (dates_list or []) if is_valid_iso_date(d)})
-    dates_set = set(valid)
+def compute_streak(dates_list, today_dt, frozen_dates=None):
+    active_set = {d for d in (dates_list or []) if is_valid_iso_date(d)}
+    frozen_set = {d for d in (frozen_dates or []) if is_valid_iso_date(d) and d not in active_set}
+    protected_set = active_set | frozen_set
+
     today_str = today_dt.strftime("%Y-%m-%d")
     yesterday_str = (today_dt - timedelta(days=1)).strftime("%Y-%m-%d")
 
-    done_today = today_str in dates_set
+    done_today = today_str in active_set
     if done_today:
         cursor = today_dt
-    elif yesterday_str in dates_set:
+    elif yesterday_str in protected_set:
         cursor = today_dt - timedelta(days=1)
     else:
-        return 0, False
+        return 0, False, False
 
     streak = 0
-    while cursor.strftime("%Y-%m-%d") in dates_set:
-        streak += 1
+    while cursor.strftime("%Y-%m-%d") in protected_set:
+        c_str = cursor.strftime("%Y-%m-%d")
+        # Un jour gelé bloque et protège la série SANS incrémenter le compteur !
+        if c_str in active_set:
+            streak += 1
         cursor -= timedelta(days=1)
-    return streak, done_today
+
+    is_frozen = (not done_today) and (streak > 0) and (yesterday_str in frozen_set)
+    return streak, done_today, is_frozen
 
 
 def detect_active_slot(now_paris, force_manual=False):
@@ -163,7 +190,9 @@ def detect_active_slot(now_paris, force_manual=False):
     return None
 
 
-def choose_message_pool(streak, tone):
+def choose_message_pool(streak, tone, is_frozen=False):
+    if is_frozen and streak > 0:
+        return STREAK_MESSAGES_FROZEN
     if streak <= 0:
         return STREAK_MESSAGES_ZERO
     if tone == "morning_1":
@@ -370,12 +399,14 @@ def main():
             continue
 
         all_dates = collect_student_streak_dates(state, student_name, bucket)
-        streak, done_today = compute_streak(all_dates, now_paris)
+        frozen_dates = [d for d in (bucket.get("frozen_dates") or []) if is_valid_iso_date(d)]
+        freezes_left = int(bucket.get("freezes", 0) or 0)
+        streak, done_today, is_frozen = compute_streak(all_dates, now_paris, frozen_dates=frozen_dates)
         if done_today and not force_manual:
             print(f"[OK] {student_name} a déjà validé son Telediario aujourd'hui (série : {streak} j).")
             continue
 
-        pool = choose_message_pool(streak, slot["tone"])
+        pool = choose_message_pool(streak, slot["tone"], is_frozen=is_frozen)
         last_msg = bucket.get("last_push_msg_text", "")
         candidates = [m for m in pool if m != last_msg] or pool
         chosen_template = random.choice(candidates)
@@ -386,9 +417,15 @@ def main():
             streak=streak,
             next_streak=streak + 1,
             jour=jour,
+            freezes=freezes_left,
         )
 
-        if slot["tone"] == "final" and streak > 0:
+        if is_frozen and streak > 0:
+            if slot["tone"] == "final":
+                title = f"🥶 {student_name} — La glace fond à minuit ({streak} {jour}) !"
+            else:
+                title = f"❄️ {student_name} — Dégivre ta série de {streak} {jour} !"
+        elif slot["tone"] == "final" and streak > 0:
             title = f"🚨 {student_name} — Dernier rappel ({streak} {jour}) !"
         elif streak > 0:
             title = f"🔥 {student_name} — Série de {streak} {jour} !"
@@ -402,7 +439,7 @@ def main():
                 title=title,
                 body=msg,
                 priority=slot["priority"],
-                tags=["es"],
+                tags=["es", "snowflake"] if (is_frozen and streak > 0) else ["es"],
                 delay_unix=delay_unix,
             )
             if slot_key not in today_slots:
