@@ -1,5 +1,62 @@
 [
   {
+    "id": "17365401",
+    "title": "Telediario Matinal en 4' - 18/12/2026",
+    "date": "2026-12-18",
+    "date_label": "18.12.2026",
+    "duration": "04.11 min",
+    "url": "https://www.rtve.es/play/videos/telediario-matinal/telediario-matinal-cuatro-minutos-18-12-2026/17365401/",
+    "image": "https://img.rtve.es/v/17365401?w=800&amp;preview=01797574174769.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17365401.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17365401",
+    "transcript": "la primera reunión de traspaso de poderes para el futuro Gobierno. Todos coinciden en describir el tono como cordial, aunque también ha habido roces. para el futuro Gobierno. apenas habría intervenido. Los partidos han acordado volver a verse el martes, PP y Vox reprochan no haber recibido Dentro habian realizado un requerimiento de documentación El órgano tiene una investigación abierta contra Jorge Buxadé por uso irregular de fondos comunitarios en la contratación de asesores. Buxadé ha defendido la legalidad de sus acciones. Desde Génova evitan valorar la investigación y el PSOE apunta: Y en cuanto al tiempo, a la espera de la llegada de la borrasca Diane. Afectará mañana con un temporal duro en el Cantábrico, 10 m de altura, viento que ya se nota hoy, hay avisos en el Mediterráneo, en el Cantábrico, por esas olas, que van a superar los 5 m, pasan los frentes nos deja algunas precipitaciones, algunos chubascos por la mañana, y a última hora del día se reactivan en Galicia. Conectamos con la DGT para conocer cómo se circula a esta hora, Elena Lozano, buenos días. Estamos pendientes de un alcance, el Lérida, en sentido Barcelona, que genera 2 km de tráfico lento, autovía dos Torrejón de Ardoz, cuatro fin tributar que, 42 parla y Getafe, cinco en Alcorcón de acceso a la capital, de 58 C33 enfocada, y AP siete en San Juan del Vallés, en sentido Tarragona, Valencia siete a la altura del Alcudia, sentido Alicante, precaución por el aumento de desplazamientos, en los accesos a las principales ciudades. Bruselas impone a la red social TikTok una multa récord de 1900 millones de euros por su diseño adictivo. fomentan un uso compulsivo, especialmente en menores. La plataforma recurrirá la multa. El Congreso de Estados Unidos da un varapalo a Donald Trump. a la ley para desclasificar más papeles de la trama Epstein. Trump, que aparece en los documentos, asegura no tener nada que esconder. Y en Deportes, el Madrid venció en Ávila Así es Mireia, porque al acabar el partido, El brasileño que dio la asistencia de gol a Espí en el encuentro, En la eliminatoria, los blancos vencieron 1 a 3 al Real. Siguiendo con la Copa, con doblete de Robert Navarro y Nico Williams marcando",
+    "summary": [
+      "Se ha celebrado la primera reunión para el traspaso de poderes del futuro Gobierno en un ambiente de cordialidad, aunque marcado por tensiones iniciales. El PP y Vox han criticado la falta de información sobre los ministerios y han exigido el compromiso de no indultar al exfiscal general García Ortiz.",
+      "La UDEF ha registrado la sede de Vox por orden de la Fiscalía Europea en relación con una investigación contra Jorge Buxadé. Se investiga el presunto uso irregular de fondos comunitarios para la contratación de asesores, un hecho que el PSOE ha calificado como un mal comienzo para el nuevo ciclo político.",
+      "En el plano internacional, la Comisión Europea ha impuesto una multa récord de 1.900 millones de euros a TikTok por su diseño adictivo orientado a menores. Paralelamente, el Congreso de Estados Unidos ha anulado el veto de Donald Trump a la desclasificación de documentos sobre el caso Epstein.",
+      "La actualidad nacional también se ve marcada por la llegada de la borrasca Diane, que provocará un temporal marítimo severo en el Cantábrico con olas de hasta diez metros. En el ámbito deportivo, la victoria del Real Madrid en la Copa se ha visto eclipsada por el anuncio de Endrick sobre su deseo de abandonar el club."
+    ],
+    "vocabulary": [
+      {
+        "term": "traspaso de poderes",
+        "translation": "passation de pouvoir",
+        "context": "80 minutos ha durado la primera reunión de traspaso de poderes para el futuro Gobierno."
+      },
+      {
+        "term": "roces",
+        "translation": "frictions / tensions",
+        "context": "Todos coinciden en describir el tono como cordial, aunque también ha habido roces."
+      },
+      {
+        "term": "requerimiento de documentación",
+        "translation": "réquisition de documents / sommation de produire des documents",
+        "context": "Dentro habian realizado un requerimiento de documentación a petición de la Fiscalía Europea."
+      },
+      {
+        "term": "fondos comunitarios",
+        "translation": "fonds européens",
+        "context": "El órgano tiene una investigación abierta contra Jorge Buxadé por uso irregular de fondos comunitarios."
+      },
+      {
+        "term": "varapalo",
+        "translation": "camouflet / revers cinglant",
+        "context": "El Congreso de Estados Unidos da un varapalo a Donald Trump."
+      },
+      {
+        "term": "desclasificar",
+        "translation": "déclassifier",
+        "context": "Las dos cámaras han anulado el veto que habia intentado imponer Trump a la ley para desclasificar más papeles."
+      },
+      {
+        "term": "alcance",
+        "translation": "accrochage / collision par l'arrière (trafic)",
+        "context": "Estamos pendientes de un alcance, el Lérida, en sentido Barcelona, que genera 2 km de tráfico lento."
+      }
+    ],
+    "importance": "important",
+    "importance_label": "Perquisition au siège de Vox"
+  },
+  {
     "id": "17365197",
     "title": "Telediario 2 en 4' - 17/12/26",
     "date": "2026-12-17",
