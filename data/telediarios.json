@@ -1,5 +1,57 @@
 [
   {
+    "id": "17366237",
+    "title": "Telediario 1 en 4' - 18/12/26",
+    "date": "2026-12-18",
+    "date_label": "18.12.2026",
+    "duration": "03.22 min",
+    "url": "https://www.rtve.es/play/videos/telediario-1/1-4-minutos-18-12-26/17366237/",
+    "image": "https://img.rtve.es/v/17366237?w=800&amp;preview=1797602493925.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17366237.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17366237",
+    "transcript": "Hola, ¿qué tal? Muy buenas tardes. Diez horas pasó la UDEF en la sede de Vox buscando información sobre los contratos de varios asesores de Jorge Buxadé en Bruselas. Los de Abascal reconocen que los agentes volcaron correos de dos trabajadores y no descartan que la investigación de la Fiscalía Europea pueda afectar a uno de sus diputados en el Congreso. La Fiscalía Europea empezó esta investigación en 2025, quieren saber si los fondos europeos se han usado correctamente. Vox defiende la legalidad de los pagos y mantiene que la forma en la que se llevó a cabo esta actuación policial fue desproporcionada.\n\nY la policía ha detenido a tres empresarios por la presunta financiación ilegal del partido de Alvise Pérez. Los tres han quedado en libertad a la espera de declarar ante el Supremo. Los investigadores sospechan de 180.000 euros destinados a la campaña de Se Acabó la Fiesta.\n\nLa número dos de Interior ha negado que el CNI le alertara de un asalto a Ceuta los días 30 y 31 de julio. Aina Calvo, imputada en la Audiencia Nacional, le ha dicho a la jueza que el informe de la policía hablaba de riesgo extremo poco probable y que consensuaba todas sus decisiones con el ministro Marlaska.\n\nEl Gobierno en funciones dice que respeta la condena al exfiscal general del Estado, pero insiste en su inocencia. Y sobre su posible indulto en el Consejo de Ministros del próximo lunes, la portavoz respondía así: «Acatando y respetando la sentencia del fiscal general, pero no compartiendo el fallo y confiando y creyendo en su inocencia». «¿Por tanto le van a indultar?». «Yo creo que ya le he contestado».\n\nPuigdemont renuncia a su escaño en el Parlament. Lo ha anunciado en la cámara catalana en un breve discurso donde ha dicho que hará una gira por Cataluña porque necesita más calle que escaño. A esta hora está reunido con el president Illa en el Palau de la Generalitat.\n\nEn Alemania, doce estados federales representados en la cámara alta han acordado crear una comisión para investigar al partido de ultraderecha AfD y pedir al Constitucional que lo ilegalice o cierre sus vías de financiación.\n\nY en Estados Unidos, la autoridad de Trump en su partido se tambalea. Los republicanos le dan la espalda en dos de los mayores escándalos de su presidencia: los papeles de Epstein y el caso Nvidia. Ayer votaron en contra de su veto para no desclasificar documentos del pederasta.\n\nY los futuros billetes de euro están plagados de pájaros y España es uno de los pocos países donde encontrarlos a todos. Alcatraces atlánticos, treparriscos, martines pescadores y así hasta seis especies. Y es que somos el país de la Unión con más superficie protegida.\n\nY así ha amanecido Navacerrada hoy en Madrid. A una semana de la Navidad, la nieve ha empezado a ganar terreno. En el Pirineo de Huesca están hoy en aviso amarillo; pueden acumularse hasta diez centímetros de nieve.",
+    "summary": [
+      "La justicia española intensifica el cerco sobre la financiación de la derecha y ultraderecha. La UDEF registró durante diez horas la sede de Vox por presuntas irregularidades con fondos europeos, mientras que tres empresarios han sido detenidos por la supuesta financiación ilegal de la formación de Alvise Pérez.",
+      "En el ámbito institucional, la número dos de Interior, Aina Calvo, ha negado ante la Audiencia Nacional haber recibido alertas del CNI sobre un asalto a Ceuta. Por su parte, el Gobierno en funciones reitera su confianza en la inocencia del exfiscal general del Estado pese a su condena, sin descartar un posible indulto.",
+      "Carles Puigdemont abandona su escaño en el Parlament de Cataluña para priorizar la movilización social, coincidiendo con su reunión con el president Salvador Illa. En el plano internacional, Alemania estudia la ilegalización de la AfD y Donald Trump pierde apoyos internos en el Partido Republicano ante nuevos escándalos.",
+      "España destaca en la Unión Europea por su biodiversidad, siendo el país con más superficie protegida, lo que se reflejará en los futuros billetes de euro. En lo meteorológico, el temporal de nieve comienza a ganar terreno en el centro y norte de la península a las puertas de la Navidad."
+    ],
+    "vocabulary": [
+      {
+        "term": "volcar (correos)",
+        "translation": "extraire ou copier des données (courriels)",
+        "context": "Los de Abascal reconocen que los agentes volcaron correos de dos trabajadores."
+      },
+      {
+        "term": "presunta financiación ilegal",
+        "translation": "financement illégal présumé",
+        "context": "La policía ha detenido a tres empresarios por la presunta financiación ilegal del partido de Alvise Pérez."
+      },
+      {
+        "term": "acatando y respetando (la sentencia)",
+        "translation": "en se pliant à et en respectant (le verdict)",
+        "context": "Acatando y respetando la sentencia del fiscal general, pero no compartiendo el fallo."
+      },
+      {
+        "term": "dar la espalda",
+        "translation": "tourner le dos / désavouer",
+        "context": "Los republicanos le dan la espalda en dos de los mayores escándalos de su presidencia."
+      },
+      {
+        "term": "ilegalizar",
+        "translation": "interdire / mettre hors la loi",
+        "context": "Pedir al Constitucional que lo ilegalice o cierre sus vías de financiación."
+      },
+      {
+        "term": "estar en aviso amarillo",
+        "translation": "être en vigilance jaune",
+        "context": "En el Pirineo de Huesca están hoy en aviso amarillo."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17365401",
     "title": "Telediario Matinal en 4' - 18/12/2026",
     "date": "2026-12-18",
