@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1797627197,
+  "last_archived_ts": 1797628731,
   "roster": [
     "Ambre",
     "Cédric",
@@ -206,10 +206,11 @@
       "updated_at": 1797515386,
       "sent_push_slots": [
         "2026-12-18:19h15",
-        "2026-12-18:22h00"
+        "2026-12-18:22h00",
+        "2026-12-18:22h30"
       ],
       "last_push_date": "2026-12-18",
-      "last_push_msg_text": "🇪🇸 L'actualité espagnole du jour t'attend ! Lance ton Jour 1 dès maintenant.",
+      "last_push_msg_text": "🚀 Le meilleur moment pour commencer une série, c'était hier. Le deuxième meilleur, c'est maintenant !",
       "seen_packs": [
         "starter_pack_dec_2026_v1"
       ],
@@ -770,10 +771,11 @@
       "updated_at": 1797515386,
       "sent_push_slots": [
         "2026-12-18:19h15",
-        "2026-12-18:22h00"
+        "2026-12-18:22h00",
+        "2026-12-18:22h30"
       ],
       "last_push_date": "2026-12-18",
-      "last_push_msg_text": "🦉 On reprend les bonnes habitudes, {name} ? Le Telediario en 4' du jour est prêt avec son lexique CPGE !",
+      "last_push_msg_text": "🎯 Objectif du jour : 1 Telediario, 5 mots de vocabulaire, 1 flamme allumée !",
       "seen_packs": [
         "starter_pack_dec_2026_v1"
       ],

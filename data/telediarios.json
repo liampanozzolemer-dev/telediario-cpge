@@ -1,5 +1,57 @@
 [
   {
+    "id": "17366937",
+    "title": "Telediario 2 en 4' - 18/12/26",
+    "date": "2026-12-18",
+    "date_label": "18.12.2026",
+    "duration": "03.33 min",
+    "url": "https://www.rtve.es/play/videos/telediario-2/2-4-minutos-18-12-26/17366937/",
+    "image": "https://img.rtve.es/v/17366937?w=800&amp;preview=1797624201759.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17366937.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17366937",
+    "transcript": "¿Qué tal? Están muy buenas noches. Tres semanas después de las elecciones generales, continúa la actividad judicial en torno a la ultraderecha en España. Los correos que se llevó la UDEF de la sede de Vox eran de dos asesores, ninguno de ellos diputado en el Congreso, según la formación. Sí confirman que el actual diputado en España, José María Sánchez, asesora a Buxadé en Bruselas, aunque dicen que es una relación mercantil autorizada por las Cortes. El diputado no incluyó ese trabajo en la declaración de actividades que debe cumplimentar en la Cámara Baja.\n\nY sobre otro partido ultra, Se Acabó la Fiesta, la policía ha detenido a tres empresarios acusados de financiarlo ilegalmente. Después han quedado en libertad a la espera de declarar ante el Supremo.\n\nY la Cámara Alta del Parlamento alemán ha aprobado estudiar si deben ilegalizar a Alternativa para Alemania. La derecha conservadora y la izquierda creen que este partido de extrema derecha es una amenaza para la democracia. Doce de dieciséis estados federados han votado en Alemania a favor de crear un grupo de trabajo que examine, que revise si existen indicios incriminatorios para prohibir el partido Alternativa para Alemania. Si los hay, eleva la petición al Tribunal Constitucional, quien tendrá la última palabra.\n\nAquí, el Gobierno en funciones ha remitido hoy 28 documentos a PP y Vox sobre el traspaso de poderes, tal y como le reclamaron ayer los posibles socios del futuro gobierno. Y en Cataluña, Puigdemont no seguirá como diputado en el Parlament. El expresident dice que necesita más calle que escaño y ha asistido hoy a su primer y último pleno tras su regreso a España.\n\nA veces las personas en momentos de mucha tensión se deprimen y nosotros no estamos fabricando ningún antidepresivo porque no hemos podido. En Cuba, el colapso de la industria farmacéutica por la asfixia económica y la escasez de combustible ha dejado la isla prácticamente sin medicamentos para la salud mental.\n\nEmpezamos con mucha cantidad, pero a estas alturas han arrasado todo. Ya nos queda, mira, poca cosa. La Navidad representa el 40% de nuestra facturación. A destajo trabajan estos días en las empresas que concentran en Navidad el grueso de sus ventas, como las fábricas que imprimen papel de regalo, calendarios para el año que viene y hasta las cajas de los roscones.\n\nEn unas horas llega a la península una nueva borrasca de nombre Daián, con buena parte de nuestras montañas ya cubiertas de nieve. En el Pirineo aragonés, en aviso amarillo, las nevadas han obligado a cortar varias carreteras. También ha nevado con fuerza en la Sierra de Guadarrama.\n\n¡Bien! Y sobre la nieve, pero en el otro extremo del planeta, cuatro españoles han recorrido 1.500 kilómetros a bordo de un trineo arrastrado por el viento. Muy poca gente en el mundo ha logrado llegar hasta un punto tan remoto de la Antártida.",
+    "summary": [
+      "La presión judicial sobre la ultraderecha española se intensifica tras las elecciones generales con nuevas investigaciones sobre la financiación de Vox y la agrupación Se Acabó la Fiesta. Mientras la UDEF analiza correos electrónicos de asesores de Vox, la policía ha detenido a varios empresarios vinculados al presunto financiamiento irregular del partido liderado por Alvise Pérez.",
+      "En el plano internacional, el Parlamento alemán ha iniciado un proceso histórico para estudiar la posible ilegalización de Alternativa para Alemania (AfD) por considerarla una amenaza para la democracia. Una amplia mayoría de los estados federados respalda la creación de un grupo de trabajo encargado de recopilar indicios incriminatorios que permitan elevar el caso al Tribunal Constitucional.",
+      "La política catalana registra un cambio significativo con la renuncia de Carles Puigdemont a su escaño en el Parlament, apenas después de su regreso a España, alegando la necesidad de priorizar la acción política de calle. Simultáneamente, el Gobierno central en funciones ha comenzado el traspaso de información institucional a PP y Vox para facilitar la transición de poderes.",
+      "La crisis humanitaria en Cuba alcanza un punto crítico debido al colapso de su industria farmacéutica, que ha dejado a la isla prácticamente sin suministros para la salud mental. La combinación de la asfixia económica y la severa escasez de combustible ha paralizado la producción nacional de antidepresivos y otros medicamentos esenciales."
+    ],
+    "vocabulary": [
+      {
+        "term": "Cámara Baja",
+        "translation": "Chambre des députés (Espagne)",
+        "context": "El diputado no incluyó ese trabajo en la declaración de actividades que debe cumplimentar en la Cámara Baja."
+      },
+      {
+        "term": "Ilegalizar",
+        "translation": "Interdire (un parti), mettre hors la loi",
+        "context": "La Cámara Alta del Parlamento alemán ha aprobado estudiar si deben ilegalizar a Alternativa para Alemania."
+      },
+      {
+        "term": "Traspaso de poderes",
+        "translation": "Passation de pouvoir / Transfert de compétences",
+        "context": "El Gobierno en funciones ha remitido hoy 28 documentos a PP y Vox sobre el traspaso de poderes."
+      },
+      {
+        "term": "A destajo",
+        "translation": "À la tâche / Sans relâche",
+        "context": "A destajo trabajan estos días en las empresas que concentran en Navidad el grueso de sus ventas."
+      },
+      {
+        "term": "Indicios incriminatorios",
+        "translation": "Indices accablants / Preuves à charge",
+        "context": "Un grupo de trabajo que examine si existen indicios incriminatorios para prohibir el partido."
+      },
+      {
+        "term": "En funciones",
+        "translation": "Chargé des affaires courantes / Intérimaire",
+        "context": "Aquí, el Gobierno en funciones ha remitido hoy 28 documentos a PP y Vox sobre el traspaso de poderes."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17366237",
     "title": "Telediario 1 en 4' - 18/12/26",
     "date": "2026-12-18",
