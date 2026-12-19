@@ -1,5 +1,57 @@
 [
   {
+    "id": "17367436",
+    "title": "Telediario 1 en 4' - 19/12/26",
+    "date": "2026-12-19",
+    "date_label": "19.12.2026",
+    "duration": "03.39 min",
+    "url": "https://www.rtve.es/play/videos/telediario-fin-de-semana/1-cuatro-minutos-19-12-26/17367436/",
+    "image": "https://img.rtve.es/v/17367436?w=800&amp;preview=01797689299966.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17367436.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17367436",
+    "transcript": "Vientos huracanados en Galicia con rachas que han llegado a superar los 150 kilómetros por hora, activado el aviso rojo por oleaje. Mar adentro se han registrado olas de hasta 17 metros. Un viento que sopla fuerte en casi todo el país y que en algunos puntos puede superar los 100 kilómetros por hora. Es la borrasca Diane que llega como avanzadilla del invierno.\n\nPocas veces se puede ver con esta fuerza. Está impresionante, a mí me encanta verlo así cuando no hay peligro para la gente, claro. Nos ha pillado el huracán, la lluvia, o sea, el viento. Hay que tener cuidado con las cornisas, con las zonas donde pueda haber algún riesgo previsible, intentar no transitar por estas zonas.\n\nMuy buenas tardes, quedan todavía las peores horas de este temporal Diane en un fin de semana prenavideño con mucho movimiento de viajeros. Así que mucho cuidado. Mientras tanto, hoy destacamos también que la empresa de mensajería GLS ha sufrido un ciberataque. Se suma a los sufridos estos últimos días por Renfe, la Agencia Tributaria o la plataforma de pago Redsys. Los ciberataques crecen en número, en frecuencia. Hoy nos preguntamos por qué. Los expertos nos dicen que con el avance de la IA es más fácil robar datos de más empresas y de más organizaciones.\n\nEl Partido Popular analiza ya los 2.200 folios entregados por el Gobierno en funciones en el traspaso de poderes. Unos documentos que incluyen también asuntos que irán al Consejo de Ministros del lunes, entre ellos la prórroga del llamado escudo anti-OPAs y antiquiebras, los blindajes que se aprobaron para las empresas durante la pandemia.\n\nY Francia se blinda una vez más con 70.000 agentes ante una nueva jornada de protestas por el alto coste de la vida y los servicios públicos. Las autoridades creen que hay riesgo de disturbios tras varias semanas de calma y han alejado algunas manifestaciones del centro de las ciudades. El Gobierno de Macron ha aprobado los presupuestos de 2027 que prevén recortes gracias al artículo de...\n\nCondenado a 35 años Luigi Mangione por matar en 2024 al director ejecutivo de una de las mayores aseguradoras de salud de Estados Unidos. Un asesinato que generó un gran debate en ese país sobre los altos costes médicos que deben afrontar cientos de miles de pacientes.\n\nY hoy los vecinos afectados por el incendio del edificio de El Campanar en Valencia en 2024 han vuelto a casa. Estamos muy emocionados. Con mucha satisfacción, con alegría de reencontrarnos con los vecinos. Hoy he podido ver mi piso, no lo había visto aún, y está muy bonito y muchas ganas de volver. Han recibido de forma simbólica las llaves de sus viviendas tras la rehabilitación de todos los bloques. Recordemos que en el fuego murieron 10 personas.\n\nÚltimo fin de semana antes de Nochebuena, los mercados en ebullición y la cartera temblando. Muy car",
+    "summary": [
+      "España se enfrenta al impacto de la borrasca Diane, que ha generado condiciones meteorológicas extremas en Galicia con rachas de viento huracanadas y olas de hasta 17 metros, activando el aviso rojo por oleaje.",
+      "En el ámbito político y económico, el Partido Popular evalúa la documentación del traspaso de poderes, destacando la prórroga del escudo anti-OPAs para proteger a las empresas estratégicas españolas frente a posibles adquisiciones hostiles.",
+      "La seguridad digital vuelve a ser motivo de preocupación nacional tras el ciberataque a la empresa GLS, un incidente que se suma a los sufridos por la Agencia Tributaria y Renfe, evidenciando los riesgos crecientes derivados del uso de la inteligencia artificial.",
+      "A nivel internacional, Francia refuerza su despliegue policial ante las protestas por el encarecimiento de la vida, mientras que en Estados Unidos la condena por el asesinato de un directivo sanitario reabre el debate sobre los elevados costes médicos."
+    ],
+    "vocabulary": [
+      {
+        "term": "rachas huracanadas",
+        "translation": "rafales d'une force d'ouragan",
+        "context": "La borrasca Diane deja rachas huracanadas de más de 150 km/h."
+      },
+      {
+        "term": "traspaso de poderes",
+        "translation": "passation de pouvoirs / transition politique",
+        "context": "El PP analiza los 2.200 folios entregados por el Gobierno en funciones en el traspaso de poderes."
+      },
+      {
+        "term": "gobierno en funciones",
+        "translation": "gouvernement démissionnaire (chargé des affaires courantes)",
+        "context": "Los folios entregados por el Gobierno en funciones en el traspaso de poderes."
+      },
+      {
+        "term": "escudo anti-OPAs",
+        "translation": "bouclier anti-OPA (dispositif contre les offres publiques d'achat hostiles)",
+        "context": "La prórroga del llamado escudo anti-OPAs y antiquiebras, los blindajes que se aprobaron para las empresas."
+      },
+      {
+        "term": "alto coste de la vida",
+        "translation": "cherté de la vie / coût de la vie élevé",
+        "context": "Francia despliega a 70.000 agentes ante una jornada de protestas por el alto coste de la vida."
+      },
+      {
+        "term": "estar en ebullición",
+        "translation": "être en pleine effervescence",
+        "context": "Último fin de semana antes de Nochebuena, los mercados en ebullición."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17367083",
     "title": "Telediario matinal en 4' - 19/12/26",
     "date": "2026-12-19",
