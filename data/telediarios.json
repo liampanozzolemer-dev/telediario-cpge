@@ -1,5 +1,62 @@
 [
   {
+    "id": "17367083",
+    "title": "Telediario matinal en 4' - 19/12/26",
+    "date": "2026-12-19",
+    "date_label": "19.12.2026",
+    "duration": "03.19 min",
+    "url": "https://www.rtve.es/play/videos/telediario-matinal/telediario-matinal-cuatro-minutos-19-12-26/17367083/",
+    "image": "https://img.rtve.es/v/17367083?w=800&amp;preview=01797661366475.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17367083.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17367083",
+    "transcript": "Hola, muy buenos días. Partido Popular y Vox analizan las más de dos mil páginas de información sobre el traspaso de poderes que han recibido estas últimas horas. El gobierno en funciones les ha enviado 28 documentos. Responde así a las preguntas que planteó el equipo de Feijóo el pasado jueves. \n\nEsos documentos no incluyen ninguna información sobre el Centro Nacional de Inteligencia. Explica Moncloa que no puede compartir aún esos datos con personal que todavía no está acreditado. \n\nTendrá otra reunión el martes, es el día anterior a la Constitución de las Cortes.\n\nSalvador Illa ha recibido a Carles Puigdemont. Este es su primer encuentro desde que volvió a nuestro país. La reunión ha durado unas dos horas, ha servido para retomar también las relaciones institucionales. \n\nAntes, Puigdemont ha renunciado a su escaño en el Parlament. Dice que en esta nueva etapa necesita más calle que escaño.\n\nY la UDEF tiene ya los correos electrónicos de varios asesores de Vox en Bruselas. Los agentes han copiado esa información, lo han hecho en la propia sede nacional del partido, en Madrid. La Fiscalía Europea investiga si Vox ha usado de forma correcta los fondos europeos. El partido no descarta que la investigación pueda afectar también a un diputado en el Congreso. Vox dice que todos esos pagos fueron legales.\n\nY Alemania estudia ilegalizar al partido de extrema derecha Alternativa para Alemania. La Cámara Alta va a crear un grupo de trabajo para analizar esta opción. \n\nDiez estados federados impulsan la iniciativa. Les preocupa la creciente radicalización de este partido y sus posiciones contrarias a la Constitución del país.\n\nMás cosas. Luigi Mangione ha sido condenado a 35 años y cinco meses de cárcel. Recordamos, hace dos años asesinó al máximo responsable de una de las grandes aseguradoras sanitarias de Estados Unidos. El pasado mes de agosto confesó el asesinato de Brian Thompson.\n\nDos presos se han fugado de la cárcel de Mons, en Bélgica. Han usado sábanas para escalar el muro de esta prisión. La policía pide la colaboración ciudadana para poder localizarlos.\n\nBueno, ya saben que llevamos unos días con nuestra sección de Actualidad Navideña. Hoy vamos a hablar de que antes de envolver los regalos de Navidad, alguien tiene que fabricar el papel.\n\nMucha cantidad, pero los factores han arrasado todo. Ya nos queda, mira, poca cosa. \n\nLa Navidad representa el 40 % de nuestra facturación. \n\nBueno, estas son las empresas que más trabajo tienen en estos días. Imprimen papel de regalo, calendarios para el próximo año, incluso las cajas de los roscones. Miramos al tiempo.\n\nLa borrasca Daiana nos va a dejar un duro temporal en Galicia y en el Cantábrico, con olas que entre hoy y mañana pueden superar los 14 o 15 metros. \n\nHablaremos también de lluvia en gran parte del país, salvo en la Costa Mediterránea con chubascos que pueden ir acompañados de tormentas, sobre todo en zonas del oeste y con lluvias abundantes en Galicia. \n\nTambién tendremos nevadas a partir de unos 1.600 m, con tendencia a que la cota vaya bajando a lo largo del día. \n\nTemperaturas un poquito más altas, sobre todo en la costa mediterránea, asomándose a los 20 °, y mañana, como ven, el tiempo más adverso lo vamos a encontrar en el norte, con lluvia y con nevadas importantes en la Cordillera Cantábrica, en la Ibérica y, sobre todo, en el Pirineo occidental.",
+    "summary": [
+      "El Partido Popular y Vox analizan la documentación remitida por el Gobierno en funciones para el traspaso de poderes, aunque Moncloa ha excluido los informes del CNI por falta de acreditación de los receptores. La próxima reunión clave se celebrará el martes, justo antes de la sesión constitutiva de las Cortes.",
+      "Salvador Illa y Carles Puigdemont han mantenido su primer encuentro institucional tras el regreso de este último a España, con el objetivo de normalizar las relaciones políticas. Previamente, Puigdemont ha renunciado a su escaño en el Parlament para priorizar la movilización social en esta nueva etapa.",
+      "En el ámbito judicial, la UDEF ha registrado la sede de Vox por una investigación de la Fiscalía Europea sobre el uso de fondos comunitarios. Paralelamente, Alemania estudia la ilegalización del partido ultra Alternativa para Alemania (AfD) ante su creciente radicalización y posturas contrarias a la Constitución.",
+      "La actualidad internacional destaca la condena de 35 años de cárcel para Luigi Mangione por el asesinato de un directivo sanitario en EE. UU., mientras que en España la borrasca Daiana provocará un fuerte temporal con olas de hasta 15 metros y nevadas importantes en el norte."
+    ],
+    "vocabulary": [
+      {
+        "term": "traspaso de poderes",
+        "translation": "passation de pouvoir / transfert de compétences",
+        "context": "Partido Popular y Vox analizan las más de dos mil páginas de información sobre el traspaso de poderes."
+      },
+      {
+        "term": "gobierno en funciones",
+        "translation": "gouvernement chargé des affaires courantes / gouvernement intérimaire",
+        "context": "El gobierno en funciones les ha enviado 28 documentos."
+      },
+      {
+        "term": "renunciar a su escaño",
+        "translation": "démissionner de son siège (parlementaire) / renoncer à son mandat",
+        "context": "Puigdemont ha renunciado a su escaño en el Parlament."
+      },
+      {
+        "term": "sede nacional",
+        "translation": "siège national (d'un parti)",
+        "context": "Los agentes han copiado esa información en la propia sede nacional del partido."
+      },
+      {
+        "term": "ilegalizar",
+        "translation": "interdire (un parti politique) / mettre hors la loi",
+        "context": "Alemania estudia ilegalizar al partido de extrema derecha Alternativa para Alemania."
+      },
+      {
+        "term": "borrasca",
+        "translation": "dépression (météorologique) / tempête",
+        "context": "La borrasca Daiana nos va a dejar un duro temporal en Galicia y en el Cantábrico."
+      },
+      {
+        "term": "cota de nieve",
+        "translation": "limite pluie-neige / altitude de l'isotherme zéro",
+        "context": "Tendremos nevadas a partir de unos 1.600 m, con tendencia a que la cota vaya bajando."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17366937",
     "title": "Telediario 2 en 4' - 18/12/26",
     "date": "2026-12-18",
