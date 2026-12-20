@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1797756196,
+  "last_archived_ts": 1797771303,
   "roster": [
     "Ambre",
     "Cédric",
@@ -167,6 +167,149 @@
         "ts": 1797370268,
         "date": "2026-12-15"
       }
+    },
+    "17299811": {
+      "Liam": {
+        "seen": true,
+        "ts": 10,
+        "date": "2026-11-04"
+      }
+    },
+    "17302278": {
+      "Liam": {
+        "seen": true,
+        "ts": 10,
+        "date": "2026-11-05"
+      }
+    },
+    "17304258": {
+      "Liam": {
+        "seen": true,
+        "ts": 10,
+        "date": "2026-11-06"
+      }
+    },
+    "17304729": {
+      "Gabriel": {
+        "seen": true,
+        "ts": 10,
+        "date": "2026-11-07"
+      },
+      "Liam": {
+        "seen": true,
+        "ts": 10,
+        "date": "2026-11-07"
+      },
+      "Cédric": {
+        "seen": true,
+        "ts": 10,
+        "date": "2026-11-07"
+      }
+    },
+    "17311936": {
+      "Liam": {
+        "seen": true,
+        "ts": 10,
+        "date": "2026-11-13"
+      }
+    },
+    "17312850": {
+      "Liam": {
+        "seen": true,
+        "ts": 10,
+        "date": "2026-11-13"
+      }
+    },
+    "17315266": {
+      "Liam": {
+        "seen": true,
+        "ts": 10,
+        "date": "2026-11-16"
+      }
+    },
+    "17316364": {
+      "Liam": {
+        "seen": true,
+        "ts": 10,
+        "date": "2026-11-16"
+      }
+    },
+    "17336133": {
+      "Liam": {
+        "seen": true,
+        "ts": 10,
+        "date": "2026-11-29"
+      }
+    },
+    "17336400": {
+      "Liam": {
+        "seen": true,
+        "ts": 10,
+        "date": "2026-11-29"
+      }
+    },
+    "17336536": {
+      "Liam": {
+        "seen": true,
+        "ts": 10,
+        "date": "2026-11-30"
+      }
+    },
+    "17337599": {
+      "Liam": {
+        "seen": true,
+        "ts": 10,
+        "date": "2026-11-30"
+      }
+    },
+    "17365197": {
+      "Liam": {
+        "seen": true,
+        "ts": 1797543545,
+        "date": "2026-12-17"
+      }
+    },
+    "17361336": {
+      "Liam": {
+        "seen": true,
+        "ts": 1797503842,
+        "date": "2026-12-17"
+      }
+    },
+    "17365401": {
+      "Liam": {
+        "seen": true,
+        "ts": 1797708449,
+        "date": "2026-12-19"
+      }
+    },
+    "17367083": {
+      "Liam": {
+        "seen": true,
+        "ts": 1797708894,
+        "date": "2026-12-19"
+      }
+    },
+    "17367436": {
+      "Liam": {
+        "seen": true,
+        "ts": 1797709107,
+        "date": "2026-12-19"
+      }
+    },
+    "17366237": {
+      "Liam": {
+        "seen": true,
+        "ts": 1797709463,
+        "date": "2026-12-19"
+      }
+    },
+    "17367635": {
+      "Liam": {
+        "seen": true,
+        "ts": 1797761625,
+        "date": "2026-12-20"
+      }
     }
   },
   "students": {
@@ -198,12 +341,13 @@
         "2026-12-11",
         "2026-12-12",
         "2026-12-13",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-19"
       ],
       "push_reminders": true,
       "reminder_hour": "19:15",
       "prefs_ts": 1796882739,
-      "updated_at": 1797515386,
+      "updated_at": 1797710400,
       "sent_push_slots": [
         "2026-12-19:19h15",
         "2026-12-19:22h00",
@@ -217,15 +361,52 @@
       "frozen_dates": [
         "2026-12-15"
       ],
-      "freezes": 0,
+      "freezes": 1,
       "freeze_initialized": true,
       "freezes_ts": 1797515386,
       "freeze_earned_eps": [],
-      "freeze_gifts_received": [],
+      "freeze_gifts_received": [
+        "2026-W51::Liam"
+      ],
       "freeze_gift_weeks": {}
     },
     "Liam": {
       "favorites": [
+        {
+          "term": "ilegalizar",
+          "translation": "interdire (un parti politique) / mettre hors la loi",
+          "context": "Alemania estudia ilegalizar al partido de extrema derecha Alternativa para Alemania.",
+          "date": "19/12/2026",
+          "ts": 1797708916
+        },
+        {
+          "term": "varapalo",
+          "translation": "camouflet / revers cinglant",
+          "context": "El Congreso de Estados Unidos da un varapalo a Donald Trump.",
+          "date": "19/12/2026",
+          "ts": 1797708433
+        },
+        {
+          "term": "roces",
+          "translation": "frictions / tensions",
+          "context": "Todos coinciden en describir el tono como cordial, aunque también ha habido roces.",
+          "date": "19/12/2026",
+          "ts": 1797708396
+        },
+        {
+          "term": "traspaso de poderes",
+          "translation": "passation de pouvoirs",
+          "context": "Vox ha designado a Montserrat Lluís como su representante en la primera reunión presencial para el traspaso de poderes.",
+          "date": "17/12/2026",
+          "ts": 1797504144
+        },
+        {
+          "term": "los aldarullos",
+          "translation": "les altercations, les émeutes",
+          "context": "A partir de las 6 han comenzado los aldarullos, unas 500 personas no organizadas.",
+          "date": "25/10/2026",
+          "ts": 1797711696
+        },
         {
           "term": "décimo",
           "translation": "dixième (fraction d'un billet de loterie espagnole)",
@@ -538,6 +719,12 @@
       "dossiers": {
         "Transicion democratica españa": [
           {
+            "text": "La UDEF ha registrado la sede de Vox por orden de la Fiscalía Europea en relación con una investigación contra Jorge Buxadé. Se investiga el presunto uso irregular de fondos comunitarios para la contratación de asesores, un hecho que el PSOE ha calificado como un mal comienzo para el nuevo ciclo político.",
+            "source": "Telediario Matinal en 4' - 18/12/2026",
+            "date": "18.12.2026",
+            "ts": 1797708350
+          },
+          {
             "text": "La Audiencia Nacional ha condenado a 12 años de prisión al exministro del Interior Jorge Fernández Díaz por la 'Operación Kitchen', un operativo parapolicial diseñado para sustraer pruebas de corrupción que afectaban al Partido Popular.",
             "source": "Telediario 1 en 4' - 15/12/26",
             "date": "15.12.2026",
@@ -751,24 +938,58 @@
             "date": "15.12.2026",
             "ts": 1797370236
           }
+        ],
+        "Crisis estudiantil en francia": [
+          {
+            "text": "Barcelona ha sido escenario de graves disturbios urbanos tras una convocatoria anónima en redes sociales inspirada en las protestas europeas, dejando un balance de un centenar de detenidos y numerosos daños materiales, lo que ha provocado una firme condena institucional por parte del alcalde y del presidente de la Generalitat.",
+            "source": "Telediario matinal en 4' - 25/10/26",
+            "date": "25.10.2026",
+            "ts": 1797711696
+          }
+        ],
+        "Nueva politica en españa y corrupción": [
+          {
+            "text": "El expresidente Mariano Rajoy se desvincula de las actividades ilícitas de la cúpula de Interior destinadas a ocultar pruebas de corrupción del Partido Popular. Estas declaraciones surgen tras la condena de cárcel impuesta a su exministro, lo que ha provocado duras críticas del PSOE sobre la corrupción sistemática de aquella etapa.",
+            "source": "Telediario 2 en 4' - 16/12/26",
+            "date": "16.12.2026",
+            "ts": 1797504221
+          }
+        ],
+        "Securidad y desarollo de la IA": [
+          {
+            "text": "La seguridad digital vuelve a ser motivo de preocupación nacional tras el ciberataque a la empresa GLS, un incidente que se suma a los sufridos por la Agencia Tributaria y Renfe, evidenciando los riesgos crecientes derivados del uso de la inteligencia artificial.",
+            "source": "Telediario 1 en 4' - 19/12/26",
+            "date": "19.12.2026",
+            "ts": 1797709101
+          }
         ]
       },
       "dossiers_deleted": {},
       "dossier_items_deleted": {},
       "streak_dates": [
+        "2026-11-04",
+        "2026-11-05",
+        "2026-11-06",
         "2026-11-07",
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-29",
+        "2026-11-30",
         "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
         "2026-12-13",
         "2026-12-14",
-        "2026-12-15"
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19",
+        "2026-12-20"
       ],
       "push_reminders": true,
       "reminder_hour": "19:00",
       "prefs_ts": 1796850240,
-      "updated_at": 1797515386,
+      "updated_at": 1797761625,
       "sent_push_slots": [
         "2026-12-19:19h15",
         "2026-12-19:22h00",
@@ -777,17 +998,28 @@
       "last_push_date": "2026-12-19",
       "last_push_msg_text": "❄️ Bonus : tu as déjà {freezes} gel(s) de série en réserve ! Allume ton Jour 1 dès aujourd'hui, {name} !",
       "seen_packs": [
-        "starter_pack_dec_2026_v1"
+        "starter_pack_dec_2026_v1",
+        "freeze_intro_v1",
+        "freeze_used_2026-12-16",
+        "freeze_used_2026-12-18"
       ],
       "frozen_dates": [
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-18"
       ],
-      "freezes": 0,
+      "freezes": 3,
       "freeze_initialized": true,
-      "freezes_ts": 1797515386,
-      "freeze_earned_eps": [],
+      "freezes_ts": 1797709463,
+      "freeze_earned_eps": [
+        "17365197",
+        "17367083",
+        "17367436",
+        "17366237"
+      ],
       "freeze_gifts_received": [],
-      "freeze_gift_weeks": {}
+      "freeze_gift_weeks": {
+        "2026-W51": "Ambre"
+      }
     },
     "Valentin": {
       "favorites": [],
@@ -821,7 +1053,9 @@
       "dossiers": {},
       "dossiers_deleted": {},
       "dossier_items_deleted": {},
-      "streak_dates": [],
+      "streak_dates": [
+        "2026-11-07"
+      ],
       "frozen_dates": [],
       "freezes": 1,
       "freeze_initialized": true,
@@ -833,7 +1067,7 @@
       "push_reminders": false,
       "reminder_hour": "19:00",
       "prefs_ts": 0,
-      "updated_at": 0
+      "updated_at": 10
     },
     "Gabriel": {
       "favorites": [],
@@ -842,7 +1076,9 @@
       "dossiers": {},
       "dossiers_deleted": {},
       "dossier_items_deleted": {},
-      "streak_dates": [],
+      "streak_dates": [
+        "2026-11-07"
+      ],
       "frozen_dates": [],
       "freezes": 1,
       "freeze_initialized": true,
@@ -854,7 +1090,7 @@
       "push_reminders": false,
       "reminder_hour": "19:00",
       "prefs_ts": 0,
-      "updated_at": 0
+      "updated_at": 10
     },
     "Ines": {
       "favorites": [],
@@ -962,7 +1198,62 @@
       "updated_at": 0
     }
   },
-  "notes": {},
+  "notes": {
+    "17361336": [
+      {
+        "id": "n_mxrfjr4w_i5ksp",
+        "author": "Liam",
+        "text": "Ultra derecha en alemania quiere cerrar la TV publica (la izquierda es antimigratoria tambien)\nSanchez saludado por los piputados europeos tras su ultima cumbre.",
+        "date": "17/12/2026",
+        "ts": 1797504129
+      }
+    ],
+    "17358726": [
+      {
+        "id": "n_mxrqqxha_ccp4s",
+        "author": "Liam",
+        "text": "Delito de sedición",
+        "date": "17/12/2026",
+        "ts": 1797522940
+      }
+    ],
+    "17365401": [
+      {
+        "id": "n_mxut9bia_vy5nf",
+        "author": "Liam",
+        "text": "1900 milliones € de sancción por el red social tiktok\nTrump pone un veto para las revelaciones de epsteî files",
+        "date": "19/12/2026",
+        "ts": 1797708655
+      }
+    ],
+    "17367083": [
+      {
+        "id": "n_mxutq0tf_syig8",
+        "author": "Liam",
+        "text": "Alemania estudia illegalisar el partido de la afd por ideas demasiado extremas",
+        "date": "19/12/2026",
+        "ts": 1797709335
+      }
+    ],
+    "17367436": [
+      {
+        "id": "n_mxutry7e_03lt2",
+        "author": "Liam",
+        "text": "IA consigue ataccar el gigante gls, lo que molestó a renfe y otras companias.\nMobilizaciones y disturbios en francia",
+        "date": "19/12/2026",
+        "ts": 1797709425
+      }
+    ],
+    "17366237": [
+      {
+        "id": "n_mxutunjj_lxpyd",
+        "author": "Liam",
+        "text": "Billetes con parados y munumétos en europa ! ¡Que guay !",
+        "date": "19/12/2026",
+        "ts": 1797709551
+      }
+    ]
+  },
   "notes_deleted": {},
   "applied_op_ids": [
     "mxgi31ue-37hl5h",
@@ -1327,11 +1618,236 @@
     "mxp7tyor-p5fx1u",
     "mxp7umty-ruagj7",
     "mxp7wp8n-x2mfrk",
-    "mxp7x6gk-ow8iep"
+    "mxp7x6gk-ow8iep",
+    "mxrdw02d-eaixxy",
+    "mxrdw02e-auua0i",
+    "mxrdw02e-5r7o5k",
+    "mxrdw02e-1cquqn",
+    "mxrdw02e-kxxb8k",
+    "mxrdw02e-z371i8",
+    "mxrdw02e-f33bgb",
+    "mxrdw02e-6nf94i",
+    "mxrdw02f-rbyu58",
+    "mxrdw02f-9wfsxf",
+    "mxrdw02f-ok2byg",
+    "mxrdw02f-ynm0ed",
+    "mxrdw02f-v4nkrg",
+    "mxrdw02f-hgkrw5",
+    "mxrdw02f-9t6zcp",
+    "mxrdw02f-xf31uv",
+    "mxrdw02f-hm5nf8",
+    "mxrdw02f-6o6dwd",
+    "mxrdw02f-14ybko",
+    "mxvotf09-3enbpp",
+    "mxrdw02f-pxis1i",
+    "mxrdw02f-qyd72y",
+    "mxrdw02f-ld79d0",
+    "mxrdw02f-b3ubod",
+    "mxrdw02f-p9r8a8",
+    "mxrdw02f-zycdnu",
+    "mxrdw02f-yggebp",
+    "mxrdw02f-mi3tui",
+    "mxrdw02f-3aaq2c",
+    "mxvotfti-3dy2yb",
+    "mxrdw02f-bvhhqq",
+    "mxrdw02g-zdiub8",
+    "mxrdw02g-9vu7ai",
+    "mxrdw02g-05ugp9",
+    "mxrdw02g-zpb4fp",
+    "mxrdw02g-9osnl3",
+    "mxrdw02g-hml1z1",
+    "mxrdw02g-ochgp3",
+    "mxvotgla-tiwhoi",
+    "mxrdw02g-32n4pm",
+    "mxrdw02g-qc9kpj",
+    "mxrdw02g-qcuoo9",
+    "mxrdw02g-zi1j2c",
+    "mxrdw02g-pfa8gp",
+    "mxrdw02g-4ndxrh",
+    "mxrdw02g-9asu1k",
+    "mxvoth14-83le3c",
+    "mxuv4mmh-2ua78j",
+    "mxuv4mmh-5v4xig",
+    "mxuv4mmh-slmrrc",
+    "mxuv4mmh-5dqgmn",
+    "mxuv4mmh-fpicn3",
+    "mxuv4mmh-7tqdar",
+    "mxuv4mmh-r33q6c",
+    "mxuv4mmh-m35f6r",
+    "mxuv4mmh-293c7d",
+    "mxuv4mmh-z1t0h5",
+    "mxuv4mmh-lcdyf5",
+    "mxuv4mmh-4r2o82",
+    "mxuv4mmh-snxr9o",
+    "mxuv4mmh-0trzp4",
+    "mxuv4mmh-vv96hd",
+    "mxuv4mmh-pkfkww",
+    "mxvqbctr-ohbn2w",
+    "mxrdw02g-kqvy4d",
+    "mxrdw02g-q0f473",
+    "mxrdw02g-9s17lf",
+    "mxrdw02g-itvz4l",
+    "mxrdw02g-7lazwg",
+    "mxrdw02g-vtvnnb",
+    "mxrdw02g-o4aaxf",
+    "mxvqd0n2-7le11u",
+    "mxrdw02g-zf4sfz",
+    "mxrdw02g-lojrlv",
+    "mxrdw02g-cup798",
+    "mxrdw02g-5wmesu",
+    "mxrdw02g-dz0uo1",
+    "mxrdw02g-8hdpcy",
+    "mxrdw02g-iq42xg",
+    "mxvqd147-wjt8hz",
+    "mxrdw02g-fovru4",
+    "mxrdw02g-7knyod",
+    "mxrdw02g-defbh3",
+    "mxrdw02g-cxdi5z",
+    "mxrdw02g-hnczzq",
+    "mxrdw02g-ikmzb5",
+    "mxrdw02g-vkyx5g",
+    "mxvqd1y9-qc7z5c",
+    "mxvqdcoi-4kbmxr",
+    "mxuv4ri5-wl2wbe",
+    "mxuv4u37-d28cwa",
+    "mxvqdd7c-1v8d3v",
+    "mxrdw02h-65suvx",
+    "mxrdw02h-svhjwq",
+    "mxrdw02h-192jl7",
+    "mxrdw02h-1t60jg",
+    "mxvqdk2h-43dg8n",
+    "mxrdw02i-q6amej",
+    "mxrdw02i-zi3dok",
+    "mxrdw02i-4yjxhl",
+    "mxrdw02i-dd08nv",
+    "mxrdw02i-iuris3",
+    "mxvqdk2j-thu4kj",
+    "mxrdw02h-jc4uy3",
+    "mxrdw02h-wv6u8t",
+    "mxrdw02h-b5fqhb",
+    "mxrdw02h-jzmohc",
+    "mxvqdk2i-xg98k1",
+    "mxrdw02h-ltk9uv",
+    "mxrdw02h-yu5wim",
+    "mxrdw02h-7syry8",
+    "mxrdw02h-lj7how",
+    "mxvqdk2h-9iqqfi",
+    "mxrfge1z-kxdm5r",
+    "mxrfjr5y-chzfvy",
+    "mxrfk270-237axs",
+    "mxrflq14-f5v1bw",
+    "mxrqqxhc-xq6s2m",
+    "mxs30kj0-o3hw2h",
+    "mxs30kjp-gtx6bm",
+    "mxtxiqts-6v7zj4",
+    "mxtxixpr-h1ybvg",
+    "mxvqdk2k-fjh3j7",
+    "mxrdw02h-xyad4o",
+    "mxrdw02h-xae10h",
+    "mxrdw02h-d5dgyg",
+    "mxrdw02h-wp0qql",
+    "mxvqdk2g-c9j4nj",
+    "mxrdw02i-yqfmqk",
+    "mxrdw02i-d9ojgl",
+    "mxrdw02i-xj8k3k",
+    "mxrdw02i-khuvvq",
+    "mxrdw02i-qllyhe",
+    "mxrf8ntk-li0c0z",
+    "mxrf91l6-5zayry",
+    "mxrf95ox-0xkar4",
+    "mxrfa0pk-z6utux",
+    "mxrfdl8h-5roup7",
+    "mxvqdk2j-hi45zs",
+    "mxrdw02h-wiewx1",
+    "mxrdw02h-y90i8b",
+    "mxrdw02h-ldlrgo",
+    "mxrdw02h-59zepf",
+    "mxrdw02h-2v4o5q",
+    "mxvqepzi-wu0ezw",
+    "mxrdw02h-oddl1x",
+    "mxrdw02h-q3qcg5",
+    "mxrdw02i-qwsh10",
+    "mxrdw02i-xwiyjd",
+    "mxvqf0fe-mekvdv",
+    "mxut4wu8-sdm0ws",
+    "mxut5w89-mgcqcb",
+    "mxut6orx-97volk",
+    "mxut712r-wzieu6",
+    "mxut8goz-397zmf",
+    "mxut9bie-qhylo8",
+    "mxutatwq-delj5h",
+    "mxutbg7z-gaq9lc",
+    "mxutgkth-ip335k",
+    "mxvqf0w2-q9zsap",
+    "mxutgku0-seq4yq",
+    "mxuth1h3-6w19wk",
+    "mxutl02o-fktz67",
+    "mxutl5ak-301wsv",
+    "mxutl5ap-i2jhjs",
+    "mxutq0th-dl0xqd",
+    "mxutry7e-w2cyf8",
+    "mxutsrvi-o1jkb5",
+    "mxutsrvo-01ba8c",
+    "mxutunjj-9dq3ha",
+    "mxvous02-vwm8vr",
+    "mxvqf1oh-7xsad0",
+    "mxvovaxb-gjf827",
+    "mxvqd0mt-36dqxt",
+    "mxvqd0mu-vfpeyz",
+    "mxvqd0mu-k64gu0",
+    "mxvqd0mu-293fsr",
+    "mxvqd0mu-fu40dw",
+    "mxvqd0mu-pcvmh9",
+    "mxvqd0mu-hakp2a",
+    "mxvqd0mu-a185ay",
+    "mxvqd0mu-4r3a04",
+    "mxvqd0mu-et634v",
+    "mxvqd0mu-ejj726",
+    "mxvqd0mu-1yu7kr",
+    "mxvqd0mu-mw5rz4",
+    "mxvqd0mu-6p2zxv",
+    "mxvqd0mv-r4x8ij",
+    "mxvqf24x-00ud3k",
+    "mxvqd0mv-4ljlvv",
+    "mxvqdb4g-p7r3tr",
+    "mxvqf2kv-of1rag",
+    "mxvqefq1-sx6wtw",
+    "mxvqefq1-nuf2sv",
+    "mxvqefq1-z3rwzs",
+    "mxvqefq3-1fn23u",
+    "mxvqefq3-hy7png",
+    "mxvqefq3-gu9wbr",
+    "mxvqefq3-6q75bc",
+    "mxvqefq3-94fxe3",
+    "mxvqefq3-r0m25c",
+    "mxvqefq3-09h224",
+    "mxvqefq3-z974gf",
+    "mxvqffjg-23ijuk",
+    "mxvqf2fe-wqwhs5",
+    "mxvqf2fe-p3f0h8",
+    "mxvqf2fe-ivkemd",
+    "mxvqf2fe-fs9bmd",
+    "mxvqf2fe-iw9bbf",
+    "mxvqf2fe-a56ns7",
+    "mxvqf2fe-72y6p4",
+    "mxvqf2fe-i3r51m",
+    "mxvqf2ff-a0r6ty",
+    "mxvqfg49-t2za0m",
+    "mxvqf2ff-57iw0r",
+    "mxvqf2ff-y0joq4",
+    "mxvqf2ff-bpubq5",
+    "mxvqf2ff-kow470",
+    "mxvqf2ff-sakwqh",
+    "mxvqf2ff-5pl8rx",
+    "mxvqf2ff-cidb7t",
+    "mxvqf2ff-wk3g4y",
+    "mxvqf2ff-21iiph",
+    "mxvqfghz-1t9bim"
   ],
   "notified_monthly_packs": [],
   "migrations_applied": [
     "initial_freeze_gift_v1",
-    "ambre_5d_restore_2026_12_15"
+    "ambre_5d_restore_2026_12_15",
+    "ambre_flame_fix_2026_12_19"
   ]
 }
