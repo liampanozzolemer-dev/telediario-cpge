@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1797792864,
+  "last_archived_ts": 1797799144,
   "roster": [
     "Ambre",
     "Cédric",
@@ -349,10 +349,11 @@
       "prefs_ts": 1796882739,
       "updated_at": 1797710400,
       "sent_push_slots": [
-        "2026-12-20:19h15"
+        "2026-12-20:19h15",
+        "2026-12-20:22h00"
       ],
       "last_push_date": "2026-12-20",
-      "last_push_msg_text": "⏰ Tic-tac, {name} ! Ta série de {streak} {jour} attend son Telediario quotidien. ¡No te rindas!",
+      "last_push_msg_text": "😱 Tu n'es quand même pas en train de laisser tomber Mme Madrid à 22h… Si ? Sauve ta série de {streak} {jour} !",
       "seen_packs": [
         "starter_pack_dec_2026_v1"
       ],
