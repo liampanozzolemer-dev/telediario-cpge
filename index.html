@@ -1420,6 +1420,7 @@
     // CONSTANTES & CONFIGURATION
     // =========================================================================
     const CLASS_SYNC_TOPIC = "telediario_cpge_2026_class_tracker_v1";
+    const SYNC_RELAY_BASE_URL = "https://telediario-sync.liampanozzolemer.workers.dev";
     const REMINDER_TOPIC_PREFIX = "telediario_cpge_rappel_";
     const STARTER_PACK_ID = "starter_pack_dec_2026_v1";
     const FREEZE_INTRO_PACK_ID = "freeze_intro_v1";
@@ -3166,7 +3167,7 @@
       if (unsent.length === 0) return;
 
       const chunks = buildPendingOpChunks(unsent);
-      const url = `https://ntfy.sh/${CLASS_SYNC_TOPIC}`;
+      const url = `${SYNC_RELAY_BASE_URL}/sync`;
       let anyBeaconSent = false;
       for (const chunk of chunks) {
         const bodyStr = serializePendingChunk(chunk);
@@ -3213,8 +3214,9 @@
 
         for (const chunk of chunks) {
           const bodyStr = serializePendingChunk(chunk);
-          const res = await fetch(`https://ntfy.sh/${CLASS_SYNC_TOPIC}`, {
+          const res = await fetch(`${SYNC_RELAY_BASE_URL}/sync`, {
             method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8" },
             body: bodyStr,
             keepalive: true
           });
@@ -3325,9 +3327,16 @@
               .then((r) => (r.ok ? r.json() : (window.TELEDIARIO_CLASS_STATE || null)))
               .catch(() => window.TELEDIARIO_CLASS_STATE || null);
 
-        const ntfyPromise = fetch(`https://ntfy.sh/${CLASS_SYNC_TOPIC}/json?poll=1&since=all&_t=${cacheBust}`, { cache: "no-store" })
-          .then(async (r) => ({ ok: r.ok, text: r.ok ? await r.text() : "" }))
-          .catch(() => ({ ok: false, text: "" }));
+        const ntfyPromise = fetch(`${SYNC_RELAY_BASE_URL}/poll?_t=${cacheBust}`, { cache: "no-store" })
+          .then(async (r) => {
+            if (r.ok) return { ok: true, text: await r.text() };
+            throw new Error("relay-poll-failed");
+          })
+          .catch(() =>
+            fetch(`https://ntfy.sh/${CLASS_SYNC_TOPIC}/json?poll=1&since=all&_t=${cacheBust}`, { cache: "no-store" })
+              .then(async (r) => ({ ok: r.ok, text: r.ok ? await r.text() : "" }))
+              .catch(() => ({ ok: false, text: "" }))
+          );
 
         const monthlyPackPromise = isHttp
           ? fetch(`data/monthly_pack_latest.json?v=${cacheBust}`, { cache: "no-store" })
@@ -5685,7 +5694,7 @@
       }
 
       try {
-        const res = await fetch("https://ntfy.sh/", {
+        const res = await fetch(`${SYNC_RELAY_BASE_URL}/push`, {
           method: "POST",
           headers: { "Content-Type": "application/json; charset=utf-8" },
           body: JSON.stringify({
@@ -5783,7 +5792,7 @@
       try {
         const topic = `${REMINDER_TOPIC_PREFIX}${slugifyStudentName(cleanTarget)}`;
         const { baseSiteUrl, iconUrl } = getPublicPushSiteUrls();
-        await fetch("https://ntfy.sh/", {
+        await fetch(`${SYNC_RELAY_BASE_URL}/push`, {
           method: "POST",
           headers: { "Content-Type": "application/json; charset=utf-8" },
           body: JSON.stringify({
@@ -5824,7 +5833,7 @@
       const { title, body } = pickRandomStreakMessage(stats.currentStreak, stats.isFrozen);
       try {
         const { baseSiteUrl, iconUrl } = getPublicPushSiteUrls();
-        const res = await fetch("https://ntfy.sh/", {
+        const res = await fetch(`${SYNC_RELAY_BASE_URL}/push`, {
           method: "POST",
           headers: { "Content-Type": "application/json; charset=utf-8" },
           body: JSON.stringify({
