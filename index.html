@@ -952,8 +952,13 @@
         </div>
 
         <p class="dm-text-secondary text-[11px] text-slate-500 text-center leading-relaxed">
-          Tes visionnages, tes dossiers et ton carnet de vocabulaire sont automatiquement sauvegardés sur ton profil.
+          Tes visionnages, tes dossiers et ton carnet de vocabulaire sont synchronisés entre ton ordinateur et ton téléphone.
         </p>
+
+        <button type="button" onclick="manualForceCloudSync()" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-extrabold shadow-sm flex items-center justify-center gap-1.5 transition">
+          <i class="ph-bold ph-arrows-clockwise text-sm"></i>
+          <span>Synchroniser maintenant</span>
+        </button>
 
         <!-- Actions discrètes d'export / import -->
         <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-100">
@@ -1562,7 +1567,14 @@
     let swRegistration = null;
     let toastTimer = null;
     let isFlushingOps = false;
+    let flushQueuedAgain = false;
+    let flushRetryTimer = null;
+    let syncInFlight = false;
+    let liveSyncEventSource = null;
+    let liveSyncReconnectTimer = null;
+    let liveSyncUiRefreshTimer = null;
     let lastCloudSyncAt = 0;
+    const utf8Encoder = (typeof TextEncoder !== "undefined") ? new TextEncoder() : null;
     let cloudSyncVerified = false;
     let monthlyPackFetchDone = false;
     let latestMonthlyPack = null;
@@ -2681,6 +2693,20 @@
         state.migrations_applied.push("ambre_5d_restore_2026_12_15");
         changed = true;
       }
+
+      // 3. Restauration de la flamme du 19/12/2026 d'Ambre (non comptée suite au bug durée/synchro iOS)
+      if (!state.migrations_applied.includes("ambre_flame_fix_2026_12_19")) {
+        const ambreB = ensureStudentBucket(state, "Ambre");
+        if (ambreB) {
+          if (!ambreB.streak_dates.includes("2026-12-19")) {
+            ambreB.streak_dates.push("2026-12-19");
+            ambreB.streak_dates.sort();
+          }
+          ambreB.updated_at = Math.max(Number(ambreB.updated_at || 0), 1797710400);
+        }
+        state.migrations_applied.push("ambre_flame_fix_2026_12_19");
+        changed = true;
+      }
       return changed;
     }
 
@@ -3059,15 +3085,63 @@
       }
     }
 
+    function utf8ByteLength(str) {
+      const s = String(str || "");
+      if (utf8Encoder) return utf8Encoder.encode(s).length;
+      return s.length * 2;
+    }
+
+    function collectOpIdsFromPayload(payload, targetSet) {
+      if (!payload || typeof payload !== "object" || !targetSet) return;
+      if (payload.opId) targetSet.add(String(payload.opId));
+      if (payload.op === "batch" && Array.isArray(payload.ops)) {
+        payload.ops.forEach((inner) => collectOpIdsFromPayload(inner, targetSet));
+      }
+    }
+
+    function buildPendingOpChunks(opsList) {
+      const chunks = [];
+      let curChunk = [];
+      let curBytes = 80;
+      for (const item of opsList) {
+        const itemBytes = utf8ByteLength(JSON.stringify(item.payload));
+        if (curChunk.length > 0 && curBytes + itemBytes + 4 > MAX_NTFY_BATCH_BYTES) {
+          chunks.push(curChunk);
+          curChunk = [];
+          curBytes = 80;
+        }
+        curChunk.push(item);
+        curBytes += itemBytes + 4;
+      }
+      if (curChunk.length > 0) chunks.push(curChunk);
+      return chunks;
+    }
+
+    function serializePendingChunk(chunk) {
+      return JSON.stringify(
+        chunk.length === 1
+          ? chunk[0].payload
+          : {
+              op: "batch",
+              opId: generateOpId(),
+              s: currentStudent || "",
+              ts: nowUnixSec(),
+              ops: chunk.map((c) => c.payload)
+            }
+      );
+    }
+
     function pruneConfirmedPendingOps(remoteState) {
       if (!remoteState) return;
       const appliedSet = new Set(remoteState.applied_op_ids || []);
-      const archivedTs = Number(remoteState.last_archived_ts || 0);
+      const now = nowUnixSec();
       const before = pendingOps.length;
       pendingOps = pendingOps.filter((item) => {
+        if (!item || !item.payload) return false;
+        // 100 % confirmé dans l'archive permanente Git
         if (appliedSet.has(item.opId)) return false;
-        // Si l'op a été envoyée avant le dernier archivage Git ET que sa date est antérieure de > 2 min, elle est déjà consolidée
-        if (item.sentAt > 0 && archivedTs > 0 && item.sentAt + 120 < archivedTs) return false;
+        // Filet de sécurité anti-accumulation uniquement après 7 jours d'envoi effectif
+        if (item.sentAt > 0 && (now - item.sentAt > 7 * 86400)) return false;
         return true;
       });
       if (pendingOps.length !== before) {
@@ -3075,194 +3149,325 @@
       }
     }
 
-    async function flushPendingOps(forceResend = false) {
-      if (isFlushingOps || pendingOps.length === 0) return;
+    function schedulePendingFlushRetry(delayMs = 12000) {
+      clearTimeout(flushRetryTimer);
+      flushRetryTimer = setTimeout(() => {
+        flushRetryTimer = null;
+        if (pendingOps.some((p) => !p.sentAt)) {
+          flushPendingOps();
+        }
+      }, delayMs);
+    }
+
+    function flushUnsentOpsViaBeacon() {
+      if (pendingOps.length === 0) return;
       if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+      const unsent = pendingOps.filter((p) => p && !p.sentAt);
+      if (unsent.length === 0) return;
+
+      const chunks = buildPendingOpChunks(unsent);
+      const url = `https://ntfy.sh/${CLASS_SYNC_TOPIC}`;
+      let anyBeaconSent = false;
+      for (const chunk of chunks) {
+        const bodyStr = serializePendingChunk(chunk);
+        try {
+          if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
+            const ok = navigator.sendBeacon(url, new Blob([bodyStr], { type: "text/plain;charset=UTF-8" }));
+            if (ok) {
+              const sentTs = nowUnixSec();
+              chunk.forEach((c) => { c.sentAt = sentTs; });
+              anyBeaconSent = true;
+              continue;
+            }
+          }
+          fetch(url, { method: "POST", body: bodyStr, keepalive: true }).catch(() => {});
+        } catch (e) {}
+      }
+      if (anyBeaconSent) {
+        savePendingOpsLocal();
+      }
+    }
+
+    async function flushPendingOps(forceResend = false) {
+      if (pendingOps.length === 0) return;
+      if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+      if (isFlushingOps) {
+        // Ne JAMAIS perdre une nouvelle action survenue pendant un envoi déjà en cours !
+        flushQueuedAgain = true;
+        return;
+      }
 
       const now = nowUnixSec();
-      // Envoyer les ops jamais envoyées OU non encore archivées après 6h (filet de sécurité < 12h ntfy)
-      const toSend = pendingOps.filter((p) => forceResend || !p.sentAt || (now - p.sentAt > 6 * 3600));
+      // Envoyer les ops jamais envoyées OU non encore archivées après 4h (filet de sécurité < 12h ntfy)
+      const toSend = pendingOps.filter((p) => p && (forceResend || !p.sentAt || (now - p.sentAt > 4 * 3600)));
       if (toSend.length === 0) return;
 
       isFlushingOps = true;
+      flushQueuedAgain = false;
+      clearTimeout(flushRetryTimer);
       updateSyncStatusIndicators();
 
+      let hadNetworkFailure = false;
       try {
-        // Regrouper en paquets <= MAX_NTFY_BATCH_BYTES pour ne jamais dépasser la limite 4 Ko de ntfy.sh
-        const chunks = [];
-        let curChunk = [];
-        let curSize = 60;
-
-        for (const item of toSend) {
-          const itemStr = JSON.stringify(item.payload);
-          if (curChunk.length > 0 && curSize + itemStr.length + 2 > MAX_NTFY_BATCH_BYTES) {
-            chunks.push(curChunk);
-            curChunk = [];
-            curSize = 60;
-          }
-          curChunk.push(item);
-          curSize += itemStr.length + 2;
-        }
-        if (curChunk.length > 0) chunks.push(curChunk);
+        const chunks = buildPendingOpChunks(toSend);
 
         for (const chunk of chunks) {
-          const bodyObj = chunk.length === 1
-            ? chunk[0].payload
-            : {
-                op: "batch",
-                opId: generateOpId(),
-                s: currentStudent || "",
-                ts: nowUnixSec(),
-                ops: chunk.map((c) => c.payload)
-              };
-
+          const bodyStr = serializePendingChunk(chunk);
           const res = await fetch(`https://ntfy.sh/${CLASS_SYNC_TOPIC}`, {
             method: "POST",
-            body: JSON.stringify(bodyObj)
+            body: bodyStr,
+            keepalive: true
           });
           if (res.ok) {
             const sentTs = nowUnixSec();
             chunk.forEach((c) => { c.sentAt = sentTs; });
             savePendingOpsLocal();
+          } else if (res.status === 413 && chunk.length === 1) {
+            // Un élément trop volumineux ne doit jamais bloquer toute la file
+            chunk[0].sentAt = nowUnixSec();
+            savePendingOpsLocal();
           } else {
+            hadNetworkFailure = true;
             break;
           }
           if (chunks.length > 1) {
-            await new Promise((r) => setTimeout(r, 250));
+            await new Promise((r) => setTimeout(r, 200));
           }
         }
       } catch (e) {
+        hadNetworkFailure = true;
         console.warn("Synchro temps réel reportée (hors ligne) :", e);
       } finally {
         isFlushingOps = false;
         updateSyncStatusIndicators();
+        const stillUnsent = pendingOps.some((p) => p && !p.sentAt);
+        if (!hadNetworkFailure && (flushQueuedAgain || stillUnsent)) {
+          flushQueuedAgain = false;
+          setTimeout(() => flushPendingOps(), 120);
+        } else if (hadNetworkFailure && stillUnsent) {
+          schedulePendingFlushRetry(12000);
+        }
       }
     }
 
-    async function loadPermanentArchiveAndLiveSync() {
-      const isHttp = window.location.protocol.startsWith("http");
-      let changed = false;
+    function scheduleDebouncedLiveUiRefresh() {
+      clearTimeout(liveSyncUiRefreshTimer);
+      liveSyncUiRefreshTimer = setTimeout(() => {
+        refreshAllStudentDependentUI();
+      }, 220);
+    }
 
-      const archivePromise = isHttp
-        ? fetch("data/class_state.json?v=" + Date.now(), { cache: "no-store" })
-            .then((r) => (r.ok ? r.json() : null))
-            .catch(() => null)
-        : Promise.resolve(window.TELEDIARIO_CLASS_STATE || null);
-
-      const ntfyPromise = fetch(`https://ntfy.sh/${CLASS_SYNC_TOPIC}/json?poll=1&since=all`)
-        .then(async (r) => ({ ok: r.ok, text: r.ok ? await r.text() : "" }))
-        .catch(() => ({ ok: false, text: "" }));
-
-      const monthlyPackPromise = isHttp
-        ? fetch("data/monthly_pack_latest.json?v=" + Date.now(), { cache: "no-store" })
-            .then((r) => (r.ok ? r.json() : null))
-            .catch(() => null)
-        : Promise.resolve(window.TELEDIARIO_MONTHLY_PACK || null);
-
-      const [archiveData, ntfyRes, monthlyPackData] = await Promise.all([
-        archivePromise,
-        ntfyPromise,
-        monthlyPackPromise
-      ]);
-      const ntfyRaw = ntfyRes && ntfyRes.text ? ntfyRes.text : "";
-
-      monthlyPackFetchDone = true;
-      if (
-        monthlyPackData &&
-        typeof monthlyPackData === "object" &&
-        monthlyPackData.id &&
-        Array.isArray(monthlyPackData.dossiers) &&
-        monthlyPackData.dossiers.length > 0
-      ) {
-        latestMonthlyPack = monthlyPackData;
+    function stopLiveNtfyStream() {
+      clearTimeout(liveSyncReconnectTimer);
+      liveSyncReconnectTimer = null;
+      if (liveSyncEventSource) {
+        try { liveSyncEventSource.close(); } catch (e) {}
+        liveSyncEventSource = null;
       }
+    }
 
-      if (archiveData && typeof archiveData === "object") {
-        remoteArchivedState = archiveData;
-        if (mergeFullClassStates(classState, archiveData)) changed = true;
-        pruneConfirmedPendingOps(archiveData);
-      }
+    function startLiveNtfyStream() {
+      if (typeof EventSource === "undefined") return;
+      if (document.hidden || liveSyncEventSource) return;
+      if (typeof navigator !== "undefined" && navigator.onLine === false) return;
 
-      if (applyOneTimeMigrations(classState)) changed = true;
+      try {
+        const es = new EventSource(`https://ntfy.sh/${CLASS_SYNC_TOPIC}/sse`);
+        liveSyncEventSource = es;
 
-      if (ntfyRaw) {
-        const lines = ntfyRaw.trim().split("\n").filter(Boolean);
-        lines.forEach((line) => {
+        es.onmessage = (event) => {
           try {
-            const env = JSON.parse(line);
-            if (!env.message) return;
+            const env = JSON.parse(event.data || "{}");
+            if (env.event !== "message" || !env.message) return;
             const payload = JSON.parse(env.message);
-            if (applyOpToState(classState, payload, "", Number(env.time || 0))) {
-              changed = true;
+            const changed = applyOpToState(classState, payload, "", Number(env.time || 0));
+            if (changed) {
+              syncActiveStudentBindings();
+              scheduleDebouncedLiveUiRefresh();
             }
           } catch (e) {}
+        };
+
+        es.onerror = () => {
+          stopLiveNtfyStream();
+          if (!document.hidden) {
+            liveSyncReconnectTimer = setTimeout(() => {
+              startLiveNtfyStream();
+            }, 15000);
+          }
+        };
+      } catch (e) {}
+    }
+
+    async function manualForceCloudSync() {
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        showToast("📡", "Hors ligne", "Reconnecte-toi à Internet pour synchroniser entre tes appareils.");
+        return;
+      }
+      showToast("🔄", "Synchronisation…", "Mise à jour en cours entre ton ordinateur et ton téléphone.", 2500);
+      await loadPermanentArchiveAndLiveSync({ forceResend: true });
+      showToast("✅", "Synchronisé !", "Toutes tes données sont à jour sur cet appareil.", 3200);
+    }
+
+    async function loadPermanentArchiveAndLiveSync(opts = {}) {
+      if (syncInFlight && !opts.forceResend) return;
+      syncInFlight = true;
+      try {
+        const isHttp = window.location.protocol.startsWith("http");
+        let changed = false;
+        const cacheBust = Date.now();
+
+        const archivePromise = isHttp
+          ? fetch(`data/class_state.json?v=${cacheBust}`, { cache: "no-store" })
+              .then((r) => (r.ok ? r.json() : null))
+              .catch(() => null)
+          : fetch(`https://raw.githubusercontent.com/liampanozzolemer-dev/telediario-cpge/main/data/class_state.json?v=${cacheBust}`, { cache: "no-store" })
+              .then((r) => (r.ok ? r.json() : (window.TELEDIARIO_CLASS_STATE || null)))
+              .catch(() => window.TELEDIARIO_CLASS_STATE || null);
+
+        const ntfyPromise = fetch(`https://ntfy.sh/${CLASS_SYNC_TOPIC}/json?poll=1&since=all&_t=${cacheBust}`, { cache: "no-store" })
+          .then(async (r) => ({ ok: r.ok, text: r.ok ? await r.text() : "" }))
+          .catch(() => ({ ok: false, text: "" }));
+
+        const monthlyPackPromise = isHttp
+          ? fetch(`data/monthly_pack_latest.json?v=${cacheBust}`, { cache: "no-store" })
+              .then((r) => (r.ok ? r.json() : null))
+              .catch(() => null)
+          : Promise.resolve(window.TELEDIARIO_MONTHLY_PACK || null);
+
+        const [archiveData, ntfyRes, monthlyPackData] = await Promise.all([
+          archivePromise,
+          ntfyPromise,
+          monthlyPackPromise
+        ]);
+        const ntfyRaw = ntfyRes && ntfyRes.text ? ntfyRes.text : "";
+
+        monthlyPackFetchDone = true;
+        if (
+          monthlyPackData &&
+          typeof monthlyPackData === "object" &&
+          monthlyPackData.id &&
+          Array.isArray(monthlyPackData.dossiers) &&
+          monthlyPackData.dossiers.length > 0
+        ) {
+          latestMonthlyPack = monthlyPackData;
+        }
+
+        const archivedOpIds = new Set(
+          archiveData && Array.isArray(archiveData.applied_op_ids) ? archiveData.applied_op_ids : []
+        );
+        const ntfyOpIds = new Set();
+
+        if (archiveData && typeof archiveData === "object") {
+          remoteArchivedState = archiveData;
+          if (mergeFullClassStates(classState, archiveData)) changed = true;
+          pruneConfirmedPendingOps(archiveData);
+        }
+
+        if (applyOneTimeMigrations(classState)) changed = true;
+
+        if (ntfyRaw) {
+          const lines = ntfyRaw.trim().split("\n").filter(Boolean);
+          lines.forEach((line) => {
+            try {
+              const env = JSON.parse(line);
+              if (!env.message) return;
+              const payload = JSON.parse(env.message);
+              collectOpIdsFromPayload(payload, ntfyOpIds);
+              if (applyOpToState(classState, payload, "", Number(env.time || 0))) {
+                changed = true;
+              }
+            } catch (e) {}
+          });
+        }
+
+        // Auto-réparation : si une op marquée "envoyée" (> 25s) n'est ni dans Git ni dans ntfy.sh, la renvoyer aussitôt !
+        if (ntfyRes && ntfyRes.ok) {
+          const nowSec = nowUnixSec();
+          let healed = false;
+          pendingOps.forEach((p) => {
+            if (!p || !p.opId) return;
+            if (p.sentAt > 0 && (nowSec - p.sentAt > 25) && !archivedOpIds.has(p.opId) && !ntfyOpIds.has(p.opId)) {
+              p.sentAt = 0;
+              healed = true;
+            }
+          });
+          if (healed) savePendingOpsLocal();
+        }
+
+        // Réappliquer nos ops locales encore en attente pour qu'elles priment toujours en local
+        pendingOps.forEach((p) => {
+          if (applyOpToState(classState, p.payload, currentStudent, p.payload.ts)) {
+            changed = true;
+          }
         });
-      }
 
-      // Réappliquer nos ops locales encore en attente pour qu'elles priment toujours en local
-      pendingOps.forEach((p) => {
-        if (applyOpToState(classState, p.payload, currentStudent, p.payload.ts)) {
-          changed = true;
+        // Garantir présence de toute la classe de base + migrations gels/Ambre
+        DEFAULT_CLASS_ROSTER.forEach((n) => {
+          if (!classState.roster.includes(n)) classState.roster.push(n);
+        });
+        classState.roster.sort((a, b) => a.localeCompare(b, "fr"));
+        if (applyOneTimeMigrations(classState)) changed = true;
+
+        // Résoudre les gels automatiques éventuels sur les jours passés manqués (>= 2026-12-15)
+        if (currentStudent) {
+          const autoConsumed = resolveAutoFreezesForStudent(currentStudent, true);
+          if (autoConsumed.length > 0) changed = true;
         }
-      });
+        classState.roster.forEach((name) => {
+          if (name !== currentStudent) {
+            if (resolveAutoFreezesForStudent(name, false).length > 0) changed = true;
+          }
+        });
 
-      // Garantir présence de toute la classe de base + migrations gels/Ambre
-      DEFAULT_CLASS_ROSTER.forEach((n) => {
-        if (!classState.roster.includes(n)) classState.roster.push(n);
-      });
-      classState.roster.sort((a, b) => a.localeCompare(b, "fr"));
-      if (applyOneTimeMigrations(classState)) changed = true;
+        syncActiveStudentBindings();
+        queueUnarchivedLocalDataForCloud();
+        await flushPendingOps(Boolean(opts.forceResend));
 
-      // Résoudre les gels automatiques éventuels sur les jours passés manqués (>= 2026-12-15)
-      if (currentStudent) {
-        const autoConsumed = resolveAutoFreezesForStudent(currentStudent, true);
-        if (autoConsumed.length > 0) changed = true;
-      }
-      classState.roster.forEach((name) => {
-        if (name !== currentStudent) {
-          if (resolveAutoFreezesForStudent(name, false).length > 0) changed = true;
+        if (changed || archiveData || ntfyRaw) {
+          refreshAllStudentDependentUI();
         }
-      });
+        lastCloudSyncAt = nowUnixSec();
+        updateSyncStatusIndicators();
 
-      syncActiveStudentBindings();
-      queueUnarchivedLocalDataForCloud();
-      flushPendingOps();
+        // Marquer la synchro cloud vérifiée dès qu'au moins une source distante a répondu (anti-doublon multi-appareils)
+        if ((archiveData && typeof archiveData === "object") || (ntfyRes && ntfyRes.ok)) {
+          cloudSyncVerified = true;
+        }
 
-      if (changed || archiveData) {
-        refreshAllStudentDependentUI();
-      }
-      lastCloudSyncAt = nowUnixSec();
-      updateSyncStatusIndicators();
-
-      // Marquer la synchro cloud vérifiée dès qu'au moins une source distante a répondu (anti-doublon multi-appareils)
-      if ((archiveData && typeof archiveData === "object") || (ntfyRes && ntfyRes.ok)) {
-        cloudSyncVerified = true;
-      }
-
-      // Si un autre appareil de cet élève vient de traiter le pack actif ou un popup gel, fermer la fenêtre si elle était ouverte
-      const spModal = document.getElementById("starter-pack-modal");
-      const activePackId = activeRecommendationPack ? activeRecommendationPack.id : (getActivePackToOffer() ? getActivePackToOffer().id : STARTER_PACK_ID);
-      if (currentStudent && activePackId && hasStudentSeenPack(currentStudent, activePackId) && spModal && !spModal.classList.contains("hidden")) {
-        spModal.classList.add("hidden");
-      }
-      const freezeIntroModal = document.getElementById("freeze-intro-modal");
-      if (currentStudent && hasStudentSeenPack(currentStudent, FREEZE_INTRO_PACK_ID) && freezeIntroModal && !freezeIntroModal.classList.contains("hidden")) {
-        freezeIntroModal.classList.add("hidden");
-      }
-      const freezeUsedOverlay = document.getElementById("freeze-used-overlay");
-      if (currentStudent && currentFreezeUsedAckDate && hasStudentSeenPack(currentStudent, `freeze_used_${currentFreezeUsedAckDate}`) && freezeUsedOverlay && !freezeUsedOverlay.classList.contains("hidden")) {
-        freezeUsedOverlay.classList.add("hidden");
-      }
-      if (cloudSyncVerified && monthlyPackFetchDone && currentStudent) {
-        setTimeout(() => runPostSyncPopupsForCurrentStudent(), 450);
+        // Si un autre appareil de cet élève vient de traiter le pack actif ou un popup gel, fermer la fenêtre si elle était ouverte
+        const spModal = document.getElementById("starter-pack-modal");
+        const activePackId = activeRecommendationPack ? activeRecommendationPack.id : (getActivePackToOffer() ? getActivePackToOffer().id : STARTER_PACK_ID);
+        if (currentStudent && activePackId && hasStudentSeenPack(currentStudent, activePackId) && spModal && !spModal.classList.contains("hidden")) {
+          spModal.classList.add("hidden");
+        }
+        const freezeIntroModal = document.getElementById("freeze-intro-modal");
+        if (currentStudent && hasStudentSeenPack(currentStudent, FREEZE_INTRO_PACK_ID) && freezeIntroModal && !freezeIntroModal.classList.contains("hidden")) {
+          freezeIntroModal.classList.add("hidden");
+        }
+        const freezeUsedOverlay = document.getElementById("freeze-used-overlay");
+        if (currentStudent && currentFreezeUsedAckDate && hasStudentSeenPack(currentStudent, `freeze_used_${currentFreezeUsedAckDate}`) && freezeUsedOverlay && !freezeUsedOverlay.classList.contains("hidden")) {
+          freezeUsedOverlay.classList.add("hidden");
+        }
+        if (cloudSyncVerified && monthlyPackFetchDone && currentStudent) {
+          setTimeout(() => runPostSyncPopupsForCurrentStudent(), 450);
+        }
+      } finally {
+        syncInFlight = false;
       }
     }
 
     function updateSyncStatusIndicators() {
       const dot = document.getElementById("sync-status-dot");
       if (dot) {
-        dot.className = "w-1.5 h-1.5 rounded-full bg-emerald-500 flex-shrink-0";
-        dot.title = "Sauvegarde automatique active";
+        const hasUnsent = pendingOps.some((p) => p && !p.sentAt);
+        if (hasUnsent) {
+          dot.className = "w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse flex-shrink-0";
+          dot.title = "Synchronisation en cours…";
+        } else {
+          dot.className = "w-1.5 h-1.5 rounded-full bg-emerald-500 flex-shrink-0";
+          dot.title = "Synchronisé entre tes appareils";
+        }
       }
       renderProfileBackupStats();
     }
@@ -3452,8 +3657,20 @@
           const targetId = currentEpisodeId && episodeIndex.some((x) => String(x.id) === String(currentEpisodeId))
             ? currentEpisodeId
             : episodeIndex[0].id;
+          const alreadyPlayingSameEp = String(targetId) === String(currentEpisodeId) && (!mediaPlayer.paused || loadedStreamUrl === currentHlsUrl);
           renderEpisodePills();
-          selectEpisodeById(targetId, false);
+          if (alreadyPlayingSameEp) {
+            const fullEp = fullEpisodesById[String(targetId)];
+            if (fullEp) {
+              renderSummary(fullEp.summary, fullEp.title, fullEp.date_label || fullEp.date);
+              renderVocabulary(fullEp.vocabulary);
+              renderTranscript(fullEp.transcript, fullEp.vocabulary);
+            }
+            renderClassChecklist();
+            renderEpisodeNotes(targetId);
+          } else {
+            selectEpisodeById(targetId, false);
+          }
           startReminderSchedulerLoop();
           return;
         }
@@ -3471,7 +3688,7 @@
           }
         } catch (e) {}
       } else {
-        // Mode local file:// (double-clic sur PC sans serveur)
+        // Mode local file:// (double-clic sur PC sans serveur) — synchro cloud ntfy + GitHub active aussi !
         await Promise.all([
           loadScriptDynamic("data/telediarios.js"),
           loadScriptDynamic("data/class_state.js"),
@@ -3487,6 +3704,7 @@
           syncActiveStudentBindings();
           refreshAllStudentDependentUI();
         }
+        await loadPermanentArchiveAndLiveSync();
         cloudSyncVerified = true;
         setTimeout(() => runPostSyncPopupsForCurrentStudent(), 450);
         if (Array.isArray(window.TELEDIARIO_DATA) && window.TELEDIARIO_DATA.length > 0) {
@@ -3753,11 +3971,109 @@
     }
 
     // =========================================================================
-    // LECTEUR AUDIO & VIDÉO HLS (INITIALISATION PARESSEUSE + RETRIES ROBUSTES)
+    // LECTEUR AUDIO & VIDÉO HLS (INITIALISATION PARESSEUSE + RETRIES ROBUSTES
+    // + SUIVI DU TEMPS RÉELLEMENT ÉCOUTÉ/VU ANTI-SAUT À LA FIN)
     // =========================================================================
+    const watchedSecondsByEpisode = {}; // epId -> Set<int second> réellement joués
+    let playbackTrackEpId = "";
+    let playbackLastMediaSec = null;
+    let playbackLastWallMs = 0;
+    let iframeWatchSeconds = 0;
+    let iframeWatchEpId = "";
+
+    function parseDurationStringToSec(raw) {
+      if (!raw) return 0;
+      const m = String(raw).match(/(\d{1,2})\s*[.:]\s*(\d{2})/);
+      if (m) return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+      const minOnly = String(raw).match(/(\d{1,2})\s*min/i);
+      if (minOnly) return parseInt(minOnly[1], 10) * 60;
+      return 0;
+    }
+
+    function getEpisodeDurationSeconds(epId) {
+      const idStr = String(epId || currentEpisodeId || "");
+      if (
+        idStr &&
+        idStr === String(currentEpisodeId) &&
+        mediaPlayer &&
+        mediaPlayer.duration &&
+        isFinite(mediaPlayer.duration) &&
+        mediaPlayer.duration > 15
+      ) {
+        return mediaPlayer.duration;
+      }
+      const fullEp = idStr ? fullEpisodesById[idStr] : null;
+      const meta = idStr ? episodeIndex.find((x) => String(x.id) === idStr) : null;
+      const parsed = parseDurationStringToSec((fullEp && fullEp.duration) || (meta && meta.duration) || "");
+      return parsed > 15 ? parsed : 240;
+    }
+
+    function getRequiredWatchedSeconds(epId) {
+      const dur = getEpisodeDurationSeconds(epId);
+      return Math.max(18, Math.round((dur * 2) / 3));
+    }
+
+    function getEpisodeWatchedSet(epId) {
+      const idStr = String(epId || "");
+      if (!idStr) return null;
+      if (!watchedSecondsByEpisode[idStr]) {
+        watchedSecondsByEpisode[idStr] = new Set();
+      }
+      return watchedSecondsByEpisode[idStr];
+    }
+
+    function getEpisodeWatchedSecondsCount(epId) {
+      const idStr = String(epId || "");
+      const s = idStr ? watchedSecondsByEpisode[idStr] : null;
+      return s ? s.size : 0;
+    }
+
+    function resetPlaybackTickAnchor() {
+      playbackLastMediaSec = null;
+      playbackLastWallMs = 0;
+    }
+
+    function recordRealPlaybackTick(allowWhenPausedAtEnd = false) {
+      const epId = String(currentEpisodeId || "");
+      if (!epId) return;
+      if (!allowWhenPausedAtEnd && (mediaPlayer.paused || mediaPlayer.seeking)) {
+        resetPlaybackTickAnchor();
+        return;
+      }
+      const curSec = Number(mediaPlayer.currentTime || 0);
+      const nowMs = Date.now();
+      if (!isFinite(curSec) || curSec < 0) return;
+
+      if (playbackTrackEpId !== epId || playbackLastMediaSec === null) {
+        playbackTrackEpId = epId;
+        playbackLastMediaSec = curSec;
+        playbackLastWallMs = nowMs;
+        return;
+      }
+
+      const deltaMedia = curSec - playbackLastMediaSec;
+      const deltaWall = Math.max(0.05, (nowMs - playbackLastWallMs) / 1000);
+      const rate = Math.max(0.5, Math.min(Number(mediaPlayer.playbackRate || 1), 2.5));
+      // Tolère les ticks espacés (audio écran verrouillé iPhone) tout en bloquant tout saut/clic dans la barre !
+      const maxAllowedDelta = Math.max(2.8, deltaWall * rate * 1.45 + 1.2);
+
+      if (deltaMedia > 0 && deltaMedia <= maxAllowedDelta) {
+        const set = getEpisodeWatchedSet(epId);
+        const maxBucket = Math.ceil(getEpisodeDurationSeconds(epId)) + 2;
+        const startBucket = Math.max(0, Math.floor(playbackLastMediaSec));
+        const endBucket = Math.min(maxBucket, Math.floor(curSec));
+        for (let s = startBucket; s <= endBucket; s++) {
+          set.add(s);
+        }
+      }
+
+      playbackLastMediaSec = curSec;
+      playbackLastWallMs = nowMs;
+    }
+
     function clearIframeWatchTimer() {
       if (iframeWatchTimer) {
-        clearTimeout(iframeWatchTimer);
+        clearInterval(iframeWatchTimer);
         iframeWatchTimer = null;
       }
     }
@@ -3766,21 +4082,34 @@
       clearIframeWatchTimer();
       const targetId = String(epId || "");
       if (!targetId || !currentStudent) return;
-      // 160 secondes ≈ 2/3 d'un Telediario en 4 minutes
-      iframeWatchTimer = setTimeout(() => {
+      if (iframeWatchEpId !== targetId) {
+        iframeWatchEpId = targetId;
+        iframeWatchSeconds = 0;
+      }
+      // Compte seconde par seconde jusqu'aux 2/3 réels de CET épisode (ex: 45 s pour un journal de 1m07, 146 s pour 3m39)
+      iframeWatchTimer = setInterval(() => {
         if (
-          !document.hidden &&
-          mediaMode === "video" &&
-          useExternalIframe &&
-          String(currentEpisodeId) === targetId &&
-          currentStudent &&
+          mediaMode !== "video" ||
+          !useExternalIframe ||
+          String(currentEpisodeId) !== targetId ||
+          !currentStudent
+        ) {
+          clearIframeWatchTimer();
+          return;
+        }
+        if (document.hidden) return;
+        iframeWatchSeconds += 1;
+        const requiredSec = getRequiredWatchedSeconds(targetId);
+        if (
+          iframeWatchSeconds >= requiredSec &&
           !autoMarkedEpisodeIds.has(targetId) &&
           !isSeenByStudent(targetId, currentStudent)
         ) {
+          clearIframeWatchTimer();
           autoMarkedEpisodeIds.add(targetId);
           markEpisodeSeen(targetId, currentStudent, true, { fromPlayback: true });
         }
-      }, 160 * 1000);
+      }, 1000);
     }
 
     function resetPlayerForEpisode(hlsUrl) {
@@ -3788,6 +4117,7 @@
       loadedStreamUrl = "";
       lastKnownTime = 0;
       retryCount = 0;
+      resetPlaybackTickAnchor();
       clearTimeout(stallTimer);
       clearIframeWatchTimer();
       mediaPlayer.pause();
@@ -3950,30 +4280,50 @@
       clearTimeout(stallTimer);
       if (mediaPlayer.currentTime > 0.5) lastKnownTime = mediaPlayer.currentTime;
       hideRetryStatus();
-      if (mediaPlayer.duration) {
-        const pct = (mediaPlayer.currentTime / mediaPlayer.duration) * 100;
+      const dur = mediaPlayer.duration;
+      if (dur && isFinite(dur) && dur > 0) {
+        const pct = Math.min(100, Math.max(0, (mediaPlayer.currentTime / dur) * 100));
         progressBar.style.width = `${pct}%`;
         currentTimeEl.innerText = formatTime(mediaPlayer.currentTime);
-        totalDurationEl.innerText = formatTime(mediaPlayer.duration);
+        totalDurationEl.innerText = formatTime(dur);
         const pinProg = document.getElementById("video-pin-progress-bar");
         if (pinProg) pinProg.style.width = `${pct}%`;
         const pinTime = document.getElementById("video-pin-time");
-        if (pinTime) pinTime.innerText = `${formatTime(mediaPlayer.currentTime)} / ${formatTime(mediaPlayer.duration)}`;
+        if (pinTime) pinTime.innerText = `${formatTime(mediaPlayer.currentTime)} / ${formatTime(dur)}`;
+      } else if (mediaPlayer.currentTime > 0) {
+        currentTimeEl.innerText = formatTime(mediaPlayer.currentTime);
       }
 
-      // Validation automatique dès les 2/3 (66,7 %) de la visualisation (sans interrompre la lecture)
+      // Cumul du temps RÉELLEMENT lu (un saut direct vers la fin ou +15s répété ne compte jamais !)
+      recordRealPlaybackTick(false);
+
+      // Validation automatique uniquement quand au moins 2/3 de l'édition ont été RÉELLEMENT visionnés/écoutés
       if (
         currentStudent &&
         currentEpisodeId &&
         !autoMarkedEpisodeIds.has(currentEpisodeId) &&
         !isSeenByStudent(currentEpisodeId, currentStudent)
       ) {
-        const dur = mediaPlayer.duration;
-        const twoThirdsSec = (dur && isFinite(dur) && dur > 15) ? ((dur * 2) / 3) : 160;
-        if (mediaPlayer.currentTime >= twoThirdsSec) {
+        const watchedSec = getEpisodeWatchedSecondsCount(currentEpisodeId);
+        const requiredSec = getRequiredWatchedSeconds(currentEpisodeId);
+        if (watchedSec >= requiredSec) {
           autoMarkedEpisodeIds.add(currentEpisodeId);
           markEpisodeSeen(currentEpisodeId, currentStudent, true, { fromPlayback: true });
         }
+      }
+    });
+
+    mediaPlayer.addEventListener("seeking", () => {
+      resetPlaybackTickAnchor();
+    });
+
+    mediaPlayer.addEventListener("seeked", () => {
+      if (!mediaPlayer.paused && currentEpisodeId) {
+        playbackTrackEpId = String(currentEpisodeId);
+        playbackLastMediaSec = Number(mediaPlayer.currentTime || 0);
+        playbackLastWallMs = Date.now();
+      } else {
+        resetPlaybackTickAnchor();
       }
     });
 
@@ -3997,28 +4347,40 @@
 
     mediaPlayer.addEventListener("play", () => {
       playIcon.className = "ph-fill ph-pause text-3xl";
+      playbackTrackEpId = String(currentEpisodeId || "");
+      playbackLastMediaSec = Number(mediaPlayer.currentTime || 0);
+      playbackLastWallMs = Date.now();
       syncPinnedVideoControlsUI();
     });
 
     mediaPlayer.addEventListener("pause", () => {
       playIcon.className = "ph-fill ph-play text-3xl ml-1";
+      resetPlaybackTickAnchor();
       syncPinnedVideoControlsUI();
     });
 
     mediaPlayer.addEventListener("ended", () => {
+      recordRealPlaybackTick(true);
+      resetPlaybackTickAnchor();
       playIcon.className = "ph-fill ph-play text-3xl ml-1";
       progressBar.style.width = "0%";
       lastKnownTime = 0;
       syncPinnedVideoControlsUI();
+
+      // Ne valide à la fin QUE si au moins ~60 % de l'épisode ont été réellement écoutés/vus (bloque tout saut direct à la fin !)
       if (
         currentStudent &&
         currentEpisodeId &&
         !autoMarkedEpisodeIds.has(currentEpisodeId) &&
         !isSeenByStudent(currentEpisodeId, currentStudent)
       ) {
-        autoMarkedEpisodeIds.add(currentEpisodeId);
-        markEpisodeSeen(currentEpisodeId, currentStudent, true, { fromPlayback: false });
-        return;
+        const watchedSec = getEpisodeWatchedSecondsCount(currentEpisodeId);
+        const minEndSec = Math.max(15, Math.round(getEpisodeDurationSeconds(currentEpisodeId) * 0.6));
+        if (watchedSec >= minEndSec) {
+          autoMarkedEpisodeIds.add(currentEpisodeId);
+          markEpisodeSeen(currentEpisodeId, currentStudent, true, { fromPlayback: false });
+          return;
+        }
       }
       // Si la série a été validée au 2/3 pendant l'écoute, lancer la grande animation maintenant que le journal est fini !
       triggerPendingBigCelebrationIfAny();
@@ -4026,15 +4388,20 @@
 
     function seekAudio(seconds) {
       if (loadedStreamUrl !== currentHlsUrl) return;
-      const target = Math.max(0, Math.min((mediaPlayer.currentTime || lastKnownTime) + seconds, mediaPlayer.duration || 240));
+      resetPlaybackTickAnchor();
+      const maxDur = (mediaPlayer.duration && isFinite(mediaPlayer.duration))
+        ? mediaPlayer.duration
+        : getEpisodeDurationSeconds(currentEpisodeId);
+      const target = Math.max(0, Math.min((mediaPlayer.currentTime || lastKnownTime) + seconds, maxDur));
       mediaPlayer.currentTime = target;
       lastKnownTime = target;
     }
 
     function seekClick(e) {
-      if (loadedStreamUrl !== currentHlsUrl || !mediaPlayer.duration) return;
+      if (loadedStreamUrl !== currentHlsUrl || !mediaPlayer.duration || !isFinite(mediaPlayer.duration)) return;
+      resetPlaybackTickAnchor();
       const rect = e.currentTarget.getBoundingClientRect();
-      const clickPos = (e.clientX - rect.left) / rect.width;
+      const clickPos = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
       const target = clickPos * mediaPlayer.duration;
       mediaPlayer.currentTime = target;
       lastKnownTime = target;
@@ -5489,20 +5856,54 @@
     }
 
     let reminderLoopStarted = false;
+    function triggerFastReturnSync() {
+      if (document.hidden) return;
+      startLiveNtfyStream();
+      if (nowUnixSec() - lastCloudSyncAt >= 4) {
+        loadPermanentArchiveAndLiveSync();
+      } else if (pendingOps.some((p) => p && !p.sentAt)) {
+        flushPendingOps();
+      }
+    }
+
     function startReminderSchedulerLoop() {
       if (reminderLoopStarted) return;
       reminderLoopStarted = true;
-      // Actualisation automatique en direct des pastilles des autres élèves toutes les 3 minutes
+
+      // Flux temps réel SSE (réception quasi-instantanée entre ordinateur et téléphone)
+      startLiveNtfyStream();
+
+      // Filet de sécurité périodique toutes les 90 s (au cas où le flux SSE ait dormi)
       setInterval(() => {
-        if (!document.hidden && window.location.protocol.startsWith("http")) {
+        if (!document.hidden) {
           loadPermanentArchiveAndLiveSync();
         }
-      }, 3 * 60 * 1000);
+      }, 90 * 1000);
+
       document.addEventListener("visibilitychange", () => {
-        if (!document.hidden && window.location.protocol.startsWith("http") && (nowUnixSec() - lastCloudSyncAt > 45)) {
-          loadPermanentArchiveAndLiveSync();
+        if (document.hidden) {
+          flushUnsentOpsViaBeacon();
+          stopLiveNtfyStream();
+        } else {
+          triggerFastReturnSync();
         }
       });
+
+      window.addEventListener("focus", () => {
+        triggerFastReturnSync();
+      });
+
+      window.addEventListener("pageshow", (e) => {
+        if (e.persisted || !document.hidden) {
+          triggerFastReturnSync();
+        }
+      });
+
+      window.addEventListener("pagehide", () => {
+        flushUnsentOpsViaBeacon();
+        stopLiveNtfyStream();
+      });
+
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
           closeBigStreakCelebration();
@@ -8335,9 +8736,8 @@
 
     window.addEventListener("online", () => {
       flushPendingOps();
-      if (window.location.protocol.startsWith("http")) {
-        loadPermanentArchiveAndLiveSync();
-      }
+      loadPermanentArchiveAndLiveSync();
+      startLiveNtfyStream();
     });
 
     window.addEventListener("DOMContentLoaded", initApp);

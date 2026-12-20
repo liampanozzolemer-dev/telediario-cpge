@@ -900,7 +900,7 @@ def apply_single_op(state, payload, fallback_student="", msg_time=0):
             cur = normalize_view_entry(ep_map.get(student))
             watch_date = payload.get("d", "")
             if not is_valid_iso_date(watch_date) and ts > 1700000000 and msg_time > 1700000000:
-                watch_date = datetime.fromtimestamp(msg_time, tz=timezone.utc).strftime("%Y-%m-%d")
+                watch_date = datetime.fromtimestamp(msg_time, tz=PARIS_TZ).strftime("%Y-%m-%d")
             elif not is_valid_iso_date(watch_date):
                 watch_date = ""
             new_seen = bool(payload.get("v", True))
@@ -1377,6 +1377,17 @@ def apply_one_time_migrations(state):
         applied.append("ambre_5d_restore_2026_12_15")
         changed = True
 
+    # 3. Restaurer la flamme du 19/12/2026 d'Ambre (non comptée suite au bug de durée/synchro iOS)
+    if "ambre_flame_fix_2026_12_19" not in applied:
+        ambre_b = ensure_student_bucket(state, "Ambre")
+        if ambre_b is not None:
+            if "2026-12-19" not in ambre_b["streak_dates"]:
+                ambre_b["streak_dates"].append("2026-12-19")
+                ambre_b["streak_dates"].sort()
+            ambre_b["updated_at"] = max(int(ambre_b.get("updated_at", 0) or 0), 1797710400)
+        applied.append("ambre_flame_fix_2026_12_19")
+        changed = True
+
     return changed
 
 
@@ -1476,9 +1487,11 @@ def sync_permanent_class_state():
     url = f"https://ntfy.sh/{CLASS_SYNC_TOPIC}/json?poll=1&since=all"
     msg_count = 0
     applied_changes = 0
+    ntfy_fetch_ok = False
 
     try:
         raw_ndjson = http_get_text(url, timeout=RTVE_TIMEOUT, retries=3)
+        ntfy_fetch_ok = True
         lines = [ln.strip() for ln in raw_ndjson.splitlines() if ln.strip()]
         for ln in lines:
             try:
@@ -1503,7 +1516,8 @@ def sync_permanent_class_state():
     if resolve_auto_freezes_all_students(state):
         applied_changes += 1
 
-    state["last_archived_ts"] = int(time.time())
+    if ntfy_fetch_ok:
+        state["last_archived_ts"] = int(time.time())
     save_class_state(state)
     print(f"[OK] Archive permanente classe synchronisée : {msg_count} événement(s) lu(s), {applied_changes} mise(s) à jour ancrée(s) dans {CLASS_STATE_FILE}.")
     return state
