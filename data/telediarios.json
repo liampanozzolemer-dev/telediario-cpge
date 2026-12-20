@@ -1,5 +1,57 @@
 [
   {
+    "id": "17368101",
+    "title": "Telediario 1 en 4' - 20/12/26",
+    "date": "2026-12-20",
+    "date_label": "20.12.2026",
+    "duration": "03.17 min",
+    "url": "https://www.rtve.es/play/videos/telediario-fin-de-semana/1-cuatro-minutos-20-12-26/17368101/",
+    "image": "https://img.rtve.es/v/17368101?w=800&amp;preview=01797775323359.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17368101.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17368101",
+    "transcript": "Es la primera gran nevada de la temporada en Pirineos. Han nevado en cotas en torno a los 650 metros. Nieva y sigue el fuerte viento que tiene activado a esta hora el aviso rojo en Asturias, en Cantabria y en el País Vasco con olas de más de 10 metros. Los más temerarios miran el espectáculo o surfean la ola.\n\nY esto que ven se asocia también a los efectos del temporal pero se está investigando. Más de 320 vehículos eléctricos dañados en el puerto de Gijón, 255 de ellos calcinados. La fuerza del mar ha arrancado un muro y ha agravado los desperfectos en la zona donde se encontraban esos vehículos previamente quemados.\n\nCon este temporal se despide el otoño. Muy buenas tardes. Semana por delante decisiva en lo político. El miércoles se constituyen las Cortes y comenzará la decimosexta legislatura.\n\nMañana se celebrará aquí en la Moncloa el último Consejo de Ministros del año. Podría ser el último de este Gobierno dependiendo de la fecha de investidura. Aprobará la prórroga de algunas medidas. La gran duda es si dará luz verde al indulto del exfiscal general del Estado, Álvaro García Ortiz.\n\nEl martes en Moncloa se celebrará la primera ronda de reuniones técnicas sobre economía y política exterior entre el Gobierno en funciones y PP y Vox.\n\nLos dos partidos siguen con las negociaciones para formar gobierno. Los populares mantienen su intención de lograr un acuerdo antes del día 23.\n\nNetanyahu y sus aliados siguen alentando la protesta contra el nuevo Gobierno de Eisenkot en Israel, que advierte que no tolerará la violencia.\n\nLa de anoche en Tel Aviv fue la mayor manifestación hasta el momento que terminó con al menos 43 agentes heridos y varias decenas de detenidos. Hubo choques con la policía y cortes de carretera.\n\nLo aprovechamos, lo disfrutamos, lo desaprovechamos. ¿En qué empleamos nuestro tiempo? El día se nos va entre dormir y trabajar. Según un estudio del INE, las pantallas, la televisión o las redes nos comen cada vez más horas. Se reduce la brecha doméstica, sí, pero las mujeres siguen empleando en el hogar más tiempo, una hora y cuarto más que los hombres.\n\nPor primera vez en España el colectivo rider está llamado a una huelga nacional los próximos días 25 de diciembre y 1 de enero. Será un paro de 33 horas. Dicen, por la dignidad de su empleo. Quieren que se tengan en cuenta cuestiones como los tiempos de espera dentro de su jornada, la nocturnidad o la mala climatología. En unos minutos se lo contamos con detalle en el Telediario.\n\nLos Forqué han inaugurado la temporada de premios del cine español.\n\nLa bola negra. Y no hubo sorpresas. \"La bola negra\", mejor película. Javier Bardem y Victoria Luengo se llevaron los principales premios de interpretación por \"El ser querido\". Reviviremos una noche en la que quedó claro el buen momento que vive el sector.",
+    "summary": [
+      "España se prepara para el inicio de la decimosexta legislatura con la inminente constitución de las Cortes este próximo miércoles. Mientras el Gobierno en funciones ultima el último Consejo de Ministros del año, persisten las negociaciones entre el Partido Popular y Vox para alcanzar acuerdos de gobernabilidad antes del 23 de diciembre.",
+      "El colectivo de repartidores, conocido como 'riders', ha convocado una huelga nacional de 33 horas durante las festividades de Navidad y Año Nuevo. Los trabajadores exigen mejoras en la dignidad de su empleo, reclamando que se computen los tiempos de espera y se reconozcan complementos por nocturnidad y condiciones climatológicas adversas.",
+      "Un severo temporal azota el norte de la península ibérica, provocando avisos rojos por oleaje extremo y las primeras nevadas de importancia en el Pirineo. En este contexto, se investiga el incendio de más de 300 vehículos eléctricos en el puerto de Gijón, un siniestro cuyos daños se han visto agravados por la fuerza del mar.",
+      "En el ámbito internacional, la tensión social aumenta en Israel con masivas manifestaciones contra el nuevo Ejecutivo de Eisenkot, resultando en numerosos detenidos y agentes heridos. Por otro lado, la cultura española celebra la entrega de los Premios Forqué, donde la cinta 'La bola negra' se ha alzado como la gran triunfadora de la noche."
+    ],
+    "vocabulary": [
+      {
+        "term": "cota",
+        "translation": "altitude / niveau (météorologique)",
+        "context": "Han nevado en cotas en torno a los 650 metros."
+      },
+      {
+        "term": "indulto",
+        "translation": "grâce (mesure de clémence)",
+        "context": "La gran duda es si dará luz verde al indulto del exfiscal general del Estado."
+      },
+      {
+        "term": "en funciones",
+        "translation": "démissionnaire / chargé des affaires courantes",
+        "context": "Reuniones técnicas sobre economía y política exterior entre el Gobierno en funciones y PP y Vox."
+      },
+      {
+        "term": "brecha doméstica",
+        "translation": "écart / fossé dans la répartition des tâches ménagères",
+        "context": "Se reduce la brecha doméstica, sí, pero las mujeres siguen empleando en el hogar más tiempo."
+      },
+      {
+        "term": "nocturnidad",
+        "translation": "travail de nuit / pénibilité nocturne",
+        "context": "Quieren que se tengan en cuenta cuestiones como los tiempos de espera dentro de su jornada, la nocturnidad."
+      },
+      {
+        "term": "calcinado",
+        "translation": "calciné / réduit en cendres",
+        "context": "Más de 320 vehículos eléctricos dañados en el puerto de Gijón, 255 de ellos calcinados."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17367747",
     "title": "Telediario matinal en 4' - 20/12/26",
     "date": "2026-12-20",
