@@ -1,5 +1,56 @@
 [
   {
+    "id": "17367635",
+    "title": "Telediario 2 en 4' - 19/12/26",
+    "date": "2026-12-19",
+    "date_label": "19.12.2026",
+    "duration": "01.07 min",
+    "url": "https://www.rtve.es/play/videos/telediario-fin-de-semana/2-cuatro-minutos-19-12-26/17367635/",
+    "image": "https://img.rtve.es/v/17367635?w=800&amp;preview=01797710647568.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17367635.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17367635",
+    "transcript": "Buena parte del país está bajo los efectos de la borrasca Diane. Todo el litoral de Galicia, Asturias, Cantabria están en aviso rojo por fuerte oleaje. Avisos también por fuerte viento que en algún punto supera los 150 kilómetros por hora. El viento ha obligado a interrumpir la línea de alta velocidad entre Madrid y Andalucía durante cuatro horas.\n\nLa empresa de paquetería GSL es la última en sufrir un ciberataque en nuestro país. Se suma a los que han sufrido otras empresas y organizaciones los últimos días. Los expertos creen que este incremento de hackeos está relacionado con las facilidades de la inteligencia artificial.\n\nEstados Unidos cree que Rusia está detrás de las explosiones en Serbia del pasado sábado que dejan 14 muertos y 1.700 heridos, según avanza el New York Times. Rumanía, por su parte, apunta también a Moscú por los ataques con drones de ayer contra tres buques mercantes en sus aguas territoriales.",
+    "summary": [
+      "España se encuentra bajo los efectos de la borrasca Diane, que ha activado el aviso rojo en todo el litoral cantábrico y gallego debido al fuerte oleaje. Las rachas de viento, que han superado los 150 km/h, han obligado a interrumpir la conexión ferroviaria de alta velocidad entre Madrid y Andalucía.",
+      "En el ámbito de la ciberseguridad, la empresa GSL ha sufrido un ataque informático enmarcado en una oleada de hackeos contra diversas organizaciones nacionales. Los especialistas señalan que el auge de la inteligencia artificial está facilitando este tipo de acciones delictivas a gran escala.",
+      "La situación geopolítica se tensa tras las declaraciones de Estados Unidos, que atribuye a Rusia la autoría de las explosiones ocurridas en Serbia el pasado sábado. Por su parte, Rumanía ha denunciado ataques rusos con drones contra tres buques mercantes que navegaban por sus aguas territoriales."
+    ],
+    "vocabulary": [
+      {
+        "term": "borrasca",
+        "translation": "tempête / dépression",
+        "context": "Buena parte del país está bajo los efectos de la borrasca Diane."
+      },
+      {
+        "term": "aviso rojo",
+        "translation": "alerte rouge",
+        "context": "Todo el litoral de Galicia, Asturias, Cantabria están en aviso rojo por fuerte oleaje."
+      },
+      {
+        "term": "rachas de viento",
+        "translation": "rafales de vent",
+        "context": "rachas de viento que superan los 150 km/h."
+      },
+      {
+        "term": "ciberataque",
+        "translation": "cyberattaque",
+        "context": "La empresa de paquetería GSL es la última en sufrir un ciberataque en nuestro país."
+      },
+      {
+        "term": "buques mercantes",
+        "translation": "navires marchands",
+        "context": "ataques con drones de ayer contra tres buques mercantes en sus aguas territoriales."
+      },
+      {
+        "term": "aguas territoriales",
+        "translation": "eaux territoriales",
+        "context": "contra tres buques mercantes en sus aguas territoriales."
+      }
+    ],
+    "importance": "important",
+    "importance_label": "Tensions géopolitiques avec la Russie"
+  },
+  {
     "id": "17367436",
     "title": "Telediario 1 en 4' - 19/12/26",
     "date": "2026-12-19",
