@@ -1,5 +1,56 @@
 [
   {
+    "id": "17368287",
+    "title": "Telediario 2 en 4' - 20/12/26",
+    "date": "2026-12-20",
+    "date_label": "20.12.2026",
+    "duration": "03.47 min",
+    "url": "https://www.rtve.es/play/videos/telediario-fin-de-semana/2-cuatro-minutos-20-12-26/17368287/",
+    "image": "https://img.rtve.es/v/17368287?w=800&amp;preview=01797797226281.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17368287.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17368287",
+    "transcript": "Olas de hasta 20 metros en Santander con esa fuerza que ven rompen contra las rocas en el Cantábrico, el agua alcanza el paseo marítimo y el viento huracanado arranca árboles de cuajo. La imagen se ha repetido en el País Vasco, que sigue en aviso rojo con rachas de más de 145 kilómetros por hora. En Cambrils, en Tarragona, también ha soplado con fuerza y también consecuencia del temporal esta imagen: 320 coches afectados, la mayoría calcinados, en el puerto de Gijón.\n\nPero la verdad que nos ha sorprendido que haya tanta nieve. Y pues está cayendo una buena nevada. Los quitanieves están desbordados.\n\nAsí de blancas están las carreteras de montaña y estaciones a 24 horas solo de la llegada del invierno. Es la primera gran nevada en Pirineos. Ha nevado en cotas en torno a los 650 metros con las dos caras: las complicaciones para circular y ya lo veían, la diversión de los más pequeños.\n\nBuenas noches y tenemos una última hora: un montañero de 27 años ha fallecido en la sierra de Guadarrama de Madrid al despeñarse al parecer por el fuerte viento. Sería la primera víctima mortal de esta borrasca. Ampliamos en unos minutos esta información de última hora.\n\nY en lo político, el traspaso de poderes se tensa. PP y Vox acusan al Gobierno en funciones de ocultarles documentación y facilitarle solo aquello que ya es público. El Gobierno responde que les ha entregado lo que pidieron y les recomienda que se la estudien.\n\nPP y Vox han mostrado también su malestar ante la posibilidad de que el Consejo de Ministros de mañana indulte al exfiscal general del Estado. Todo en una semana política llena de citas en la que PP y Vox siguen hablando para lograr un acuerdo de gobierno y en la que comenzará la decimosexta legislatura.\n\nY esa legislatura arranca el miércoles con la constitución de las nuevas Cortes y va a ser ahí donde vamos a ver el primer reparto de poder entre PP y Vox aquí en el Congreso. Entre los dos buscan controlar cinco de los nueve puestos de la Mesa. En el resto, el PSOE podría ceder uno al Frente Amplio.\n\nLa Unión Europea prestará ayuda a Serbia para investigar el origen de las explosiones del pasado sábado que dejan 16 fallecidos, más de 1.700 heridos. Mañana llegará la misión comunitaria tras la solicitud de Belgrado. La inteligencia de Estados Unidos apunta a Rusia, que niega tener nada que ver.\n\nUna persona ha muerto y otra está desaparecida en Burela, en Lugo. La lancha volcó cuando supuestamente huía de la Guardia Civil. El estado del mar en la costa lucense ha complicado mucho la búsqueda.\n\nHagan los deberes porque quedan solo dos días, dos para que su suerte cambie o no. ¿Hacemos fotocopia? A mí me han pasado cosas que no es cuestión de contar ahora. Precisamente para que la suerte no sea nunca un problema, es importante dejar las cosas claras antes del día 22 sobre los números compartidos. A dos días del sorteo, resolvemos todas las dudas.\n\nLa crisis de la vivienda afecta a la crisis de pareja. Cada vez más divorciados deciden seguir viviendo juntos o aplazan la ruptura por motivos económicos. Lo veremos.\n\nY les contamos los secretos de uno de los casinos más antiguos de España. Entramos en el Casino de Madrid por su 190 aniversario. Una sociedad con casi 1.800 socios que nació con un espíritu de tertulia y diversidad de opiniones que hoy todavía se mantiene. Hoy en el Telediario vamos a conocer toda su historia y también sus secretos.",
+    "summary": [
+      "El proceso de traspaso de poderes entre el Gobierno en funciones y la coalición PP-Vox se ve marcado por la tensión institucional. La oposición denuncia falta de transparencia en la entrega de documentación oficial ante el inminente inicio de la decimosexta legislatura y la constitución de las Cortes el próximo miércoles.",
+      "Un fuerte temporal azota el norte de España, provocando el cierre de puertos, incendios fortuitos en infraestructuras y la primera gran nevada del invierno en los Pirineos. Las autoridades mantienen el aviso rojo en el País Vasco y lamentan el fallecimiento de un montañero en la sierra de Guadarrama debido a las rachas de viento huracanado.",
+      "En el ámbito internacional, la Unión Europea interviene en Serbia para investigar el origen de unas explosiones masivas, mientras que en el plano social español, la crisis de la vivienda obliga a un número creciente de parejas divorciadas a compartir domicilio por motivos estrictamente económicos."
+    ],
+    "vocabulary": [
+      {
+        "term": "arrancar de cuajo",
+        "translation": "déraciner / arracher brutalement",
+        "context": "el viento huracanado arranca árboles de cuajo"
+      },
+      {
+        "term": "traspaso de poderes",
+        "translation": "passation de pouvoir / transfert de compétences",
+        "context": "el traspaso de poderes se tensa entre PP, Vox y el Gobierno en funciones"
+      },
+      {
+        "term": "gobierno en funciones",
+        "translation": "gouvernement démissionnaire / chargé des affaires courantes",
+        "context": "PP y Vox acusan al Gobierno en funciones de ocultarles documentación"
+      },
+      {
+        "term": "indultar",
+        "translation": "gracier",
+        "context": "el Consejo de Ministros de mañana indulte al exfiscal general del Estado"
+      },
+      {
+        "term": "Mesa (del Congreso)",
+        "translation": "Bureau (de la Chambre des députés)",
+        "context": "buscan controlar cinco de los nueve puestos de la Mesa"
+      },
+      {
+        "term": "despeñarse",
+        "translation": "tomber dans un précipice / faire une chute mortelle",
+        "context": "un montañero de 27 años fallece en la sierra de Guadarrama al despeñarse"
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17368101",
     "title": "Telediario 1 en 4' - 20/12/26",
     "date": "2026-12-20",
