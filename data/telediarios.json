@@ -1,5 +1,57 @@
 [
   {
+    "id": "17369312",
+    "title": "Telediario 1 en 4' - 21/12/26",
+    "date": "2026-12-21",
+    "date_label": "21.12.2026",
+    "duration": "04.30 min",
+    "url": "https://www.rtve.es/play/videos/telediario-1/1-4-minutos-21-12-26/17369312/",
+    "image": "https://img.rtve.es/v/17369312?w=800&amp;preview=1797862296749.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17369312.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17369312",
+    "transcript": "El gobierno en funciones indulta al ex fiscal general del Estado condenado a dos años de inhabilitación por revelación de datos reservados del exnovio de Ayuso. García Ortiz ya ha expresado su agradecimiento al gobierno y especialmente a Pedro Sánchez. González Amador anuncia que recurrirá al Supremo.\n\nMuy buenas tardes. Una medida de gracia que ha aprobado el penúltimo Consejo de Ministros de Pedro Sánchez, que se ha hecho hoy esta foto. Decisión que el Ejecutivo argumenta por razones de equidad y justicia. Entre otros motivos, en Moncloa hablan de un extraordinario daño reputacional para García Ortiz. Almudena Guerrero.\n\nSí, esta medida llega casi un año después de que dos ciudadanos anónimos solicitaran ese indulto. Tanto Sánchez como el resto del Gobierno siempre han defendido y siguen defendiendo la inocencia de Álvaro García Ortiz y aquí responden a las críticas, principalmente del Partido Popular, recordándoles los indultos concedidos por los gobiernos de Aznar y Rajoy en funciones.\n\nLa condena ha supuesto un daño reputacional extraordinario y desproporcionado dada la gran repercusión pública de la causa, especialmente cuando el propio Tribunal Supremo destacó la brillantez y dedicación con la que ha desempeñado toda su carrera profesional.\n\nAl Partido Popular, que pidió que no se indultase a García Ortiz, le parece una decisión de extrema gravedad que demuestra, dicen, el desprecio del Ejecutivo por la justicia.\n\nIndultar la corrupción es una de las peores formas de ejercerla. Lamentablemente, Sánchez retrata con esta decisión su forma de entender el poder, que no ha sido otra que utilizar las instituciones para proteger a los suyos.\n\nPartido Popular y Vox anuncian que han llegado a su primer gran acuerdo: el de las mesas del Congreso y el Senado. Macarena Bartolomé.\n\nLas dos formaciones han pactado que el Partido Popular presida las dos cámaras. Pasado mañana se constituyen las mesas. Sumando sus votos, los de Feijóo y Abascal pueden conseguir cinco de los nueve puestos de cada mesa. Vox, a diferencia de esta legislatura, en la nueva sí tendrá representación en el máximo órgano de gobierno del Congreso y del Senado.\n\nMás noticias. En Estados Unidos, los demócratas advierten a Trump de que debe pedir permiso al Senado antes de cualquier operación militar en Cuba. Los republicanos perderán, recordemos, el control de las cámaras el 3 de enero, lo que hace pensar en una intervención antes de esa fecha.\n\nY esto que ven es la huella de la borrasca Diane en el Pirineo catalán, donde con palas los vecinos limpiaban las calles de nieve esta mañana. Y la furia del Cantábrico ha provocado destrozos y daños en los paseos marítimos de ciudades como Santander o San Sebastián. Esta noche, por cierto, entra el invierno.\n\nY estas son las últimas compras para conseguir un décimo para el sorteo de Navidad mañana. Los más rezagados hacen cola en algunas de las administraciones. Recuerden, mañana 22 de diciembre es el día. A las nueve, los bombos empezarán a girar.\n\nLargas colas en las administraciones de loterías a un día de celebrarse el sorteo extraordinario de Navidad. Números soñados, otros olvidados, otros buscados, pero muchos motivos para tocar la suerte.\n\nCarmen Maura, Goya de Honor 2027.\n\nLa Academia del Cine reconoce la trayectoria, el carisma y la naturalidad de esta actriz tan querida que ha trabajado con los mejores. Recibirá el premio en la gala del 6 de febrero en Pamplona.\n\nY estamos felices y muy agradecidos. Los informativos de Radio Televisión Española han logrado en 2026 el mayor crecimiento anual de su historia. Los Telediarios consiguen un 15% de cuota de pantalla y un millón cuatrocientos mil espectadores de media. Y el Canal 24 Horas alcanza su mejor dato anual. Lo dicho, gracias.\n\nEn unas horas vamos a saber quiénes son los nominados a los Premios Goya de este año.\n\nSí, es un total de 30 estatuillas.",
+    "summary": [
+      "El Ejecutivo en funciones ha concedido el indulto al ex fiscal general del Estado, Álvaro García Ortiz, quien fue condenado por revelación de secretos. Esta medida de gracia, justificada por Moncloa bajo criterios de equidad y justicia, ha provocado una airada respuesta del Partido Popular, que denuncia un uso partidista de las instituciones.",
+      "PP y Vox han formalizado su primer gran acuerdo de la legislatura para el control de las mesas del Congreso y el Senado, asegurando la presidencia de ambas cámaras para los populares. Este pacto garantiza a la formación de Santiago Abascal recuperar su presencia en los órganos de gobierno parlamentarios tras la constitución de las Cortes.",
+      "En el ámbito internacional, el Partido Demócrata en Estados Unidos ha advertido a Donald Trump sobre la necesidad de obtener permiso del Senado para cualquier intervención militar en Cuba. Mientras tanto, en España, la borrasca Diane deja un rastro de nieve y daños materiales en el litoral cantábrico a las puertas del invierno.",
+      "La actualidad cultural y social destaca el reconocimiento a Carmen Maura con el Goya de Honor 2027 por su dilatada trayectoria cinematográfica. Asimismo, el país se prepara para el tradicional sorteo de la Lotería de Navidad, mientras RTVE celebra un crecimiento histórico de audiencia en sus servicios informativos durante el último año."
+    ],
+    "vocabulary": [
+      {
+        "term": "gobierno en funciones",
+        "translation": "gouvernement chargé des affaires courantes",
+        "context": "El gobierno en funciones indulta al ex fiscal general del Estado."
+      },
+      {
+        "term": "inhabilitación",
+        "translation": "interdiction d'exercer (une fonction publique)",
+        "context": "condenado a dos años de inhabilitación por revelación de datos reservados."
+      },
+      {
+        "term": "medida de gracia",
+        "translation": "mesure de grâce",
+        "context": "Una medida de gracia que ha aprobado el penúltimo Consejo de Ministros de Pedro Sánchez."
+      },
+      {
+        "term": "daño reputacional",
+        "translation": "préjudice réputationnel / atteinte à la réputation",
+        "context": "En Moncloa hablan de un extraordinario daño reputacional para García Ortiz."
+      },
+      {
+        "term": "recurrir al Supremo",
+        "translation": "se pourvoir devant la Cour Suprême",
+        "context": "González Amador anuncia que recurrirá al Supremo."
+      },
+      {
+        "term": "cuota de pantalla",
+        "translation": "part d'audience",
+        "context": "Los Telediarios consiguen un 15% de cuota de pantalla."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17368414",
     "title": "Telediario matinal en 4' - 21/12/2026",
     "date": "2026-12-21",
