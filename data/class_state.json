@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1797869961,
+  "last_archived_ts": 1797880880,
   "roster": [
     "Ambre",
     "Cédric",
@@ -317,6 +317,13 @@
         "ts": 1797836530,
         "date": "2026-12-21"
       }
+    },
+    "17368414": {
+      "Liam": {
+        "seen": true,
+        "ts": 1797877226,
+        "date": "2026-12-21"
+      }
     }
   },
   "students": {
@@ -383,6 +390,13 @@
     },
     "Liam": {
       "favorites": [
+        {
+          "term": "indultar",
+          "translation": "gracier",
+          "context": "El Gobierno en funciones, en su último Consejo de Ministros del año, indultará al exfiscal general del Estado.",
+          "date": "21/12/2026",
+          "ts": 1797876869
+        },
         {
           "term": "ilegalizar",
           "translation": "interdire (un parti politique) / mettre hors la loi",
@@ -995,12 +1009,13 @@
         "2026-12-15",
         "2026-12-17",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ],
       "push_reminders": true,
       "reminder_hour": "19:00",
       "prefs_ts": 1796850240,
-      "updated_at": 1797761625,
+      "updated_at": 1797877226,
       "sent_push_slots": [
         "2026-12-19:19h15",
         "2026-12-19:22h00",
@@ -1856,7 +1871,10 @@
     "mxvqfghz-1t9bim",
     "mxwxf5rt-iqvyy9",
     "mxwxf7qh-cshv1n",
-    "mxwxg98c-qluybp"
+    "mxwxg98c-qluybp",
+    "mxxlgujd-6bkgdo",
+    "mxxloicm-kxkq3p",
+    "mxxlp4jk-3ntam5"
   ],
   "notified_monthly_packs": [],
   "migrations_applied": [
