@@ -1,5 +1,61 @@
 [
   {
+    "id": "17368414",
+    "title": "Telediario matinal en 4' - 21/12/2026",
+    "date": "2026-12-21",
+    "date_label": "21.12.2026",
+    "duration": "03.33 min",
+    "url": "https://www.rtve.es/play/videos/telediario-matinal/telediario-matinal-4-minutos-21-12-2026/17368414/",
+    "image": "https://img.rtve.es/v/17368414?w=800&amp;preview=01794564979329.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17368414.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17368414",
+    "transcript": "¿Qué tal están? Muy buenos días. Hoy lunes, 21 de diciembre, el Gobierno en funciones, en su último Consejo de Ministros del año, indultará al exfiscal general del Estado, Álvaro García Ortiz. Lo previsto es que reduzca a un mes su pena de inhabilitación.\n\nNo voy a contestar a las preguntas de ninguna...\n\nFuentes del Gobierno alegan que hubo un daño reputacional desproporcionado al exfiscal, que esto no implica cuestionar la sentencia del Supremo y que está permitido que el Ejecutivo en funciones aplique indultos. Tanto PP como Vox llevaban días pidiendo que no se produjera el perdón. Para los populares, su confirmación es una decisión vergonzosa.\n\nY más fricciones entre Gobierno en funciones y PP y Vox. Esta es por el traspaso de poderes. Los populares aseguran que el 98,9 % de lo que les entregó el Gobierno está disponible en internet. Vox habla de tomadura de pelo. El Ejecutivo dice que les han remitido exactamente los documentos que pidieron en la reunión de traspaso que tiene previsto mañana su segundo capítulo.\n\nUna fuerte ráfaga de viento sería la causa de la caída y fallecimiento de un montañero en La Pedriza, en la Comunidad de Madrid. También se busca a un joven que había caído al río Urumea en San Sebastián. Es la peor consecuencia de Dayane, una borrasca que también deja un mar embravecido, ramas caídas e incluso marquesinas de autobús que se vinieron abajo.\n\nIsabel, hoy la borrasca Dayane se retira, pero seguimos hablando de temporal. Buenos días.\n\nMuy buenos días. Efectivamente, continuamos hablando de viento muy fuerte soplando principalmente en la mitad este del país. A medida que avance la mañana, estas rachas de viento irán a menos, el mar también irá calmándose, aunque seguiremos hablando de rachas importantes de viento. También de fuertes lluvias principalmente en el Cantábrico, donde hablamos de precipitaciones abundantes, y también hablamos de mar revuelto en el archipiélago canario. Todo esto con unas temperaturas que hoy van a ser más bajas que las que tuvimos en la jornada de ayer, de forma que en gran parte del interior peninsular nos vamos a quedar por debajo de los 10 grados de máxima.\n\nUcrania logra un éxito al inutilizar temporalmente el puente de Crimea que une la península anexionada con la Rusia continental. Aumenta la presión logística para Moscú, que por su parte sigue golpeando ciudades como Zaporiya. En teoría, ambas partes han acordado una tregua navideña del jueves al sábado.\n\nY en deportes, la jornada de liga nos ha dejado, entre otros resultados, las victorias del Atlético de Madrid y del Real Madrid. Nico, buenos días.\n\n¿Qué tal, Mireia? Buenos días. Vamos a empezar por esa última victoria, la de anoche, la que consiguió el conjunto blanco gracias a un inspirado Kylian Mbappé, porque el Real Madrid ganó en Riazor y el francés firmó un doblete justo en el día de su cumpleaños. Marcó primero de penalti y después al aprovechar este tremendo error que van a ver de la defensa gallega. El tercer gol de la noche lo firmó Jude Bellingham.\n\nY también ganó el Atlético de Madrid, que ha cerrado en Balaídos esa crisis liguera que arrastraba. Los de Simeone se van al parón vacacional con una victoria después de tres partidos sin ganar y asentados en la tercera plaza.",
+    "summary": [
+      "El Gobierno en funciones ha anunciado el indulto al exfiscal general del Estado, Álvaro García Ortiz, reduciendo su pena de inhabilitación a un solo mes. Esta medida ha provocado una fuerte reacción de la oposición, con el PP y Vox calificando la decisión de vergonzosa y cuestionando la ética institucional del Ejecutivo saliente.",
+      "Las tensiones políticas se intensifican debido al proceso de traspaso de poderes, donde la oposición denuncia una falta de transparencia sistemática. Mientras el PP asegura que la mayoría de la información recibida ya es pública en internet, el Gobierno sostiene que ha entregado toda la documentación requerida para la transición.",
+      "En el plano internacional y meteorológico, Ucrania ha logrado inutilizar el puente de Crimea, dificultando la logística rusa antes de una posible tregua navideña. Simultáneamente, España sufre los estragos de la borrasca Dayane, que ha dejado víctimas mortales y graves daños materiales por fuertes rachas de viento y oleaje."
+    ],
+    "vocabulary": [
+      {
+        "term": "indultar",
+        "translation": "gracier",
+        "context": "El Gobierno en funciones, en su último Consejo de Ministros del año, indultará al exfiscal general del Estado."
+      },
+      {
+        "term": "inhabilitación",
+        "translation": "interdiction d'exercer (une fonction publique) / incapacité",
+        "context": "Lo previsto es que reduzca a un mes su pena de inhabilitación."
+      },
+      {
+        "term": "Gobierno en funciones",
+        "translation": "gouvernement chargé des affaires courantes / intérimaire",
+        "context": "Está permitido que el Ejecutivo en funciones aplique indultos."
+      },
+      {
+        "term": "traspaso de poderes",
+        "translation": "passation de pouvoirs",
+        "context": "Y más fricciones entre Gobierno en funciones y PP y Vox. Esta es por el traspaso de poderes."
+      },
+      {
+        "term": "tomadura de pelo",
+        "translation": "moquerie / foutaise / plaisanterie de mauvais goût",
+        "context": "Vox habla de tomadura de pelo respecto a los documentos entregados."
+      },
+      {
+        "term": "mar embravecido",
+        "translation": "mer déchaînée",
+        "context": "Es la peor consecuencia de Dayane, una borrasca que también deja un mar embravecido."
+      },
+      {
+        "term": "inutilizar",
+        "translation": "mettre hors d'usage / neutraliser",
+        "context": "Ucrania logra un éxito al inutilizar temporalmente el puente de Crimea."
+      }
+    ],
+    "importance": "important",
+    "importance_label": "Grâce de l'ex-procureur général"
+  },
+  {
     "id": "17368287",
     "title": "Telediario 2 en 4' - 20/12/26",
     "date": "2026-12-20",
