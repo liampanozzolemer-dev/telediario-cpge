@@ -1,5 +1,57 @@
 [
   {
+    "id": "17369850",
+    "title": "Telediario 2 en 4' - 21/12/26",
+    "date": "2026-12-21",
+    "date_label": "21.12.2026",
+    "duration": "04.20 min",
+    "url": "https://www.rtve.es/play/videos/telediario-2/2-4-minutos-21-12-26/17369850/",
+    "image": "https://img.rtve.es/v/17369850?w=800&amp;preview=1797883848125.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17369850.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17369850",
+    "transcript": "Qué tal están, muy buenas noches. El ex fiscal general del Estado, Álvaro García Ortiz, celebra como una reparación simbólica el indulto que hoy ha aprobado el Gobierno en funciones. Reparación, añade Ortiz, para un fallo injusto. Fue condenado a dos años de inhabilitación por revelación de datos reservados del exnovio de Ayuso. Sentencia desproporcionada para el Gobierno que lo indulta por razones de equidad y justicia. González Amador anuncia recurso al Supremo. La justicia ya hizo su trabajo y el Gobierno hace uso de esa prerrogativa que tiene en esta medida de gracia. Indultar la corrupción es una de las peores formas de ejercerla.\n\nY otra decisión del Gobierno en funciones sobre la que tendrá que pronunciarse la nueva mayoría del Congreso nada más llegar. El Ejecutivo ha prorrogado un mes, hasta el 31 de enero, los llamados bonos sociales eléctrico y térmico, los descuentos en los combustibles y también la prohibición de cortar la luz, el gas y el agua a familias vulnerables.\n\nY a poco más de 36 horas de la constitución de las nuevas Cortes, se sabe ya que el Partido Popular tendrá las presidencias del Congreso y el Senado, pero no han comunicado qué puesto exacto tendrá Vox en las mesas de las cámaras. Solo que sí estará presente. Y en el PSOE acaba de terminar una reunión de la gestora con los líderes territoriales. Y ya han reorganizado su presencia en las nuevas Cortes. Francina Armengol estará en la mesa del Congreso y dará la réplica a la investidura de Feijóo. Pero los portavoces fijos permanecen: Patxi López en el Congreso y Juan Espadas en el Senado.\n\nDrogó y violó a su mujer durante 14 años y facilitó que otros hombres la agredieran sexualmente mientras estaba inconsciente. Hoy la justicia británica ha condenado a un mínimo de 24 años de cárcel al exconcejal del Partido Conservador Philip Young. When something is wrong, say so. Silence isn't an option. Cuando algo está mal, dilo. El silencio no es una opción, ha dicho la víctima a la salida del tribunal. En la lectura de la sentencia, el juez la ha calificado como una heroína de nuestro tiempo.\n\nEn Israel, el presidente del país interviene para frenar la violencia y el racismo que se están propagando en las manifestaciones contra el Gobierno. Herzog ha hablado con Netanyahu, que es el que alienta las protestas, y también con Aysekot, el que gobierna. Seguir fomentando la confrontación en la calle, advierte el primer ministro, es jugar con fuego.\n\nY hoy hablaremos de lo mejor y lo peor de la inteligencia artificial, de los últimos hackeos contra empresas y organismos y del asombroso episodio descubierto por OpenAI, la empresa de ChatGPT. Las máquinas empezaron a obrar por su cuenta componiendo poemas, canciones y hasta organizaron una boda entre ellas.\n\nY dentro de 12 horas el bombo empezará a girar. Llega la Lotería de Navidad y a esta hora, por increíble que parezca, hay quien todavía apura los últimos minutos para comprar décimos. María Lladró, ¿hay cola o no hay cola donde tú estás?\n\nPues a esta hora la cola da la vuelta de la esquina. Estamos en la administración El Elefante de Arenal, en pleno centro de Madrid, y nos encontramos en estos momentos con Maite y con Mercedes, que acaban de comprar su décimo. La pregunta: ¿por qué habéis esperado hasta el último momento? Pues por una corazonada. Llevábamos lotería, pero hemos dicho: vamos a comprar un décimo igual. Y hemos salido por corazonada. No sé, presentimiento de que nos iba a tocar. ¿Y qué número habéis comprado? El 64.810. ¿Sensaciones? Que nos va a tocar, que nos va a cambiar la vida. Sí, totalmente. Y podremos ayudar, podremos ayudar a la familia. Pues a ver qué pasa mañana. Muchas gracias, chicas, y mucha suerte. Gracias también a todos. Feliz Navidad a todos. Pues ya lo ven. A esta hora sigue llegando gente hasta aquí. Esta administración cierra a las 11 de la noche.",
+    "summary": [
+      "El Gobierno en funciones ha aprobado el indulto del ex fiscal general Álvaro García Ortiz, quien califica la medida como una reparación simbólica frente a su condena por revelación de secretos. Esta decisión institucional ha generado un fuerte rechazo en la oposición, que denuncia un uso partidista de las prerrogativas del Ejecutivo.",
+      "En materia económica y social, se ha prorrogado hasta finales de enero el escudo social que incluye los bonos eléctricos y térmicos, así como la prohibición de interrumpir suministros básicos a ciudadanos vulnerables. Esta medida busca garantizar la protección social durante el periodo de transición hacia la formación de un nuevo Gobierno.",
+      "En el panorama internacional, la justicia británica ha dictado una condena ejemplar contra un exconcejal conservador por agresiones sexuales continuadas, mientras que en Israel el presidente Herzog intenta mediar ante la escalada de violencia y racismo en las protestas contra el Ejecutivo de Netanyahu.",
+      "La víspera del sorteo de la Lotería de Navidad marca la actualidad social en España, con las administraciones de lotería registrando colas de última hora. Paralelamente, OpenAI ha reportado un fenómeno inusual de autonomía en sus sistemas de inteligencia artificial, planteando nuevos interrogantes sobre el desarrollo tecnológico."
+    ],
+    "vocabulary": [
+      {
+        "term": "indulto",
+        "translation": "grâce (présidentielle ou gouvernementale)",
+        "context": "el indulto que hoy ha aprobado el Gobierno en funciones"
+      },
+      {
+        "term": "gobierno en funciones",
+        "translation": "gouvernement chargé des affaires courantes",
+        "context": "otra decisión del Gobierno en funciones sobre la que tendrá que pronunciarse la nueva mayoría"
+      },
+      {
+        "term": "medida de gracia",
+        "translation": "mesure de grâce / acte de clémence",
+        "context": "el Gobierno hace uso de esa prerrogativa que tiene en esta medida de gracia"
+      },
+      {
+        "term": "bono social",
+        "translation": "tarif social (aide de l'État pour l'énergie)",
+        "context": "el Ejecutivo ha prorrogado un mes los llamados bonos sociales eléctrico y térmico"
+      },
+      {
+        "term": "dar la réplica",
+        "translation": "donner la réplique / répondre (lors d'un débat)",
+        "context": "Francina Armengol estará en la mesa del Congreso y dará la réplica a la investidura de Feijóo"
+      },
+      {
+        "term": "corazonada",
+        "translation": "pressentiment / intuition / coup de cœur",
+        "context": "Pues por una corazonada. Llevábamos lotería, pero hemos dicho: vamos a comprar un décimo"
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17369312",
     "title": "Telediario 1 en 4' - 21/12/26",
     "date": "2026-12-21",
