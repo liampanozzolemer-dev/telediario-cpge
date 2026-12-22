@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1797959268,
+  "last_archived_ts": 1797971666,
   "roster": [
     "Ambre",
     "Cédric",
@@ -364,12 +364,10 @@
       "prefs_ts": 1796882739,
       "updated_at": 1797836530,
       "sent_push_slots": [
-        "2026-12-20:19h15",
-        "2026-12-20:22h00",
-        "2026-12-20:22h30"
+        "2026-12-22:22h00"
       ],
-      "last_push_date": "2026-12-20",
-      "last_push_msg_text": "🧊 22h30 : ne gaspille pas un gel de série ❄️ alors qu'il te suffit de 4 minutes pour sauver tes {streak} {jour}, {name} !",
+      "last_push_date": "2026-12-22",
+      "last_push_msg_text": "💀 « ¿No viste el Telediario ayer? » — Ne laisse pas Mme Madrid te poser cette question en khôlle ! Sauve tes {streak} {jour}.",
       "seen_packs": [
         "starter_pack_dec_2026_v1",
         "freeze_intro_v1",
@@ -1017,12 +1015,10 @@
       "prefs_ts": 1796850240,
       "updated_at": 1797877226,
       "sent_push_slots": [
-        "2026-12-19:19h15",
-        "2026-12-19:22h00",
-        "2026-12-19:22h30"
+        "2026-12-22:22h00"
       ],
-      "last_push_date": "2026-12-19",
-      "last_push_msg_text": "❄️ Bonus : tu as déjà {freezes} gel(s) de série en réserve ! Allume ton Jour 1 dès aujourd'hui, {name} !",
+      "last_push_date": "2026-12-22",
+      "last_push_msg_text": "👻 N'oublie pas l'espagnol ou le fantôme de Mme Madrid viendra te hanter… Ta série de {streak} {jour} est en jeu !",
       "seen_packs": [
         "starter_pack_dec_2026_v1",
         "freeze_intro_v1",
