@@ -1,5 +1,62 @@
 [
   {
+    "id": "17369999",
+    "title": "Telediario matinal en 4' - 22/12/2026",
+    "date": "2026-12-22",
+    "date_label": "22.12.2026",
+    "duration": "03.59 min",
+    "url": "https://www.rtve.es/play/videos/telediario-matinal/telediario-matinal-4-minutos-22-12-2026/17369999/",
+    "image": "https://img.rtve.es/v/17369999?w=800&amp;preview=01797679580186.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17369999.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17369999",
+    "transcript": "Todo preparado en el Teatro Real para que a las nueve de la mañana comience el sorteo extraordinario de Navidad que paraliza el país cada 22 de diciembre. Hoy muchos amanecemos pensando que no estaría nada mal al menos un pellizco. Este año se reparten 2.870 millones de euros. La suerte llegará con bolas renovadas: hoy se estrenan todas, las de los números y también las de los premios.\n\n¿Qué tal está? Muy buenos días. Son las seis en punto de la mañana, las cinco en Canarias. El exfiscal general del Estado agradece al Gobierno en funciones y también a Pedro Sánchez el indulto parcial que reduce a un mes su inhabilitación. El Supremo le había condenado a dos años por revelación de datos reservados del entonces novio de Díaz Ayuso. Moncloa argumenta que fue una sentencia desproporcionada.\n\nEl indulto se basa, explica el Ejecutivo en funciones, en razones de justicia y equidad. Para el PP es una decisión bochornosa que abunda, dice Núñez Feijóo, en el desprecio profundo del Gobierno a la justicia. Ayuso habla de un autoindulto, Vox de una nueva traición. González Amador ha anunciado que presentará un recurso.\n\nPrimer acuerdo entre Partido Popular y Vox: han pactado que los populares presidan el Congreso y el Senado. En ambas cámaras estará Vox, aunque no se ha concretado en qué puesto. Siguen negociando un acuerdo de gobierno; no parece probable que lo cierren antes de mañana, de la constitución de las nuevas Cortes.\n\nUnas nuevas Cortes en las que la gestora del PSOE ha decidido mantener a los mismos portavoces. Francina Armengol dará la réplica a Feijóo en el debate de investidura. En el Congreso hoy se reúne de nuevo la Diputación Permanente para aprobar la subida de las pensiones o los descuentos en el transporte público. Además, en Moncloa hay una nueva reunión para hablar sobre el traspaso de poderes.\n\nIsabel, buenos días. Estrenamos el invierno con el tiempo bastante revuelto en algunas partes del país. Efectivamente, con un poco de todo. Esperamos lluvias importantes en algunas áreas, nevadas que también pueden ser copiosas y tormentas que pueden ser localmente fuertes en Baleares. Las precipitaciones más importantes en el extremo norte del país con una cota de nieve que puede bajar incluso a los 900 metros. Viento soplando fuerte, sobre todo en puntos del este peninsular, y en el archipiélago canario esperamos más revuelto. Todo esto con temperaturas que van a ser más altas que las que tuvimos en la jornada de ayer, salvo en áreas del norte donde, por ejemplo, Oviedo se va a quedar con una máxima de 10 grados.\n\nSe llama Catherine Pollard y de manera interina Naciones Unidas estará en sus manos. Será la primera mujer al mando. La primera vez también que esta organización tenga una dirección provisional al menos durante dos meses. Los vetos cruzados mantienen bloqueada la negociación sobre el relevo definitivo para António Guterres.\n\nEn deportes arrancamos con el último partido de este año que nos dejó la victoria del Athletic de Bilbao. Muy buenos días, Nico. Hola, Miguel, hola, Álex. 2-1 en un partido que tuvo prácticamente de todo. Gran remontada de los leones en casa para cerrar este año. Y es que aunque el Betis se adelantó nada más arrancar el partido, los de Valverde le dieron la vuelta al marcador con los goles de Robert Navarro primero y después de Nico Williams. La alegría, sin embargo, no fue completa en San Mamés por la grave lesión de Beñat Prados. Hoy conoceremos el diagnóstico.\n\nY cuenta atrás para el Dakar que vuelve a África con casi 8.000 kilómetros de recorrido donde esperan más piedras y menos dunas de arena. En el tiempo de deportes analizamos las posibilidades de los grandes favoritos antes de esta nueva edición del rally más duro del mundo.",
+    "summary": [
+      "España celebra el tradicional Sorteo Extraordinario de Navidad en el Teatro Real, un evento que paraliza el país con el reparto de 2.870 millones de euros en premios y el estreno de nuevos bombos y bolas.",
+      "El Gobierno en funciones concede un indulto parcial al exfiscal general del Estado, conmutando su pena de inhabilitación por revelación de secretos, lo que ha provocado una fuerte confrontación política con el PP y Vox.",
+      "El Partido Popular y Vox sellan su primer pacto de la legislatura para presidir el Congreso y el Senado, mientras el PSOE confirma la continuidad de sus portavoces para el próximo debate de investidura.",
+      "En el ámbito internacional, Catherine Pollard asume de forma interina la dirección de Naciones Unidas ante el bloqueo diplomático para suceder a António Guterres, convirtiéndose en la primera mujer al frente de la organización."
+    ],
+    "vocabulary": [
+      {
+        "term": "un pellizco",
+        "translation": "un petit gain (au loto) / une petite part",
+        "context": "Hoy muchos amanecemos pensando que no estaría nada mal al menos un pellizco."
+      },
+      {
+        "term": "en funciones",
+        "translation": "chargé des affaires courantes / démissionnaire",
+        "context": "El exfiscal general del Estado agradece al Gobierno en funciones el indulto parcial."
+      },
+      {
+        "term": "inhabilitación",
+        "translation": "interdiction d'exercer une fonction publique / incapacité",
+        "context": "El indulto parcial reduce a un mes su inhabilitación."
+      },
+      {
+        "term": "bochornoso",
+        "translation": "honteux / scandaleux",
+        "context": "Para el PP es una decisión bochornosa que abunda en el desprecio del Gobierno a la justicia."
+      },
+      {
+        "term": "dar la réplica",
+        "translation": "donner la réplique / répondre lors d'un débat",
+        "context": "Francina Armengol dará la réplica a Feijóo en el debate de investidura."
+      },
+      {
+        "term": "vetos cruzados",
+        "translation": "vetos croisés / blocages mutuels",
+        "context": "Los vetos cruzados mantienen bloqueada la negociación sobre el relevo definitivo para António Guterres."
+      },
+      {
+        "term": "gestora",
+        "translation": "commission de gestion / direction provisoire (d'un parti)",
+        "context": "Unas nuevas Cortes en las que la gestora del PSOE ha decidido mantener a los mismos portavoces."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17369850",
     "title": "Telediario 2 en 4' - 21/12/26",
     "date": "2026-12-21",
