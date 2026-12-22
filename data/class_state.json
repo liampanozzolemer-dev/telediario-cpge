@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1797971666,
+  "last_archived_ts": 1797975771,
   "roster": [
     "Ambre",
     "Cédric",
@@ -364,10 +364,11 @@
       "prefs_ts": 1796882739,
       "updated_at": 1797836530,
       "sent_push_slots": [
-        "2026-12-22:22h00"
+        "2026-12-22:22h00",
+        "2026-12-22:22h30"
       ],
       "last_push_date": "2026-12-22",
-      "last_push_msg_text": "💀 « ¿No viste el Telediario ayer? » — Ne laisse pas Mme Madrid te poser cette question en khôlle ! Sauve tes {streak} {jour}.",
+      "last_push_msg_text": "🔥 URGENCE FLAMME (22h30) : {streak} {jour} d'efforts en jeu ! Écoute 4 petites minutes avant de dormir, ¡vamos!",
       "seen_packs": [
         "starter_pack_dec_2026_v1",
         "freeze_intro_v1",
@@ -1015,10 +1016,11 @@
       "prefs_ts": 1796850240,
       "updated_at": 1797877226,
       "sent_push_slots": [
-        "2026-12-22:22h00"
+        "2026-12-22:22h00",
+        "2026-12-22:22h30"
       ],
       "last_push_date": "2026-12-22",
-      "last_push_msg_text": "👻 N'oublie pas l'espagnol ou le fantôme de Mme Madrid viendra te hanter… Ta série de {streak} {jour} est en jeu !",
+      "last_push_msg_text": "🧊 22h30 : ne gaspille pas un gel de série ❄️ alors qu'il te suffit de 4 minutes pour sauver tes {streak} {jour}, {name} !",
       "seen_packs": [
         "starter_pack_dec_2026_v1",
         "freeze_intro_v1",
