@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1797975771,
+  "last_archived_ts": 1797978067,
   "roster": [
     "Ambre",
     "Cédric",
@@ -372,7 +372,8 @@
       "seen_packs": [
         "starter_pack_dec_2026_v1",
         "freeze_intro_v1",
-        "freeze_used_2026-12-20"
+        "freeze_used_2026-12-20",
+        "freeze_used_2026-12-15"
       ],
       "frozen_dates": [
         "2026-12-15",
@@ -1872,7 +1873,10 @@
     "mxwxg98c-qluybp",
     "mxxlgujd-6bkgdo",
     "mxxloicm-kxkq3p",
-    "mxxlp4jk-3ntam5"
+    "mxxlp4jk-3ntam5",
+    "mxuv24p0-kdt6ic",
+    "mxuv27zo-003khr",
+    "mxz9onkr-758jrn"
   ],
   "notified_monthly_packs": [],
   "migrations_applied": [

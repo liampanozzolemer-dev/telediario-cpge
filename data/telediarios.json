@@ -1,5 +1,57 @@
 [
   {
+    "id": "17371539",
+    "title": "Telediario 2 en 4' - 22/12/26",
+    "date": "2026-12-22",
+    "date_label": "22.12.2026",
+    "duration": "03.41 min",
+    "url": "https://www.rtve.es/play/videos/telediario-2/2-4-minutos-22-12-26/17371539/",
+    "image": "https://img.rtve.es/v/17371539?w=800&amp;preview=1797970268565.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17371539.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17371539",
+    "transcript": "¿Qué tal? Muy buenas noches. No, no estamos a 7 de abril, pero hoy muchos volvemos a celebrar el Día Mundial de la Salud. No nos ha tocado la lotería, pero a muchos compatriotas sí, y la suya es una alegría muy contagiosa.\n\n¡Once mil setenta y seis! ¡Cuatro millones de euros! No sé si voy o vengo, la verdad. Atolondrada por completo. ¡Olé, vamos! Eufóricos perdidos, porque es que nos ha tocado a toda, a toda la familia. ¡Cuatrocientos mil euros!\n\nEnseguida lo ampliamos. Y la noticia política del día tiene nombre propio: Cayetana Álvarez de Toledo será la presidenta del Congreso de los Diputados. Esta tarde hemos visto a Núñez Feijóo acudir a la Cámara Baja para acreditarse como diputado. Ha sido el penúltimo en hacerlo. El último, el diputado de Vox, José María Sánchez. Mañana los dos partidos estarán juntos en las Cortes. Para saber si también lo estarán en un Gobierno de coalición, parece que habrá que esperar.\n\nCreo que la investidura está hecha, y lo que no sabemos todavía cuál va a ser la posición de Vox después de, después de esa investidura.\n\nPues aunque como acabamos de escuchar, no está claro aún que Vox vaya a estar en el futuro Gobierno con el PP, esta tarde la formación de ultraderecha sí ha estado presente de nuevo en Moncloa en la segunda reunión para preparar el traspaso de poderes de Gobierno a Gobierno. Y esta tarde también los socialistas han reunido ya a su nuevo grupo parlamentario. Y Francina Armengol valoraba así a quien mañana la sucederá en la presidencia del Congreso.\n\nHan optado por la parte más radical. Yo me imagino que Vox se siente muy bien representada.\n\nA los nuevos diputados socialistas les ha dicho que no renunciarán al legado de Sánchez.\n\nSusto grande pero sin daños esta tarde en Granada. Un terremoto de 4,8 y epicentro en Arenas del Rey sacude la provincia y parte de Andalucía.\n\nDe repente se ha sentido el temblor y bueno, en fin, pues una situación así un poco más incómoda de lo normal. Me iba a secar el pelo y se ha movido todo, y las puertas del armario se han movido y se escuchaba traqueteo, sí.\n\nEl nuevo primer ministro de Israel ya está en Estados Unidos, primer país que visita. Se verá esta noche con Trump en su residencia privada y debe convencerlo de que es un socio tan fiable como lo fue Netanyahu para el presidente estadounidense.\n\nLa justicia argentina condena a 10 años de cárcel al médico de cabecera de Diego Armando Maradona. La sentencia condena también a otros cinco miembros del equipo sanitario del futbolista.\n\nY además de tanta alegría por la lotería, el día nos deja este otro momento inolvidable. Julieta, la bebé trasplantada de dos pulmones diminutos, ha salido del hospital para pasar la Navidad en su casa, acompañada de sus padres y del equipo médico que la ha cuidado desde que nació hace casi un año.",
+    "summary": [
+      "España celebra la tradicional jornada de la Lotería de Navidad, marcada por la euforia de los ciudadanos premiados y el impacto económico y social que este sorteo supone para numerosas familias en vísperas de las fiestas.",
+      "En el ámbito institucional, Cayetana Álvarez de Toledo ha sido designada presidenta del Congreso de los Diputados, mientras el Partido Popular y Vox continúan las negociaciones para definir la estructura del futuro Gobierno de coalición.",
+      "Un terremoto de magnitud 4,8 con epicentro en Arenas del Rey ha sacudido la provincia de Granada y diversas zonas de Andalucía, provocando alarma entre la población aunque sin registrar daños materiales de gravedad ni víctimas.",
+      "La actualidad internacional se centra en el viaje oficial del primer ministro de Israel a Estados Unidos para reunirse con Donald Trump, y en la condena a diez años de prisión dictada en Argentina contra el médico de Diego Maradona."
+    ],
+    "vocabulary": [
+      {
+        "term": "atolondrada",
+        "translation": "étourdie / déboussolée",
+        "context": "Atolondrada por completo. ¡Olé, vamos!"
+      },
+      {
+        "term": "Cámara Baja",
+        "translation": "Chambre basse (le Congrès des députés)",
+        "context": "Esta tarde hemos visto a Núñez Feijóo acudir a la Cámara Baja para acreditarse como diputado."
+      },
+      {
+        "term": "investidura",
+        "translation": "investiture",
+        "context": "Creo que la investidura está hecha, y lo que no sabemos todavía cuál va a ser la posición de Vox."
+      },
+      {
+        "term": "traspaso de poderes",
+        "translation": "passation de pouvoirs",
+        "context": "Segunda reunión para preparar el traspaso de poderes de Gobierno a Gobierno."
+      },
+      {
+        "term": "suceder",
+        "translation": "succéder à",
+        "context": "Francina Armengol valoraba así a quien mañana la sucederá en la presidencia del Congreso."
+      },
+      {
+        "term": "médico de cabecera",
+        "translation": "médecin de famille / médecin traitant",
+        "context": "La justicia argentina condena a 10 años de cárcel al médico de cabecera de Diego Armando Maradona."
+      }
+    ],
+    "importance": "important",
+    "importance_label": "Élection de la présidence du Congrès"
+  },
+  {
     "id": "17370964",
     "title": "Telediario 1 en 4' - 22/12/26",
     "date": "2026-12-22",
