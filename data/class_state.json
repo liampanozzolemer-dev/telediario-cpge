@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1797978706,
+  "last_archived_ts": 1797990505,
   "roster": [
     "Ambre",
     "Cédric",
@@ -324,6 +324,13 @@
         "ts": 1797877226,
         "date": "2026-12-21"
       }
+    },
+    "17371539": {
+      "Liam": {
+        "seen": true,
+        "ts": 1797980523,
+        "date": "2026-12-23"
+      }
     }
   },
   "students": {
@@ -362,7 +369,7 @@
       "push_reminders": true,
       "reminder_hour": "19:15",
       "prefs_ts": 1796882739,
-      "updated_at": 1797836530,
+      "updated_at": 1797990505,
       "sent_push_slots": [
         "2026-12-22:22h00",
         "2026-12-22:22h30"
@@ -377,19 +384,35 @@
       ],
       "frozen_dates": [
         "2026-12-15",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-22"
       ],
       "freezes": 0,
       "freeze_initialized": true,
-      "freezes_ts": 1797814020,
+      "freezes_ts": 1797990505,
       "freeze_earned_eps": [],
       "freeze_gifts_received": [
-        "2026-W51::Liam"
+        "2026-W51::Liam",
+        "2026-W52::Liam"
       ],
       "freeze_gift_weeks": {}
     },
     "Liam": {
       "favorites": [
+        {
+          "term": "atolondrada",
+          "translation": "étourdie / déboussolée",
+          "context": "Atolondrada por completo. ¡Olé, vamos!",
+          "date": "23/12/2026",
+          "ts": 1797980641
+        },
+        {
+          "term": "Cámara Baja",
+          "translation": "Chambre basse (le Congrès des députés)",
+          "context": "Esta tarde hemos visto a Núñez Feijóo acudir a la Cámara Baja para acreditarse como diputado.",
+          "date": "23/12/2026",
+          "ts": 1797980479
+        },
         {
           "term": "indultar",
           "translation": "gracier",
@@ -738,7 +761,8 @@
         "cordón sanitario": 1796853428,
         "salir adelante": 1797084036,
         "a la deriva": 1797158613,
-        "poner en evidencia": 1797158617
+        "poner en evidencia": 1797158617,
+        "médico de cabecera": 1797980499
       },
       "favorites_cleared_ts": 0,
       "dossiers": {
@@ -1010,12 +1034,13 @@
         "2026-12-17",
         "2026-12-19",
         "2026-12-20",
-        "2026-12-21"
+        "2026-12-21",
+        "2026-12-23"
       ],
       "push_reminders": true,
       "reminder_hour": "19:00",
       "prefs_ts": 1796850240,
-      "updated_at": 1797877226,
+      "updated_at": 1797980641,
       "sent_push_slots": [
         "2026-12-22:22h00",
         "2026-12-22:22h30"
@@ -1026,15 +1051,17 @@
         "starter_pack_dec_2026_v1",
         "freeze_intro_v1",
         "freeze_used_2026-12-16",
-        "freeze_used_2026-12-18"
+        "freeze_used_2026-12-18",
+        "freeze_used_2026-12-22"
       ],
       "frozen_dates": [
         "2026-12-16",
-        "2026-12-18"
+        "2026-12-18",
+        "2026-12-22"
       ],
-      "freezes": 3,
+      "freezes": 2,
       "freeze_initialized": true,
-      "freezes_ts": 1797709463,
+      "freezes_ts": 1797980443,
       "freeze_earned_eps": [
         "17365197",
         "17367083",
@@ -1043,7 +1070,8 @@
       ],
       "freeze_gifts_received": [],
       "freeze_gift_weeks": {
-        "2026-W51": "Ambre"
+        "2026-W51": "Ambre",
+        "2026-W52": "Ambre"
       }
     },
     "Valentin": {
@@ -1276,6 +1304,15 @@
         "text": "Billetes con parados y munumétos en europa ! ¡Que guay !",
         "date": "19/12/2026",
         "ts": 1797709551
+      }
+    ],
+    "17371539": [
+      {
+        "id": "n_mxzb9k87_c9wc1",
+        "author": "Liam",
+        "text": "Cayetana Álvarez de Toledo será la presidenta del Congreso de los Diputados.\nno está claro aún que Vox vaya a estar en el futuro Gobierno con el PP",
+        "date": "23/12/2026",
+        "ts": 1797980665
       }
     ]
   },
@@ -1876,7 +1913,18 @@
     "mxxlp4jk-3ntam5",
     "mxuv24p0-kdt6ic",
     "mxuv27zo-003khr",
-    "mxz9onkr-758jrn"
+    "mxz9onkr-758jrn",
+    "mxzb34dv-htsytk",
+    "mxzb4t8a-3jm47x",
+    "mxzb4zqn-u3fjd6",
+    "mxzb5l8r-15gd2t",
+    "mxzb5vr0-y5v73o",
+    "mxzb60ha-hhgi5x",
+    "mxzb6izf-1puce9",
+    "mxzb6qn2-iv64kf",
+    "mxzb7d7s-3ae5kl",
+    "mxzb91s4-lyo9z9",
+    "mxzb9k8c-a3c136"
   ],
   "notified_monthly_packs": [],
   "migrations_applied": [
