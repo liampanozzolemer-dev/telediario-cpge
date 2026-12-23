@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1798056809,
+  "last_archived_ts": 1798061887,
   "roster": [
     "Ambre",
     "Cédric",
@@ -371,11 +371,10 @@
       "prefs_ts": 1796882739,
       "updated_at": 1797990505,
       "sent_push_slots": [
-        "2026-12-22:22h00",
-        "2026-12-22:22h30"
+        "2026-12-23:22h30"
       ],
-      "last_push_date": "2026-12-22",
-      "last_push_msg_text": "🔥 URGENCE FLAMME (22h30) : {streak} {jour} d'efforts en jeu ! Écoute 4 petites minutes avant de dormir, ¡vamos!",
+      "last_push_date": "2026-12-23",
+      "last_push_msg_text": "⛄ Il fait -15°C sur ton profil CPGE, {name} ! Ne laisse pas Mme Madrid te retrouver congelé(e) en khôlle : dégivre tes {streak} {jour} 🔥",
       "seen_packs": [
         "starter_pack_dec_2026_v1",
         "freeze_intro_v1",
