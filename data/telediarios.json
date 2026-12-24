@@ -1,5 +1,57 @@
 [
   {
+    "id": "17373135",
+    "title": "Telediario matinal en 4' - 24/12/2026",
+    "date": "2026-12-24",
+    "date_label": "24.12.2026",
+    "duration": "03.36 min",
+    "url": "https://www.rtve.es/play/videos/telediario-matinal/telediario-matinal-4-24-12-2026/17373135/",
+    "image": "https://img.rtve.es/v/17373135?w=800&amp;preview=01798093433979.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17373135.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17373135",
+    "transcript": "¿Qué tal? Están muy buenos días. Son las siete en punto, las seis de la mañana en Canarias. La ronda de conversaciones del rey con los partidos que tienen representación parlamentaria será la semana que viene, lunes y martes.\n\nSí, como siempre será de menor a mayor representación y por tanto empieza UPN y termina Feijóo. No irán, es lo habitual, Esquerra, Bildu, Junts y BNG. Tampoco Adelante Andalucía y Ara Més.\n\nTras esa ronda de conversaciones, previsiblemente el rey propondrá a Feijóo como candidato a la presidencia de Gobierno. La Casa Real confirmaba el calendario de reuniones tras el primer despacho de Felipe VI con Cayetana Álvarez de Toledo, la nueva presidenta del Congreso de los Diputados.\n\nÁlvarez de Toledo propone reformar el reglamento de la cámara. Sus primeras decisiones: cesar al letrado mayor del Congreso. También plantea recortar a la mitad la asignación mensual que recibe cada grupo y aumentar la de cada diputado. No ha mencionado el uso de las lenguas cooficiales, pero sí ha dicho que la democracia tiene una lengua común, el español.\n\nLa sesión del Congreso nos deja esta imagen: la primera foto de Feijóo y Abascal juntos desde el 29 de noviembre. Siguen negociando, no revelan detalles. Feijóo apunta a la semana del 11 de enero para su investidura y Abascal no despeja todavía la gran incógnita: si su partido estará o no dentro del Gobierno.\n\nSeguro que más de uno de los que ahora están desayunando viendo este telediario matinal enseguida se va a rematar las compras para esta noche. Una cena en familia, con amigos, un quebradero de cabeza y, según el menú que elijan, también un quebradero de cartera. Para mantener la tradición, nécoras, percebes y besugo están hoy, como no, a precio de Nochebuena.\n\nY la pregunta que todos nos hacemos hoy, Isabel, es ¿qué tiempo va a hacer esta Nochebuena, estas Navidades?\n\nPues después de tener unos días revueltos con viento en algunas áreas y también con temporal marítimo, hoy hablamos de una jornada más tranquila pero todavía con algo de viento en puntos del este peninsular, también en el archipiélago balear, que irá a menos. El viento en el Estrecho, a cambio, irá a más. Y por lo demás, ambiente tranquilo marcado por las nieblas y en Canarias el aumento de la calima. Cuidado con la calidad del aire.\n\nYa ha salido de su casa en Laponia Papá Noel. Bien abrigado, como ven, y con su trineo puesto a punto para repartir regalos por todo el mundo. Millones de niños y niñas, y algunos que no lo son tanto, le esperan con ilusión, confiando en que les traiga todo lo que le han pedido en sus cartas.\n\nY seguimos con la vista puesta en la montaña, pero en el Pirineo aragonés. Allí un equipo de esta casa ha estado con Lucas Eguibar, una de las grandes estrellas de nuestros deportes de invierno. Nico, buenos días.\n\nHola Mireia, hola Álex, ¿qué tal? Hemos estado justo con él en la estación de Formigal. Con todo un campeón del mundo que no deja de entrenar en estos días de Navidad porque se acerca su próximo gran reto como es el Mundial de Austria. Su objetivo: volver a subirse a lo más alto del podio. Por ahora ha arrancado la Copa del Mundo con buen pie y terminó la primera prueba en séptimo lugar.\n\nY otro deportista que no para estos días es Edu López, una de las estrellas de nuestra selección de rugby, que lucha por recuperarse de una grave lesión. Luego escuchamos más de su historia y de su sueño por llegar a los próximos Juegos Olímpicos.",
+    "summary": [
+      "El Rey Felipe VI iniciará la próxima semana la ronda de consultas con las formaciones políticas para proponer un candidato a la investidura, siendo Alberto Núñez Feijóo el nombre más probable tras su despacho con la nueva presidenta del Congreso.",
+      "Cayetana Álvarez de Toledo, en sus primeras decisiones como presidenta de la Cámara, ha impulsado una reforma del reglamento que incluye el cese del letrado mayor y una reestructuración de las asignaciones económicas de los grupos parlamentarios.",
+      "En el ámbito social, los españoles afrontan los preparativos de la Nochebuena marcados por el encarecimiento de productos tradicionales y una meteorología estable, aunque condicionada por la calima en Canarias y vientos en el Mediterráneo.",
+      "La actualidad deportiva destaca la preparación de Lucas Eguibar para el Mundial de Austria y la recuperación del jugador de rugby Edu López, quien mantiene su objetivo de participar en los próximos Juegos Olímpicos."
+    ],
+    "vocabulary": [
+      {
+        "term": "ronda de conversaciones",
+        "translation": "cycle de consultations / tour de table",
+        "context": "La ronda de conversaciones del rey con los partidos que tienen representación parlamentaria será la semana que viene."
+      },
+      {
+        "term": "despacho",
+        "translation": "entretien officiel / audience",
+        "context": "La Casa Real confirmaba el calendario de reuniones tras el primer despacho de Felipe VI con Cayetana Álvarez de Toledo."
+      },
+      {
+        "term": "letrado mayor",
+        "translation": "secrétaire général du Congrès (haut fonctionnaire juridique)",
+        "context": "Sus primeras decisiones: cesar al letrado mayor del Congreso."
+      },
+      {
+        "term": "quebradero de cabeza",
+        "translation": "casse-tête",
+        "context": "Una cena en familia, con amigos, un quebradero de cabeza y un quebradero de cartera."
+      },
+      {
+        "term": "calima",
+        "translation": "brume de poussière (sable du désert)",
+        "context": "En Canarias el aumento de la calima. Cuidado con la calidad del aire."
+      },
+      {
+        "term": "con buen pie",
+        "translation": "du bon pied / de manière positive",
+        "context": "Por ahora ha arrancado la Copa del Mundo con buen pie y terminó la primera prueba en séptimo lugar."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17372397",
     "title": "Telediario 1 en 4' - 23/12/26",
     "date": "2026-12-23",
