@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1798143477,
+  "last_archived_ts": 1798148291,
   "roster": [
     "Ambre",
     "Cédric",
@@ -371,10 +371,10 @@
       "prefs_ts": 1796882739,
       "updated_at": 1797990505,
       "sent_push_slots": [
-        "2026-12-23:22h30"
+        "2026-12-24:22h30"
       ],
-      "last_push_date": "2026-12-23",
-      "last_push_msg_text": "⛄ Il fait -15°C sur ton profil CPGE, {name} ! Ne laisse pas Mme Madrid te retrouver congelé(e) en khôlle : dégivre tes {streak} {jour} 🔥",
+      "last_push_date": "2026-12-24",
+      "last_push_msg_text": "🇪🇸 L'actualité espagnole du jour t'attend ! Lance ton Jour 1 dès maintenant.",
       "seen_packs": [
         "starter_pack_dec_2026_v1",
         "freeze_intro_v1",
@@ -1041,11 +1041,10 @@
       "prefs_ts": 1796850240,
       "updated_at": 1797980641,
       "sent_push_slots": [
-        "2026-12-22:22h00",
-        "2026-12-22:22h30"
+        "2026-12-24:22h30"
       ],
-      "last_push_date": "2026-12-22",
-      "last_push_msg_text": "🧊 22h30 : ne gaspille pas un gel de série ❄️ alors qu'il te suffit de 4 minutes pour sauver tes {streak} {jour}, {name} !",
+      "last_push_date": "2026-12-24",
+      "last_push_msg_text": "🔥 URGENCE FLAMME (22h30) : {streak} {jour} d'efforts en jeu ! Écoute 4 petites minutes avant de dormir, ¡vamos!",
       "seen_packs": [
         "starter_pack_dec_2026_v1",
         "freeze_intro_v1",
