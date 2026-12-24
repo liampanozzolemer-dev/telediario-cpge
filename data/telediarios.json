@@ -1,5 +1,56 @@
 [
   {
+    "id": "17373788",
+    "title": "Telediario 1 en 4' - 24/12/26",
+    "date": "2026-12-24",
+    "date_label": "24.12.2026",
+    "duration": "03.53 min",
+    "url": "https://www.rtve.es/play/videos/telediario-1/1-4-minutos-24-12-26/17373788/",
+    "image": "https://img.rtve.es/v/17373788?w=800&amp;preview=01798121006503.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17373788.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17373788",
+    "transcript": "Últimas compras de Nochebuena con largas colas en los mercados y los productos frescos disparados de precio. Mariscos, pescados, carnes y dulces protagonizarán la cena de esta noche y también la comida de Navidad de mañana.\n\nEl tema del marisco ha subido mucho, mucho no, muchísimo. El solomillo sube, los corderos suben un poquito, pero este año es que estaba todo caro desde antes. Muy caro, muy, muy caro. Todo ha subido mucho, pero bueno, es Navidad.\n\nHola, ¿qué tal? Muy buenas tardes. A esta hora ya mucho trajín en las casas, las cocinas, los restaurantes y también las carreteras porque muchos están volviendo a casa por Navidad para reunirse con sus familias y sus amigos. Es uno de los días con más tráfico de las Navidades. Nos vamos hasta la DGT, Rosa Gallego, ¿cómo están las cosas?\n\nUna operación salida muy escalonada, una mañana tranquila y una tarde en la que se espera que vaya a haber más movimiento. Hoy es el día en el que mucha gente vuelve a casa y en el que se esperan muchos reencuentros.\n\nYo, todo lo que sea por pasar aquí las Navidades. Con ganas de disfrutar este momento. Venimos planeando hace un año, porque estos viajes se planean. Muy ilusionado de pasar la Nochebuena juntos, el día de Navidad, es una fecha muy bonita.\n\nY esta noche el rey pronunciará su tradicional mensaje de Navidad, un discurso que por primera vez se va a producir en pleno cambio de gobierno, con la legislatura recién estrenada y a pocos días de la ronda de consultas con los partidos. Almudena Guerrero.\n\nEs el decimotercer mensaje de Navidad para el rey y es probable que haya referencias a dos de los acontecimientos que han marcado este año: la crisis de Ceuta y los accidentes ferroviarios. Llega un día después de la constitución de las Cortes y cuando seguimos pendientes de la fecha para la investidura de Alberto Núñez Feijóo. Todo apunta a la semana del 11 de enero.\n\nLa gripe repunta en este inicio de las fiestas navideñas. Los casos se han duplicado desde la pasada semana y los expertos creen que el pico de contagios llegará a finales de año. Los soldados de Zaporiyia, en Ucrania, pasan la Navidad en estas primeras horas de la tregua pactada con Rusia. Serán tres bloques de dos días. De momento no ha habido ataques, pero la población exige el fin del conflicto.\n\nLa Nochebuena tiene un significado especial en Belén porque aquí, según la tradición cristiana, nació Jesucristo. Es una jornada festiva con la misa del gallo como colofón, pero en un entorno difícil porque los palestinos cristianos sufren la violencia de los colonos israelíes y el bucle de guerras ha asustado al turismo.\n\nY aquí en España, antes de la Nochebuena llega la Tardebuena, la costumbre cada vez más extendida de quedar con los amigos antes de la cena. Alberto Sánchez, en Torrelodones es ya un clásico.\n\nUn clásico que ya se está convirtiendo en toda una tradición y es que cada vez son más los municipios que se suman a estas celebraciones con actividades programadas. Solo hay que ver el ambiente que hay ahora mismo aquí en Torrelodones, Madrid, donde vecinos y amigos aprovechan para reunirse unas horas antes de la cena familiar.\n\nY mientras unos disfrutan, Papá Noel ya se ha puesto a trabajar.\n\nEstoy súper nerviosa.\n\nY no es la única. Millones de niños esperan con ilusión a ver si sus regalos viajan en el trineo de Papá Noel. Son unas horas intensas también para el Olentzero y el Tió de Nadal.",
+    "summary": [
+      "España celebra la Nochebuena bajo una fuerte presión inflacionista que afecta especialmente a los productos frescos como el marisco y la carne. A pesar del encarecimiento de la cesta de la compra, los ciudadanos mantienen las tradiciones, lo que ha generado un intenso tráfico en las carreteras durante la operación salida supervisada por la DGT.",
+      "El panorama político marca el tradicional mensaje navideño del monarca, quien se dirigirá a la nación en plena fase de consultas para la formación de gobierno. La actualidad parlamentaria sigue pendiente de la fecha de investidura de Alberto Núñez Feijóo, prevista para mediados de enero, tras la reciente constitución de las Cortes.",
+      "En el ámbito de la salud, los expertos advierten de un repunte significativo de los casos de gripe, que se han duplicado en vísperas de las reuniones familiares. Mientras tanto, la situación internacional se divide entre la tregua pactada en el frente ucraniano de Zaporiyia y la tensa celebración de la Navidad en Belén debido al conflicto regional."
+    ],
+    "vocabulary": [
+      {
+        "term": "disparados de precio",
+        "translation": "en pleine flambée des prix / prix qui s'envolent",
+        "context": "Últimas compras de Nochebuena con largas colas en los mercados y los productos frescos disparados de precio."
+      },
+      {
+        "term": "trajín",
+        "translation": "remue-ménage / effervescence / va-et-vient",
+        "context": "A esta hora ya mucho trajín en las casas, las cocinas, los restaurantes y también las carreteras."
+      },
+      {
+        "term": "operación salida",
+        "translation": "grand départ (vacances) / chassé-croisé",
+        "context": "Nos vamos hasta la DGT, Rosa Gallego, ¿cómo están las cosas? Una operación salida muy escalonada."
+      },
+      {
+        "term": "ronda de consultas",
+        "translation": "tour de consultations (politiques)",
+        "context": "Un discurso que por primera vez se va a producir (...) a pocos días de la ronda de consultas con los partidos."
+      },
+      {
+        "term": "misa del gallo",
+        "translation": "messe de minuit",
+        "context": "Es una jornada festiva con la misa del gallo como colofón, pero en un entorno difícil."
+      },
+      {
+        "term": "colofón",
+        "translation": "point d'orgue / couronnement / conclusion",
+        "context": "Es una jornada festiva con la misa del gallo como colofón."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17373135",
     "title": "Telediario matinal en 4' - 24/12/2026",
     "date": "2026-12-24",
