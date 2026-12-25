@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1798234770,
+  "last_archived_ts": 1798236499,
   "roster": [
     "Ambre",
     "Cédric",
@@ -330,6 +330,13 @@
         "seen": true,
         "ts": 1797980523,
         "date": "2026-12-23"
+      }
+    },
+    "17373788": {
+      "Liam": {
+        "seen": true,
+        "ts": 1798216014,
+        "date": "2026-12-25"
       }
     }
   },
@@ -1041,12 +1048,13 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-23"
+        "2026-12-23",
+        "2026-12-25"
       ],
       "push_reminders": true,
       "reminder_hour": "19:00",
       "prefs_ts": 1796850240,
-      "updated_at": 1798215936,
+      "updated_at": 1798216014,
       "sent_push_slots": [
         "2026-12-25:22h30"
       ],
@@ -1938,7 +1946,10 @@
     "my1lhkx8-whmb1r",
     "my1lhnxz-9lu128",
     "my37a1fr-fo5lnf",
-    "my37c8ft-8byn4u"
+    "my37c8ft-8byn4u",
+    "my37dx1m-qe85kz",
+    "my3j8ob7-ov644z",
+    "my3j8oba-309nyf"
   ],
   "notified_monthly_packs": [],
   "migrations_applied": [
