@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1798208444,
+  "last_archived_ts": 1798217193,
   "roster": [
     "Ambre",
     "Cédric",
@@ -398,6 +398,13 @@
     },
     "Liam": {
       "favorites": [
+        {
+          "term": "operación salida",
+          "translation": "grand départ (vacances) / chassé-croisé",
+          "context": "Nos vamos hasta la DGT, Rosa Gallego, ¿cómo están las cosas? Una operación salida muy escalonada.",
+          "date": "25/12/2026",
+          "ts": 1798215936
+        },
         {
           "term": "atolondrada",
           "translation": "étourdie / déboussolée",
@@ -1039,7 +1046,7 @@
       "push_reminders": true,
       "reminder_hour": "19:00",
       "prefs_ts": 1796850240,
-      "updated_at": 1798163733,
+      "updated_at": 1798215936,
       "sent_push_slots": [
         "2026-12-24:22h30"
       ],
@@ -1050,7 +1057,8 @@
         "freeze_intro_v1",
         "freeze_used_2026-12-16",
         "freeze_used_2026-12-18",
-        "freeze_used_2026-12-22"
+        "freeze_used_2026-12-22",
+        "freeze_used_2026-12-24"
       ],
       "frozen_dates": [
         "2026-12-16",
@@ -1928,7 +1936,9 @@
     "mxzb91s4-lyo9z9",
     "mxzb9k8c-a3c136",
     "my1lhkx8-whmb1r",
-    "my1lhnxz-9lu128"
+    "my1lhnxz-9lu128",
+    "my37a1fr-fo5lnf",
+    "my37c8ft-8byn4u"
   ],
   "notified_monthly_packs": [],
   "migrations_applied": [
