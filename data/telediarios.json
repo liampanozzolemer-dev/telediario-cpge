@@ -1,5 +1,57 @@
 [
   {
+    "id": "17374997",
+    "title": "Telediario 2 en 4' - 26/12/26",
+    "date": "2026-12-26",
+    "date_label": "26.12.2026",
+    "duration": "01.25 min",
+    "url": "https://www.rtve.es/play/videos/telediario-fin-de-semana/2-cuatro-minutos-26-12-26/17374997/",
+    "image": "https://img.rtve.es/v/17374997?w=800&amp;preview=01798315294228.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17374997.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17374997",
+    "transcript": "Crecen los movimientos militares de Estados Unidos y crece la tensión sobre Cuba. Al avistamiento de un buque de guerra estadounidense a doce millas de la costa, se suma el desvío constante de aviones hacia Florida. La isla mantiene la alerta a sus tropas.\n\nShibei Maclod, sar bammemshala shelanu. Los partidarios de Netanyahu, alentados por él, desafían una tarde más en las calles al nuevo Gobierno de Eisenkot. Mientras, el ejército israelí ataca Gaza. Hoy, al menos ocho personas han sido asesinadas, incluido un niño de doce años.\n\nEl buen tiempo ha acompañado los planes de quienes están de vacaciones este último sábado de 2026. Turistas llenan las playas, juegan o esquían en la nieve, visitan monumentos o escogen zonas rurales para pasear y descansar. El sector confía en cerrar con la Navidad un buen año.\n\n¡Música! ¡Feliz año nuevo! No, no, no nos hemos adelantado cinco días. La Navidad es una de esas fiestas de regreso al pueblo para celebrar tradiciones como estas torrezno-campanadas, pero también hay quien lo hace para emprender, montar un pequeño negocio y ganar en calidad de vida.",
+    "summary": [
+      "Se intensifica la tensión diplomática y militar entre Estados Unidos y Cuba tras el avistamiento de un buque de guerra estadounidense cerca de las aguas territoriales de la isla. El Gobierno cubano ha respondido manteniendo a sus tropas en estado de alerta ante el incremento de movimientos aéreos hacia Florida.",
+      "En el ámbito internacional, los partidarios de Benjamín Netanyahu continúan desafiando en las calles al nuevo Gobierno de Gadi Eisenkot. Mientras tanto, la ofensiva militar israelí en la Franja de Gaza persiste, provocando nuevas víctimas civiles en un contexto de profunda inestabilidad política.",
+      "El sector turístico español registra cifras positivas durante el último tramo de 2026, favorecido por una meteorología estable que beneficia tanto a los destinos de playa como a las estaciones de esquí. Las autoridades del sector confían en consolidar un año de crecimiento económico gracias a la alta ocupación navideña.",
+      "La festividad de Navidad está impulsando el retorno al medio rural, fomentando tradiciones locales y nuevas oportunidades de emprendimiento. El fenómeno de la España rural gana peso con ciudadanos que deciden establecer pequeños negocios en los pueblos para mejorar su calidad de vida."
+    ],
+    "vocabulary": [
+      {
+        "term": "avistamiento",
+        "translation": "repérage / observation",
+        "context": "Al avistamiento de un buque de guerra estadounidense a doce millas de la costa."
+      },
+      {
+        "term": "buque de guerra",
+        "translation": "navire de guerre",
+        "context": "Al avistamiento de un buque de guerra estadounidense a doce millas de la costa."
+      },
+      {
+        "term": "alentar",
+        "translation": "encourager / inciter",
+        "context": "Los partidarios de Netanyahu, alentados por él, desafían una tarde más en las calles."
+      },
+      {
+        "term": "desafiar",
+        "translation": "défier / braver",
+        "context": "Los partidarios de Netanyahu desafían una tarde más en las calles al nuevo Gobierno."
+      },
+      {
+        "term": "emprender",
+        "translation": "entreprendre / créer une entreprise",
+        "context": "También hay quien lo hace para emprender, montar un pequeño negocio."
+      },
+      {
+        "term": "calidad de vida",
+        "translation": "qualité de vie",
+        "context": "Montar un pequeño negocio y ganar en calidad de vida."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17374865",
     "title": "Telediario 1 en 4' - 26/12/26",
     "date": "2026-12-26",
