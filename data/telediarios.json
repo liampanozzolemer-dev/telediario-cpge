@@ -1,5 +1,57 @@
 [
   {
+    "id": "17374865",
+    "title": "Telediario 1 en 4' - 26/12/26",
+    "date": "2026-12-26",
+    "date_label": "26.12.2026",
+    "duration": "02.50 min",
+    "url": "https://www.rtve.es/play/videos/telediario-fin-de-semana/1-cuatro-minutos-26-12-26/17374865/",
+    "image": "https://img.rtve.es/v/17374865?w=800&amp;preview=01798294247760.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17374865.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17374865",
+    "transcript": "Pasaban pocos minutos de la medianoche y los misiles de Rusia han vuelto a caer sobre Kiev. Moscú ha retomado sus bombardeos después de la tregua de Navidad. Hay cuatro muertos y miles de viviendas de la capital de Ucrania sin luz ni calefacción con temperaturas bajo cero.\n\nHola, ¿qué tal? Muy buenas tardes. El fin de semana promete poner el lazo a un buen año turístico con las calles y las ciudades de los pueblos sin un sitio libre.\nEste año nos tocaba viajar.\nEl plan es caminar prácticamente.\nUnos días desconectando se pasan muy agradables.\nPero aún así, el tiempo maravilloso.\nMe gusta más que el fresquete.\nSe agradece el sol.\nEl buen tiempo acompaña a quienes disfrutan de unas vacaciones que, de no ser por los detalles navideños, podrían despistarnos. El sol en la playa y en el interior llenan las terrazas y los paseos.\n\nY con la sopa de Nadal.\nLuego las casadielles, que no falten.\nNo hay Navidad sin sus platos típicos y hoy hacemos un repaso de lo que en cada lugar no puede faltar a la mesa. En Cataluña comen sus tradicionales canelones, pero hay más: cardo en Navarra, caldo con pelotas en Murcia y variedad de postres.\n\n¿Y qué hacemos si Papá Noel no ha acertado? Seis de cada diez personas cogen la bolsa y a la tienda. Lo que más devolvemos: ropa y complementos. También hay otra opción: la venta en plataformas de segunda mano. Luego lo contamos.\n\nY sigue creciendo la presión de Estados Unidos sobre Cuba. Los pasajeros de un crucero han grabado con sus móviles a este gigantesco barco de guerra estadounidense. Fue hace dos días y navegaba a apenas doce millas de la isla en sus aguas territoriales. Carga helicópteros de combate como los que se usaron para capturar a Nicolás Maduro en Caracas.\n\nY el tradicional resumen del año de nuestro compañero Carlos del Amor tendrá una localización especial. Un lugar que ha sido testigo de la transformación del país y que tiene doscientos cuarenta años de historia.\nEste 2026 han pasado tantas cosas que el resumen de fin de año de Televisión Española tenía que rodarse en un sitio muy grande como este. Treinta mil metros cuadrados. Durante más de doscientos años fue la fábrica de tabacos de Madrid.\n\nSi no hay justicia, yo me la tomaré por mis propias manos.\nEl bandolero más famoso de nuestra televisión cumple cincuenta años. Curro Jiménez, el Robin Hood español, llegó en los setenta y conquistó a todo un país. Una superproducción que contó con estrellas y con los mejores directores del momento. Medio siglo después sigue siendo toda una leyenda.",
+    "summary": [
+      "Rusia reanuda su ofensiva militar sobre Kiev tras el breve paréntesis de la tregua navideña, provocando víctimas mortales y dejando a miles de ciudadanos sin suministros básicos de luz y calefacción en pleno invierno.",
+      "El sector turístico español cierra el ejercicio de 2026 con cifras de ocupación excepcionales, impulsadas por una meteorología inusualmente cálida que ha llenado los espacios públicos y las terrazas de todo el país.",
+      "En el ámbito social y geopolítico, destaca el auge de la reventa de regalos entre los jóvenes y el incremento de la tensión militar en el Caribe por la presencia de buques de guerra estadounidenses cerca de las aguas territoriales de Cuba.",
+      "La cultura española celebra el quincuagésimo aniversario de la mítica serie 'Curro Jiménez' y prepara el resumen anual de RTVE en la emblemática antigua fábrica de tabacos de Madrid."
+    ],
+    "vocabulary": [
+      {
+        "term": "tregua",
+        "translation": "trêve",
+        "context": "Moscú ha retomado sus bombardeos después de la tregua de Navidad."
+      },
+      {
+        "term": "poner el lazo",
+        "translation": "couronner / mettre la touche finale",
+        "context": "El fin de semana promete poner el lazo a un buen año turístico."
+      },
+      {
+        "term": "desconectar",
+        "translation": "se ressourcer / déconnecter",
+        "context": "Unos días desconectando se pasan muy agradables."
+      },
+      {
+        "term": "acertar",
+        "translation": "voir juste / tomber juste",
+        "context": "¿Y qué hacemos si Papá Noel no ha acertado?"
+      },
+      {
+        "term": "aguas territoriales",
+        "translation": "eaux territoriales",
+        "context": "Navegaba a apenas doce millas de la isla en sus aguas territoriales."
+      },
+      {
+        "term": "bandolero",
+        "translation": "bandit / hors-la-loi",
+        "context": "El bandolero más famoso de nuestra televisión cumple cincuenta años."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17374625",
     "title": "Telediario matinal en 4' - 26/12/26",
     "date": "2026-12-26",
