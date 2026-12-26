@@ -1,5 +1,62 @@
 [
   {
+    "id": "17374625",
+    "title": "Telediario matinal en 4' - 26/12/26",
+    "date": "2026-12-26",
+    "date_label": "26.12.2026",
+    "duration": "02.49 min",
+    "url": "https://www.rtve.es/play/videos/telediario-matinal/telediario-matinal-cuatro-minutos-26-12-26/17374625/",
+    "image": "https://img.rtve.es/v/17374625?w=800&amp;preview=01798266876413.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17374625.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17374625",
+    "transcript": "Se acabó la tregua de Navidad en Ucrania. Apenas unos minutos después de terminar el alto el fuego, Rusia ha vuelto a bombardear Kiev. Horas antes, las calles de la capital acogían un desfile navideño. Termina así la primera de las tres treguas que han pactado para estas fiestas.\n\nSon las siete de la mañana, las seis en las Islas Canarias. Muy buenos días. Ya ven, esa tensión militar con Moscú vuelve a traspasar las fronteras de Ucrania. Finlandia ha convocado al embajador ruso tras derribar otro misil cargado de explosivos en su espacio aéreo.\n\nHighly likely a Russian KH-101 cruise missile.\n\nLa Unión Europea habla de una provocación irresponsable. La OTAN se compromete a seguir reforzando su flanco oriental.\n\nBueno, aquí en casa, en plena oleada de ciberataques en España, las últimas víctimas han sido Ikea e Iberia. Las dos compañías aseguran que solo les han robado nombres de clientes, que no han conseguido ni los números de DNI ni de tarjetas de crédito. En fin, luego analizamos también hasta qué punto está protegido nuestro dinero en los bancos.\n\nVivimos situaciones muy precarias. En principio, este, no saber con exactitud cuánto ganas.\n\nLos repartidores a domicilio secundan, han secundado este viernes la primera huelga nacional del sector reclamando, por ejemplo, cobrar por kilómetro recorrido o un plus por trabajar de noche. Trabajan en plataformas como Glovo o Just Eat.\n\nBueno, la Navidad es temporada de comidas familiares, de regalos. También es temporada alta para los musicales.\n\nEstas fiestas, las brujas de Wicked o los personajes de El Rey León compiten por llenar los teatros. Para muchas familias, las entradas se han convertido ya en un nuevo clásico de los regalos de Navidad. Echamos un vistazo a la previsión del tiempo.\n\nHoy seguimos con un ambiente en general muy estable en gran parte de España. Esto se traduce en cielos básicamente despejados, pero de nuevo la misma estabilidad está haciendo que se mantengan las nieblas y los estratos de nubes bajas nuevamente en la meseta norte. Tenemos cambios porque durante la tarde-noche llega un sistema frontal y, por lo tanto, esperamos cielos más cubiertos en Galicia y las nubes altas se extienden por el norte peninsular. Y también cabe destacar que la calima que lleva un par de días afectando a las Islas Canarias va a ir claramente a menos. En cuanto a las temperaturas, seguimos con valores suaves, especialmente en zonas mediterráneas, donde las máximas, a pesar de que han bajado un poco, hoy se mantendrán de nuevo cercanas a los 20 a 22 grados.",
+    "summary": [
+      "La tregua navideña en Ucrania ha finalizado abruptamente con nuevos bombardeos rusos sobre Kiev, rompiendo el primero de los tres ceses de hostilidades pactados. Esta escalada coincide con un grave incidente diplomático en Finlandia, donde el derribo de un misil ruso en su espacio aéreo ha activado las alertas de la OTAN y la Unión Europea.",
+      "En el ámbito nacional, España sufre una oleada de ciberataques que ha comprometido la seguridad de grandes empresas como Ikea e Iberia. Aunque el robo de datos parece limitarse a nombres de clientes, el suceso pone de manifiesto la vulnerabilidad de las infraestructuras digitales y la necesidad de reforzar la protección bancaria.",
+      "El sector de los repartidores a domicilio ha llevado a cabo su primera huelga nacional para denunciar la precariedad laboral en las plataformas digitales. Los trabajadores exigen mejoras salariales estructurales, como el pago por kilometraje y complementos por nocturnidad, en un contexto de alta demanda por las festividades.",
+      "La actividad cultural en España registra cifras récord gracias a la temporada alta de musicales en los teatros, que se han consolidado como un regalo navideño preferente. Mientras tanto, la previsión meteorológica apunta a una estabilidad generalizada con nieblas persistentes en la meseta y una ligera bajada de calima en Canarias."
+    ],
+    "vocabulary": [
+      {
+        "term": "alto el fuego",
+        "translation": "cessez-le-feu",
+        "context": "Apenas unos minutos después de terminar el alto el fuego, Rusia ha vuelto a bombardear Kiev."
+      },
+      {
+        "term": "traspasar las fronteras",
+        "translation": "franchir les frontières / dépasser les frontières",
+        "context": "Esa tensión militar con Moscú vuelve a traspasar las fronteras de Ucrania."
+      },
+      {
+        "term": "flanco oriental",
+        "translation": "flanc oriental",
+        "context": "La OTAN se compromete a seguir reforzando su flanco oriental."
+      },
+      {
+        "term": "oleada de ciberataques",
+        "translation": "vague de cyberattaques",
+        "context": "Bueno, aquí en casa, en plena oleada de ciberataques en España, las últimas víctimas han sido Ikea e Iberia."
+      },
+      {
+        "term": "secundar una huelga",
+        "translation": "suivre une grève",
+        "context": "Los repartidores a domicilio secundan, han secundado este viernes la primera huelga nacional del sector."
+      },
+      {
+        "term": "plus por trabajar de noche",
+        "translation": "prime de nuit",
+        "context": "Reclamando, por ejemplo, cobrar por kilómetro recorrido o un plus por trabajar de noche."
+      },
+      {
+        "term": "meseta",
+        "translation": "plateau (géographique, référence au centre de l'Espagne)",
+        "context": "Se mantengan las nieblas y los estratos de nubes bajas nuevamente en la meseta norte."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17373788",
     "title": "Telediario 1 en 4' - 24/12/26",
     "date": "2026-12-24",
