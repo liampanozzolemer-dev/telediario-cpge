@@ -1,5 +1,57 @@
 [
   {
+    "id": "17375093",
+    "title": "Telediario matinal en 4' - 27/12/26",
+    "date": "2026-12-27",
+    "date_label": "27.12.2026",
+    "duration": "03.55 min",
+    "url": "https://www.rtve.es/play/videos/telediario-matinal/telediario-matinal-cuatro-minutos-27-12-26/17375093/",
+    "image": "https://img.rtve.es/v/17375093?w=800&amp;preview=01798353812283.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17375093.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17375093",
+    "transcript": "Son las siete de la mañana, las seis en las Islas Canarias. Muy buenos días. Crece la tensión militar entre Estados Unidos y Cuba. Miguel Díaz-Canel asegura que la isla está preparada para responder a cualquier ataque y el país está en alerta tras detectar, lo comentábamos ayer, un buque de guerra del Pentágono a solo doce millas de su costa. Mientras tanto, Trump sigue jugando a la ambigüedad.\n\nAquí muchos están pendientes de Cuba. A algunos les ha alarmado ver un buque de guerra navegando en Nochebuena cerca de la isla y sobre todo se ha hablado de las maniobras militares del Pentágono en el Caribe. Ese es solo el último movimiento. Durante todo un año aquí en la Casa Blanca han ido aumentando la presión sobre la isla, tomando medidas para asfixiar su economía y lanzando amenazas a sus líderes. Está muy vivo el recuerdo de lo que hicieron en Venezuela cuando las fuerzas especiales estadounidenses capturaron a Nicolás Maduro y estos días se han multiplicado los rumores de que pronto Trump puede intentar hacer algo parecido en Cuba. Varios medios han publicado que está buscando opciones para forzar un cambio político en la isla y que le están poniendo sobre la mesa distintos planes, incluidos planes militares de diferente alcance. Pero esos mismos medios dicen también que nada indica que Trump haya tomado ya una decisión, que muchos en su equipo le están pidiendo cautela y que no parece que tengan un plan para el día después en caso de un ataque. En todo caso, esto ha generado aquí un clima de inquietud y de especulación, tanta que varios congresistas de los dos partidos le están pidiendo a Trump públicamente que no ataque Cuba. Y las respuestas que él ha dado a los periodistas nos dejan con las mismas dudas. Por un lado sugiere que pronto puede ocurrir algo, por el otro dice que Cuba no tiene petróleo, dando a entender que no le interesa tanto intervenir allí.\n\nRutas aéreas alteradas en el sur de Florida, maniobras en Guantánamo y un buque de guerra estadounidense de élite a apenas doce millas náuticas de la costa norte de Cuba. En el calendario, una fecha clave: el tres de enero, el día en que los demócratas toman el control del Congreso y se cumple un año de la intervención en Venezuela que acabó con la captura de Nicolás Maduro. Una coincidencia que alimenta el temor a que Donald Trump quiera anticiparse o repetir la fórmula. Existen similitudes: asfixia energética con el bloqueo al combustible, oferta de exilio en Turquía a la cúpula del régimen y esos nuevos movimientos en el mar. El USS Hershel \"Woody\" Williams es una base naval flotante que carga los mismos helicópteros militares que se emplearon en Caracas. Pero en Cuba no hay petróleo, tampoco se ha retirado el personal diplomático estadounidense y, sobre todo, Washington no cuenta con una figura como Delcy Rodríguez para garantizar una traición alineada con la Casa Blanca. Trump insiste en que la decisión de recurrir a la fuerza se tomará pronto. Por su parte, Díaz-Canel reitera estar abierto al diálogo y ordena mantener las defensas activadas en fin de año para evitar sorpresas. El Gobierno cubano intenta proyectar firmeza, pero en la calle la incertidumbre pesa más que nunca.\n\nDos cazas polacos han interceptado un avión militar ruso sobre el mar Báltico. Volaba en espacio aéreo internacional pero muy cerca del espacio aéreo polaco. Además, el viernes Finlandia denunció que otro avión de Moscú había violado su espacio aéreo y dos días antes el Ejército finlandés derribaba un misil cargado de explosivos, probablemente también ruso.\n\nY en Oriente Próximo, el Ejército de Israel asegura que ha matado al jefe militar de Hezbolá en la zona del monte Líbano. Se trata de Bilal Abu Isha. Israel habría atacado el apartamento que usaba como escondite. Mientras tanto, en Beirut, en la capital, simpatizantes de Hezbolá llevan ya semanas protestando contra los planes del Gobierno del Líbano, que quiere desarmar a esta milicia chií.",
+    "summary": [
+      "La tensión militar entre Estados Unidos y Cuba se intensifica tras la detección de un buque de guerra del Pentágono a solo doce millas de la costa cubana, lo que ha llevado al gobierno de Miguel Díaz-Canel a activar sus defensas.",
+      "La administración Trump mantiene una postura ambigua sobre una posible intervención militar, mientras diversos sectores políticos estadounidenses debaten la viabilidad de forzar un cambio de régimen similar al ocurrido en Venezuela.",
+      "En el flanco oriental europeo, Polonia y Finlandia denuncian nuevas incursiones de aviación militar rusa en el espacio aéreo báltico, llegando incluso al derribo de un misil cargado de explosivos por parte del ejército finlandés.",
+      "En Oriente Próximo, el ejército israelí confirma la eliminación de un alto mando de Hezbolá en el Líbano, en un contexto de fuertes protestas civiles en Beirut contra los planes de desarme de la milicia chií."
+    ],
+    "vocabulary": [
+      {
+        "term": "asfixiar la economía",
+        "translation": "asphyxier l'économie",
+        "context": "Durante todo un año aquí en la Casa Blanca han ido aumentando la presión sobre la isla, tomando medidas para asfixiar su economía."
+      },
+      {
+        "term": "poner sobre la mesa",
+        "translation": "mettre sur le tapis / proposer officiellement",
+        "context": "Le están poniendo sobre la mesa distintos planes, incluidos planes militares de diferente alcance."
+      },
+      {
+        "term": "el día después",
+        "translation": "l'après-conflit / la gestion de l'après",
+        "context": "No parece que tengan un plan para el día después en caso de un ataque."
+      },
+      {
+        "term": "base naval flotante",
+        "translation": "base navale flottante",
+        "context": "El USS Hershel 'Woody' Williams es una base naval flotante que carga los mismos helicópteros militares que se emplearon en Caracas."
+      },
+      {
+        "term": "cúpula del régimen",
+        "translation": "les hauts dirigeants / le sommet du régime",
+        "context": "Existen similitudes: oferta de exilio en Turquía a la cúpula del régimen."
+      },
+      {
+        "term": "violar el espacio aéreo",
+        "translation": "violer l'espace aérien",
+        "context": "Finlandia denunció que otro avión de Moscú había violado su espacio aéreo."
+      }
+    ],
+    "importance": "important",
+    "importance_label": "Tensions militaires États-Unis-Cuba"
+  },
+  {
     "id": "17374997",
     "title": "Telediario 2 en 4' - 26/12/26",
     "date": "2026-12-26",
