@@ -1,5 +1,57 @@
 [
   {
+    "id": "17375375",
+    "title": "Telediario 1 en 4' - 27/12/26",
+    "date": "2026-12-27",
+    "date_label": "27.12.2026",
+    "duration": "03.13 min",
+    "url": "https://www.rtve.es/play/videos/telediario-fin-de-semana/telediario-1-cuatro-minutos-27-12-26-1-cuatro-minutos-271226/17375375/",
+    "image": "https://img.rtve.es/v/17375375?w=800&amp;preview=01798381036924.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17375375.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17375375",
+    "transcript": "El rey Felipe VI inicia mañana su undécima ronda de consultas en sus 12 años de reinado. Entre el lunes y el martes recibirá a nueve de las formaciones políticas que han obtenido representación parlamentaria en el Congreso. Las otras seis no acudirán.\n\n¿Qué tal? Buenas tardes. Una ronda de consultas no exenta de tensión política. Alberto Núñez Feijóo ha pedido hoy a los partidos que han declinado acudir a la Zarzuela que reconsideren su decisión. El líder del Partido Popular dice que no se puede disfrazar de rebeldía lo que en realidad recalca es mala educación. Y aunque no está entre los aludidos, el PSOE ha contestado al emplazamiento del líder del PP reprochándole que hable de educación cuando lleva años usando el insulto y el bulo.\n\nIsrael ha matado en el Líbano al jefe militar de Hezbolá. Lo ha hecho en un bombardeo contra un apartamento que utilizaba muy cerca de Beirut. Es el ataque israelí de mayor calado desde la llegada al poder de Gadi Eisenkot y también el más próximo a la capital del Líbano desde la tregua de junio.\n\nViolenta protesta anoche en Tel Aviv de los seguidores de Netanyahu que promete seguir promoviéndolas hasta que caiga el nuevo gobierno. Los enfrentamientos entre manifestantes y policía dejaron 37 agentes heridos y 100 detenidos. El primer ministro Eisenkot ha reunido hoy al Consejo de Seguridad.\n\nY la pregunta que nos hacemos muchos a estas alturas: ¿nos traerán aquellos regalos que hemos encargado? ¡Oh! ¡Cómo! Papá Noel, los Reyes, amigos invisibles... una lista interminable de regalos que tiene una cara B: el estrés y la presión por regalar y acertar.\n\nLas figuras navideñas y las del belén son los productos típicos de los mercados navideños, pero son ya varios los que encontramos en muchas ciudades y por eso les ha tocado renovarse. Abren entre 20 y 40 días, facturan desde los 2.000 hasta los más de 10.000 euros. Hoy en el Telediario les contamos los detalles de esta tradición ya muy generalizada en España.\n\nHoy en el Telediario hemos querido acercarnos a esos locales que luchan contra el tiempo y que ante tanta modernidad han decidido volver a lo clásico para no perder su esencia. Este local era antes una mercería, ahora es una tienda de bombones; siguen las mismas recetas que en 1852.\n\nLa premio Princesa de Asturias de las Artes, María Pagés, ha preparado una coreografía muy especial para esta casa. ¡Y vámonos! ¡Vámonos! ¡Venga! Hoy descubrimos una pincelada del baile que ha dirigido para el resumen del año que veremos en los telediarios el día 31.",
+    "summary": [
+      "El rey Felipe VI inicia su undécima ronda de consultas institucionales para la formación de gobierno, un proceso marcado por la incomparecencia de seis formaciones políticas. Alberto Núñez Feijóo ha criticado duramente este desplante, calificándolo de falta de educación, mientras el PSOE reprocha al líder popular su historial de crispación política.",
+      "En el ámbito internacional, la tensión en Oriente Próximo se agrava tras el asesinato del jefe militar de Hezbolá en un bombardeo israelí cerca de Beirut. Paralelamente, el nuevo gobierno de Gadi Eisenkot enfrenta una fuerte inestabilidad interna con violentas protestas en Tel Aviv protagonizadas por seguidores del ex primer ministro Netanyahu.",
+      "La actualidad social se centra en el impacto económico y psicológico de las festividades navideñas, analizando el estrés derivado de la presión social por el consumo. Los mercados tradicionales y los comercios históricos buscan renovarse para mantener su viabilidad económica sin perder su esencia artesanal frente a la modernidad.",
+      "En el plano cultural, la coreógrafa María Pagés, premio Princesa de Asturias, ultima los preparativos de una pieza exclusiva para el resumen informativo anual de RTVE, simbolizando la apuesta por la danza y las artes en la televisión pública."
+    ],
+    "vocabulary": [
+      {
+        "term": "ronda de consultas",
+        "translation": "tour de consultations (politiques)",
+        "context": "El rey Felipe VI inicia mañana su undécima ronda de consultas en sus 12 años de reinado."
+      },
+      {
+        "term": "no exenta de",
+        "translation": "qui n'est pas exempte de / non dénuée de",
+        "context": "Una ronda de consultas no exenta de tensión política."
+      },
+      {
+        "term": "de mayor calado",
+        "translation": "de plus grande envergure / d'une importance majeure",
+        "context": "Es el ataque israelí de mayor calado desde la llegada al poder de Gadi Eisenkot."
+      },
+      {
+        "term": "cara B",
+        "translation": "le revers de la médaille / la face cachée",
+        "context": "Una lista interminable de regalos que tiene una cara B: el estrés y la presión."
+      },
+      {
+        "term": "facturan",
+        "translation": "réalisent un chiffre d'affaires",
+        "context": "Abren entre 20 y 40 días, facturan desde los 2.000 hasta los más de 10.000 euros."
+      },
+      {
+        "term": "pincelada",
+        "translation": "un aperçu / une touche (figuré)",
+        "context": "Hoy descubrimos una pincelada del baile que ha dirigido para el resumen del año."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17375093",
     "title": "Telediario matinal en 4' - 27/12/26",
     "date": "2026-12-27",
