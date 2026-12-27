@@ -1,5 +1,56 @@
 [
   {
+    "id": "17375527",
+    "title": "Telediario 2 en 4' - 27/12/26",
+    "date": "2026-12-27",
+    "date_label": "27.12.2026",
+    "duration": "03.15 min",
+    "url": "https://www.rtve.es/play/videos/telediario-fin-de-semana/telediario-2-cuatro-minutos-27-12-26-2-cuatro-minutos-271226/17375527/",
+    "image": "https://img.rtve.es/v/17375527?w=800&amp;preview=01798401889582.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17375527.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17375527",
+    "transcript": "Mañana comienza la ronda de consultas del rey Felipe VI con los partidos con representación en el Congreso. Acudirán nueve formaciones, otras seis han rechazado participar. Feijóo ha pedido a los ausentes que vayan afirmando que no se puede disfrazar de rebeldía lo que es mala educación. El PSOE le ha tachado de cínico por hablar de educación tras llevar años usando, dicen, el insulto y el bulo.\n\nHola, ¿qué tal? Buenas noches. Esta undécima ronda de consultas de Felipe VI en doce años de reinado llega además a cuatro días de que finalice un 2026 intenso en lo político y con varios escenarios todavía por definir en 2027. El primero, el futuro acuerdo entre Partido Popular y Vox del que apenas han trascendido detalles y del que no se sabe la fecha en el que se cerrará. También cómo será y quién integrará el nuevo gobierno o el nuevo líder o lideresa del PSOE y si su elección será antes o después de unas elecciones autonómicas y municipales en las que también podría haber nuevos candidatos.\n\nMultitudinario funeral en Beirut para despedir al jefe militar de Hezbolá. Su asesinato rompe con una tregua relativa en el grueso del país de medio año y despierta las alertas sobre si se abre una nueva etapa u otra de violencia entre Israel y la milicia libanesa.\n\nLas labores para recuperar la embarcación encallada en Lanzarote no han funcionado. Mañana habrá una reunión de todos los organismos implicados para decidir los siguientes pasos porque han descubierto una fisura de medio metro en el casco. Se mantiene activada la prealerta por riesgo de contaminación marina ante la posible fuga de unos 1.500 litros de gasóleo.\n\nY estamos a 99 horas exactas, que las hemos contado, de este momento. Cuando prácticamente todo el mundo tendrá en sus manos doce uvas. El 70 % de la que se consume sale de Murcia y estos días no paran. Hemos estado en una de las principales productoras.\n\nLa mecánica es sencilla: Miguel cita por WhatsApp en un restaurante a cenar a seis personas que previamente lo han solicitado. No se conocen entre ellos. La iniciativa Nunca Comas Solo tiene a más de 700 personas en lista de espera. En el Telediario de hoy les contamos los detalles.\n\nY los cuadros del Museo del Prado también tuvieron que exiliarse. Se cumplen 90 años de una operación sin precedentes. Durante la Guerra Civil cientos de obras se trasladaron fuera de España para proteger gran parte de nuestro patrimonio. Hoy recordamos la odisea por la que pasaron Las Meninas o Las Tres Gracias.",
+    "summary": [
+      "El rey Felipe VI inicia su undécima ronda de consultas en un clima de fragmentación política, con la ausencia de seis formaciones que rechazan participar en el proceso institucional. El debate se centra en el cruce de reproches entre el PP y el PSOE, mientras se perfilan posibles pactos de gobierno y cambios de liderazgo para el año 2027.",
+      "En el ámbito internacional, el multitudinario funeral de un jefe militar de Hezbolá en Beirut marca el fin de una tregua de seis meses, elevando la tensión ante una posible escalada de violencia con Israel. Simultáneamente, en Lanzarote, la aparición de una fisura en un buque encallado complica las labores de rescate y mantiene la alerta por riesgo de contaminación marina.",
+      "La actualidad social destaca la intensa actividad en Murcia, origen del 70% de las uvas de Nochevieja, y el éxito de iniciativas contra la soledad que conectan a desconocidos mediante cenas grupales. Por último, se conmemora el 90 aniversario de la evacuación de las obras maestras del Museo del Prado durante la Guerra Civil, un hito en la protección del patrimonio nacional."
+    ],
+    "vocabulary": [
+      {
+        "term": "ronda de consultas",
+        "translation": "tournée de consultations (politiques)",
+        "context": "Mañana comienza la ronda de consultas del rey Felipe VI con los partidos con representación en el Congreso."
+      },
+      {
+        "term": "tachar de",
+        "translation": "taxer de / qualifier de",
+        "context": "El PSOE le ha tachado de cínico por hablar de educación tras llevar años usando el insulto."
+      },
+      {
+        "term": "trascender",
+        "translation": "transpirer / filtrer (information)",
+        "context": "El futuro acuerdo entre Partido Popular y Vox del que apenas han trascendido detalles."
+      },
+      {
+        "term": "encallada",
+        "translation": "échouée",
+        "context": "Las labores para recuperar la embarcación encallada en Lanzarote no han funcionado."
+      },
+      {
+        "term": "fisura",
+        "translation": "fissure / brèche",
+        "context": "Han descubierto una fisura de medio metro en el casco."
+      },
+      {
+        "term": "patrimonio",
+        "translation": "patrimoine",
+        "context": "Cientos de obras se trasladaron fuera de España para proteger gran parte de nuestro patrimonio."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17375375",
     "title": "Telediario 1 en 4' - 27/12/26",
     "date": "2026-12-27",
