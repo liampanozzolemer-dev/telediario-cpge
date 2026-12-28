@@ -1,5 +1,57 @@
 [
   {
+    "id": "17376344",
+    "title": "Telediario 1 en 4' - 28/12/26",
+    "date": "2026-12-28",
+    "date_label": "28.12.2026",
+    "duration": "03.54 min",
+    "url": "https://www.rtve.es/play/videos/telediario-1/1-4-minutos-28-12-26/17376344/",
+    "image": "https://img.rtve.es/v/17376344?w=800&amp;preview=1798466548752.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17376344.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17376344",
+    "transcript": "¡Oh! ¡Papi, son bombas! ¡Papi, son bombas!\n\nEstados Unidos ataca Cuba. Un ataque de precisión, ha dicho Trump, para eliminar su programa de drones y misiles y que asegura ha sido todo un éxito. Trump amenaza con un ataque más poderoso y severo si el Gobierno cubano responde.\n\nHola, ¿qué tal? Muy buenas tardes. El Ejército estadounidense ha bombardeado de madrugada una instalación militar en el puerto de La Habana. El presidente Díaz-Canel, el presidente cubano, asegura que ha sido un ataque limitado pero injustificado. Estamos en directo en Nueva York y también en La Habana, y allí empezamos con el corresponsal de la Agencia EFE, Guillermo Azábal. ¿Cuál es la última hora?\n\nCalma en las calles e incertidumbre entre los ciudadanos. Además, el Gobierno está sopesando cuál es el análisis que hace. El canciller Bruno Rodríguez está dando una rueda de prensa ahora y los comités, las juntas de defensa provinciales, se están reuniendo para decidir cómo actuar.\n\nDonald Trump asegura que no tiene previsto volver a bombardear Cuba, pero amenaza con una intervención mucho más contundente si La Habana responde. Y de hecho, acaba de pedir a todos los ciudadanos estadounidenses que estén en la isla que extremen las precauciones. Trump tiene prevista una comparecencia en una media hora donde se espera que dé muchos más detalles.\n\nAviones y explosiones como si fueran bombas.\n\nYa llegaron, llegaron los americanos a Cuba a atacar. Hicieron este ataque, a ver qué Cuba hace.\n\nEllos podrán hacer esas incursioncitas así, pero meterse en Cuba no van a poder nunca.\n\nY así ha celebrado el ataque en Miami, en la zona conocida como La Pequeña Habana, el exilio cubano celebrando en la calle la operación de Donald Trump. Muchos esperan que la intervención propicie un cambio político en la isla.\n\nAquí en España, el Gobierno en funciones dice que este ataque es una flagrante vulneración del derecho internacional y desde el PP, Feijóo pide contención y respeto al derecho internacional sin citar explícitamente a Estados Unidos. Abascal, en un mensaje en redes, ha dado su apoyo a la intervención, mientras que desde la izquierda condenan unánimemente el ataque estadounidense.\n\nY mientras se activa el reloj aquí en España para la investidura de Núñez Feijóo. El Rey ha comenzado ya la ronda de consultas con los partidos por Zarzuela. Han pasado esta mañana cuatro formaciones. Mañana será el turno de Vox, PSOE y PP. Los de Feijóo y los de Abascal siguen negociando con total hermetismo.\n\nEntra en vigor la nueva Ley de Atención al Cliente. Las empresas están obligadas a que una persona atienda a los clientes en un máximo de tres minutos. Tienen quince días para responder reclamaciones y en cinco tienen que resolver las relacionadas con cobros indebidos.\n\nY la pequeña Olivia tiene veintidós meses y padece disquinesia ciliar, una enfermedad respiratoria rara que a partir de ahora tendrá",
+    "summary": [
+      "Estados Unidos ha ejecutado un ataque militar de precisión contra instalaciones en el puerto de La Habana, con el objetivo declarado de desmantelar el programa de drones y misiles del gobierno cubano. Mientras Donald Trump amenaza con acciones más severas ante cualquier respuesta, el exilio cubano en Miami ha salido a las calles para celebrar la operación militar.",
+      "El Gobierno de España ha calificado la intervención estadounidense como una flagrante vulneración del derecho internacional, generando reacciones divergentes en la oposición. Mientras el Partido Popular reclama contención y respeto a la legalidad internacional, Vox ha manifestado su apoyo explícito a la acción de Washington.",
+      "En el plano nacional, el Rey Felipe VI ha iniciado la ronda de consultas con las formaciones políticas para la investidura de Alberto Núñez Feijóo. El proceso está marcado por el hermetismo en las negociaciones entre el PP y Vox, mientras se activan los plazos institucionales para la formación de gobierno.",
+      "Entra en vigor la nueva Ley de Atención al Cliente en España, que impone a las empresas la obligación de ofrecer atención humana en un plazo máximo de tres minutos. La normativa establece además tiempos estrictos para resolver reclamaciones y corregir cobros indebidos, reforzando los derechos de los consumidores."
+    ],
+    "vocabulary": [
+      {
+        "term": "vulneración",
+        "translation": "violation / atteinte",
+        "context": "este ataque es una flagrante vulneración del derecho internacional"
+      },
+      {
+        "term": "gobierno en funciones",
+        "translation": "gouvernement démissionnaire (chargé des affaires courantes)",
+        "context": "el Gobierno en funciones dice que el ataque es una flagrante vulneración"
+      },
+      {
+        "term": "ronda de consultas",
+        "translation": "tour de consultations (politiques)",
+        "context": "El rey ya ha comenzado la ronda de consultas con los partidos"
+      },
+      {
+        "term": "hermetismo",
+        "translation": "secret / opacité / mutisme",
+        "context": "Los de Feijóo y los de Abascal siguen negociando con total hermetismo"
+      },
+      {
+        "term": "cobros indebidos",
+        "translation": "prélèvements indus / facturations abusives",
+        "context": "tienen que resolver las relacionadas con cobros indebidos"
+      },
+      {
+        "term": "sopesar",
+        "translation": "soupeser / évaluer / examiner",
+        "context": "el Gobierno está sopesando cuál es el análisis que hace"
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17375527",
     "title": "Telediario 2 en 4' - 27/12/26",
     "date": "2026-12-27",
