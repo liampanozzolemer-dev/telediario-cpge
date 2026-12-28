@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1798478471,
+  "last_archived_ts": 1798489129,
   "roster": [
     "Ambre",
     "Cédric",
@@ -357,6 +357,13 @@
       "Liam": {
         "seen": true,
         "ts": 1798459191,
+        "date": "2026-12-28"
+      }
+    },
+    "17376344": {
+      "Liam": {
+        "seen": true,
+        "ts": 1798480320,
         "date": "2026-12-28"
       }
     }
@@ -1095,7 +1102,7 @@
       "push_reminders": true,
       "reminder_hour": "19:00",
       "prefs_ts": 1796850240,
-      "updated_at": 1798459191,
+      "updated_at": 1798480320,
       "sent_push_slots": [
         "2026-12-27:19h15",
         "2026-12-27:22h00",
@@ -1117,14 +1124,15 @@
         "2026-12-22",
         "2026-12-24"
       ],
-      "freezes": 1,
+      "freezes": 2,
       "freeze_initialized": true,
-      "freezes_ts": 1798163733,
+      "freezes_ts": 1798480320,
       "freeze_earned_eps": [
         "17365197",
         "17367083",
         "17367436",
-        "17366237"
+        "17366237",
+        "17376344"
       ],
       "freeze_gifts_received": [],
       "freeze_gift_weeks": {
@@ -2179,7 +2187,9 @@
     "my6etwgw-z95e3q",
     "my6eugfo-9m689w",
     "my78618h-jui56v",
-    "my7bt1i4-r7gqwr"
+    "my7bt1i4-r7gqwr",
+    "my7kqwvu-nnvrvm",
+    "my7kqww8-tj7nd0"
   ],
   "notified_monthly_packs": [],
   "migrations_applied": [
