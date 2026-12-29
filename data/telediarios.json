@@ -1,5 +1,56 @@
 [
   {
+    "id": "17377654",
+    "title": "Telediario 1 en 4' - 29/12/26",
+    "date": "2026-12-29",
+    "date_label": "29.12.2026",
+    "duration": "03.12 min",
+    "url": "https://www.rtve.es/play/videos/telediario-1/1-4-minutos-29-12-26/17377654/",
+    "image": "https://img.rtve.es/v/17377654?w=800&amp;preview=1798552516107.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17377654.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17377654",
+    "transcript": "Es la imagen de Felipe VI reunido con Núñez Feijóo esta mañana en el Palacio de la Zarzuela. Núñez Feijóo que es ya oficialmente el candidato a la investidura de la presidencia del Gobierno.\n\nHola, ¿qué tal? Muy buenas tardes. Seguimos en directo con el Telediario. El Rey ha terminado con Feijóo su ronda de consultas con los partidos políticos y después le ha comunicado ya oficialmente a la presidenta del Congreso su decisión, Álvarez de Toledo, que acaba de comparecer, se lo hemos mostrado en directo. Ha dicho que se va a poner en contacto con el candidato y con los grupos que le apoyan para fijar la fecha de la investidura y que eso será cuanto antes. Macarena Bartolomé.\n\nAhora mismo acaba de terminar su comparecencia aquí en el Congreso la presidenta Cayetana Álvarez de Toledo para decir que el Rey ya le ha trasladado que el candidato a la investidura, el candidato a la formación de Gobierno es Alberto Núñez Feijóo. El líder del Partido Popular está previsto que comparezca aquí en el Congreso también en unos minutos. Cayetana Álvarez de Toledo decía que no hay fecha todavía cerrada para la investidura pero que quiere que sea lo antes posible.\n\nUna democracia necesita instituciones que funcionen a pleno rendimiento. España no puede seguir en funciones ni puede acostumbrarse a que lo provisional se convierta en permanente.\n\nNúñez Feijóo saldrá elegido presidente porque Abascal ha confirmado que apoyará su investidura, pero las dos formaciones todavía no han cerrado un acuerdo ni de Gobierno ni de programa. Abascal dice que las negociaciones con el Partido Popular avanzan poco a poco, que son complejas y vuelve a dejar la puerta abierta a no entrar en el Gobierno. El PSOE exige transparencia en esas conversaciones.\n\nEl diálogo es complejo y hay que acercar posiciones muy distantes. Y en estos momentos todo está abierto.\n\n¿Para qué quieres gobernar? ¿El qué quieres hacer con tu país? ¿El qué puedes ofrecer a la ciudadanía de este país? De esto no sabemos nada.\n\nY en el otro gran asunto del día sigue siendo el ataque estadounidense a Cuba. Donald Trump presume de que ese ataque fue un éxito, pero está siendo muy cuestionado por la oposición en su propio país. La Unión Europea ha expresado su preocupación y pide que no haya más acciones militares. Las protestas internacionales se suceden y también las muestras de apoyo. Hoy, La Habana, Guillermo Azábal, está muy lejos de recuperar la normalidad.\n\nEso es, incertidumbre entre los cubanos que se preguntan si podría haber un segundo ataque de la administración Trump. Eso sí, todos ellos rechazan un conflicto bélico con Estados Unidos.",
+    "summary": [
+      "El Rey Felipe VI ha propuesto formalmente a Alberto Núñez Feijóo como candidato a la presidencia del Gobierno tras concluir la ronda de consultas en la Zarzuela. La presidenta del Congreso, Cayetana Álvarez de Toledo, ha subrayado la urgencia de fijar una fecha para la investidura y evitar que la provisionalidad institucional se prolongue en el tiempo.",
+      "A pesar del apoyo confirmado de Vox, el Partido Popular aún no ha sellado un acuerdo de gobierno ni un programa común con la formación de Santiago Abascal. Mientras tanto, el PSOE exige máxima transparencia sobre el contenido de estas negociaciones, criticando la falta de información pública sobre los pactos que se están fraguando entre ambas formaciones.",
+      "La tensión internacional se dispara tras el ataque militar de Estados Unidos a Cuba, una acción que Donald Trump califica de éxito pero que suscita fuertes críticas tanto de la oposición estadounidense como de la Unión Europea. En La Habana, la población civil padece un clima de extrema incertidumbre ante la posibilidad de una escalada bélica de consecuencias imprevisibles."
+    ],
+    "vocabulary": [
+      {
+        "term": "Candidato a la investidura",
+        "translation": "Candidat à l'investiture",
+        "context": "Núñez Feijóo que es ya oficialmente el candidato a la investidura de la presidencia del Gobierno."
+      },
+      {
+        "term": "Ronda de consultas",
+        "translation": "Tour de consultations",
+        "context": "El Rey ha terminado con Feijóo su ronda de consultas con los partidos políticos."
+      },
+      {
+        "term": "En funciones",
+        "translation": "Chargé des affaires courantes (gouvernement démissionnaire)",
+        "context": "España no puede seguir en funciones ni puede acostumbrarse a que lo provisional se convierta en permanente."
+      },
+      {
+        "term": "A pleno rendimiento",
+        "translation": "À plein régime / À pleine capacité",
+        "context": "Una democracia necesita instituciones que funcionen a pleno rendimiento."
+      },
+      {
+        "term": "Acercar posiciones",
+        "translation": "Rapprocher les positions / Trouver un terrain d'entente",
+        "context": "El diálogo es complejo y hay que acercar posiciones muy distantes."
+      },
+      {
+        "term": "Conflicto bélico",
+        "translation": "Conflit armé / Guerre",
+        "context": "Todos ellos rechazan un conflicto bélico con Estados Unidos."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17376997",
     "title": "Telediario 2 en 4' - 28/12/26",
     "date": "2026-12-28",
