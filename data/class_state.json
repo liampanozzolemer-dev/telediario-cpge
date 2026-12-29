@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1798565360,
+  "last_archived_ts": 1798580201,
   "roster": [
     "Ambre",
     "Cédric",
@@ -423,12 +423,10 @@
       "prefs_ts": 1796882739,
       "updated_at": 1797990505,
       "sent_push_slots": [
-        "2026-12-27:19h15",
-        "2026-12-27:22h00",
-        "2026-12-27:22h30"
+        "2026-12-29:22h30"
       ],
-      "last_push_date": "2026-12-27",
-      "last_push_msg_text": "💡 Un seul journal de 4 minutes pour relancer la machine. ¡Vamos a por ello!",
+      "last_push_date": "2026-12-29",
+      "last_push_msg_text": "❄️ Bonus : tu as déjà {freezes} gel(s) de série en réserve ! Allume ton Jour 1 dès aujourd'hui, {name} !",
       "seen_packs": [
         "starter_pack_dec_2026_v1",
         "freeze_intro_v1",

@@ -1,5 +1,56 @@
 [
   {
+    "id": "17378189",
+    "title": "Telediario 2 en 4' - 29/12/26",
+    "date": "2026-12-29",
+    "date_label": "29.12.2026",
+    "duration": "03.08 min",
+    "url": "https://www.rtve.es/play/videos/telediario-2/2-4-minutos-29-12-26/17378189/",
+    "image": "https://img.rtve.es/v/17378189?w=800&amp;preview=1798574694725.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17378189.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17378189",
+    "transcript": "¿Qué tal? Muy buenas noches. Ya hay fecha: si no hay un imprevisto, el próximo día 13 de enero Alberto Núñez Feijóo será investido presidente del Gobierno. El Congreso celebrará el debate de investidura los días 12 y 13, y el líder del Partido Popular cuenta con los apoyos suficientes.\n\nEl rey le ha propuesto como candidato después de constatar que cuenta con el respaldo de Vox y UPN. Lo que está por ver es si Feijóo llega a esa fecha con un pacto cerrado con Abascal. Por ahora siguen negociando. Sobre la mesa hay tres escenarios: que Vox entre en el Gobierno, que no entre pero que haya un acuerdo programático, y una tercera opción: que no haya acuerdo cerrado y que negocien punto por punto, ley por ley, durante la legislatura.\n\nMi preferencia es tener una coalición de Gobierno. Es mi prioridad. Creo que es la mejor fórmula de darle estabilidad a la nación.\n\nTodo está abierto, tanto a la presencia en el Gobierno como a la... al apoyo al Gobierno desde fuera, ley a ley, presupuesto a presupuesto.\n\nEn Cuba, la normalidad en sus calles se mezcla con la incertidumbre de lo que pueda suceder tras el bombardeo de ayer de Estados Unidos. Mientras se evalúan los daños en las instalaciones militares en el puerto de La Habana, la presión aumenta sobre el régimen. Trump habla de negociar, pero sin concretar el qué. Así que las autoridades cubanas, Guillermo Azábal, están en una encrucijada.\n\nSí, las autoridades cubanas son conscientes de que la vía diplomática es su única solución. Y el gran anuncio durante el día del presidente cubano, Miguel Díaz-Canel, ha sido comunicar que había hablado por teléfono con su homólogo ruso, Vladímir Putin, y también con la mexicana Claudia Sheinbaum.\n\nEl ataque a Cuba ha vuelto a sacar esta tarde a la calle a miles de personas en distintas ciudades españolas. Se han escuchado consignas a favor y en contra del régimen cubano.\n\nUna semana después del ciberataque a la DGT, todavía hay quienes han comprado un coche y no pueden sacarlo del concesionario.\n\nEstá inservible la página web, tanto para realizar trámites como para sacar citas, como para cualquier otra cosa.\n\nQue está hackeado en toda España y que no se puede hacer nada.\n\nEs imposible matricular vehículos. Tampoco pueden saber si han aprobado los que se acaban de examinar del carné de conducir. Tráfico no da una fecha para recuperar el servicio, pero espera que sea pronto.\n\nHace cien años tuvimos que aprender este gesto nuevo para hablar por teléfono. Llegó el servicio automático de telefonía y el aparato incorporaba un disco con el que podíamos marcar el número sin recurrir a una operadora. Aquello de valernos por nosotros mismos fue toda una revolución.\n\nY al final del Telediario nos meteremos en la inmensa cisterna que en la antigua Roma alimentaba el complejo de baños públicos de la ciudad. Ahora se abre al público en su totalidad por primera vez y con todo el esplendor de la época de Trajano.",
+    "summary": [
+      "Alberto Núñez Feijóo se encamina hacia la presidencia del Gobierno tras fijarse el debate de investidura para los días 12 y 13 de enero. El líder del Partido Popular cuenta con el respaldo de Vox y UPN, aunque todavía se negocia la fórmula de colaboración, que podría oscilar entre una coalición formal o un apoyo parlamentario externo.",
+      "La situación en Cuba es de extrema incertidumbre tras el reciente bombardeo ordenado por Donald Trump contra instalaciones militares en el puerto de La Habana. Mientras el régimen cubano busca apoyo diplomático en Rusia y México, las calles españolas han sido escenario de manifestaciones tanto a favor como en contra del gobierno de la isla.",
+      "Un ciberataque masivo contra la Dirección General de Tráfico (DGT) mantiene paralizados los trámites de matriculación y la gestión de carnés de conducir en toda España. Por otro lado, en el ámbito cultural, se celebra el centenario de la telefonía automática en el país y la apertura al público de una monumental cisterna romana de la época de Trajano."
+    ],
+    "vocabulary": [
+      {
+        "term": "investidura",
+        "translation": "investiture (élection du président du gouvernement par le Parlement)",
+        "context": "Alberto Núñez Feijóo será investido presidente del Gobierno."
+      },
+      {
+        "term": "acuerdo programático",
+        "translation": "accord de programme (portant sur des mesures et non sur des postes)",
+        "context": "Que no entre pero que haya un acuerdo programático."
+      },
+      {
+        "term": "estar en una encrucijada",
+        "translation": "être à la croisée des chemins / dans une impasse",
+        "context": "Las autoridades cubanas están en una encrucijada."
+      },
+      {
+        "term": "inservible",
+        "translation": "inutilisable / hors d'usage",
+        "context": "Está inservible la página web, tanto para realizar trámites como para sacar citas."
+      },
+      {
+        "term": "valerse por sí mismo",
+        "translation": "se débrouiller seul / être autonome",
+        "context": "Aquello de valernos por nosotros mismos fue toda una revolución."
+      },
+      {
+        "term": "pacto cerrado",
+        "translation": "accord scellé / accord définitif",
+        "context": "Lo que está por ver es si Feijóo llega a esa fecha con un pacto cerrado con Abascal."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17377654",
     "title": "Telediario 1 en 4' - 29/12/26",
     "date": "2026-12-29",
