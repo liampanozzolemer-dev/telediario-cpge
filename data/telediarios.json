@@ -1,5 +1,56 @@
 [
   {
+    "id": "17379755",
+    "title": "Telediario 2 en 4' -  30/12/26",
+    "date": "2026-12-30",
+    "date_label": "30.12.2026",
+    "duration": "03.19 min",
+    "url": "https://www.rtve.es/play/videos/telediario-2/2-4-minutos-30-12-26/17379755/",
+    "image": "https://img.rtve.es/v/17379755?w=800&amp;preview=1798661190910.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17379755.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17379755",
+    "transcript": "¿Qué tal? Muy buenas noches. 30 de diciembre, ahora sí entramos en la recta final del año. Y son horas de muchos preparativos para las últimas compras de cara a la cena de mañana, para las fiestas y también para los ensayos de las campanadas.\n\n—Sí, sí, venimos a ver las uvas en la Puerta del Sol.\n—Nosotras venimos todos los años a hacer las preuvas aquí.\n\nHay ganas de celebración. En tres horas, las preuvas en la Puerta del Sol de Madrid. Allí este mediodía ya han celebrado el año nuevo, al igual que en Ciudad Real y otros municipios. Otros han aprovechado para desplazarse a los lugares donde van a dar la bienvenida a 2027. De hecho, a esta hora se espera un gran número de desplazamientos por carretera. Toni Casanova.\n\nY ya se pueden ver a miles de vehículos desplazándose ya a los lugares donde disfrutarán de sus fiestas de Nochevieja. La DGT calcula que habrá seis millones de desplazamientos hasta el próximo domingo. En las primeras horas de este operativo especial han transcurrido sin apenas incidencias, con algunas retenciones en las entradas y salidas de las principales ciudades, pero sin apenas incidencias.\n\nEsta Nochevieja esperamos en general un tiempo tranquilo en gran parte de España, de cielos básicamente despejados. Tan solo encontraremos más nubosidad y algunas precipitaciones de carácter débil en áreas del Cantábrico, incluso puede nevar por encima de los 900 metros en el norte de los Pirineos. Y destacar también que puede ser una noche pasada por agua en el norte de las Islas Canarias. Todo ello con un ambiente en general fresco en la mayor parte del país.\n\nCon la fecha de la investidura ya fijada, continúa la negociación entre PP y Vox en medio de un gran hermetismo. Solo se sabe que Feijóo quiere que Vox entre en el Gobierno, pero Abascal mantiene todas las opciones abiertas. La investidura, eso sí, está garantizada.\n\nMarco Rubio, secretario de Estado estadounidense, habría ya llamado al nieto de Raúl Castro, conocido como \"El Cangrejo\". Una llamada breve para advertirle de que el régimen debe negociar y ceder a las pretensiones de Trump o habrá nuevos ataques. El presidente cubano niega cualquier negociación y asegura que no se rendirán.\n\nUn estudiante de informática de 21 años es el presunto autor del ciberataque a la DGT. Ha sido detenido y está en prisión provisional sin fianza. Tráfico empieza a recuperar de forma gradual las matriculaciones de coches. Otros trámites, como la gestión telemática de multas, tendrán que esperar.\n\nY si es un clásico el resumen del año de esta casa, de Radiotelevisión Española, y del que luego hablaremos, también lo es el resumen que hacemos con las fotos que ustedes nos mandan. Y aunque no hayan sido noticia, no hayan aparecido en estos telediarios, estas fotos marcan lo más importante de este año para ustedes. Después vemos más.\n\nSe llama Serengueti, tiene 20 días de vida y pertenece a una subespecie de león que hace décadas desapareció de las montañas del Atlas. Nació en el Safari de Madrid y su madre la rechazó. Desde entonces depende por completo de los veterinarios. Cuando cumpla tres meses, intentarán que aprenda a vivir entre los suyos. En unos minutos les contamos su historia.",
+    "summary": [
+      "España encara la recta final del año con la mirada puesta en la formación del nuevo Gobierno tras fijarse la fecha de la investidura. PP y Vox mantienen negociaciones bajo un estricto hermetismo para decidir la entrada de la formación de Abascal en el Ejecutivo, aunque la gobernabilidad parece garantizada.",
+      "En el plano internacional, la tensión entre Estados Unidos y Cuba se intensifica tras una advertencia directa del secretario de Estado, Marco Rubio, al entorno de Raúl Castro. Washington exige reformas inmediatas bajo amenaza de nuevos ataques, mientras que el Gobierno cubano mantiene una postura de rechazo total a las presiones externas.",
+      "En materia de seguridad ciudadana, la detención de un joven de 21 años por el ciberataque a la DGT marca la actualidad, afectando a la gestión telemática de trámites administrativos. Simultáneamente, las autoridades supervisan un operativo de seis millones de desplazamientos por carretera con motivo de las celebraciones de Nochevieja."
+    ],
+    "vocabulary": [
+      {
+        "term": "recta final",
+        "translation": "dernière ligne droite",
+        "context": "30 de diciembre, ahora sí entramos en la recta final del año."
+      },
+      {
+        "term": "hermetismo",
+        "translation": "secret absolu / opacité",
+        "context": "Continúa la negociación entre PP y Vox en medio de un gran hermetismo."
+      },
+      {
+        "term": "ceder a las pretensiones",
+        "translation": "céder aux exigences",
+        "context": "El régimen debe negociar y ceder a las pretensiones de Trump."
+      },
+      {
+        "term": "prisión provisional sin fianza",
+        "translation": "détention provisoire sans caution",
+        "context": "Ha sido detenido y está en prisión provisional sin fianza."
+      },
+      {
+        "term": "trámite",
+        "translation": "démarche administrative / procédure",
+        "context": "Otros trámites, como la gestión telemática de multas, tendrán que esperar."
+      },
+      {
+        "term": "pasado por agua",
+        "translation": "pluvieux / sous la pluie",
+        "context": "Puede ser una noche pasada por agua en el norte de las Islas Canarias."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17379072",
     "title": "Telediario 1 en 4' - 30/12/26",
     "date": "2026-12-30",
