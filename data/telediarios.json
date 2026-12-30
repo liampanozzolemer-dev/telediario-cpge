@@ -1,5 +1,62 @@
 [
   {
+    "id": "17379072",
+    "title": "Telediario 1 en 4' - 30/12/26",
+    "date": "2026-12-30",
+    "date_label": "30.12.2026",
+    "duration": "03.08 min",
+    "url": "https://www.rtve.es/play/videos/telediario-1/1-4-minutos-30-12-26/17379072/",
+    "image": "https://img.rtve.es/v/17379072?w=800&amp;preview=1798639783372.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17379072.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17379072",
+    "transcript": "Es el momento en el que la Guardia Civil detiene en Barcelona al presunto autor del ciberataque a la DGT, un hackeo el pasado día 18 que ha provocado graves alteraciones en el funcionamiento de todos sus servicios de la Dirección General de Tráfico. El arrestado es un joven de 21 años, estudiante de informática. El juez le ha enviado a prisión provisional sin fianza.\n\nHola, ¿qué tal? Muy buenas tardes. Diez días de ese ataque informático y sigue habiendo miles de conductores y empresas afectadas. Los concesionarios acumulan vehículos que no han podido matricular y, por lo tanto, no han podido entregar a sus compradores. Tráfico ha anunciado hoy un plan para reactivar de forma gradual esas matriculaciones. El resto de servicios, de servicios telemáticos como la gestión de multas o los cambios de titularidad, se irán restableciendo a medida que se verifique que los sistemas afectados ofrecen garantías de seguridad.\n\nEn Cuba denuncian el aumento de detenciones de periodistas y opositores tras el ataque de Estados Unidos. We want to see a free Cuba. Trump repite que quiere una Cuba libre y asegura que hará lo que sea necesario. Lo decía rodeado de sus aliados latinoamericanos como Milei o Bukele. En la ONU ningún país apoyó ese ataque. Raquel González. Sí, contrastaba esa imagen de esa reunión, esa cena en su residencia privada en Mar-a-Lago rodeado de los líderes más conservadores que sí apoyan la intervención, con la que vimos en el Consejo de Seguridad de la ONU donde Estados Unidos quedó manifiestamente aislado. Pero Trump insiste en que no va a pedir permiso ni disculpas por recurrir a la fuerza para proteger a los ciudadanos de su país de una amenaza.\n\nAquí en España los presupuestos de 2023 se van a prorrogar por cuarta vez el 1 de enero a la espera de la investidura de Núñez Feijóo y de su posible pacto con Abascal. PP mete presión a Vox con la fecha de la investidura: tienen 15 días para llegar a un acuerdo.\n\nEl IPC da un pequeño respiro a final de año y cerrará 2026 en el 3 y medio por ciento. Son cinco décimas menos que hace un mes, sobre todo por la bajada de los carburantes. Los precios siguen subiendo pero a menor ritmo.\n\nY a esta hora arranca la segunda fase de la operación de tráfico de Navidad. Se esperan más de seis millones de desplazamientos entre hoy y el domingo. Y atención especial al cambio de tiempo porque se espera una Nochevieja muy fría y un inicio de año lluvioso.\n\nPero ni esa lluvia ni el frío podrán con las celebraciones de Nochevieja en la Puerta del Sol de Madrid. Hoy ya, primer ensayo de las campanadas. Las preuvas infantiles que cada año disfrutan miles de niños a mediodía. Esta noche a las doce, siguiente ensayo en una cita cada vez más popular.",
+    "summary": [
+      "Las autoridades españolas han detenido al presunto autor del ciberataque contra la Dirección General de Tráfico, un joven de 21 años cuyo hackeo ha bloqueado miles de matriculaciones. El Ministerio del Interior ha diseñado un plan de reactivación gradual para restablecer los servicios telemáticos y normalizar la entrega de vehículos en los concesionarios.",
+      "En el plano internacional, la situación en Cuba se tensa tras la intervención de Estados Unidos, resultando en un incremento de las detenciones de disidentes y periodistas. A pesar del respaldo de ciertos líderes conservadores latinoamericanos, la administración de Donald Trump se enfrenta al aislamiento diplomático en el Consejo de Seguridad de la ONU.",
+      "La política nacional sigue marcada por la parálisis institucional, con una cuarta prórroga de los presupuestos de 2023 a la espera de la investidura de Núñez Feijóo. El Partido Popular presiona a Vox para alcanzar un acuerdo de gobierno en un plazo de quince días, mientras la legislatura continúa en funciones.",
+      "La economía española cierra 2026 con una moderación de la inflación, situándose el IPC en el 3,5 % gracias al abaratamiento de los carburantes. En el ámbito social, el país se prepara para las celebraciones de Nochevieja con un dispositivo especial de tráfico y los tradicionales ensayos de las campanadas en la Puerta del Sol."
+    ],
+    "vocabulary": [
+      {
+        "term": "presunto autor",
+        "translation": "auteur présumé",
+        "context": "La Guardia Civil detiene en Barcelona al presunto autor del ciberataque a la DGT."
+      },
+      {
+        "term": "matricular",
+        "translation": "immatriculer",
+        "context": "Los concesionarios acumulan vehículos que no han podido matricular."
+      },
+      {
+        "term": "prorrogar",
+        "translation": "reconduire / proroger",
+        "context": "Los presupuestos de 2023 se van a prorrogar por cuarta vez el 1 de enero."
+      },
+      {
+        "term": "investidura",
+        "translation": "investiture (vote de confiance au Parlement)",
+        "context": "A la espera de la investidura de Núñez Feijóo y de su posible pacto con Abascal."
+      },
+      {
+        "term": "dar un respiro",
+        "translation": "accorder un répit / donner de l'air",
+        "context": "El IPC da un pequeño respiro a final de año y cerrará 2026 en el 3 y medio por ciento."
+      },
+      {
+        "term": "décima",
+        "translation": "dixième (de point de pourcentage)",
+        "context": "Son cinco décimas menos que hace un mes, sobre todo por la bajada de los carburantes."
+      },
+      {
+        "term": "ensayo",
+        "translation": "répétition / essai",
+        "context": "Hoy ya, primer ensayo de las campanadas en la Puerta del Sol."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17378189",
     "title": "Telediario 2 en 4' - 29/12/26",
     "date": "2026-12-29",
