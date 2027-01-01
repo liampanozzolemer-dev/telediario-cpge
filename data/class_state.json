@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1798757320,
+  "last_archived_ts": 1798769665,
   "roster": [
     "Ambre",
     "Cédric",
@@ -1127,7 +1127,7 @@
       "push_reminders": true,
       "reminder_hour": "19:00",
       "prefs_ts": 1796850240,
-      "updated_at": 1798660186,
+      "updated_at": 1798769652,
       "sent_push_slots": [
         "2026-12-31:22h00",
         "2026-12-31:22h30"
@@ -1146,11 +1146,12 @@
         "2026-12-16",
         "2026-12-18",
         "2026-12-22",
-        "2026-12-24"
+        "2026-12-24",
+        "2026-12-31"
       ],
-      "freezes": 2,
+      "freezes": 1,
       "freeze_initialized": true,
-      "freezes_ts": 1798480320,
+      "freezes_ts": 1798769652,
       "freeze_earned_eps": [
         "17365197",
         "17367083",

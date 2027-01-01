@@ -1,5 +1,57 @@
 [
   {
+    "id": "17380787",
+    "title": "Telediario 2 en 4' -  31/12/26",
+    "date": "2026-12-31",
+    "date_label": "31.12.2026",
+    "duration": "02.31 min",
+    "url": "https://www.rtve.es/play/videos/telediario-2/2-4-minutos-31-12/17380787/",
+    "image": "https://img.rtve.es/v/17380787?w=800&amp;preview=1798745568337.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17380787.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17380787",
+    "transcript": "Ya queda muy poco para que millones de españoles estemos pendientes de este reloj. Imagen en directo de la Puerta del Sol de Madrid, donde 15.000 personas van a vivir en primera fila el cambio de año.\n\n¿Qué tal? Muy buenas noches. Antes de que empiece la fiesta, la policía va a vaciar la plaza y va a establecer los controles de acceso. Siguiendo la cuenta atrás está Alberto Sánchez.\n\nSí, y aunque parezca mentira por el ajetreo que hay ahora mismo, esta plaza está a punto de quedarse vacía. A las nueve, tanto la Policía Municipal como la Policía Nacional va a despejar por completo la plaza. A las diez abrirán de nuevo esos controles de acceso, pero para garantizar la seguridad. Aquí se esperan que lleguen hoy hasta 15.000 personas.\n\nLlevamos aquí desde la una y media. La tarde con los amigos y luego pues con la familia. Porque estoy de vacaciones y es Navidad. Con mucha ilusión de acabar el año y empezar uno nuevo. Mucho cuidado, mucha precaución y diversión, eso es lo principal.\n\n¡Happy New Year! Con fuegos artificiales, con música o de una forma más sobria, 2027 ha comenzado ya en Oceanía, Asia y en algunos países africanos y de Europa Oriental. Distintas celebraciones para dar la bienvenida al nuevo año.\n\nNúñez Feijóo ha convocado a todos los partidos menos a Bildu a partir del 7 de enero. Quiere exponer su programa y escucharles. Esquerra Republicana, BNG y Compromís no acudirán. Al nuevo ciclo político se han referido varios presidentes autonómicos en sus discursos de fin de año.\n\nLa CIA, la agencia de inteligencia estadounidense, desmiente a Donald Trump. Los drones cubanos no son una amenaza para Estados Unidos porque no tienen capacidad para alcanzar su territorio. Esa fue la excusa de Trump para bombardear Cuba. El régimen ha reforzado la seguridad en la isla.\n\n31 de diciembre y se pueden hacer muchos tipos de balances. Por ejemplo, este año han subastado de todo y a precios de récord. Este Van Gogh, Castaños en flor, se lleva la palma: se vendió por más de 162 millones. Pero les mostraremos otras subastas, algunas curiosas y otras con polémica.",
+    "summary": [
+      "España celebra el fin de año con un dispositivo de seguridad reforzado en la Puerta del Sol de Madrid, donde se espera la asistencia de 15.000 personas bajo estrictos controles policiales.",
+      "En el ámbito político, Alberto Núñez Feijóo convoca una ronda de contactos con los partidos parlamentarios para enero, aunque formaciones como ERC, BNG y Compromís ya han declinado su asistencia.",
+      "La CIA desmiente oficialmente las acusaciones de Donald Trump sobre la supuesta amenaza de drones cubanos, revelando que dicha premisa fue utilizada como pretexto para bombardear la isla.",
+      "El mercado del arte cierra 2026 con cifras récord, destacando la subasta de una obra de Van Gogh por 162 millones de euros en un año marcado por transacciones de gran valor y controversia."
+    ],
+    "vocabulary": [
+      {
+        "term": "ajetreo",
+        "translation": "l'agitation, le remue-ménage",
+        "context": "aunque parezca mentira por el ajetreo que hay ahora mismo, esta plaza está a punto de quedarse vacía"
+      },
+      {
+        "term": "despejar",
+        "translation": "évacuer, dégager",
+        "context": "la Policía Nacional va a despejar por completo la plaza"
+      },
+      {
+        "term": "dar la bienvenida",
+        "translation": "accueillir, souhaiter la bienvenue",
+        "context": "Distintas celebraciones para dar la bienvenida al nuevo año"
+      },
+      {
+        "term": "exponer",
+        "translation": "exposer, présenter (un programme)",
+        "context": "Quiere exponer su programa y escucharles"
+      },
+      {
+        "term": "desmentir",
+        "translation": "démentir",
+        "context": "La CIA, la agencia de inteligencia estadounidense, desmiente a Donald Trump"
+      },
+      {
+        "term": "llevarse la palma",
+        "translation": "décrocher la palme, l'emporter",
+        "context": "Este Van Gogh, Castaños en flor, se lleva la palma: se vendió por más de 162 millones"
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17379755",
     "title": "Telediario 2 en 4' -  30/12/26",
     "date": "2026-12-30",
