@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1798769665,
+  "last_archived_ts": 1798798112,
   "roster": [
     "Ambre",
     "Cédric",
@@ -1092,6 +1092,44 @@
             "date": "26.12.2026",
             "ts": 1798285961
           }
+        ],
+        "Escalada en Cuba y cambio político israelí": [
+          {
+            "text": "La situación en Cuba es de extrema incertidumbre tras el reciente bombardeo ordenado por Donald Trump contra instalaciones militares en el puerto de La Habana. Mientras el régimen cubano busca apoyo diplomático en Rusia y México, las calles españolas han sido escenario de manifestaciones tanto a favor como en contra del gobierno de la isla.",
+            "source": "Telediario 2 en 4' - 29/12/26",
+            "date": "29.12.2026",
+            "ts": 1798778802
+          },
+          {
+            "text": "Tensión internacional tras el ataque relámpago de Estados Unidos contra instalaciones militares en el puerto de La Habana. Donald Trump justifica la acción para desmantelar el programa de drones cubano, mientras el régimen de la isla rompe relaciones diplomáticas y denuncia la agresión ante el Consejo de Seguridad de la ONU.",
+            "source": "Telediario 2 en 4' - 28/12/26",
+            "date": "28.12.2026",
+            "ts": 1798778801
+          },
+          {
+            "text": "Estados Unidos ha ejecutado un ataque militar de precisión contra instalaciones en el puerto de La Habana, con el objetivo declarado de desmantelar el programa de drones y misiles del gobierno cubano. Mientras Donald Trump amenaza con acciones más severas ante cualquier respuesta, el exilio cubano en Miami ha salido a las calles para celebrar la operación militar.",
+            "source": "Telediario 1 en 4' - 28/12/26",
+            "date": "28.12.2026",
+            "ts": 1798778800
+          },
+          {
+            "text": "La tensión militar entre Estados Unidos y Cuba se intensifica tras la detección de un buque de guerra del Pentágono a solo doce millas de la costa cubana, lo que ha llevado al gobierno de Miguel Díaz-Canel a activar sus defensas.",
+            "source": "Telediario matinal en 4' - 27/12/26",
+            "date": "27.12.2026",
+            "ts": 1798778799
+          },
+          {
+            "text": "Gadi Eisenkot asume la jefatura del Gobierno en Israel, poniendo fin a casi dos décadas de mandato de Benjamín Netanyahu. El nuevo primer ministro lidera una coalición heterogénea de seis partidos, enfrentando el reto de mantener la estabilidad institucional en un escenario político fragmentado.",
+            "source": "Telediario matinal en 4' - 11/12/2026",
+            "date": "11.12.2026",
+            "ts": 1798778798
+          },
+          {
+            "text": "En el plano internacional, Israel se encuentra en un momento de transición histórica con la inminente votación parlamentaria para elegir a Gadi Eisenkot como primer ministro, lo que pondría fin a la era de Netanyahu. Simultáneamente, la Unión Europea acelera los trámites para la creación del euro digital, buscando reducir la dependencia financiera de las infraestructuras de pago estadounidenses.",
+            "source": "Telediario 2 en 4' - 10/12/26",
+            "date": "10.12.2026",
+            "ts": 1798778797
+          }
         ]
       },
       "dossiers_deleted": {},
@@ -1127,7 +1165,7 @@
       "push_reminders": true,
       "reminder_hour": "19:00",
       "prefs_ts": 1796850240,
-      "updated_at": 1798769652,
+      "updated_at": 1798778802,
       "sent_push_slots": [
         "2026-12-31:22h00",
         "2026-12-31:22h30"
@@ -1140,7 +1178,8 @@
         "freeze_used_2026-12-16",
         "freeze_used_2026-12-18",
         "freeze_used_2026-12-22",
-        "freeze_used_2026-12-24"
+        "freeze_used_2026-12-24",
+        "monthly_pack_2026-12"
       ],
       "frozen_dates": [
         "2026-12-16",
@@ -2585,7 +2624,16 @@
     "my8s3l2t-kbcxg7",
     "my8s3l2u-ctjuee",
     "myaju26m-ty8lhj",
-    "myajvjni-xlwm3h"
+    "myajvjni-xlwm3h",
+    "mycigb1c-9pe4t1",
+    "mycigb1i-fdu4ro",
+    "mycigb1n-krqg9r",
+    "mycigb1q-6kqd6l",
+    "mycigdkq-meqpg6",
+    "mycigb1u-odmpyv",
+    "mycigb1w-5q7dnj",
+    "mycigb20-artwoi",
+    "mycignky-zq464b"
   ],
   "notified_monthly_packs": [],
   "migrations_applied": [
