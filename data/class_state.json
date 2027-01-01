@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1798825355,
+  "last_archived_ts": 1798839021,
   "roster": [
     "Ambre",
     "Cédric",
@@ -430,11 +430,10 @@
       "prefs_ts": 1796882739,
       "updated_at": 1797990505,
       "sent_push_slots": [
-        "2026-12-31:22h00",
-        "2026-12-31:22h30"
+        "2027-01-01:22h30"
       ],
-      "last_push_date": "2026-12-31",
-      "last_push_msg_text": "❄️ Bonus : tu as déjà {freezes} gel(s) de série en réserve ! Allume ton Jour 1 dès aujourd'hui, {name} !",
+      "last_push_date": "2027-01-01",
+      "last_push_msg_text": "🎧 {name}, 4 minutes d'espagnol aujourd'hui = des points en plus en khôlle demain. On démarre une série ?",
       "seen_packs": [
         "starter_pack_dec_2026_v1",
         "freeze_intro_v1",
@@ -1234,11 +1233,10 @@
       "prefs_ts": 1796850240,
       "updated_at": 1798778804,
       "sent_push_slots": [
-        "2026-12-31:22h00",
-        "2026-12-31:22h30"
+        "2027-01-01:22h30"
       ],
-      "last_push_date": "2026-12-31",
-      "last_push_msg_text": "👻 DERNIÈRE CHANCE ! À minuit ta flamme de {streak} {jour} s'éteint et le fantôme de Mme Madrid débarque !",
+      "last_push_date": "2027-01-01",
+      "last_push_msg_text": "☕ Un chocolat chaud + 4 minutes de Telediario = ta série gelée de {streak} {jour} repart à toute allure vers {next_streak} jours !",
       "seen_packs": [
         "starter_pack_dec_2026_v1",
         "freeze_intro_v1",
