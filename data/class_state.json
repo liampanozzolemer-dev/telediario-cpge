@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1798817276,
+  "last_archived_ts": 1798825355,
   "roster": [
     "Ambre",
     "Cédric",
@@ -458,6 +458,13 @@
     },
     "Liam": {
       "favorites": [
+        {
+          "term": "hermetismo",
+          "translation": "secret absolu / opacité",
+          "context": "Continúa la negociación entre PP y Vox en medio de un gran hermetismo.",
+          "date": "01/01/2027",
+          "ts": 1798778797
+        },
         {
           "term": "oleada de ciberataques",
           "translation": "vague de cyberattaques",
@@ -1079,6 +1086,54 @@
         ],
         "Securidad y desarollo de la IA": [
           {
+            "text": "En materia de seguridad ciudadana, la detención de un joven de 21 años por el ciberataque a la DGT marca la actualidad, afectando a la gestión telemática de trámites administrativos. Simultáneamente, las autoridades supervisan un operativo de seis millones de desplazamientos por carretera con motivo de las celebraciones de Nochevieja.",
+            "source": "Telediario 2 en 4' -  30/12/26",
+            "date": "30.12.2026",
+            "ts": 1798778804
+          },
+          {
+            "text": "Un ciberataque masivo contra la Dirección General de Tráfico (DGT) mantiene paralizados los trámites de matriculación y la gestión de carnés de conducir en toda España. Por otro lado, en el ámbito cultural, se celebra el centenario de la telefonía automática en el país y la apertura al público de una monumental cisterna romana de la época de Trajano.",
+            "source": "Telediario 2 en 4' - 29/12/26",
+            "date": "29.12.2026",
+            "ts": 1798778803
+          },
+          {
+            "text": "En el ámbito nacional, España sufre una oleada de ciberataques que ha comprometido la seguridad de grandes empresas como Ikea e Iberia. Aunque el robo de datos parece limitarse a nombres de clientes, el suceso pone de manifiesto la vulnerabilidad de las infraestructuras digitales y la necesidad de reforzar la protección bancaria.",
+            "source": "Telediario matinal en 4' - 26/12/26",
+            "date": "26.12.2026",
+            "ts": 1798778802
+          },
+          {
+            "text": "El sector de los repartidores a domicilio ha llevado a cabo su primera huelga nacional para denunciar la precariedad laboral en las plataformas digitales. Los trabajadores exigen mejoras salariales estructurales, como el pago por kilometraje y complementos por nocturnidad, en un contexto de alta demanda por las festividades.",
+            "source": "Telediario matinal en 4' - 26/12/26",
+            "date": "26.12.2026",
+            "ts": 1798778801
+          },
+          {
+            "text": "España celebra la Nochebuena bajo una fuerte presión inflacionista que afecta especialmente a los productos frescos como el marisco y la carne. A pesar del encarecimiento de la cesta de la compra, los ciudadanos mantienen las tradiciones, lo que ha generado un intenso tráfico en las carreteras durante la operación salida supervisada por la DGT.",
+            "source": "Telediario 1 en 4' - 24/12/26",
+            "date": "24.12.2026",
+            "ts": 1798778800
+          },
+          {
+            "text": "El Tribunal Supremo ha ratificado la condena por agresión sexual contra Luis Rubiales, sentando jurisprudencia sobre el consentimiento al afirmar que un beso no deseado no puede considerarse una mera felicitación institucional. En el plano internacional, destaca el encuentro estratégico entre el nuevo primer ministro israelí y Donald Trump para abordar la seguridad regional.",
+            "source": "Telediario 1 en 4' - 22/12/26",
+            "date": "22.12.2026",
+            "ts": 1798778799
+          },
+          {
+            "text": "El colectivo de repartidores, conocido como 'riders', ha convocado una huelga nacional de 33 horas durante las festividades de Navidad y Año Nuevo. Los trabajadores exigen mejoras en la dignidad de su empleo, reclamando que se computen los tiempos de espera y se reconozcan complementos por nocturnidad y condiciones climatológicas adversas.",
+            "source": "Telediario 1 en 4' - 20/12/26",
+            "date": "20.12.2026",
+            "ts": 1798778798
+          },
+          {
+            "text": "En el plano social, la huelga de docentes en Madrid alcanza los dos meses de duración en un clima de creciente tensión tras la detención de dos profesores. Por otro lado, los indicadores de vivienda muestran un descenso del 34 % en los desahucios a nivel nacional, aunque el impago de los alquileres sigue siendo el principal detonante de los lanzamientos.",
+            "source": "Telediario 2 en 4' - 14/12/26",
+            "date": "14.12.2026",
+            "ts": 1798778797
+          },
+          {
             "text": "La seguridad digital vuelve a ser motivo de preocupación nacional tras el ciberataque a la empresa GLS, un incidente que se suma a los sufridos por la Agencia Tributaria y Renfe, evidenciando los riesgos crecientes derivados del uso de la inteligencia artificial.",
             "source": "Telediario 1 en 4' - 19/12/26",
             "date": "19.12.2026",
@@ -1094,6 +1149,18 @@
           }
         ],
         "Escalada en Cuba y cambio político israelí": [
+          {
+            "text": "La CIA desmiente oficialmente las acusaciones de Donald Trump sobre la supuesta amenaza de drones cubanos, revelando que dicha premisa fue utilizada como pretexto para bombardear la isla.",
+            "source": "Telediario 2 en 4' -  31/12/26",
+            "date": "31.12.2026",
+            "ts": 1798778804
+          },
+          {
+            "text": "En el plano internacional, la tensión entre Estados Unidos y Cuba se intensifica tras una advertencia directa del secretario de Estado, Marco Rubio, al entorno de Raúl Castro. Washington exige reformas inmediatas bajo amenaza de nuevos ataques, mientras que el Gobierno cubano mantiene una postura de rechazo total a las presiones externas.",
+            "source": "Telediario 2 en 4' -  30/12/26",
+            "date": "30.12.2026",
+            "ts": 1798778803
+          },
           {
             "text": "La situación en Cuba es de extrema incertidumbre tras el reciente bombardeo ordenado por Donald Trump contra instalaciones militares en el puerto de La Habana. Mientras el régimen cubano busca apoyo diplomático en Rusia y México, las calles españolas han sido escenario de manifestaciones tanto a favor como en contra del gobierno de la isla.",
             "source": "Telediario 2 en 4' - 29/12/26",
@@ -1165,7 +1232,7 @@
       "push_reminders": true,
       "reminder_hour": "19:00",
       "prefs_ts": 1796850240,
-      "updated_at": 1798778802,
+      "updated_at": 1798778804,
       "sent_push_slots": [
         "2026-12-31:22h00",
         "2026-12-31:22h30"
@@ -2633,9 +2700,25 @@
     "mycigb1u-odmpyv",
     "mycigb1w-5q7dnj",
     "mycigb20-artwoi",
-    "mycignky-zq464b"
+    "mycignky-zq464b",
+    "mycigb23-bydnst",
+    "mycigb25-xmiqdp",
+    "mycigb29-47ndb8",
+    "mycigb2c-l0uy0c",
+    "myd95eh4-ejkl0o",
+    "mycigb2g-fhswun",
+    "mycigb2j-9qwrof",
+    "mycigb2l-dci440",
+    "myd95fhe-4j704f",
+    "mycigb2p-e41qnk",
+    "mycigb2r-9bqnms",
+    "mycigb2u-ql87b2",
+    "mycigb2y-l89j80",
+    "myd95q8g-ycqexg"
   ],
-  "notified_monthly_packs": [],
+  "notified_monthly_packs": [
+    "monthly_pack_2026-12"
+  ],
   "migrations_applied": [
     "initial_freeze_gift_v1",
     "ambre_5d_restore_2026_12_15",

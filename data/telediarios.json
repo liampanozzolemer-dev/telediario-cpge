@@ -1,5 +1,56 @@
 [
   {
+    "id": "17381136",
+    "title": "Telediario 1 en 4' - 01/01/2027",
+    "date": "2027-01-01",
+    "date_label": "01.01.2027",
+    "duration": "03.56 min",
+    "url": "https://www.rtve.es/play/videos/telediario-1/telediario-1-cuatro-minutos-01-01-2027-1-4-minutos-01012027/17381136/",
+    "image": "https://img.rtve.es/v/17381136?w=800&amp;preview=01798816903489.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17381136.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17381136",
+    "transcript": "Campanada a campanada, el reloj de la Puerta del Sol volvió a marcarnos el camino hacia el 2027. Primeras horas del nuevo año con un horizonte de proyectos, de deseos y sueños. Este 1 de enero a esta hora seguimos entre brindis, entre celebraciones y propósitos que esta vez sí vamos a cumplir, como darse el primer baño en la playa, por ejemplo, de la Barceloneta.\n\nSalud y tranquilidad. Estudiar más, leer más y vivir tranquilamente. Vamos a ser realistas. Entonces, ponernos un poquito a dieta, hacer un poquito de ejercicio y, bueno, pues continuar el año limpio de pecados. Pues ser más ordenado en mi casa.\n\n¡Feliz 2027 y muy buenas tardes! En Cuba arranca el nuevo año sin saber cuáles son las próximas intenciones militares de Donald Trump, y él asegura que todas las opciones están abiertas. Lo único que ha pronosticado es que los Castro se acabarán yendo de la isla.\n\nLos cubanos han celebrado la Nochevieja con poco que llevar a la mesa. Raúl Castro ha hablado por primera vez tras el ataque de Estados Unidos en un comunicado, asegura que Cuba saldrá adelante y vencerá los obstáculos. Raquel González, las negociaciones parecen que avanzan despacio.\n\nSí, porque hasta ahora solamente Estados Unidos había reconocido contactos directos con Cuba, con el régimen cubano, que ellos niegan. De hecho, Cuba rompió relaciones diplomáticas con Estados Unidos tras los ataques. Hoy el Gobierno cubano ha dado un paso, dice que está abierto a dialogar, abierto a sentarse cara a cara con Estados Unidos. Todo esto llega después de esas palabras que hemos escuchado del presidente Trump, dice que todas las opciones siguen abiertas.\n\nLa edad legal de jubilación en España ya es de 67 años. Culmina así la reforma aprobada hace 15 años y que ha ido retrasando progresivamente la edad para retirarse. También se amplían las cotizaciones y el número de meses para calcular la pensión.\n\nY este 1 de enero solemos repasar lo que sube y lo que baja. Las pensiones, precisamente, se incrementan un 3,5 % y también sube el salario mínimo, pero el bolsillo va a notar los recibos más caros de gas o del teléfono móvil.\n\nLa incidencia de la gripe en España sigue al alza. Ya supera el umbral epidémico en la mayoría de las comunidades y se prevé que los contagios sigan escalando hasta alcanzar su pico máximo sobre el día de Reyes. Íñigo, lo van a ver enseguida, nacido en San Sebastián, es, 15 minutos después de las campanadas, y a la misma hora, pero en Pamplona, daban la bienvenida a otro niño, Airai. Son dos de los primeros bebés de este 2027.\n\nValses, polcas... El 1 de enero tiene su propia banda sonora que nos hace aplaudir a rabiar cuando desde Viena suena esta famosísima marcha.\n\nEl Concierto de Año Nuevo, un clásico como esta Marcha Radetzky. Este año ha rendido homenaje al bicentenario de Josef Strauss y en él se ha colado la polémica batuta de un director ruso al frente de la Filarmónica de Viena que ha llevado a Ucrania a no emitir el concierto.",
+    "summary": [
+      "España inicia el año 2027 con la culminación definitiva de la reforma de las pensiones, situando la edad legal de jubilación en los 67 años tras un proceso de quince años. Este cambio estructural coincide con una revalorización de las prestaciones del 3,5 % y un aumento del salario mínimo, aunque el poder adquisitivo de los ciudadanos se verá afectado por la subida de precios en el gas, la telefonía y los peajes.",
+      "En el plano internacional, la incertidumbre marca las relaciones entre Estados Unidos y Cuba tras las declaraciones de Donald Trump, quien mantiene abiertas todas las opciones militares. Mientras la isla atraviesa una severa crisis de suministros, el Gobierno de Raúl Castro ha manifestado su disposición a entablar un diálogo directo con la administración estadounidense para rebajar la tensión diplomática.",
+      "La situación sanitaria en España preocupa a las autoridades debido a que la incidencia de la gripe ya ha superado el umbral epidémico en la mayor parte del país. Por otro lado, la actualidad cultural queda marcada por la polémica en el Concierto de Año Nuevo de Viena, cuya dirección a cargo de un maestro ruso ha provocado el boicot de la televisión pública de Ucrania."
+    ],
+    "vocabulary": [
+      {
+        "term": "al alza",
+        "translation": "à la hausse / en augmentation",
+        "context": "La incidencia de la gripe en España sigue al alza."
+      },
+      {
+        "term": "umbral",
+        "translation": "seuil",
+        "context": "Ya supera el umbral epidémico en la mayoría de las comunidades."
+      },
+      {
+        "term": "jubilación",
+        "translation": "retraite",
+        "context": "La edad legal de jubilación en España ya es de 67 años."
+      },
+      {
+        "term": "cotizaciones",
+        "translation": "cotisations",
+        "context": "También se amplían las cotizaciones y el número de meses para calcular la pensión."
+      },
+      {
+        "term": "propósitos",
+        "translation": "bonnes résolutions / intentions",
+        "context": "Seguimos entre brindis, entre celebraciones y propósitos que esta vez sí vamos a cumplir."
+      },
+      {
+        "term": "cara a cara",
+        "translation": "face à face",
+        "context": "Dice que está abierto a dialogar, abierto a sentarse cara a cara con Estados Unidos."
+      }
+    ],
+    "importance": "normal",
+    "importance_label": ""
+  },
+  {
     "id": "17380787",
     "title": "Telediario 2 en 4' -  31/12/26",
     "date": "2026-12-31",
