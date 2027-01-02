@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_archived_ts": 1798856140,
+  "last_archived_ts": 1798882340,
   "roster": [
     "Ambre",
     "Cédric",
@@ -390,6 +390,13 @@
         "ts": 1798660186,
         "date": "2026-12-30"
       }
+    },
+    "17381136": {
+      "Liam": {
+        "seen": true,
+        "ts": 1798880054,
+        "date": "2027-01-02"
+      }
     }
   },
   "students": {
@@ -457,6 +464,90 @@
     },
     "Liam": {
       "favorites": [
+        {
+          "term": "umbral",
+          "translation": "seuil",
+          "context": "Ya supera el umbral epidémico en la mayoría de las comunidades.",
+          "date": "02/01/2027",
+          "ts": 1798880087
+        },
+        {
+          "term": "al alza",
+          "translation": "à la hausse / en augmentation",
+          "context": "La incidencia de la gripe en España sigue al alza.",
+          "date": "02/01/2027",
+          "ts": 1798880085
+        },
+        {
+          "term": "jubilación",
+          "translation": "retraite",
+          "context": "La edad legal de jubilación en España ya es de 67 años.",
+          "date": "02/01/2027",
+          "ts": 1798880034
+        },
+        {
+          "term": "propósitos",
+          "translation": "bonnes résolutions / intentions",
+          "context": "Seguimos entre brindis, entre celebraciones y propósitos que esta vez sí vamos a cumplir.",
+          "date": "02/01/2027",
+          "ts": 1798880030
+        },
+        {
+          "term": "acatar",
+          "translation": "se plier à / respecter (une décision, une loi)",
+          "context": "Las sentencias se acatan. No hay lawfare.",
+          "date": "01/01/2027",
+          "ts": 1798778797
+        },
+        {
+          "term": "Punto de fricción",
+          "translation": "Point d'achoppement / sujet de discorde",
+          "context": "cuyo punto de fricción sigue siendo la interpretación del término remigración",
+          "date": "01/01/2027",
+          "ts": 1798778797
+        },
+        {
+          "term": "medida de gracia",
+          "translation": "mesure de grâce / acte de clémence",
+          "context": "el Gobierno hace uso de esa prerrogativa que tiene en esta medida de gracia",
+          "date": "01/01/2027",
+          "ts": 1798778797
+        },
+        {
+          "term": "inhabilitación",
+          "translation": "interdiction d'exercer une fonction publique / incapacité",
+          "context": "El indulto parcial reduce a un mes su inhabilitación.",
+          "date": "01/01/2027",
+          "ts": 1798778797
+        },
+        {
+          "term": "rendir cuentas",
+          "translation": "rendre des comptes",
+          "context": "La nueva presidenta de la Cámara ha anunciado que va a proponer una reforma para que el Gobierno rinda cuentas.",
+          "date": "01/01/2027",
+          "ts": 1798778797
+        },
+        {
+          "term": "vulneración",
+          "translation": "violation / atteinte",
+          "context": "este ataque es una flagrante vulneración del derecho internacional",
+          "date": "01/01/2027",
+          "ts": 1798778797
+        },
+        {
+          "term": "En funciones",
+          "translation": "Chargé des affaires courantes (gouvernement démissionnaire)",
+          "context": "España no puede seguir en funciones ni puede acostumbrarse a que lo provisional se convierta en permanente.",
+          "date": "01/01/2027",
+          "ts": 1798778797
+        },
+        {
+          "term": "investidura",
+          "translation": "investiture (vote de confiance au Parlement)",
+          "context": "A la espera de la investidura de Núñez Feijóo y de su posible pacto con Abascal.",
+          "date": "01/01/2027",
+          "ts": 1798778797
+        },
         {
           "term": "hermetismo",
           "translation": "secret absolu / opacité",
@@ -1226,12 +1317,13 @@
         "2026-12-27",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2027-01-02"
       ],
       "push_reminders": true,
       "reminder_hour": "19:00",
       "prefs_ts": 1796850240,
-      "updated_at": 1798851229,
+      "updated_at": 1798880087,
       "sent_push_slots": [
         "2027-01-01:22h30"
       ],
@@ -1244,7 +1336,9 @@
         "freeze_used_2026-12-18",
         "freeze_used_2026-12-22",
         "freeze_used_2026-12-24",
-        "monthly_pack_2026-12"
+        "monthly_pack_2026-12",
+        "freeze_used_2026-12-31",
+        "freeze_used_2027-01-01"
       ],
       "frozen_dates": [
         "2026-12-16",
@@ -2713,7 +2807,29 @@
     "mycigb2r-9bqnms",
     "mycigb2u-ql87b2",
     "mycigb2y-l89j80",
-    "myd95q8g-ycqexg"
+    "myd95q8g-ycqexg",
+    "mycigb31-cnmj85",
+    "mycigb34-6o2h4e",
+    "mycigb36-yik8yw",
+    "mycigb39-t6wq4y",
+    "mycigb3c-2fymbw",
+    "mycigb3f-8j17gp",
+    "mycigb3i-d598kk",
+    "mye6mpqw-jngnuf",
+    "mye6mprs-m2i2kc",
+    "mycigb3l-k5pkiy",
+    "mycigdkl-dbuph0",
+    "mye6mqpe-iezqqm",
+    "mye6ms20-ns3ean",
+    "mye6ms28-x6rz6j",
+    "mye6q2ro-94dr0t",
+    "mye6q5pm-68d7te",
+    "mye6ql4g-z0d60z",
+    "mye6qtqt-cnu26l",
+    "mye6qtqv-2859x4",
+    "mye6r94u-pgqezi",
+    "mye6rapt-qknyit",
+    "mye6rapx-64z9fi"
   ],
   "notified_monthly_packs": [
     "monthly_pack_2026-12"

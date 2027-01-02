@@ -1,5 +1,57 @@
 [
   {
+    "id": "17381333",
+    "title": "Telediario matinal en 4'- 02/01/27",
+    "date": "2027-01-02",
+    "date_label": "02.01.2027",
+    "duration": "02.41 min",
+    "url": "https://www.rtve.es/play/videos/telediario-fin-de-semana/telediario-matinal-cuatro-minutos-02-01-27/17381333/",
+    "image": "https://img.rtve.es/v/17381333?w=800&amp;preview=01798870191242.jpg",
+    "hls_url": "https://ztnr.rtve.es/ztnr/17381333.m3u8",
+    "embed_url": "https://www.rtve.es/drmn/embed/video/17381333",
+    "transcript": "Estados Unidos e Israel reactivan la guerra a gran escala contra Irán. Esta es la imagen que nos llega en directo de la capital de Irán, uno de los múltiples objetivos de esos ataques que estamos viendo durante toda esta noche. Los bombardeos han alcanzado casi todas las provincias del país, según los datos de Media Luna Roja.\n\n¿Cómo están? Muy buenos días. Son las siete de la mañana, hora oficial española, las nueve y media allí en Teherán. Entre los objetivos de esta nueva ofensiva están el líder supremo iraní y también el responsable, el jefe de la Guardia Revolucionaria. Todavía se desconoce su suerte. Además, los medios oficiales iraníes dan por muerto al exnegociador nuclear, Saeed Jalili. Solo en la provincia de Fars, las autoridades iraníes hablan de trece muertos y más de veinte heridos. Estas son las imágenes de los equipos de emergencia intentando rescatar supervivientes. Las difunde la Media Luna Roja.\n\nY el Comando Central de Estados Unidos ha difundido estas otras imágenes de la operación militar contra Irán. Confirma Washington que han recurrido a armamento de gran potencia, la que llaman la madre de todas las bombas. Es un artefacto de más de nueve toneladas. Puede penetrar decenas de metros bajo el suelo. El objetivo podrían ser instalaciones nucleares o guaridas, escondites de líderes del régimen.\n\nY hay respuesta de Irán. Han sonado las alarmas antiaéreas en Tel Aviv y en Jerusalén. Israel ha cerrado ya el espacio aéreo, ha puesto a toda la población en alerta. Pero esta respuesta de Irán está yendo más allá. Teherán reivindica ataques contra objetivos militares de Estados Unidos en otros cuatro países: Arabia Saudí, Kuwait, Qatar y Emiratos Árabes Unidos.\n\nBueno, esto es todo lo que sabemos de momento. Enseguida desarrollamos todos los datos. Antes, un avance de la previsión del tiempo con Irene Santa.\n\nSábado algo desapacible, con muchas nubes y mucho viento, sobre todo en zonas del interior este, con rachas que pueden superar los ochenta o los noventa kilómetros por hora. Tendremos también lluvias que van a ser fuertes en el caso de Galicia, aquí grandes acumulados. También a destacar en otras zonas del norte del país la precipitación algo intensa y vamos a tener nevadas en las montañas del tercio norte peninsular con la cota bajando progresivamente a lo largo del día hasta quedar en torno a los mil metros. Muchas nubes en otras zonas, lluvias dispersas por la tarde hacia el centro peninsular y también algunas zonas del interior sureste. Menos probables las lluvias en zonas del Mediterráneo, en el suroeste peninsular y en Canarias no descartamos algunas lluvias puntuales en el norte.",
+    "summary": [
+      "Estados Unidos e Israel han iniciado una ofensiva militar a gran escala contra Irán, empleando misiles, drones y armamento de alta potencia como la bomba GBU-43. Los ataques han alcanzado objetivos estratégicos en casi todas las provincias del país, incluyendo la capital, Teherán, provocando una crisis geopolítica sin precedentes.",
+      "La operación se ha centrado en la cúpula del régimen iraní, poniendo en el punto de mira al líder supremo Mojtaba Jamenei y al jefe de la Guardia Revolucionaria. Aunque se desconoce el paradero exacto de los altos mandos, medios oficiales ya confirman el fallecimiento del exnegociador nuclear Saeed Jalili.",
+      "En respuesta a la agresión, Irán ha lanzado decenas de misiles contra Tel Aviv y Jerusalén, obligando al cierre del espacio aéreo israelí. Además, Teherán ha reivindicado ataques contra instalaciones militares estadounidenses en Arabia Saudí, Kuwait, Qatar y los Emiratos Árabes Unidos, agravando la tensión regional.",
+      "En el plano nacional, España afronta un sábado marcado por la inestabilidad meteorológica con fuertes rachas de viento y lluvias intensas en el norte peninsular. Se espera que la cota de nieve descienda significativamente a lo largo del día, afectando principalmente a las zonas montañosas del tercio norte."
+    ],
+    "vocabulary": [
+      {
+        "term": "A gran escala",
+        "translation": "À grande échelle",
+        "context": "Estados Unidos e Israel reactivan la guerra a gran escala contra Irán."
+      },
+      {
+        "term": "Media Luna Roja",
+        "translation": "Croissant-Rouge",
+        "context": "Los bombardeos han alcanzado casi todas las provincias del país, según los datos de Media Luna Roja."
+      },
+      {
+        "term": "Se desconoce su suerte",
+        "translation": "On ignore leur sort",
+        "context": "Todavía se desconoce su suerte."
+      },
+      {
+        "term": "Guarida",
+        "translation": "Repaire / Cachette",
+        "context": "El objetivo podrían ser instalaciones nucleares o guaridas, escondites de líderes del régimen."
+      },
+      {
+        "term": "Reivindicar",
+        "translation": "Revendiquer",
+        "context": "Teherán reivindica ataques contra objetivos militares de Estados Unidos."
+      },
+      {
+        "term": "Desapacible",
+        "translation": "Maussade / Déplaisant (météo)",
+        "context": "Sábado algo desapacible, con muchas nubes y mucho viento."
+      }
+    ],
+    "importance": "major",
+    "importance_label": "Escalade militaire majeure en Iran"
+  },
+  {
     "id": "17381136",
     "title": "Telediario 1 en 4' - 01/01/2027",
     "date": "2027-01-01",
